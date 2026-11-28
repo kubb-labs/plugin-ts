@@ -6,9 +6,8 @@ export type RequirePrinterContext<TPrinter> = {
 }
 
 /**
- * Returns `ctx.printer`, the printer the plugin registered with `setPrinter`. `ctx.printer` is `undefined` when the
- * plugin never calls `setPrinter`, and a template that prints schemas cannot render without it, so this throws a
- * diagnostic that names the plugin.
+ * Returns the printer the plugin registered with `setPrinter`. Throws a diagnostic that names the plugin when it never
+ * called `setPrinter`, because a template that prints schemas cannot render without a printer.
  */
 export function requirePrinter<TPrinter>(ctx: RequirePrinterContext<TPrinter>): NonNullable<TPrinter> {
   if (ctx.printer) return ctx.printer
