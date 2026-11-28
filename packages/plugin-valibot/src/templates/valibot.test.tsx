@@ -1,6 +1,6 @@
 import { ast } from '@internals/ast'
 import { Resolver } from '@kubb/kit'
-import { describe, test } from 'vitest'
+import { describe, expect, test } from 'vitest'
 import { createMockedAdapter, createMockedPlugin, createMockedPluginDriver, matchFiles, renderTemplate, testConfig } from '#mocks'
 import { resolverValibot } from '../resolvers/resolverValibot.ts'
 import type { PluginValibot } from '../types.ts'
@@ -261,5 +261,24 @@ describe('valibotGenerator operation', () => {
     await renderTemplate(valibotOperation, node, { ...context, driver, printer: createPrinterValibot })
 
     await matchFiles(driver.fileManager.files, name)
+  })
+})
+
+describe('valibotGenerator without a printer', () => {
+  const operationNode = createOperation({
+    operationId: 'listPets',
+    method: 'GET',
+    path: '/pets',
+    responses: [createResponse({ statusCode: '200', schema: petRef() })],
+  })
+
+  test.each([
+    { name: 'valibotSchema', template: valibotSchema, node: petSchema },
+    { name: 'valibotOperation', template: valibotOperation, node: operationNode },
+  ])('$name throws a diagnostic naming the plugin', async ({ name, template, node }) => {
+    const { driver, context } = setup(name)
+
+    await expect(renderTemplate(template, node, { ...context, driver })).rejects.toThrow('Plugin "plugin-valibot" has no printer')
+    expect(driver.fileManager.files).toHaveLength(0)
   })
 })
