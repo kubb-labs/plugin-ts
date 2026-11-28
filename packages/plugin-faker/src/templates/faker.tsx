@@ -1,5 +1,5 @@
 import { ast } from '@internals/ast'
-import { getPerContentTypeName, resolveContentTypeVariants, toResponseContent } from '@internals/shared'
+import { getPerContentTypeName, requirePrinter, resolveContentTypeVariants, toResponseContent } from '@internals/shared'
 import { jsDocEscape } from '@internals/utils'
 import { createImportAliases, filterUsedImports } from '../utils/imports.ts'
 import { defineTemplate } from '@kubb/kit'
@@ -31,6 +31,7 @@ export const fakerSchema = defineTemplate<PluginFaker>({
   render(node, ctx) {
     const { output, group, dateParser, regexGenerator, seed, locale, typeMode } = ctx.options
     const pluginTs = ctx.requirePlugin(pluginTsName)
+    const printer = requirePrinter(ctx)
 
     if (!node.name) {
       return
@@ -48,7 +49,7 @@ export const fakerSchema = defineTemplate<PluginFaker>({
       typeName: schemaTypeName,
     } as const
     const canOverride = canOverrideSchema(node)
-    const printerInstance = ctx.printer.with({ schemaName, typeName: meta.typeName })
+    const printerInstance = printer.with({ schemaName, typeName: meta.typeName })
     const fakerText = printerInstance.print(node) ?? 'undefined'
     const typeReference = resolveTypeReference({
       node,
@@ -93,6 +94,7 @@ export const fakerOperation = defineTemplate<PluginFaker>({
   render(node, ctx) {
     const { output, group, dateParser, regexGenerator, seed, locale, typeMode } = ctx.options
     ctx.requirePlugin(pluginTsName)
+    const printer = requirePrinter(ctx)
 
     const tsResolver = ctx.getResolver(pluginTsName)
 
@@ -199,7 +201,7 @@ export const fakerOperation = defineTemplate<PluginFaker>({
       }
 
       const canOverride = canOverrideSchema(schema)
-      const printerInstance = ctx.printer.with({ schemaName: name, typeName, nestedInObject: !!keysToOmit?.length })
+      const printerInstance = printer.with({ schemaName: name, typeName, nestedInObject: !!keysToOmit?.length })
       const fakerText = printerInstance.print(schema) ?? 'undefined'
       const usedImports = filterUsedImports(resolveMockImports(schema), fakerText, skipImportNames)
       const importAliases = createImportAliases({ imports: usedImports, reservedNames: localHelperNames })
