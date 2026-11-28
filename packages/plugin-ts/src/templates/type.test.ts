@@ -1396,3 +1396,18 @@ describe('typeGenerator — custom imports', () => {
     expect(driver.fileManager.files[0]?.imports.map((imp) => imp.path)).toContain('my-int64')
   })
 })
+
+describe('typeGenerator — without a printer', () => {
+  test.each([
+    { name: 'typeSchema', template: typeSchema, node: objectSchema },
+    { name: 'typeOperation', template: typeOperation, node: operationWithSnakeCaseParams },
+  ])('$name throws a diagnostic naming the plugin', async ({ template, node }) => {
+    const plugin = createMockedPlugin<PluginTs>({ name: 'plugin-ts', options: defaultOptions, resolver: resolverTs })
+    const driver = createMockedPluginDriver({ name: 'noPrinter' })
+
+    await expect(
+      renderTemplate(template, node, { config: testConfig, adapter: createMockedAdapter(), driver, plugin, options: defaultOptions, resolver: resolverTs }),
+    ).rejects.toThrow('Plugin "plugin-ts" has no printer')
+    expect(driver.fileManager.files).toHaveLength(0)
+  })
+})
