@@ -27,6 +27,8 @@ export {
   toResponseContent,
 } from './operation.ts'
 export type { ResponseStream } from './operation.ts'
+export { requirePrinter } from './printer.ts'
+export type { RequirePrinterContext } from './printer.ts'
 export { getCircularNames, getEnumNames, namedFile, resolveOperationName } from './resolver.ts'
 export {
   defaultLiteral,
