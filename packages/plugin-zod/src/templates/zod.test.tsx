@@ -1611,3 +1611,26 @@ describe('custom imports', () => {
     expect(files[0]?.imports.flatMap((imp) => ast.file.getNames(imp).map((item) => item.alias ?? item.name))).toEqual(['z', 'animalSchema'])
   })
 })
+
+describe('zodGenerator — without a printer', () => {
+  const operationNode = ast.factory.createOperation({
+    operationId: 'listPets',
+    method: 'GET',
+    path: '/pets',
+    responses: [ast.factory.createResponse({ statusCode: '200', schema: ast.factory.createSchema({ type: 'string' }) })],
+  })
+
+  test.each([
+    { name: 'zodSchema', template: zodSchema, node: objectSchema },
+    { name: 'zodOperation', template: zodOperation, node: operationNode },
+  ])('$name throws a diagnostic naming the plugin', async ({ template, node }) => {
+    const resolver = Resolver.merge(resolverZod)
+    const plugin = createMockedPlugin<PluginZod>({ name: 'plugin-zod', options: defaultOptions, resolver })
+    const driver = createMockedPluginDriver({ name: 'noPrinter' })
+
+    await expect(
+      renderTemplate(template, node, { config: testConfig, adapter: createMockedAdapter(), driver, plugin, options: defaultOptions, resolver }),
+    ).rejects.toThrow('Plugin "plugin-zod" has no printer')
+    expect(driver.fileManager.files).toHaveLength(0)
+  })
+})
