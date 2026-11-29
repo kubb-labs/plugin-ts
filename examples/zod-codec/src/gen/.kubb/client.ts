@@ -1,4 +1,4 @@
-import * as core from './core.ts'
+import type * as core from './core.ts'
 import { defaultConfig } from './config.ts'
 import { createClientCore, createLazyClient, toRequestInit } from './core.ts'
 export * from './core.ts'

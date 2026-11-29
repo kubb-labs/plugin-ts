@@ -1,4 +1,4 @@
-import * as core from './core'
+import type * as core from './core'
 import ky from 'ky'
 import type { KyInstance, Options as KyOptions } from 'ky'
 import { defaultConfig } from './config'

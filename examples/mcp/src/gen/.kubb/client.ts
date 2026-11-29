@@ -1,4 +1,4 @@
-import * as core from './core'
+import type * as core from './core'
 import axios from 'axios'
 import type { AxiosRequestConfig, AxiosResponse, AxiosInstance } from 'axios'
 import { defaultConfig } from './config'

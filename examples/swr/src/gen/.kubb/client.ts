@@ -1,4 +1,4 @@
-import * as core from './core'
+import type * as core from './core'
 import { defaultConfig } from './config'
 import { createClientCore, createLazyClient, toRequestInit } from './core'
 export * from './core'
