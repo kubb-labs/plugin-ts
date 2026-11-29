@@ -24,7 +24,6 @@ catalog:
   '@types/node': 22.20.5
   '@types/react': ^19.3.3
   '@vitest/coverage-v8': ^5.1.1
-  '@vitest/ui': ^5.1.1
   kubb: ^5.28.6
   oxfmt: ^0.79.0
   oxlint: ^1.95.0
