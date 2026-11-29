@@ -47,7 +47,7 @@ describe('client runtime barrel', () => {
     { name: 'fetch', createPlugin: () => pluginFetch() },
     { name: 'axios', createPlugin: () => pluginAxios() },
     { name: 'ky', createPlugin: () => pluginKy() },
-  ])('$name', ({ createPlugin }) => {
+  ])('$name', ({ name, createPlugin }) => {
     test.each(['petStore.yaml', 'eventStream.yaml'])('every runtime export has one declaration (%s)', async (input) => {
       const output = await generate(createPlugin(), input)
       try {
@@ -70,6 +70,8 @@ describe('client runtime barrel', () => {
 
         // TypeScript skips a module it already reached through another `export *`, so the barrel's order hides type
         // conflicts. Listing the files that other files re-export first makes it report every shadowed name (TS2308).
+        // The runtime imports its transport, such as `axios` or `ky`, so the check resolves the plugin's own dependencies.
+        await fs.symlink(path.resolve(dirname, '../../packages', `plugin-${name}`, 'node_modules'), path.join(output, 'node_modules'), 'dir')
         await fs.writeFile(
           path.join(output, 'runtime.ts'),
           runtime
@@ -82,6 +84,7 @@ describe('client runtime barrel', () => {
           '--noEmit',
           '--strict',
           '--skipLibCheck',
+          '--allowImportingTsExtensions',
           '--module',
           'preserve',
           '--moduleResolution',
@@ -91,6 +94,7 @@ describe('client runtime barrel', () => {
         ]
         const result = spawnSync(process.execPath, [compiler, ...flags, path.join(output, 'runtime.ts')], { encoding: 'utf8' })
         expect(result.stdout.split('\n').filter((line) => line.includes('TS2308'))).toEqual([])
+        expect(result.status, result.stdout).toBe(0)
       } finally {
         await fs.rm(output, { recursive: true, force: true })
       }
