@@ -2,7 +2,7 @@ import axios from 'axios'
 import type { AxiosRequestConfig, AxiosResponse, AxiosInstance } from 'axios'
 import { createClientCore, createLazyClient, getHeader } from './core.ts'
 import { defaultConfig } from './config.ts'
-import type * as core from './core.ts'
+import * as core from './core.ts'
 
 export * from './core.ts'
 
@@ -16,6 +16,64 @@ export type NativeResponse = AxiosResponse
  * Extra axios config for a call or client, such as `timeout`, `proxy`, or the progress callbacks.
  */
 export type NativeOptions = AxiosRequestConfig
+
+export type ResponseError<TError = unknown, TRequest = NativeRequest, TResponse = NativeResponse> = core.ResponseError<TError, TRequest, TResponse>
+export const ResponseError = core.ResponseError as {
+  new <TError = unknown, TRequest = NativeRequest, TResponse = NativeResponse>(
+    config: ConstructorParameters<typeof core.ResponseError<TError, TRequest, TResponse>>[0],
+  ): core.ResponseError<TError, TRequest, TResponse>
+  is: typeof core.ResponseError.is
+  prototype: core.ResponseError<unknown, NativeRequest, NativeResponse>
+}
+
+export type RequestConfig<TBody = unknown, TRequest = NativeRequest, TResponse = NativeResponse> = core.RequestConfig<TBody, TRequest, TResponse> & {
+  options?: NativeOptions
+}
+export type Options<TData extends core.DataShape, ThrowOnError extends boolean = true, TRequest = NativeRequest, TResponse = NativeResponse> = core.Options<
+  TData,
+  ThrowOnError,
+  TRequest,
+  TResponse
+> & { options?: NativeOptions }
+export type ClientConfig<TRequest = NativeRequest, TResponse = NativeResponse> = core.ClientConfig<TRequest, TResponse> & { options?: NativeOptions }
+export type ResolvedRequest = core.ResolvedRequest & { options?: NativeOptions }
+export type RequestResult<
+  TResponses,
+  ThrowOnError extends boolean = true,
+  TRequest = NativeRequest,
+  TResponse = NativeResponse,
+  THeaders = unknown,
+> = core.RequestResult<TResponses, ThrowOnError, TRequest, TResponse, THeaders>
+export type UnwrappedResult<
+  TResponses,
+  ThrowOnError extends boolean = true,
+  TRequest = NativeRequest,
+  TResponse = NativeResponse,
+  THeaders = unknown,
+> = core.UnwrappedResult<TResponses, ThrowOnError, TRequest, TResponse, THeaders>
+export type ResponseErrorConfig<TError = unknown> = core.ResponseError<TError, NativeRequest, NativeResponse>
+export type TransportResult<TRequest = NativeRequest, TResponse = NativeResponse> = core.TransportResult<TRequest, TResponse>
+export type DecodedResponse<TData = unknown, TRequest = NativeRequest, TResponse = NativeResponse> = core.DecodedResponse<TData, TRequest, TResponse>
+export type Transport<TRequest = NativeRequest, TResponse = NativeResponse> = core.Transport<TRequest, TResponse>
+export type Interceptors<TRequest = NativeRequest, TResponse = NativeResponse> = core.Interceptors<TRequest, TResponse>
+export type ClientInstance<TRequest = NativeRequest, TResponse = NativeResponse> = core.ClientInstance<TRequest, TResponse>
+export type StreamResult<
+  TResponses,
+  ThrowOnError extends boolean = true,
+  TEvent = core.ServerSentEvent<core.SuccessOf<TResponses>>,
+  TRequest = NativeRequest,
+  TResponse = NativeResponse,
+  THeaders = unknown,
+> = core.StreamResult<TResponses, ThrowOnError, TEvent, TRequest, TResponse, THeaders>
+export type ResponseErrorOf<TResponses, TRequest = NativeRequest, TResponse = NativeResponse, THeaders = unknown> = core.ResponseErrorOf<
+  TResponses,
+  TRequest,
+  TResponse,
+  THeaders
+>
+export const isResponseError = core.isResponseError as <TResponses = unknown, TRequest = NativeRequest, TResponse = NativeResponse, THeaders = unknown>(
+  error: unknown,
+) => error is ResponseErrorOf<TResponses, TRequest, TResponse, THeaders>
 
 function toHeaders(raw: AxiosResponse['headers']): Headers {
   const headers = new Headers()
@@ -73,7 +131,7 @@ let axiosDefaultAdapters: string | undefined
 /**
  * Turns an axios instance into a transport that keeps its defaults, adapter, and interceptors.
  */
-export function createAxiosTransport(instance: AxiosInstance): (request: core.ResolvedRequest) => Promise<core.TransportResult> {
+export function createAxiosTransport(instance: AxiosInstance): (request: core.ResolvedRequest) => Promise<TransportResult> {
   return async (request) => {
     axiosFetchAdapter ??= resolveAdapter('fetch')
     axiosDefaultAdapters ??= Array.isArray(axios.defaults.adapter) ? String(axios.defaults.adapter) : 'xhr,http,fetch'
@@ -131,12 +189,12 @@ export function getAxiosInstance(): AxiosInstance {
   return (instance ??= axios.create())
 }
 
-export const defaultTransport: core.Transport = (request) => createAxiosTransport(getAxiosInstance())(request)
+export const defaultTransport: Transport = (request) => createAxiosTransport(getAxiosInstance())(request)
 
 /**
  * The client every generated operation uses unless a call passes its own. It is created on first use.
  */
-export const client: core.ClientInstance = createLazyClient((config) => createClientCore({ defaultTransport, ...config }))
+export const client: ClientInstance = createLazyClient((config) => createClientCore({ defaultTransport, ...config }))
 client.setConfig(defaultConfig)
 
-export const createClient: core.ClientInstance['createClient'] = client.createClient
+export const createClient: ClientInstance['createClient'] = client.createClient

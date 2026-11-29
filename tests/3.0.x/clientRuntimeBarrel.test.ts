@@ -54,7 +54,9 @@ describe('client runtime barrel', () => {
         const barrel = await fs.readFile(path.join(output, 'index.ts'), 'utf8')
         const runtime = [...barrel.matchAll(/^export \* from '(\.\/\.kubb\/[^']+)'$/gm)].map((match) => match[1]!)
         expect(runtime).toContain('./.kubb/client')
-        expect(runtime).toContain('./.kubb/types')
+        // `client.ts` re-exports both, with the transport's request and response types.
+        expect(runtime).not.toContain('./.kubb/core')
+        expect(runtime).not.toContain('./.kubb/types')
 
         const logs: Array<string> = []
         const bundle = await Rolldown.rolldown({

@@ -12,8 +12,8 @@
       "output": "a42d396e1ac1800ff6be459335d2dccc6b53ba72396697f3900e5320f67fb29a"
     },
     "src/gen/.kubb/client.ts": {
-      "source": "07953a9ba65c54df5e502508707b25b2df792b03bc715109c9717ebead3dc392",
-      "output": "d727aa39920816e524a91ea7858c8b1e266dcac755a702a45dd3ce0a5d6c9f61"
+      "source": "6e25428a26509012e7069e5167afc2e0adfd73842c77c93f4008f590b7b41c8d",
+      "output": "67b3d14dad99f3cf4de8394bc1dddad786244c91913b3d8fafb282a5e2cb6119"
     },
     "src/gen/.kubb/config.ts": {
       "source": "169191c679a896e80eea72b097e8f288bc80b27551757cba97702e630553781f",
@@ -52,8 +52,8 @@
       "output": "ad30140d6ca9f564ef43d83ab2a03b797e3b1b173c403b62bd31a0b180123f95"
     },
     "src/gen/.kubb/types.ts": {
-      "source": "df86434ee2bb27fa4888cace5a85f67fb41c5b0ad9b3ac73e1076f9c42491a7a",
-      "output": "cabab4adebae47a0e42e305c30b044062372baf86df161dc03329ded0ebb6772"
+      "source": "cde53fdad95adb8fbe613a663b682ce3820befe1246adf795029e5b3d2bc989f",
+      "output": "f0e018b99e2b1273435a4caa1297be8be5fb2d494d45a7f662d0e1d998b2e768"
     },
     "src/gen/clients/listPets.ts": {
       "source": "a321acde32c5536f9ac8fc4def309180fe768df1144dd63dfb3af8dfed6b71e6",

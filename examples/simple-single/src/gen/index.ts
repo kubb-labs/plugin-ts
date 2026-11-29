@@ -1,6 +1,5 @@
 export * from './.kubb/auth'
 export * from './.kubb/client'
-export * from './.kubb/core'
 export * from './.kubb/mediaTypes'
 export * from './.kubb/mediaTypes/urlencoded'
 export * from './.kubb/retry'
@@ -9,7 +8,6 @@ export * from './.kubb/serializers/headers'
 export * from './.kubb/serializers/path'
 export * from './.kubb/serializers/queryStyles'
 export * from './.kubb/standardSchema'
-export * from './.kubb/types'
 export type {
   AddPetBody,
   AddPetBodyFormUrlEncoded,
