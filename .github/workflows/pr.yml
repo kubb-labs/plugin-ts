@@ -1,8 +1,8 @@
 name: PR
 
 on:
-  workflow_dispatch:
-  # Skips the whole workflow. autofix.ci is unfiltered and still formats these.
+  workflow_dispatch: # Skips the whole workflow. autofix.ci is unfiltered and still formats these.
+
   pull_request:
     paths-ignore:
       - '**/*.md'
@@ -145,7 +145,7 @@ jobs:
       pull-requests: write
     # pkg-pr-new publishes preview packages, so gate it on a package changing.
     if: github.actor != 'github-actions[bot]' && github.event.pull_request.head.repo.full_name == github.repository && needs.changes.outputs.packages == 'true'
-    needs: [build, changes]
+    needs: [ build, changes ]
     steps:
       - name: Check out code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -204,9 +204,8 @@ jobs:
     runs-on: ubuntu-latest
     # A fork's token cannot open the pull request, so the job has nothing to do there.
     if: >-
-      github.actor != 'github-actions[bot]' && needs.changes.outputs.packages == 'true' &&
-      github.event.pull_request.head.repo.full_name == github.repository
-    needs: [build, changes]
+      github.actor != 'github-actions[bot]' && needs.changes.outputs.packages == 'true' && github.event.pull_request.head.repo.full_name == github.repository
+    needs: [ build, changes ]
     permissions:
       contents: write
       pull-requests: write
@@ -239,7 +238,7 @@ jobs:
     needs: build
     strategy:
       matrix:
-        os: [ubuntu-latest, windows-latest]
+        os: [ ubuntu-latest, windows-latest ]
 
     runs-on: ${{ matrix.os }}
 
@@ -299,7 +298,7 @@ jobs:
 
       # Fails the job when the pull request adds a finding. Older findings do not fail it.
       - name: Audit changed code
-        uses: fallow-rs/fallow@003cc8af2be876b8b8d48cfe2b6b44a36ec95402 # v3.48.0
+        uses: fallow-rs/fallow@4c2eede9e2335822a275bf1bbd2a9023286d25a4 # v3.49.0
         with:
           command: audit
           comment: true
