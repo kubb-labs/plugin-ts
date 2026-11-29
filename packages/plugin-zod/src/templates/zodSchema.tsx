@@ -1,5 +1,5 @@
 import { ast } from '@internals/ast'
-import { getCircularNames, schemaComments } from '@internals/shared'
+import { getCircularNames, requirePrinter, schemaComments } from '@internals/shared'
 import { File } from '@kubb/renderer-jsx'
 import { defineTemplate } from '@kubb/kit'
 import { Zod } from '../components/Zod.tsx'
@@ -15,13 +15,14 @@ export const zodSchema = defineTemplate<PluginZod>({
   kind: ast.node.kinds.schema,
   render(node, ctx) {
     const { output, compile, mini, inferred, typeGuards, importPath, group } = ctx.options
+    const printer = requirePrinter(ctx)
 
     if (!node.name) {
       return null
     }
 
     const isZodImport = importPath === 'zod' || importPath === 'zod/mini'
-    const printerOptions = ctx.printer.options as PrinterZodOptions
+    const printerOptions = printer.options as PrinterZodOptions
     const cyclicSchemas = getCircularNames()
 
     // Rendered twice: the canonical schema decodes, the `${name}InputSchema` variant encodes.
@@ -46,7 +47,7 @@ export const zodSchema = defineTemplate<PluginZod>({
     const isName = typeGuards ? ctx.resolver.schema.isName(node.name) : null
     const assertName = typeGuards ? ctx.resolver.schema.assertName(node.name) : null
 
-    const schemaPrinter = ctx.printer.with({ direction: 'decode' })
+    const schemaPrinter = printer.with({ direction: 'decode' })
 
     return (
       <File {...meta.file}>
@@ -73,7 +74,7 @@ export const zodSchema = defineTemplate<PluginZod>({
           <Zod
             name={ctx.resolver.schema.inputName(node.name)}
             node={node}
-            printer={ctx.printer.with({ direction: 'encode' })}
+            printer={printer.with({ direction: 'encode' })}
             inferTypeName={inferred ? ctx.resolver.schema.inputTypeName(node.name) : null}
             inferKind={aliasKind(inferred, 'encode')}
             typeGuards={typeGuards}

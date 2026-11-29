@@ -1,5 +1,5 @@
 import { ast } from '@internals/ast'
-import { buildOperationSchemaEntries, getCircularNames, schemaComments } from '@internals/shared'
+import { buildOperationSchemaEntries, getCircularNames, requirePrinter, schemaComments } from '@internals/shared'
 import { defineTemplate } from '@kubb/kit'
 import { File } from '@kubb/renderer-jsx'
 import { Valibot } from '../components/Valibot.tsx'
@@ -18,13 +18,14 @@ export const valibotSchema = defineTemplate<PluginValibot>({
   kind: ast.node.kinds.schema,
   render(node, ctx) {
     const { output, inferred, typeGuards, importPath, group } = ctx.options
+    const printer = requirePrinter(ctx)
 
     if (!node.name) {
       return
     }
 
     const cyclicSchemas = getCircularNames()
-    const printerOptions = ctx.printer.options
+    const printerOptions = printer.options
     // Rendered twice: the schema decodes, and its `${name}InputSchema` variant encodes.
     const hasDirectionalNode = containsDirectionalNode({ node, printerOptions })
     const valibot = ctx.from().resolver
@@ -48,7 +49,7 @@ export const valibotSchema = defineTemplate<PluginValibot>({
         <Valibot
           name={meta.name}
           node={node}
-          printer={ctx.printer.with({ direction: 'decode' })}
+          printer={printer.with({ direction: 'decode' })}
           inferTypeName={inferred ? ctx.resolver.schema.typeName(node.name) : null}
           typeGuards={typeGuards}
           isName={ctx.resolver.schema.isName(node.name)}
@@ -60,7 +61,7 @@ export const valibotSchema = defineTemplate<PluginValibot>({
           <Valibot
             name={inputName}
             node={node}
-            printer={ctx.printer.with({ direction: 'encode' })}
+            printer={printer.with({ direction: 'encode' })}
             inferTypeName={inferred ? ctx.resolver.schema.inputTypeName(node.name) : null}
             inferKind="InferInput"
             typeGuards={typeGuards}
@@ -80,13 +81,14 @@ export const valibotOperation = defineTemplate<PluginValibot>({
   render(node, ctx) {
     if (!ast.http.isOperation(node)) return null
     const { output, inferred, importPath, group } = ctx.options
+    const printer = requirePrinter(ctx)
 
     const meta = {
       file: ctx.file(node),
     } as const
 
     const cyclicSchemas = getCircularNames()
-    const printerOptions = ctx.printer.options
+    const printerOptions = printer.options
 
     function renderSchemaEntry({
       schema,
@@ -138,7 +140,7 @@ export const valibotOperation = defineTemplate<PluginValibot>({
           <Valibot
             name={name}
             node={schema}
-            printer={ctx.printer.with({ keysToOmit, direction })}
+            printer={printer.with({ keysToOmit, direction })}
             inferTypeName={inferred ? ctx.resolver.schema.type(name) : null}
             inferKind={inferKinds[direction]}
             comments={schemaComments(schema)}

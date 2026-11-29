@@ -1071,3 +1071,25 @@ describe('fakerGenerator — custom imports', () => {
     expect(driver.fileManager.files.flatMap((file) => file.imports.map((imp) => imp.path))).toContain('my-int64/faker')
   })
 })
+
+describe('fakerGenerator — without a printer', () => {
+  const operationNode = ast.factory.createOperation({
+    operationId: 'listPets',
+    method: 'GET',
+    path: '/pets',
+    responses: [ast.factory.createResponse({ statusCode: '200', schema: ast.factory.createSchema({ type: 'string' }) })],
+  })
+
+  test.each([
+    { name: 'fakerSchema', template: fakerSchema, node: petSchema },
+    { name: 'fakerOperation', template: fakerOperation, node: operationNode },
+  ])('$name throws a diagnostic naming the plugin', async ({ template, node }) => {
+    const plugin = createMockedPlugin<PluginFaker>({ name: 'plugin-faker', options: defaultOptions, resolver: resolverFaker })
+    const driver = createMockedPluginDriver({ name: 'noPrinter', plugin: defaultTsPlugin as unknown as MockedPlugin })
+
+    await expect(
+      renderTemplate(template, node, { config: testConfig, adapter: createMockedAdapter(), driver, plugin, options: defaultOptions, resolver: resolverFaker }),
+    ).rejects.toThrow('Plugin "plugin-faker" has no printer')
+    expect(driver.fileManager.files).toHaveLength(0)
+  })
+})

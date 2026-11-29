@@ -188,7 +188,9 @@ function withPrinter<TOptions extends PluginType>(ctx: PrinterContext<TOptions>,
   const templateContext = { ...ctx, printer: undefined } as TemplateContext<TOptions>
   templateContext.file = (node, options) => withContext(templateContext, () => file(node, options))
   templateContext.from = ((source) => withContext(templateContext, () => from(source))) as TemplateContext<TOptions>['from']
-  templateContext.printer = (opts.printer && withContext(ctx, () => opts.printer!(ctx))) as TemplateContext<TOptions>['printer']
+  const printerFactory = opts.printer
+  // Without a factory the printer stays `undefined`, like a plugin that never calls `setPrinter`.
+  templateContext.printer = (printerFactory && withContext(ctx, () => printerFactory(ctx))) as TemplateContext<TOptions>['printer']
   return templateContext
 }
 

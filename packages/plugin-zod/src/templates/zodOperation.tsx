@@ -1,5 +1,5 @@
 import { ast } from '@internals/ast'
-import { buildOperationSchemaEntries, schemaComments } from '@internals/shared'
+import { buildOperationSchemaEntries, requirePrinter, schemaComments } from '@internals/shared'
 import { File } from '@kubb/renderer-jsx'
 import { defineTemplate } from '@kubb/kit'
 import { Zod } from '../components/Zod.tsx'
@@ -17,6 +17,7 @@ export const zodOperation = defineTemplate<PluginZod>({
   render(node, ctx) {
     if (!ast.http.isOperation(node)) return null
     const { output, compile, mini, inferred, importPath, group } = ctx.options
+    const printer = requirePrinter(ctx)
 
     const isZodImport = importPath === 'zod' || importPath === 'zod/mini'
 
@@ -24,7 +25,7 @@ export const zodOperation = defineTemplate<PluginZod>({
       file: ctx.file(node),
     } as const
 
-    const printerOptions = ctx.printer.options as PrinterZodOptions
+    const printerOptions = printer.options as PrinterZodOptions
     // The schemas of this file by name, so a union of them can tell what its members print.
     const siblings = new Map<string, ast.SchemaNode>()
 
@@ -43,7 +44,7 @@ export const zodOperation = defineTemplate<PluginZod>({
       siblings.set(name, schema)
 
       const directionalRefNames = direction === 'encode' ? new Set(collectDirectionalRefNames({ node: schema, printerOptions, mini })) : null
-      const schemaPrinter = ctx.printer.with({ keysToOmit, direction })
+      const schemaPrinter = printer.with({ keysToOmit, direction })
       const imports = ctx.resolver.imports({
         node: schema,
         root: ctx.root,
