@@ -129,7 +129,7 @@ const additionalPropertiesObjectSchema = ast.factory.createSchema({
 describe('zodGenerator — Schema', () => {
   test.each([false, true])('generates sibling properties for oneOf with mini=%s', async (mini) => {
     const adapter = adapterOas({ validate: false })
-    const root = await adapter.parse({
+    const { node: root } = await adapter.parse({
       type: 'data',
       data: {
         openapi: '3.0.0',
@@ -331,7 +331,7 @@ describe('zodGenerator — Schema', () => {
     const resolver = Resolver.merge(resolverZod)
     const plugin = createMockedPlugin<PluginZod>({ name: 'plugin-zod', options: defaultOptions, resolver })
     const driver = createMockedPluginDriver({ name: 'catCycle' })
-    driver.inputNode = ast.factory.createInput({ schemas: [petPolySchema, catCycleSchema] })
+    driver.input = { node: ast.factory.createInput({ schemas: [petPolySchema, catCycleSchema] }), sources: undefined }
 
     await renderTemplate(zodSchema, catCycleSchema, {
       config: testConfig,
@@ -366,7 +366,7 @@ describe('zodGenerator — Schema', () => {
     const resolver = Resolver.merge(resolverZod)
     const plugin = createMockedPlugin<PluginZod>({ name: 'plugin-zod', options, resolver })
     const driver = createMockedPluginDriver({ name: 'selfRefCycle' })
-    driver.inputNode = ast.factory.createInput({ schemas: [errorDetailsSchema] })
+    driver.input = { node: ast.factory.createInput({ schemas: [errorDetailsSchema] }), sources: undefined }
 
     await renderTemplate(zodSchema, errorDetailsSchema, {
       config: testConfig,
@@ -405,7 +405,7 @@ describe('zodGenerator — Schema', () => {
     const resolver = Resolver.merge(resolverZod)
     const plugin = createMockedPlugin<PluginZod>({ name: 'plugin-zod', options: defaultOptions, resolver })
     const driver = createMockedPluginDriver({ name: 'nullableRecursive' })
-    driver.inputNode = ast.factory.createInput({ schemas: [node] })
+    driver.input = { node: ast.factory.createInput({ schemas: [node] }), sources: undefined }
     await renderTemplate(zodSchema, node, {
       config: testConfig,
       adapter: createMockedAdapter(),
@@ -1343,7 +1343,7 @@ describe('zodGenerator — Compile Option', () => {
     const resolver = Resolver.merge(resolverZod)
     const plugin = createMockedPlugin<PluginZod>({ name: 'plugin-zod', options, resolver })
     const driver = createMockedPluginDriver({ name: 'compileStrictCyclic' })
-    driver.inputNode = ast.factory.createInput({ schemas: [cyclicNodeSchema] })
+    driver.input = { node: ast.factory.createInput({ schemas: [cyclicNodeSchema] }), sources: undefined }
 
     await renderTemplate(zodSchema, cyclicNodeSchema, {
       config: testConfig,
@@ -1448,7 +1448,7 @@ describe('zodGenerator — Compile Option', () => {
     const resolver = Resolver.merge(resolverZod)
     const plugin = createMockedPlugin<PluginZod>({ name: 'plugin-zod', options, resolver })
     const driver = createMockedPluginDriver({ name: 'compileStrictReachesCycle' })
-    driver.inputNode = ast.factory.createInput({ schemas: [treeNode, forest] })
+    driver.input = { node: ast.factory.createInput({ schemas: [treeNode, forest] }), sources: undefined }
 
     await renderTemplate(zodOperation, operation, {
       config: testConfig,
@@ -1513,7 +1513,7 @@ describe('custom imports', () => {
     const resolver = Resolver.merge(resolverZod)
     const plugin = createMockedPlugin<PluginZod>({ name: 'plugin-zod', options: resolved, resolver })
     const driver = createMockedPluginDriver({ name: 'customImports' })
-    driver.inputNode = ast.factory.createInput({ schemas: document })
+    driver.input = { node: ast.factory.createInput({ schemas: document }), sources: undefined }
 
     await renderTemplate(zodSchema, schema, {
       config: testConfig,

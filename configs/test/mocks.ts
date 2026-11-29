@@ -129,7 +129,7 @@ export function registeredTemplates(ctx: MockedSetupContext): Array<Template> {
 }
 
 /**
- * Creates an adapter whose `parse` returns an empty `InputNode` unless `options.parse` is set.
+ * Creates an adapter whose `parse` returns `{ node }` with an empty `InputNode` unless `options.parse` is set.
  */
 export type MockedAdapterOptions<TOptions extends AdapterFactoryOptions = AdapterFactoryOptions> = {
   name?: TOptions['name']
@@ -144,7 +144,7 @@ export function createMockedAdapter<TOptions extends AdapterFactoryOptions = Ada
     name: (options.name ?? 'oas') as TOptions['name'],
     options: (options.resolvedOptions ?? {}) as TOptions['resolvedOptions'],
     document: null,
-    parse: options.parse ?? (async () => ast.factory.createInput()),
+    parse: options.parse ?? (async () => ({ node: ast.factory.createInput(), document: null })),
     validate: async () => {},
   }
 }
@@ -211,7 +211,7 @@ function createMockedPluginContext<TOptions extends PluginType>(opts: RenderTemp
       return plugin
     },
     meta: opts.meta ?? {},
-    schemas: opts.driver.inputNode?.schemas ?? [],
+    schemas: opts.driver.input?.node.schemas ?? [],
     memo: opts.driver.memo,
     addFile: async (...files: Array<ast.FileNode>) => opts.driver.fileManager.add(...files),
     upsertFile: async (...files: Array<ast.FileNode>) => opts.driver.fileManager.upsert(...files),

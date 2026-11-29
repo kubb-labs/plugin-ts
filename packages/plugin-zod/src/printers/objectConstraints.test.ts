@@ -15,7 +15,7 @@ describe.each([
   const evaluate = (source: string | null): z.ZodType => new Function('z', `return ${source}`)(runtime)
 
   test('preserves property counts from an OpenAPI 3.1 document', async () => {
-    const root = await adapterOas({ validate: false }).parse({
+    const { node: root } = await adapterOas({ validate: false }).parse({
       type: 'data',
       data: JSON.stringify({
         openapi: '3.1.0',
