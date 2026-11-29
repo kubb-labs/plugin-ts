@@ -66,6 +66,8 @@ try {
 }
 ```
 
+When `defineConfig` sets `output.barrel`, `isResponseError` and `ResponseError` also import from the generated `./gen/index.ts`.
+
 > [!WARNING]
 > The type argument is not checked at runtime, so keep the `try` around one operation.
 

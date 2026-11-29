@@ -160,8 +160,8 @@
       "output": "a782fef97c8d0909ad1039114db5c998dcac0e2abfcf324b21c8f9042535fae0"
     },
     "src/gen/index.ts": {
-      "source": "405bdd72a84cb3353eeb1dbac486c3fac60808d1ed83f8c9f6d4e521c581158c",
-      "output": "13d114e0ae5dfc41d9583dac06c763ade7874b02edf822fdd80c627e550c07f0"
+      "source": "cf7af393358e681736aa7cfbc709f91fe8c8d7e8d1007197abccea8e3b88a273",
+      "output": "90e67a1de7b08d2a17c567ce4a719bb060155320c4fcc9bef21a3075e07908d5"
     },
     "src/gen/models/AddPetRequest.ts": {
       "source": "2ffb00454734d36e312267c844f50e93991e1afd649dad4355183b1689311f5b",

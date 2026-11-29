@@ -1,3 +1,4 @@
+import { ast } from '@internals/ast'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { addMacro, addTemplate, injectFile, Resolver, setResolver, useConfig } from '@kubb/kit'
@@ -80,7 +81,10 @@ export function setupClient({ resolved, macros = [], client }: SetupClientOption
   ] as const
 
   for (const [baseName, copy] of files) {
-    injectFile({ baseName, path: path.resolve(root, '.kubb', baseName), copy })
+    // `client.ts` re-exports `core.ts` and `types.ts` and narrows some of their names to the transport's request and
+    // response. A source that is not exported keeps them out of the barrel, so each name has one declaration there.
+    const sources = baseName === 'core.ts' || baseName === 'types.ts' ? [ast.factory.createSource({ name: baseName, nodes: [] })] : undefined
+    injectFile({ baseName, path: path.resolve(root, '.kubb', baseName), copy, sources })
   }
 }
 

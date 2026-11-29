@@ -256,8 +256,8 @@
       "output": "3c6cec384ee1549c2e9300a583950972ad0200ec10b8bf0b42c50f00c00f042b"
     },
     "src/gen/index.ts": {
-      "source": "7691d977c8d252edb1025f5ea9aaef343480d108c1633409fba330b2b00628e5",
-      "output": "0c991f4cc7689858f12e4089add0848d65ebe455655ac524b853b1a7234d6d32"
+      "source": "b61ca2eb3daba445bf15f39853e853163985224a22ea81af22e10a39a49e52fc",
+      "output": "5c91a207f35a8f321381ef8825eaebf5f021d21ab1786a566f31a4415ed23f9d"
     },
     "src/gen/models/AddPetRequest.ts": {
       "source": "2ffb00454734d36e312267c844f50e93991e1afd649dad4355183b1689311f5b",
