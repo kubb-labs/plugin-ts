@@ -24,7 +24,7 @@ const cases = [
 
 describe('OpenAPI structural const values', () => {
   test.each(cases)('preserves $value across the printers', async ({ value, type, invalid }) => {
-    const input = await adapterOas({ validate: false }).parse({
+    const { node: input } = await adapterOas({ validate: false }).parse({
       type: 'data',
       data: {
         openapi: '3.1.1',

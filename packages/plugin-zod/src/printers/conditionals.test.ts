@@ -39,7 +39,7 @@ describe.each([
   { name: 'Zod', createPrinter: printerZod, runtime: z, expectedChoice: 'z.union([z.pipe(Card.in, Card.out.strict()), Cash.strict()])' },
   { name: 'Zod Mini', createPrinter: printerZodMini, runtime: mini, expectedChoice: 'z.union([Card, Cash])' },
 ])('$name conditionals and contains', async ({ createPrinter, runtime, expectedChoice }) => {
-  const root = await adapterOas({ validate: false }).parse({ type: 'data', data: JSON.stringify(document) })
+  const { node: root } = await adapterOas({ validate: false }).parse({ type: 'data', data: JSON.stringify(document) })
   const printer = createPrinter({})
   const evaluate = (name: string): z.ZodType => new Function('z', `return ${printer.print(root.schemas.find((node) => node.name === name)!)}`)(runtime)
 

@@ -163,9 +163,12 @@ async function renderOperation(props: RenderProps) {
   const resolver = props.resolver ?? resolverMsw
   const plugin = createMockedPlugin<PluginMsw>({ name: 'plugin-msw', options, resolver })
   const driver = createMockedPluginDriver({ name: props.name })
-  driver.inputNode = ast.factory.createInput({
-    schemas: (props.enumNames ?? []).map((name) => ast.factory.createSchema({ type: 'enum', name, enumValues: [] })),
-  })
+  driver.input = {
+    node: ast.factory.createInput({
+      schemas: (props.enumNames ?? []).map((name) => ast.factory.createSchema({ type: 'enum', name, enumValues: [] })),
+    }),
+    sources: undefined,
+  }
   const tsPlugin = props.tsEnum
     ? createMockedPlugin<PluginTs>({
         name: 'plugin-ts',
