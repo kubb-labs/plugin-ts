@@ -1,5 +1,18 @@
 # @kubb/plugin-ky
 
+## 0.6.5
+
+### Patch Changes
+
+- [#1645](https://github.com/kubb-labs/plugins/pull/1645) [`60a8306`](https://github.com/kubb-labs/plugins/commit/60a83061f6bdd48b6625f27849e1d58c5f81c914) Thanks [@stijnvanhulle](https://github.com/stijnvanhulle)! - Import `isResponseError` and `ResponseError` from the generated index without a bundler conflict.
+  
+  ```diff
+  - import { isResponseError } from './gen/.kubb/client'
+  + import { isResponseError } from './gen'
+  ```
+- Updated dependencies [[`60a8306`](https://github.com/kubb-labs/plugins/commit/60a83061f6bdd48b6625f27849e1d58c5f81c914)]:
+  - @kubb/plugin-client@6.7.5
+
 ## 0.6.4
 
 ### Patch Changes
