@@ -1,4 +1,6 @@
-import { client, createClient, isResponseError } from './gen/.kubb/client.ts'
+import { client, createClient } from './gen/.kubb/client.ts'
+// The generated barrel re-exports the runtime, so `isResponseError` and `ResponseError` also import from the index.
+import { isResponseError, ResponseError } from './gen/index.ts'
 import { addPet, getPetById } from './gen/clients/index.ts'
 import type { GetPetByIdResponses, Pet } from './gen/models/index.ts'
 
@@ -38,7 +40,9 @@ export async function demo() {
   try {
     await getPetById({ path: { petId: 3n } })
   } catch (error) {
-    if (isResponseError<GetPetByIdResponses>(error) && error.status === 404) console.log('missing', error.data)
+    if (isResponseError<GetPetByIdResponses>(error) && error.status === 404) console.log('missing', error.data, error.response.url)
+    // `instanceof` narrows to the fetch `Request` and `Response`.
+    if (error instanceof ResponseError) console.log(error.request.method, error.response.status)
   }
 
   // an isolated instance for a different base URL, passed per call

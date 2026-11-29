@@ -77,7 +77,7 @@ describe('defaultTransport', () => {
     const result = await client({ method: 'GET', url: '/missing', throwOnError: false })
 
     expect(result.error).toEqual({ message: 'nope' })
-    expect(result.response.status).toBe(404)
+    expect(result.response).toMatchObject({ status: 404 })
   })
 
   test('passes Ky options from the call, such as timeout and hooks', async () => {

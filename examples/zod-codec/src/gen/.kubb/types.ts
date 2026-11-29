@@ -582,10 +582,9 @@ export type ClientInstance<TRequest = NativeRequest, TResponse = NativeResponse>
   extend: (config?: ClientConfig<TRequest, TResponse>) => ClientInstance<TRequest, TResponse>
 }
 
-/**
- * Thrown for a non-2xx response when `throwOnError` is true.
- */
-export class ResponseError<TError = unknown, TRequest = NativeRequest, TResponse = NativeResponse> extends Error {
+// The class keeps the name `ResponseError` for stack traces and `console.log`. It is exported below through a typed
+// constructor, so that the runtime has one `ResponseError` and a barrel that re-exports every `.kubb/` file sees one name.
+class ResponseError<TError = unknown, TRequest = NativeRequest, TResponse = NativeResponse> extends Error {
   data: TError
   status: number
   statusText: string
@@ -630,6 +629,21 @@ export class ResponseError<TError = unknown, TRequest = NativeRequest, TResponse
     return error instanceof Error && error.name === 'ResponseError'
   }
 }
+
+/**
+ * Thrown for a non-2xx response when `throwOnError` is true.
+ */
+type ResponseErrorExport<TError = unknown, TRequest = NativeRequest, TResponse = NativeResponse> = ResponseError<TError, TRequest, TResponse>
+const ResponseErrorExport = ResponseError as {
+  new <TError = unknown, TRequest = NativeRequest, TResponse = NativeResponse>(
+    config: ConstructorParameters<typeof ResponseError<TError, TRequest, TResponse>>[0],
+  ): ResponseError<TError, TRequest, TResponse>
+  is: typeof ResponseError.is
+  // `instanceof` narrows to this type, so it carries the native request and response.
+  prototype: ResponseError<unknown, NativeRequest, NativeResponse>
+}
+
+export { ResponseErrorExport as ResponseError }
 
 export type ResponseErrorConfig<TError = unknown> = ResponseError<TError>
 
