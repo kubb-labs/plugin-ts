@@ -76,7 +76,7 @@
     "@kubb/ast": "catalog:",
     "@kubb/kit": "catalog:",
     "@kubb/renderer-jsx": "catalog:",
-    "yuku": "^0.28.1"
+    "yuku": "^0.29.0"
   },
   "devDependencies": {
     "@internals/ast": "workspace:*",
