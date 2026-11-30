@@ -1,5 +1,11 @@
 # @kubb/plugin-ts
 
+## 6.0.5
+
+### Patch Changes
+
+- [#1649](https://github.com/kubb-labs/plugins/pull/1649) [`b0bb04f`](https://github.com/kubb-labs/plugins/commit/b0bb04f84443db8c7bad3df834ea05a42c008569) Thanks [@stijnvanhulle](https://github.com/stijnvanhulle)! - Update `yuku` to 0.29. Generated TypeScript output is unchanged.
+
 ## 6.0.4
 
 ### Patch Changes
