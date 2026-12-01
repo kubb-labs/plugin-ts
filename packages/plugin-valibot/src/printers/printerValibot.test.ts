@@ -169,6 +169,26 @@ describe('printerValibot', () => {
       [['a', 'b']],
     ],
     [
+      'tuple closed by maxItems',
+      createSchema({
+        type: 'tuple',
+        items: [createSchema({ type: 'number' }), createSchema({ type: 'number' })],
+        rest: createSchema({ type: 'unknown' }),
+        min: 2,
+        max: 2,
+      }),
+      'v.tuple([v.number(), v.number()])',
+      [[1, 2]],
+      [[1], [1, 'a']],
+    ],
+    [
+      'tuple with maxItems above the prefix count',
+      createSchema({ type: 'tuple', items: [string()], rest: createSchema({ type: 'number' }), max: 3 }),
+      'v.tupleWithRest([v.string()], v.number())',
+      [['a', 1, 2]],
+      [['a', 'b']],
+    ],
+    [
       'union',
       createSchema({ type: 'union', members: [string(), createSchema({ type: 'number', nullable: true })] }),
       'v.union([v.string(), v.nullable(v.number())])',

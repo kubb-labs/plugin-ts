@@ -38,6 +38,29 @@ describe('printerZod', () => {
     expect(printer.print(node)).toBe('z.tuple([z.string()], z.number())')
   })
 
+  test('closes a tuple when maxItems equals the prefix count', () => {
+    const number = ast.factory.createSchema({ type: 'number' })
+    const node = ast.factory.createSchema({ type: 'tuple', items: [number, number], rest: ast.factory.createSchema({ type: 'unknown' }), min: 2, max: 2 })
+    const code = printer.print(node)!
+    const schema = new Function('z', `return ${code}`)(z) as z.ZodType
+
+    expect(code).toBe('z.tuple([z.number(), z.number()])')
+    expect(schema.safeParse([1, 2]).success).toBe(true)
+    expect(schema.safeParse([1, 2, 3]).success).toBe(false)
+    expect(schema.safeParse([1, 2, 'extra']).success).toBe(false)
+  })
+
+  test('keeps the rest schema when maxItems is above the prefix count', () => {
+    const node = ast.factory.createSchema({
+      type: 'tuple',
+      items: [ast.factory.createSchema({ type: 'string' })],
+      rest: ast.factory.createSchema({ type: 'number' }),
+      max: 3,
+    })
+
+    expect(printer.print(node)).toBe('z.tuple([z.string()], z.number())')
+  })
+
   test('keeps a null example', () => {
     expect(printer.print(ast.factory.createSchema({ type: 'string', examples: ['foo', null] }))).toBe("z.string().meta({ examples: ['foo', null] })")
   })

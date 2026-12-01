@@ -338,9 +338,12 @@ export const printerValibot = createPrinter<PrinterValibotFactory>((options) => 
       ])
     },
     tuple(node) {
-      const items = buildList((node.items ?? []).map((item) => printNullable(item, this.transform(item))).filter((item): item is string => Boolean(item)))
+      const printed = (node.items ?? []).map((item) => printNullable(item, this.transform(item))).filter((item): item is string => Boolean(item))
+      // A `maxItems` no larger than the `prefixItems` count closes the tuple, as in the TypeScript type.
+      const isClosed = node.max !== undefined && node.max <= printed.length
+      const items = buildList(isClosed ? printed.slice(0, node.max) : printed)
       // OpenAPI 3.1 `items` next to `prefixItems` types the elements after the positional ones.
-      const rest = node.rest ? this.transform(node.rest) : null
+      const rest = node.rest && !isClosed ? this.transform(node.rest) : null
 
       return pipe(rest ? `v.tupleWithRest(${items}, ${rest})` : `v.tuple(${items})`, [node.contains && containsCheck(this, node.contains)])
     },

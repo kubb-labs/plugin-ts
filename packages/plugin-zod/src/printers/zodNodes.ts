@@ -369,10 +369,13 @@ export function buildZodNodes<TOptions extends ZodNodeOptions>(
       return contains ? dialect.refine(unique, contains) : unique
     },
     tuple(node) {
-      const items = (node.items ?? []).map((item) => printNullable(item, this.transform(item))).filter(Boolean)
+      const printed = (node.items ?? []).map((item) => printNullable(item, this.transform(item))).filter(Boolean)
+      // A `maxItems` no larger than the `prefixItems` count closes the tuple, as in the TypeScript type.
+      const isClosed = node.max !== undefined && node.max <= printed.length
+      const items = isClosed ? printed.slice(0, node.max) : printed
 
       // OpenAPI 3.1 `items` next to `prefixItems` types the elements after the positional ones.
-      const rest = node.rest ? this.transform(node.rest) : undefined
+      const rest = node.rest && !isClosed ? this.transform(node.rest) : undefined
 
       const tuple = `z.tuple(${buildList(items)}${rest ? `, ${rest}` : ''})`
       const contains = node.contains && containsCheck(this, node.contains)
