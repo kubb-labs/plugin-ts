@@ -41,8 +41,8 @@ export const hookOptionsOperations = defineTemplate<PluginReactQuery>({
 
       for (const namespace of Object.keys(hookFileVariants) as Array<keyof typeof hookFileVariants>) {
         if (!enabled[namespace]) continue
-        // The plain query and the mutation are the `main` output of their template. Every other hook is a variant a filter can leave out.
-        const variant = namespace === 'query' || namespace === 'mutation' ? 'main' : namespace
+        // The plain query and the mutation are the `default` output of their template. Every other hook is a variant a filter can leave out.
+        const variant = namespace === 'query' || namespace === 'mutation' ? 'default' : namespace
         if (!ctx.resolver.default.options(node, { options: ctx.options, exclude, include, override, variant })) continue
         const ns = ctx.resolver[namespace]
         const optionsName = ns.optionsName(node)

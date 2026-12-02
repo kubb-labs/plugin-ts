@@ -314,7 +314,7 @@ Deprecated. Use `nextParam` and `previousParam`. A top-level response field, not
 
 ### Variants
 
-The `useFooInfinite` composable is the `infiniteQuery` [variant](https://kubb.dev/docs/5.x/reference/plugin-options#variants) of an operation, with its own file. `useFoo` and the mutation composables are `main`. Name a variant in a `variant` entry of `exclude`, `include`, or `override` to skip it or give it other options.
+The `useFooInfinite` composable is the `infiniteQuery` [variant](https://kubb.dev/docs/5.x/reference/plugin-options#variants) of an operation, with its own file. `useFoo` and the mutation composables are `default`. Name a variant in a `variant` entry of `exclude`, `include`, or `override` to skip it or give it other options.
 
 ```typescript [kubb.config.ts]
 pluginVueQuery({

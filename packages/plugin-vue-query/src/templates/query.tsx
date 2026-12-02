@@ -22,7 +22,7 @@ export const queryOperation = defineTemplate<PluginVueQuery>({
   render(node, ctx) {
     if (ctx.variant === 'infiniteQuery') return infiniteQueryOperation.render.call(ctx, node, ctx)
     // A variant the config adds has no composable.
-    if (ctx.variant !== 'main') return null
+    if (ctx.variant !== 'default') return null
     if (!ast.http.isOperation(node) || !resolveHookVariants(node, ctx.options).query) return null
     const { query, client, hooks } = ctx.options
 

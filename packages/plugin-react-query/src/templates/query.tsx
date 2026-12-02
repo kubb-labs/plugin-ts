@@ -22,9 +22,9 @@ type QueryTemplateVariant = 'query' | 'suspenseQuery' | 'infiniteQuery' | 'suspe
 
 type QueryFlavor = { variant: QueryTemplateVariant; suspense: boolean; infinite: boolean; hookImport: string; observerImports: Array<string> }
 
-// What each flavor imports from TanStack Query, by the `ctx.variant` that renders it. The plain query is `main`.
+// What each flavor imports from TanStack Query, by the `ctx.variant` that renders it. The plain query is `default`.
 const QUERY_FLAVORS: Record<string, QueryFlavor> = {
-  main: { variant: 'query', suspense: false, infinite: false, hookImport: 'useQuery', observerImports: ['QueryObserverOptions', 'UseQueryResult'] },
+  default: { variant: 'query', suspense: false, infinite: false, hookImport: 'useQuery', observerImports: ['QueryObserverOptions', 'UseQueryResult'] },
   suspenseQuery: {
     variant: 'suspenseQuery',
     suspense: true,

@@ -248,7 +248,7 @@ describe('queryGenerator returnType', () => {
 
 describe('queryGenerator queryKey', () => {
   test.each([
-    ['react-query', 'main'],
+    ['react-query', 'default'],
     ['react-infinite-query', 'infiniteQuery'],
     ['react-suspense-query', 'suspenseQuery'],
     ['react-suspense-infinite-query', 'suspenseInfiniteQuery'],
@@ -306,7 +306,7 @@ describe('queryGenerator queryKey', () => {
   test.each([
     { title: 'a variant its options turn off', variant: 'suspenseQuery', files: [] },
     { title: 'a variant the template does not know', variant: 'error', files: [] },
-    { title: 'the main variant', variant: 'main', files: ['useFindPetsByTags.ts'] },
+    { title: 'the default variant', variant: 'default', files: ['useFindPetsByTags.ts'] },
   ])('renders $title', async ({ variant, files }) => {
     const plugin = createMockedPlugin<PluginReactQuery>({ name: 'plugin-react-query', options: defaultOptions, resolver: resolverReactQuery })
     const driver = createMultiPluginDriver('variants', plugins)

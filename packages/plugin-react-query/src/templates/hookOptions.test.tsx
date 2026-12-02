@@ -83,13 +83,13 @@ describe('hookOptionsGenerator operations', () => {
 
   test('skips a hook whose variant a filter leaves out', async () => {
     const source = await renderHookOptionsSource(createOptions({ suspense: {}, exclude: [{ type: 'variant', pattern: '^suspenseQuery$' }] }))
-    const withoutMain = await renderHookOptionsSource(createOptions({ suspense: {}, exclude: [{ type: 'variant', pattern: '^main$' }] }))
+    const withoutDefault = await renderHookOptionsSource(createOptions({ suspense: {}, exclude: [{ type: 'variant', pattern: '^default$' }] }))
 
     expect(source).toContain('"useGetPetById"')
     expect(source).not.toContain('Suspense')
-    expect(withoutMain).toContain('"useGetPetByIdSuspense"')
-    expect(withoutMain).not.toContain('"useGetPetById"')
-    expect(withoutMain).not.toContain('"useDeletePet"')
+    expect(withoutDefault).toContain('"useGetPetByIdSuspense"')
+    expect(withoutDefault).not.toContain('"useGetPetById"')
+    expect(withoutDefault).not.toContain('"useDeletePet"')
   })
 
   test('skips an operation the client plugin excludes', async () => {

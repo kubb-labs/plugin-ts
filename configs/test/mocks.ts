@@ -185,14 +185,14 @@ export type RenderTemplateOptions<TOptions extends PluginType> = {
    * The variant to render, as kit's visitor sets `ctx.variant`. A variant whose function in the template's `variants`
    * returns `false` for the node renders nothing.
    *
-   * @default 'main'
+   * @default 'default'
    */
   variant?: string
 }
 
 // Adds `ctx.printer`, `ctx.file` and `ctx.from`, like kit's visitor does. The factory runs with `ctx` as `useKubb()`.
 function withPrinter<TOptions extends PluginType>(ctx: PrinterContext<TOptions>, opts: RenderTemplateOptions<TOptions>): TemplateContext<TOptions> {
-  const templateContext = { ...ctx, printer: undefined, variant: opts.variant ?? 'main' } as TemplateContext<TOptions>
+  const templateContext = { ...ctx, printer: undefined, variant: opts.variant ?? 'default' } as TemplateContext<TOptions>
   templateContext.file = (node, options) => withContext(templateContext, () => file(node, options))
   templateContext.from = ((source) => withContext(templateContext, () => from(source))) as TemplateContext<TOptions>['from']
   const printerFactory = opts.printer
@@ -246,7 +246,7 @@ export async function renderTemplate<TOptions extends PluginType>(
   const transformed = Array.isArray(node) ? ast.factory.createOperations({ operations: node.map(apply) }) : apply(node)
   const render = template.render as (node: unknown, ctx: TemplateContext<TOptions>) => unknown
   const matches = (template.variants as Record<string, (props: { node: unknown; options: unknown }) => boolean> | undefined)?.[ctx.variant]
-  if (ctx.variant !== 'main' && matches && !matches({ node: transformed, options: opts.options })) return
+  if (ctx.variant !== 'default' && matches && !matches({ node: transformed, options: opts.options })) return
   const result = await withContext(ctx, () => render.call(ctx, transformed, ctx))
   await opts.driver.fileManager.dispatch({ result, renderer: isKubbElement(result) ? jsxRenderer : null })
 }

@@ -332,7 +332,7 @@ Each hook an operation gets besides `useQuery` is a [variant](https://kubb.dev/d
 
 | Variant                 | Hook                            | Needs                                               |
 | ----------------------- | ------------------------------- | --------------------------------------------------- |
-| `main`                  | `useFoo`, and the mutation hook |                                                     |
+| `default`               | `useFoo`, and the mutation hook |                                                     |
 | `suspenseQuery`         | `useFooSuspense`                | [`suspense`](#suspense)                             |
 | `infiniteQuery`         | `useFooInfinite`                | [`infinite`](#infinite)                             |
 | `suspenseInfiniteQuery` | `useFooSuspenseInfinite`        | [`suspense`](#suspense) and [`infinite`](#infinite) |
