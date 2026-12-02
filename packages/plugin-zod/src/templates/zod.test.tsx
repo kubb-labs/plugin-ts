@@ -1104,8 +1104,8 @@ describe('zodGenerator — Type Guards', () => {
 
     const source = rawSources(driver.fileManager.files)[0]
     expect(source).toBeDefined()
-    expect(source).toContain('export const isPet = (data: unknown): data is z.infer<typeof petSchema> => petSchema.validate(data)')
-    expect(source).toContain('export function assertPet(data: unknown): asserts data is z.infer<typeof petSchema>')
+    expect(source).toContain('export const isPet = (data: unknown): data is z.input<typeof petSchema> => petSchema.validate(data)')
+    expect(source).toContain('export function assertPet(data: unknown): asserts data is z.input<typeof petSchema>')
     expect(source).toContain('if (!petSchema.validate(data))')
     expect(source).toContain('petSchema.parse(data)')
   })
@@ -1128,7 +1128,7 @@ describe('zodGenerator — Type Guards', () => {
 
     const source = rawSources(driver.fileManager.files)[0]
     expect(source).toBeDefined()
-    expect(source).toContain('export const isPet = (data: unknown): data is z.infer<typeof petSchema> => petSchema.validate(data)')
+    expect(source).toContain('export const isPet = (data: unknown): data is z.input<typeof petSchema> => petSchema.validate(data)')
     expect(source).not.toContain('assertPet')
   })
 
@@ -1151,10 +1151,10 @@ describe('zodGenerator — Type Guards', () => {
     const source = rawSources(driver.fileManager.files)[0]
     expect(source).toBeDefined()
     expect(source).not.toContain('isPet')
-    expect(source).toContain('export function assertPet(data: unknown): asserts data is z.infer<typeof petSchema>')
+    expect(source).toContain('export function assertPet(data: unknown): asserts data is z.input<typeof petSchema>')
   })
 
-  test('typeGuards with inferred: true narrows to inferred type alias', async () => {
+  test('typeGuards with inferred: true narrows to the input type, not the inferred alias', async () => {
     const options: PluginZod['resolvedOptions'] = { ...defaultOptions, typeGuards: true, inferred: true }
     const resolver = Resolver.merge(resolverZod)
     const plugin = createMockedPlugin<PluginZod>({ name: 'plugin-zod', options, resolver })
@@ -1173,8 +1173,8 @@ describe('zodGenerator — Type Guards', () => {
     const source = rawSources(driver.fileManager.files)[0]
     expect(source).toBeDefined()
     expect(source).toContain('export type PetSchemaType = z.infer<typeof petSchema>')
-    expect(source).toContain('export const isPet = (data: unknown): data is PetSchemaType => petSchema.validate(data)')
-    expect(source).toContain('export function assertPet(data: unknown): asserts data is PetSchemaType')
+    expect(source).toContain('export const isPet = (data: unknown): data is z.input<typeof petSchema> => petSchema.validate(data)')
+    expect(source).toContain('export function assertPet(data: unknown): asserts data is z.input<typeof petSchema>')
   })
 
   test('typeGuards with mini: true uses z.validate and z.parse', async () => {
@@ -1195,8 +1195,8 @@ describe('zodGenerator — Type Guards', () => {
 
     const source = rawSources(driver.fileManager.files)[0]
     expect(source).toBeDefined()
-    expect(source).toContain('export const isPet = (data: unknown): data is z.infer<typeof petSchema> => z.validate(petSchema, data)')
-    expect(source).toContain('export function assertPet(data: unknown): asserts data is z.infer<typeof petSchema>')
+    expect(source).toContain('export const isPet = (data: unknown): data is z.input<typeof petSchema> => z.validate(petSchema, data)')
+    expect(source).toContain('export function assertPet(data: unknown): asserts data is z.input<typeof petSchema>')
     expect(source).toContain('if (!z.validate(petSchema, data))')
     expect(source).toContain('z.parse(petSchema, data)')
   })
