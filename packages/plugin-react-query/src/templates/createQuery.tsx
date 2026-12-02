@@ -39,7 +39,6 @@ export function createQueryTemplate({ variant }: { variant: QueryTemplateVariant
   return defineTemplate<PluginReactQuery>({
     kind: ast.node.kinds.operation,
     render(node, ctx) {
-      // Every operation without this flavor returns `null`.
       if (!ast.http.isOperation(node) || !resolveHookVariants(node, ctx.options)[variant]) return null
       const { query, infinite: infiniteConfig, client, customOptions, hooks } = ctx.options
 

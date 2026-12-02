@@ -386,8 +386,8 @@ export function matchesInfinite(node: ast.OperationNode, infinite: InfiniteConfi
 }
 
 export type ResolveHookVariantsOptions = ClassifyOperationOptions & {
-  infinite?: InfiniteConfig | false | null
-  suspense?: object | false | null
+  infinite?: InfiniteConfig | false
+  suspense?: object | false
   hooks: boolean
 }
 
