@@ -50,10 +50,17 @@ export const queryOperation = defineTemplate<PluginReactQuery>({
     const resolved = resolveQueryHook(node, { variant: flavor?.variant, resolver: ctx.resolver, options: ctx.options })
     if (!flavor || !resolved) return null
     const { variant, suspense, hookImport, observerImports } = flavor
-    const { hook, infinite: infiniteOptions, name: queryName, optionsName: queryOptionsName, keyName: queryKeyName, keyTypeName: queryKeyTypeName } = resolved
+    const {
+      hook,
+      infinite: infiniteOptions,
+      name: queryName,
+      optionsName: queryOptionsName,
+      keyName: queryKeyName,
+      keyTypeName: queryKeyTypeName,
+      importPath,
+    } = resolved
     const { contractOp } = hook
-    const { query, customOptions } = ctx.options
-    const importPath = query ? query.importPath : '@tanstack/react-query'
+    const { customOptions } = ctx.options
 
     return (
       <HookFile hook={hook} imports={customOptions && <File.Import names={[{ name: customOptions.name, space: 'value' }]} path={customOptions.importPath} />}>

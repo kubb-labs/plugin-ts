@@ -35,10 +35,16 @@ export const queryOperation = defineTemplate<PluginVueQuery>({
     const variant = QUERY_VARIANTS.get(ctx.variant)
     const resolved = resolveQueryHook(node, { variant, resolver: ctx.resolver, options: ctx.options })
     if (!resolved) return null
-    const { hook, infinite: infiniteOptions, name: queryName, optionsName: queryOptionsName, keyName: queryKeyName, keyTypeName: queryKeyTypeName } = resolved
+    const {
+      hook,
+      infinite: infiniteOptions,
+      name: queryName,
+      optionsName: queryOptionsName,
+      keyName: queryKeyName,
+      keyTypeName: queryKeyTypeName,
+      importPath,
+    } = resolved
     const { contractOp, tsResolver } = hook
-    const { query } = ctx.options
-    const importPath = query ? query.importPath : '@tanstack/vue-query'
     const infix = infiniteOptions ? 'Infinite' : ''
 
     return (

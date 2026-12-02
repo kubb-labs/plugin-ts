@@ -1,7 +1,7 @@
 import { ast } from '@internals/ast'
 import { getResponseHeadersTypeNames, resolveClientOperation, resolveOperationTypes } from '@internals/client'
 import { resolveOperationTypeNames } from '@internals/shared'
-import { code, Diagnostics, type FileTarget, type TemplateContext, useKubb } from '@kubb/kit'
+import { code, defineTemplate, Diagnostics, type FileTarget, type PluginType, type Resolver, type TemplateContext, useKubb } from '@kubb/kit'
 import type { ResolverTs } from '@kubb/plugin-ts'
 import { File } from '@kubb/renderer-jsx'
 import { type HookFileVariant, hookFileName, hookFileVariants } from '../resolver.ts'
@@ -111,7 +111,7 @@ function resolveInfinite(node: ast.OperationNode, variant: QueryHookVariant, inf
 export function resolveQueryHook(node: ast.OperationNode, { variant, resolver, options }: ResolveQueryHookOptions) {
   if (!variant) return null
   const names = resolver[variant]
-  if (!names || !resolveHookVariants(node, options)[variant]) return null
+  if (!names || !options.query || !resolveHookVariants(node, options)[variant]) return null
   // The registered contract client plugin owns the `<op>` the hook imports and calls.
   const contractOp = resolveClientOperation({ node, pluginName: options.client.pluginName })
   if (!contractOp) return null
@@ -141,27 +141,45 @@ export function resolveQueryHook(node: ast.OperationNode, { variant, resolver, o
     optionsName: names.optionsName(node),
     keyName: names.keyName(node),
     keyTypeName,
+    /** The module the TanStack Query imports come from. */
+    importPath: options.query.importPath,
     /** Whether the file gets the hook itself next to its key and options helpers. */
-    hasHook: variant !== 'query' || Boolean(options.query && options.hooks),
+    hasHook: variant !== 'query' || options.hooks,
   }
 }
 
-export type ResolveMutationHookOptions = {
-  /** The `ctx.variant` of the render call. The mutation hook has no variants, so only `default` writes it. */
-  variant: string
-  options: ResolveHookVariantsOptions & { client: { pluginName: string }; returnType?: ReturnTypeOption }
-}
-
 /**
- * Resolves the file of one mutation hook, with the client operation it calls. Returns `null` when the operation does not get a mutation hook.
+ * Resolves what a mutation template needs to write one hook: its file with the client operation it calls, and where its
+ * TanStack Query imports come from. Returns `null` when the operation does not get a mutation hook.
  */
-export function resolveMutationHook(node: ast.OperationNode, { variant, options }: ResolveMutationHookOptions): ResolvedHookFile | null {
-  if (variant !== 'default' || !resolveHookVariants(node, options).mutation) return null
+function resolveMutationHook(node: ast.OperationNode, { variant, options }: Pick<ResolveQueryHookOptions, 'options'> & { variant: string }) {
+  if (variant !== 'default' || !options.mutation || !resolveHookVariants(node, options).mutation) return null
   // The registered contract client plugin owns the `<op>` the hook imports and calls.
   const contractOp = resolveClientOperation({ node, pluginName: options.client.pluginName })
   if (!contractOp) return null
 
-  return resolveHookFile(node, { variant: 'mutation', contractOp, returnType: options.returnType })
+  return {
+    hook: resolveHookFile(node, { variant: 'mutation', contractOp, returnType: options.returnType }),
+    importPath: options.mutation.importPath,
+    /** Whether the file gets the hook itself next to its key and options helpers. */
+    hasHook: options.hooks,
+  }
+}
+
+/**
+ * Defines the mutation template of a plugin. `render` runs only for an operation that gets a mutation hook, with what
+ * `resolveMutationHook` resolved for it.
+ */
+export function defineMutationTemplate<
+  TOptions extends PluginType<string, object, ResolveHookVariantsOptions & { client: { pluginName: string }; returnType?: ReturnTypeOption }, Resolver>,
+>(render: (node: ast.OperationNode, ctx: TemplateContext<TOptions>, resolved: NonNullable<ReturnType<typeof resolveMutationHook>>) => KubbReactNode) {
+  return defineTemplate<TOptions>({
+    kind: ast.node.kinds.operation,
+    render(node, ctx) {
+      const resolved = resolveMutationHook(node, { variant: ctx.variant, options: ctx.options })
+      return resolved ? render(node, ctx, resolved) : null
+    },
+  })
 }
 
 export type HookFileProps = {
