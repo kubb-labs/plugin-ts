@@ -8,7 +8,7 @@ import { mutationKeyTransformer, queryKeyTransformer } from '@internals/tanstack
 import type { KeyTransformer } from '@internals/tanstack-query'
 import { resolverVueQuery } from '../resolvers/resolverVueQuery.ts'
 import type { PluginVueQuery } from '../types.ts'
-import { infiniteQueryOperation } from './infiniteQuery.tsx'
+import { queryOperation } from './query.tsx'
 
 const defaultOptions: PluginVueQuery['resolvedOptions'] = {
   client: { kind: 'contract', pluginName: 'plugin-axios' },
@@ -104,7 +104,8 @@ describe('infiniteQueryGenerator operation', () => {
     const plugin = createMockedPlugin<PluginVueQuery>({ name: 'plugin-vue-query', options, resolver: resolverVueQuery })
     const driver = createMultiPluginDriver(props.name, plugins)
 
-    await renderTemplate(infiniteQueryOperation, props.node, {
+    await renderTemplate(queryOperation, props.node, {
+      variant: 'infiniteQuery',
       config: testConfig,
       adapter: createMockedAdapter(),
       driver,
@@ -127,7 +128,8 @@ describe('infiniteQueryGenerator operation with hooks disabled', () => {
     const plugin = createMockedPlugin<PluginVueQuery>({ name: 'plugin-vue-query', options, resolver: resolverVueQuery })
     const driver = createMultiPluginDriver('hooksDisabled', plugins)
 
-    await renderTemplate(infiniteQueryOperation, findByTagsNode, {
+    await renderTemplate(queryOperation, findByTagsNode, {
+      variant: 'infiniteQuery',
       config: testConfig,
       adapter: createMockedAdapter(),
       driver,
@@ -147,7 +149,8 @@ describe('infiniteQueryGenerator queryKey', () => {
     const plugin = createMockedPlugin<PluginVueQuery>({ name: 'plugin-vue-query', options, resolver: resolverVueQuery })
     const driver = createMultiPluginDriver('customQueryKey', plugins)
 
-    await renderTemplate(infiniteQueryOperation, findByTagsNode, {
+    await renderTemplate(queryOperation, findByTagsNode, {
+      variant: 'infiniteQuery',
       config: testConfig,
       adapter: createMockedAdapter(),
       driver,

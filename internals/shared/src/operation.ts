@@ -2,7 +2,7 @@ import { ast } from '@internals/ast'
 import { jsDocEscape } from '@internals/utils'
 import { casing, type Resolver } from '@kubb/kit'
 import type { Direction } from './types.ts'
-import { getPerContentTypeName } from './resolver.ts'
+import { getPerContentTypeName, type VariantNameOptions } from './resolver.ts'
 
 export type ContentTypeInfo = {
   contentTypes: Array<string>
@@ -11,9 +11,6 @@ export type ContentTypeInfo = {
   defaultContentType: string
   hasFormData: boolean
 }
-
-/** Names one variant of a body or response, such as `json` for one of its content types. */
-export type VariantNameOptions = { variant?: string }
 
 export type RequestConfigResolver = {
   response: {

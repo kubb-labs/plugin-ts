@@ -7,7 +7,7 @@ import { Query } from '../components/Query.tsx'
 import { QueryOptions } from '../components/QueryOptions.tsx'
 import { maybeRefOrGetter } from '@internals/tanstack-query'
 import type { PluginVueQuery } from '../types'
-import { infiniteQueryOperation } from './infiniteQuery.tsx'
+import { renderInfiniteQuery } from './infiniteQuery.tsx'
 
 /**
  * Built-in template for `useQuery` composables. Emits one `useFoo`
@@ -20,7 +20,7 @@ export const queryOperation = defineTemplate<PluginVueQuery>({
     infiniteQuery: ({ node, options }) => resolveHookVariants(node, options).infiniteQuery,
   },
   render(node, ctx) {
-    if (ctx.variant === 'infiniteQuery') return infiniteQueryOperation.render.call(ctx, node, ctx)
+    if (ctx.variant === 'infiniteQuery') return renderInfiniteQuery(node, ctx)
     // A variant the config adds has no composable.
     if (ctx.variant !== 'default') return null
     if (!ast.http.isOperation(node) || !resolveHookVariants(node, ctx.options).query) return null

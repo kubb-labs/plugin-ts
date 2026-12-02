@@ -21,7 +21,8 @@ export function getPerContentTypeName(baseName: string, suffix: string): string 
   return baseName + suffix
 }
 
-type VariantName = { variant?: string }
+/** Names one variant of a body or response, such as `json` for one of its content types. */
+export type VariantNameOptions = { variant?: string }
 
 /**
  * `resolverOperationResponse` whose `response.status` and `response.body` also name one variant, such as `{ variant: 'json' }`
@@ -30,7 +31,7 @@ type VariantName = { variant?: string }
 export const resolverVariantResponse = defineResolver({
   response: {
     ...resolverOperationResponse.response,
-    status(node: ast.OperationNode, statusCode: ast.StatusCode, { variant }: VariantName = {}): string {
+    status(node: ast.OperationNode, statusCode: ast.StatusCode, { variant }: VariantNameOptions = {}): string {
       const name = resolverOperationResponse.response.status.call(this, node, statusCode)
       if (variant === undefined) return name
       return this.resolveName({
@@ -38,7 +39,7 @@ export const resolverVariantResponse = defineResolver({
         name: getPerContentTypeName(name, casing.capitalize(variant)),
       })
     },
-    body(node: ast.OperationNode, { variant }: VariantName = {}): string {
+    body(node: ast.OperationNode, { variant }: VariantNameOptions = {}): string {
       const name = resolverOperationResponse.response.body.call(this, node)
       if (variant === undefined) return name
       return this.resolveName({
