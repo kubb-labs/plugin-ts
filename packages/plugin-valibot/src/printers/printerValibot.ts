@@ -289,13 +289,12 @@ export const printerValibot = createPrinter<PrinterValibotFactory>((options) => 
       return buildEnum(ast.schema.getLiterals(node).filter((value) => value !== null))
     },
     ref(node) {
-      if (!node.name) return null
       const refName = ast.ref.getName(node)
       if (!refName) return null
       // A request schema reads a component with a direction-dependent field from its `${name}InputSchema` variant.
       const useInputVariant = node.ref != null && this.options.direction === 'encode' && containsDirectionalNode({ node, printerOptions: this.options })
       const resolver = this.options.resolver
-      const resolvedName = node.ref ? ((useInputVariant ? resolver?.schema.inputName(refName) : resolver?.name(refName)) ?? refName) : node.name
+      const resolvedName = node.ref ? ((useInputVariant ? resolver?.schema.inputName(refName) : resolver?.name(refName)) ?? refName) : (node.name ?? refName)
 
       return node.ref && cyclicSchemas?.has(refName) ? `v.lazy(() => ${resolvedName})` : resolvedName
     },

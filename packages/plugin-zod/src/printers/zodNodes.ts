@@ -288,7 +288,6 @@ export function buildZodNodes<TOptions extends ZodNodeOptions>(
   return {
     ...buildScalarNodes(dialect),
     ref(node) {
-      if (!node.name) return null
       const refName = ast.ref.getName(node)
       if (!refName) return null
 
@@ -299,7 +298,7 @@ export function buildZodNodes<TOptions extends ZodNodeOptions>(
         ? useInputVariant
           ? (this.options.resolver?.schema.inputName(refName) ?? refName)
           : (this.options.resolver?.name(refName) ?? refName)
-        : node.name
+        : (node.name ?? refName)
 
       if (node.ref && this.options.cyclicSchemas?.has(refName)) {
         return `z.lazy(() => ${resolvedName})`
