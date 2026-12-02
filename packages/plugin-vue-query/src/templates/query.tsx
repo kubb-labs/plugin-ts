@@ -1,15 +1,12 @@
 import { ast } from '@internals/ast'
-import { resolveClientOperation, resolveOperationTypes } from '@internals/client'
 import {
-  getDefaultPageParamsWarning,
   HookFile,
-  hookFileVariants,
   InfiniteQueryOptions,
   maybeRefOrGetter,
   QueryKey,
-  resolveHookFile,
+  type QueryHookVariant,
   resolveHookVariants,
-  resolvePageParamType,
+  resolveQueryHook,
 } from '@internals/tanstack-query'
 import { defineTemplate } from '@kubb/kit'
 import { File } from '@kubb/renderer-jsx'
@@ -18,7 +15,10 @@ import { QueryOptions } from '../components/QueryOptions.tsx'
 import type { PluginVueQuery } from '../types'
 
 // The composable each `ctx.variant` writes. A variant the config adds has none.
-const QUERY_VARIANTS: Record<string, 'query' | 'infiniteQuery'> = { default: 'query', infiniteQuery: 'infiniteQuery' }
+const QUERY_VARIANTS = new Map<string, QueryHookVariant>([
+  ['default', 'query'],
+  ['infiniteQuery', 'infiniteQuery'],
+])
 
 /**
  * Built-in template for the query composables. Emits one `useFoo`
@@ -32,44 +32,13 @@ export const queryOperation = defineTemplate<PluginVueQuery>({
     infiniteQuery: ({ node, options }) => resolveHookVariants(node, options).infiniteQuery,
   },
   render(node, ctx) {
-    const variant = Object.hasOwn(QUERY_VARIANTS, ctx.variant) ? QUERY_VARIANTS[ctx.variant] : undefined
-    if (!variant || !ast.http.isOperation(node) || !resolveHookVariants(node, ctx.options)[variant]) return null
-    const { query, infinite, client, hooks } = ctx.options
-
-    const infiniteOptions = variant === 'infiniteQuery' && infinite ? infinite : null
-    if (infiniteOptions) {
-      const pageParamsWarning = getDefaultPageParamsWarning(node, infiniteOptions)
-      if (pageParamsWarning) ctx.warn(pageParamsWarning)
-    }
-
+    const variant = QUERY_VARIANTS.get(ctx.variant)
+    const resolved = resolveQueryHook(node, { variant, resolver: ctx.resolver, options: ctx.options })
+    if (!resolved) return null
+    const { hook, infinite: infiniteOptions, name: queryName, optionsName: queryOptionsName, keyName: queryKeyName, keyTypeName: queryKeyTypeName } = resolved
+    const { contractOp, tsResolver } = hook
+    const { query } = ctx.options
     const importPath = query ? query.importPath : '@tanstack/vue-query'
-
-    // The registered contract client plugin owns the `<op>` the composable imports and calls.
-    const contractOp = resolveClientOperation({ node, pluginName: client.pluginName })
-    if (!contractOp) return null
-
-    const variantResolver = ctx.resolver[variant]
-    const queryName = variantResolver.name(node)
-    const queryOptionsName = variantResolver.optionsName(node)
-    const queryKeyName = variantResolver.keyName(node)
-    const queryKeyTypeName = variantResolver.keyTypeName(node)
-
-    const hook = resolveHookFile(node, {
-      variant: hookFileVariants[variant],
-      contractOp,
-      returnType: ctx.options.returnType,
-      keyTypeName: queryKeyTypeName,
-      extraTypeNames: infiniteOptions
-        ? [
-            resolvePageParamType(node, {
-              resolver: resolveOperationTypes().resolver,
-              initialPageParam: infiniteOptions.initialPageParam,
-              queryParam: infiniteOptions.queryParam,
-            }).queryParamsTypeName,
-          ]
-        : [],
-    })
-    const { tsResolver } = hook
     const infix = infiniteOptions ? 'Infinite' : ''
 
     return (
@@ -143,7 +112,7 @@ export const queryOperation = defineTemplate<PluginVueQuery>({
           </>
         )}
 
-        {(infiniteOptions || (query && hooks)) && (
+        {resolved.hasHook && (
           <>
             <File.Import
               names={[
@@ -162,7 +131,7 @@ export const queryOperation = defineTemplate<PluginVueQuery>({
               queryKeyTypeName={queryKeyTypeName}
               node={node}
               tsResolver={tsResolver}
-              infinite={infiniteOptions ?? undefined}
+              infinite={infiniteOptions}
               returnType={hook.returnType}
               typedHeaders={hook.contractOp.typedHeaders}
             />

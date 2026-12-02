@@ -1,10 +1,12 @@
 import { ast } from '@internals/ast'
-import { getResponseHeadersTypeNames, resolveOperationTypes } from '@internals/client'
+import { getResponseHeadersTypeNames, resolveClientOperation, resolveOperationTypes } from '@internals/client'
 import { resolveOperationTypeNames } from '@internals/shared'
 import { code, Diagnostics, type FileTarget, type TemplateContext, useKubb } from '@kubb/kit'
 import type { ResolverTs } from '@kubb/plugin-ts'
 import { File } from '@kubb/renderer-jsx'
-import { type HookFileVariant, hookFileName } from '../resolver.ts'
+import { type HookFileVariant, hookFileName, hookFileVariants } from '../resolver.ts'
+import type { InfiniteConfig, KeyVariant } from '../types.ts'
+import { getDefaultPageParamsWarning, type ResolveHookVariantsOptions, resolveHookVariants, resolvePageParamType } from '../utils.ts'
 import type { KubbReactNode } from '@kubb/renderer-jsx'
 import type { ClientOperation, ReturnTypeOption } from '@internals/client'
 
@@ -82,6 +84,65 @@ export function resolveHookFile(node: ast.OperationNode, options: ResolveHookFil
     typeImports: code.join(typeRefs).imports,
     resultTypeName: headerTypeNames.length ? 'RequestResultWithHeaders' : 'RequestResult',
     returnType,
+  }
+}
+
+export type QueryHookVariant = Exclude<KeyVariant, 'mutation'>
+
+export type ResolveQueryHookOptions = {
+  /** The hook to write. Without one, such as for a variant the config adds, nothing is resolved. */
+  variant: QueryHookVariant | undefined
+  resolver: Partial<Record<QueryHookVariant, Record<'name' | 'optionsName' | 'keyName' | 'keyTypeName', (node: ast.OperationNode) => string>>>
+  options: ResolveHookVariantsOptions & { client: { pluginName: string }; returnType?: ReturnTypeOption }
+}
+
+// The infinite options of an infinite hook. The suspense infinite hook skips the warning: the infinite one already emits it.
+function resolveInfinite(node: ast.OperationNode, variant: QueryHookVariant, infinite: InfiniteConfig | false | undefined): InfiniteConfig | undefined {
+  if (!infinite || (variant !== 'infiniteQuery' && variant !== 'suspenseInfiniteQuery')) return undefined
+  const warning = variant === 'infiniteQuery' ? getDefaultPageParamsWarning(node, infinite) : null
+  if (warning) useKubb<TemplateContext>().warn(warning)
+  return infinite
+}
+
+/**
+ * Resolves what a query template needs to write one hook: its names, its file, the client operation it calls, and the
+ * infinite options of an infinite hook. Returns `null` when the operation does not get this hook.
+ */
+export function resolveQueryHook(node: ast.OperationNode, { variant, resolver, options }: ResolveQueryHookOptions) {
+  if (!variant) return null
+  const names = resolver[variant]
+  if (!names || !resolveHookVariants(node, options)[variant]) return null
+  // The registered contract client plugin owns the `<op>` the hook imports and calls.
+  const contractOp = resolveClientOperation({ node, pluginName: options.client.pluginName })
+  if (!contractOp) return null
+
+  const infinite = resolveInfinite(node, variant, options.infinite)
+  const keyTypeName = names.keyTypeName(node)
+  const hook = resolveHookFile(node, {
+    variant: hookFileVariants[variant],
+    contractOp,
+    returnType: options.returnType,
+    keyTypeName,
+    extraTypeNames: infinite
+      ? [
+          resolvePageParamType(node, {
+            resolver: resolveOperationTypes().resolver,
+            initialPageParam: infinite.initialPageParam,
+            queryParam: infinite.queryParam,
+          }).queryParamsTypeName,
+        ]
+      : [],
+  })
+
+  return {
+    hook,
+    infinite,
+    name: names.name(node),
+    optionsName: names.optionsName(node),
+    keyName: names.keyName(node),
+    keyTypeName,
+    /** Whether the file gets the hook itself next to its key and options helpers. */
+    hasHook: variant !== 'query' || Boolean(options.query && options.hooks),
   }
 }
 
