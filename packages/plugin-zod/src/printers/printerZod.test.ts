@@ -1,4 +1,5 @@
 import { ast } from '@internals/ast'
+import { adapterOas } from '@kubb/adapter-oas'
 import { describe, expect, test } from 'vitest'
 import z from 'zod'
 import type { ResolverZod } from '../types.ts'
@@ -36,6 +37,24 @@ describe('printerZod', () => {
     })
 
     expect(printer.print(node)).toBe('z.tuple([z.string()], z.number())')
+  })
+
+  test('closes a prefixItems tuple whose maxItems matches its length', async () => {
+    const { node: root } = await adapterOas({ validate: false }).parse({
+      type: 'data',
+      data: JSON.stringify({
+        openapi: '3.1.0',
+        info: { title: 'r', version: '1' },
+        paths: {},
+        components: { schemas: { Coordinate: { type: 'array', prefixItems: [{ type: 'number' }, { type: 'number' }], minItems: 2, maxItems: 2 } } },
+      }),
+    })
+    const code = printer.print(root.schemas.find((node) => node.name === 'Coordinate')!)
+    const schema = new Function('z', `return ${code}`)(z) as z.ZodType
+
+    expect(code).toBe('z.tuple([z.number(), z.number()])')
+    expect(schema.safeParse([1, 2]).success).toBe(true)
+    expect(schema.safeParse([1, 2, 3]).success).toBe(false)
   })
 
   test('keeps a null example', () => {

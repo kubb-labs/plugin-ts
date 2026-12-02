@@ -1,4 +1,5 @@
 import { ast } from '@internals/ast'
+import { adapterOas } from '@kubb/adapter-oas'
 import * as v from 'valibot'
 import { describe, expect, test } from 'vitest'
 import type { ResolverValibot } from '../types.ts'
@@ -219,6 +220,20 @@ describe('printerValibot', () => {
     const schema = build(code)
     for (const value of valid) expect(v.is(schema, value), `accepts ${String(value)}`).toBe(true)
     for (const value of invalid) expect(v.is(schema, value), `rejects ${String(value)}`).toBe(false)
+  })
+
+  test('closes a prefixItems tuple whose maxItems matches its length', async () => {
+    const { node: root } = await adapterOas({ validate: false }).parse({
+      type: 'data',
+      data: JSON.stringify({
+        openapi: '3.1.0',
+        info: { title: 'r', version: '1' },
+        paths: {},
+        components: { schemas: { Coordinate: { type: 'array', prefixItems: [{ type: 'number' }, { type: 'number' }], minItems: 2, maxItems: 2 } } },
+      }),
+    })
+
+    expect(printer.print(root.schemas.find((node) => node.name === 'Coordinate')!)).toBe('v.tuple([v.number(), v.number()])')
   })
 
   test('regexType constructor prints a RegExp call', () => {
