@@ -7,7 +7,7 @@ import { createMockedAdapter, createMockedPlugin, createMultiPluginDriver, match
 import { mutationKeyTransformer, queryKeyTransformer } from '@internals/tanstack-query'
 import { resolverReactQuery } from '../resolvers/resolverReactQuery.ts'
 import type { PluginReactQuery } from '../types.ts'
-import { suspenseQueryOperation } from './suspenseQuery.tsx'
+import { queryOperation } from './query.tsx'
 
 const defaultOptions: PluginReactQuery['resolvedOptions'] = {
   client: { kind: 'contract', pluginName: 'plugin-axios' },
@@ -87,7 +87,8 @@ describe('suspenseQueryGenerator operation', () => {
     const plugin = createMockedPlugin<PluginReactQuery>({ name: 'plugin-react-query', options, resolver: resolverReactQuery })
     const driver = createMultiPluginDriver(props.name, plugins)
 
-    await renderTemplate(suspenseQueryOperation, props.node, {
+    await renderTemplate(queryOperation, props.node, {
+      variant: 'suspenseQuery',
       config: testConfig,
       adapter: createMockedAdapter(),
       driver,

@@ -312,6 +312,17 @@ Deprecated. Use `nextParam` and `previousParam`. A top-level response field, not
 | Required | `false`          |
 | Default  | `null`           |
 
+### Variants
+
+The `useFooInfinite` composable is the `infiniteQuery` [variant](https://kubb.dev/docs/5.x/reference/plugin-options#variants) of an operation, with its own file. `useFoo` and the mutation composables are `main`. Name a variant in a `variant` entry of `exclude`, `include`, or `override` to skip it or give it other options.
+
+```typescript [kubb.config.ts]
+pluginVueQuery({
+  infinite: { queryParam: 'page' },
+  override: [{ type: 'variant', pattern: '^infiniteQuery$', options: { output: { path: 'infinite' } } }],
+})
+```
+
 ### resolver
 
 Overrides generated names. Members you leave out keep `resolverVueQuery`. See [`resolver`](https://kubb.dev/docs/5.x/reference/plugin-options#resolver) for the shared members. Pass an array to merge several patches over `resolverVueQuery`, left to right.

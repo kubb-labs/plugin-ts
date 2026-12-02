@@ -8,7 +8,7 @@ import { mutationKeyTransformer, queryKeyTransformer } from '@internals/tanstack
 import type { KeyTransformer } from '@internals/tanstack-query'
 import { resolverReactQuery } from '../resolvers/resolverReactQuery.ts'
 import type { PluginReactQuery } from '../types.ts'
-import { suspenseInfiniteQueryOperation } from './suspenseInfiniteQuery.tsx'
+import { queryOperation } from './query.tsx'
 
 const defaultOptions: PluginReactQuery['resolvedOptions'] = {
   client: { kind: 'contract', pluginName: 'plugin-axios' },
@@ -99,7 +99,8 @@ describe('suspenseInfiniteQueryGenerator operation', () => {
     const plugin = createMockedPlugin<PluginReactQuery>({ name: 'plugin-react-query', options, resolver: resolverReactQuery })
     const driver = createMultiPluginDriver(props.name, plugins)
 
-    await renderTemplate(suspenseInfiniteQueryOperation, props.node, {
+    await renderTemplate(queryOperation, props.node, {
+      variant: 'suspenseInfiniteQuery',
       config: testConfig,
       adapter: createMockedAdapter(),
       driver,
@@ -119,7 +120,8 @@ describe('suspenseInfiniteQueryGenerator queryKey', () => {
     const plugin = createMockedPlugin<PluginReactQuery>({ name: 'plugin-react-query', options, resolver: resolverReactQuery })
     const driver = createMultiPluginDriver('customQueryKey', plugins)
 
-    await renderTemplate(suspenseInfiniteQueryOperation, findByTagsNode, {
+    await renderTemplate(queryOperation, findByTagsNode, {
+      variant: 'suspenseInfiniteQuery',
       config: testConfig,
       adapter: createMockedAdapter(),
       driver,

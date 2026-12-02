@@ -13,9 +13,6 @@ import type { KeyTransformer } from '@internals/tanstack-query'
 import { resolverReactQuery } from '../resolvers/resolverReactQuery.ts'
 import type { PluginReactQuery } from '../types.ts'
 import { queryOperation } from './query.tsx'
-import { infiniteQueryOperation } from './infiniteQuery.tsx'
-import { suspenseQueryOperation } from './suspenseQuery.tsx'
-import { suspenseInfiniteQueryOperation } from './suspenseInfiniteQuery.tsx'
 
 const defaultOptions: PluginReactQuery['resolvedOptions'] = {
   client: { kind: 'contract', pluginName: 'plugin-axios' },
@@ -251,11 +248,11 @@ describe('queryGenerator returnType', () => {
 
 describe('queryGenerator queryKey', () => {
   test.each([
-    ['react-query', queryOperation],
-    ['react-infinite-query', infiniteQueryOperation],
-    ['react-suspense-query', suspenseQueryOperation],
-    ['react-suspense-infinite-query', suspenseInfiniteQueryOperation],
-  ])('forwards headers to a custom key with %s', async (_name, template) => {
+    ['react-query', 'main'],
+    ['react-infinite-query', 'infiniteQuery'],
+    ['react-suspense-query', 'suspenseQuery'],
+    ['react-suspense-infinite-query', 'suspenseInfiniteQuery'],
+  ])('forwards headers to a custom key with %s', async (_name, variant) => {
     const options: PluginReactQuery['resolvedOptions'] = {
       ...defaultOptions,
       suspense: {},
@@ -272,7 +269,8 @@ describe('queryGenerator queryKey', () => {
         ast.factory.createParameter({ name: 'page', in: 'query', schema: ast.factory.createSchema({ type: 'integer' }) }),
       ],
     })
-    await renderTemplate(template, node, {
+    await renderTemplate(queryOperation, node, {
+      variant,
       config: testConfig,
       adapter: createMockedAdapter(),
       driver,
@@ -303,6 +301,27 @@ describe('queryGenerator queryKey', () => {
     })
 
     expect(queryKey.mock.calls.map(([props]) => props.variant)).toEqual(['query'])
+  })
+
+  test.each([
+    { title: 'a variant its options turn off', variant: 'suspenseQuery', files: [] },
+    { title: 'a variant the template does not know', variant: 'error', files: [] },
+    { title: 'the main variant', variant: 'main', files: ['useFindPetsByTags.ts'] },
+  ])('renders $title', async ({ variant, files }) => {
+    const plugin = createMockedPlugin<PluginReactQuery>({ name: 'plugin-react-query', options: defaultOptions, resolver: resolverReactQuery })
+    const driver = createMultiPluginDriver('variants', plugins)
+
+    await renderTemplate(queryOperation, findByTagsNode, {
+      variant,
+      config: testConfig,
+      adapter: createMockedAdapter(),
+      driver,
+      plugin,
+      options: defaultOptions,
+      resolver: resolverReactQuery,
+    })
+
+    expect(driver.fileManager.files.map((file) => file.baseName)).toEqual(files)
   })
 
   test('wraps queryKeyTransformer and customizes the key based on variant', async () => {

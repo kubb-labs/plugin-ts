@@ -17,7 +17,7 @@ import { maybeRefOrGetter } from '@internals/tanstack-query'
 import type { PluginVueQuery } from '../types'
 
 /**
- * Built-in template for `useInfiniteQuery` composables. Enabled when
+ * Renders the `infiniteQuery` variant of `queryOperation`: the `useInfiniteQuery` composables. Enabled when
  * `pluginVueQuery({ infinite: { ... }, hooks: true })`. Emits one
  * `useFooInfinite` composable per query operation, wiring the
  * configured cursor path into TanStack Query's cursor-based pagination.

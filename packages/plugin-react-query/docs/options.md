@@ -326,6 +326,26 @@ Pass `{}` to add `useSuspenseQuery` hooks, plus `useSuspenseInfiniteQuery` when 
 | Required | `false`           |
 | Default  | `false`           |
 
+### Variants
+
+Each hook an operation gets besides `useQuery` is a [variant](https://kubb.dev/docs/5.x/reference/plugin-options#variants) with its own file. Name one in a `variant` entry of `exclude`, `include`, or `override` to skip it or give it other options.
+
+| Variant                 | Hook                            | Needs                                               |
+| ----------------------- | ------------------------------- | --------------------------------------------------- |
+| `main`                  | `useFoo`, and the mutation hook |                                                     |
+| `suspenseQuery`         | `useFooSuspense`                | [`suspense`](#suspense)                             |
+| `infiniteQuery`         | `useFooInfinite`                | [`infinite`](#infinite)                             |
+| `suspenseInfiniteQuery` | `useFooSuspenseInfinite`        | [`suspense`](#suspense) and [`infinite`](#infinite) |
+
+```typescript [kubb.config.ts]
+pluginReactQuery({
+  suspense: {},
+  infinite: { queryParam: 'page' },
+  // Keeps `useFooSuspense`, and skips `useFooSuspenseInfinite`.
+  exclude: [{ type: 'variant', pattern: '^suspenseInfiniteQuery$' }],
+})
+```
+
 ### customOptions
 
 Calls one function of yours from every hook to share options such as `staleTime`. Kubb also writes a `HookOptions` type, keyed by hook name. Needs [`hooks: true`](#hooks).
