@@ -141,34 +141,6 @@ export { placeOrderPatch } from './clients/placeOrderPatch'
 export { updatePet } from './clients/updatePet'
 export { updatePetWithForm } from './clients/updatePetWithForm'
 export { uploadFile } from './clients/uploadFile'
-export {
-  addPetMutationKey,
-  addPetMutationOptions,
-  deleteOrderMutationKey,
-  deleteOrderMutationOptions,
-  deletePetMutationKey,
-  deletePetMutationOptions,
-  findPetsByStatusQueryKey,
-  findPetsByStatusQueryOptions,
-  findPetsByTagsQueryKey,
-  findPetsByTagsQueryOptions,
-  getInventoryQueryKey,
-  getInventoryQueryOptions,
-  getOrderByIdQueryKey,
-  getOrderByIdQueryOptions,
-  getPetByIdQueryKey,
-  getPetByIdQueryOptions,
-  placeOrderMutationKey,
-  placeOrderMutationOptions,
-  placeOrderPatchMutationKey,
-  placeOrderPatchMutationOptions,
-  updatePetMutationKey,
-  updatePetMutationOptions,
-  updatePetWithFormMutationKey,
-  updatePetWithFormMutationOptions,
-  uploadFileMutationKey,
-  uploadFileMutationOptions,
-} from './hooks'
 export { addPetRequestStatusEnum, findPetsByStatusStatusEnum, orderHttpStatusEnum, orderStatusEnum, petStatusEnum } from './models'
 export {
   addPetBodySchema,
