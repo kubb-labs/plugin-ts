@@ -1,12 +1,10 @@
 import { ast } from '@internals/ast'
 import { resolveClientOperation } from '@internals/client'
 import { namedFile } from '@internals/shared'
-import { hookFileName, matchesInfinite } from '@internals/tanstack-query'
+import { hookFileName, hookFileVariants, resolveHookVariants } from '@internals/tanstack-query'
 import { defineTemplate } from '@kubb/kit'
 import { File, Type } from '@kubb/renderer-jsx'
-import { hookFileVariants } from '../resolvers/resolverReactQuery.ts'
 import type { PluginReactQuery } from '../types'
-import { classifyOperation } from '@internals/tanstack-query'
 
 /**
  * Emits the `HookOptions` type used by `customOptions`. Enabled when
@@ -17,7 +15,7 @@ import { classifyOperation } from '@internals/tanstack-query'
 export const hookOptionsOperations = defineTemplate<PluginReactQuery>({
   kind: ast.node.kinds.operations,
   render({ operations: nodes }, ctx) {
-    const { output, customOptions, suspense, override, include, exclude, hooks, client } = ctx.options
+    const { output, customOptions, override, include, exclude, hooks, client } = ctx.options
 
     if (!customOptions || !hooks) return null
 
@@ -38,21 +36,8 @@ export const hookOptionsOperations = defineTemplate<PluginReactQuery>({
       // The options the per-operation templates get: this plugin's `override`, `include` and `exclude` applied.
       const operationOptions = ctx.resolver.default.options(node, { options: ctx.options, exclude, include, override })
       if (!operationOptions) continue
-      const { query: nodeQuery, mutation: nodeMutation, infinite: nodeInfinite } = operationOptions
-      const nodeInfiniteOptions = nodeInfinite && typeof nodeInfinite === 'object' ? nodeInfinite : null
-
-      // A per-operation `query: false` skips the query hooks, matching the templates that emit them.
-      const { isQuery, isMutation } = classifyOperation(node, { query: nodeQuery, mutation: nodeMutation })
-      const isSuspense = !!suspense
-      const isInfinite = isQuery && !!nodeInfiniteOptions && matchesInfinite(node, nodeInfiniteOptions)
-
-      const enabled = {
-        query: isQuery,
-        suspenseQuery: isQuery && isSuspense,
-        infiniteQuery: isInfinite,
-        suspenseInfiniteQuery: isInfinite && isSuspense,
-        mutation: isMutation,
-      }
+      // The rule the per-operation templates use, so a per-operation `query: false` or `suspense: false` skips the same hooks here.
+      const enabled = resolveHookVariants(node, operationOptions)
 
       for (const namespace of Object.keys(hookFileVariants) as Array<keyof typeof hookFileVariants>) {
         if (!enabled[namespace]) continue

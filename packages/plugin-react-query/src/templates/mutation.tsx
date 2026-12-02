@@ -1,19 +1,11 @@
 import { ast } from '@internals/ast'
 import { resolveClientOperation } from '@internals/client'
-import { classifyOperation, HookFile, MutationKey, resolveHookFile } from '@internals/tanstack-query'
+import { HookFile, MutationKey, resolveHookFile, resolveHookVariants } from '@internals/tanstack-query'
 import { defineTemplate } from '@kubb/kit'
-import type { TemplateContext } from '@kubb/kit'
 import { File } from '@kubb/renderer-jsx'
 import { Mutation } from '../components/Mutation.tsx'
 import { MutationOptions } from '../components/MutationOptions.tsx'
 import type { PluginReactQuery } from '../types'
-
-// The operations this template writes. Every other operation returns `null`.
-function matchesMutation(node: ast.OperationNode, ctx: TemplateContext<PluginReactQuery>): boolean {
-  if (!ast.http.isOperation(node)) return false
-  const { query, mutation } = ctx.options
-  return classifyOperation(node, { query, mutation }).isMutation
-}
 
 /**
  * Built-in template for `useMutation` hooks. Emits one `useFoo` hook
@@ -23,8 +15,7 @@ function matchesMutation(node: ast.OperationNode, ctx: TemplateContext<PluginRea
 export const mutationOperation = defineTemplate<PluginReactQuery>({
   kind: ast.node.kinds.operation,
   render(node, ctx) {
-    if (!matchesMutation(node, ctx)) return null
-    if (!ast.http.isOperation(node)) return null
+    if (!ast.http.isOperation(node) || !resolveHookVariants(node, ctx.options).mutation) return null
     const { mutation, client, customOptions, hooks } = ctx.options
 
     const importPath = mutation ? mutation.importPath : '@tanstack/react-query'

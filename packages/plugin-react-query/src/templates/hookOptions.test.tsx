@@ -70,6 +70,17 @@ describe('hookOptionsGenerator operations', () => {
     expect(source).toContain('"useDeletePet"')
   })
 
+  test('lists the suspense hook only for the operations that get one', async () => {
+    const source = await renderHookOptionsSource(
+      createOptions({ suspense: {}, override: [{ type: 'operationId', pattern: 'getPetById', options: { suspense: false } }] }),
+    )
+    const overridden = await renderHookOptionsSource(createOptions({ override: [{ type: 'operationId', pattern: 'getPetById', options: { suspense: {} } }] }))
+
+    expect(source).toContain('"useGetPetById"')
+    expect(source).not.toContain('useGetPetByIdSuspense')
+    expect(overridden).toContain('"useGetPetByIdSuspense": Partial<ReturnType<typeof getPetByIdSuspenseQueryOptions>>')
+  })
+
   test('skips an operation the client plugin excludes', async () => {
     const source = await renderHookOptionsSource(createOptions(), { exclude: [{ type: 'operationId', pattern: 'getPetById' }] })
 

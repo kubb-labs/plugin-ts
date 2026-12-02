@@ -1,21 +1,19 @@
 import { ast } from '@internals/ast'
 import { resolveClientOperation, resolveOperationTypes } from '@internals/client'
 import {
-  classifyOperation,
   getDefaultPageParamsWarning,
   HookFile,
+  hookFileVariants,
   InfiniteQueryOptions,
-  matchesInfinite,
   QueryKey,
   resolveHookFile,
+  resolveHookVariants,
   resolvePageParamType,
 } from '@internals/tanstack-query'
 import { defineTemplate } from '@kubb/kit'
-import type { TemplateContext } from '@kubb/kit'
 import { File } from '@kubb/renderer-jsx'
 import { Query } from '../components/Query.tsx'
 import { QueryOptions } from '../components/QueryOptions.tsx'
-import { hookFileVariants } from '../resolvers/resolverReactQuery.ts'
 import type { PluginReactQuery } from '../types'
 import { withQueryKeyPath } from '../withQueryKey.ts'
 
@@ -38,26 +36,11 @@ export function createQueryTemplate({ variant }: { variant: QueryTemplateVariant
   const hookImport = `use${suspense ? 'Suspense' : ''}${infinite ? 'InfiniteQuery' : 'Query'}`
   const observerImports = OBSERVER_IMPORTS[variant]
 
-  // The operations this flavor writes. Every other operation returns `null`.
-  function matches(node: ast.OperationNode, ctx: TemplateContext<PluginReactQuery>): boolean {
-    if (!ast.http.isOperation(node)) return false
-    const { query, mutation, infinite: infiniteConfig, suspense: suspenseConfig, hooks } = ctx.options
-    const { isQuery, isMutation } = classifyOperation(node, { query, mutation })
-    if (!isQuery || isMutation) return false
-    if (suspense && !suspenseConfig) return false
-    if (variant === 'query') return true
-    if (!hooks) return false
-    if (!infinite) return true
-
-    const infiniteOptions = infiniteConfig && typeof infiniteConfig === 'object' ? infiniteConfig : null
-    return !!infiniteOptions && matchesInfinite(node, infiniteOptions)
-  }
-
   return defineTemplate<PluginReactQuery>({
     kind: ast.node.kinds.operation,
     render(node, ctx) {
-      if (!matches(node, ctx)) return null
-      if (!ast.http.isOperation(node)) return null
+      // Every operation without this flavor returns `null`.
+      if (!ast.http.isOperation(node) || !resolveHookVariants(node, ctx.options)[variant]) return null
       const { query, infinite: infiniteConfig, client, customOptions, hooks } = ctx.options
 
       const infiniteOptions = infinite && infiniteConfig && typeof infiniteConfig === 'object' ? infiniteConfig : null

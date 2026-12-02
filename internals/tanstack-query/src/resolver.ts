@@ -2,6 +2,7 @@ import type { ast } from '@internals/ast'
 import { ensureValidVarName } from '@internals/utils'
 import { casing, operationKey } from '@kubb/kit'
 import type { Resolver } from '@kubb/kit'
+import type { KeyVariant } from './types.ts'
 
 /**
  * The naming variant of a query namespace: the plain query, or the
@@ -32,6 +33,17 @@ export type MutationResolver = {
 
 /** A hook file: one of the query variants, or the mutation hook. */
 export type HookFileVariant = QueryVariant | 'mutation'
+
+/**
+ * The file variant of each hook, by {@link KeyVariant}. Each hook has its own file, named by `hookFileName` with this variant.
+ */
+export const hookFileVariants = {
+  query: '',
+  suspenseQuery: 'Suspense',
+  infiniteQuery: 'Infinite',
+  suspenseInfiniteQuery: 'SuspenseInfinite',
+  mutation: 'mutation',
+} as const satisfies Record<KeyVariant, HookFileVariant>
 
 export type HookFileNameOptions = { resolver: Resolver; node: ast.OperationNode; variant?: HookFileVariant }
 

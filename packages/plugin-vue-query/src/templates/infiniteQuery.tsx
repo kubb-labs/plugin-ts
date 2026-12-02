@@ -1,33 +1,20 @@
 import { ast } from '@internals/ast'
 import { resolveClientOperation, resolveOperationTypes } from '@internals/client'
 import {
-  classifyOperation,
   getDefaultPageParamsWarning,
   HookFile,
+  hookFileVariants,
   InfiniteQueryOptions,
-  matchesInfinite,
   QueryKey,
   resolveHookFile,
+  resolveHookVariants,
   resolvePageParamType,
 } from '@internals/tanstack-query'
 import { defineTemplate } from '@kubb/kit'
-import type { TemplateContext } from '@kubb/kit'
 import { File } from '@kubb/renderer-jsx'
 import { Query } from '../components/Query.tsx'
 import { maybeRefOrGetter } from '@internals/tanstack-query'
 import type { PluginVueQuery } from '../types'
-
-// The operations this template writes. Every other operation returns `null`.
-function matchesInfiniteQuery(node: ast.OperationNode, ctx: TemplateContext<PluginVueQuery>): boolean {
-  if (!ast.http.isOperation(node)) return false
-  const { query, mutation, infinite, hooks } = ctx.options
-
-  const { isQuery, isMutation } = classifyOperation(node, { query, mutation })
-  const infiniteOptions = infinite && typeof infinite === 'object' ? infinite : null
-  if (!isQuery || isMutation || !infiniteOptions || !hooks) return false
-
-  return matchesInfinite(node, infiniteOptions)
-}
 
 /**
  * Built-in template for `useInfiniteQuery` composables. Enabled when
@@ -38,8 +25,7 @@ function matchesInfiniteQuery(node: ast.OperationNode, ctx: TemplateContext<Plug
 export const infiniteQueryOperation = defineTemplate<PluginVueQuery>({
   kind: ast.node.kinds.operation,
   render(node, ctx) {
-    if (!matchesInfiniteQuery(node, ctx)) return null
-    if (!ast.http.isOperation(node)) return null
+    if (!ast.http.isOperation(node) || !resolveHookVariants(node, ctx.options).infiniteQuery) return null
     const { query, infinite, client } = ctx.options
 
     const infiniteOptions = infinite && typeof infinite === 'object' ? infinite : null
@@ -60,7 +46,7 @@ export const infiniteQueryOperation = defineTemplate<PluginVueQuery>({
     const queryKeyTypeName = ctx.resolver.infiniteQuery.keyTypeName(node)
 
     const hook = resolveHookFile(node, {
-      variant: 'Infinite',
+      variant: hookFileVariants.infiniteQuery,
       contractOp,
       returnType: ctx.options.returnType,
       keyTypeName: queryKeyTypeName,

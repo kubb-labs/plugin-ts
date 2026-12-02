@@ -1,7 +1,7 @@
 import { ast } from '@internals/ast'
 import { requestGroupOrder } from '@internals/shared'
 import { resolveClientOperation } from '@internals/client'
-import { classifyOperation, HookFile, MutationKey, resolveHookFile } from '@internals/tanstack-query'
+import { HookFile, MutationKey, resolveHookFile, resolveHookVariants } from '@internals/tanstack-query'
 import { defineTemplate } from '@kubb/kit'
 import { File } from '@kubb/renderer-jsx'
 import { Mutation } from '../components/Mutation.tsx'
@@ -15,12 +15,8 @@ import type { PluginVueQuery } from '../types'
 export const mutationOperation = defineTemplate<PluginVueQuery>({
   kind: ast.node.kinds.operation,
   render(node, ctx) {
-    if (!ast.http.isOperation(node)) return null
-    const { query, mutation, client, hooks } = ctx.options
-
-    const { isMutation } = classifyOperation(node, { query, mutation })
-
-    if (!isMutation) return null
+    if (!ast.http.isOperation(node) || !resolveHookVariants(node, ctx.options).mutation) return null
+    const { mutation, client, hooks } = ctx.options
 
     const importPath = mutation ? mutation.importPath : '@tanstack/vue-query'
 
