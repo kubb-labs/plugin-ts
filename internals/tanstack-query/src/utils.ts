@@ -386,20 +386,14 @@ export function matchesInfinite(node: ast.OperationNode, infinite: InfiniteConfi
 }
 
 export type ResolveHookVariantsOptions = ClassifyOperationOptions & {
-  /** `false` or unset for a plugin without infinite hooks. */
   infinite?: InfiniteConfig | false | null
-  /** Falsy or unset for a plugin without suspense hooks. */
   suspense?: object | false | null
   hooks: boolean
 }
 
 /**
- * The hooks one operation gets, by {@link KeyVariant}: the one rule every template and aggregate file reads.
- * Pass the operation's own options, after `override`.
- *
- * - `query` and `mutation` follow {@link classifyOperation}.
- * - Every other variant needs `hooks`, `suspense` variants need `suspense`, and `infinite` variants need
- *   an `infinite` config whose `queryParam` the operation takes.
+ * The hooks one operation gets, by {@link KeyVariant}, from the operation's own options after `override`.
+ * Every template and aggregate file reads this one rule.
  */
 export function resolveHookVariants(node: ast.OperationNode, options: ResolveHookVariantsOptions): Record<KeyVariant, boolean> {
   const { infinite, suspense, hooks } = options

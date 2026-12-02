@@ -34,9 +34,7 @@ export type MutationResolver = {
 /** A hook file: one of the query variants, or the mutation hook. */
 export type HookFileVariant = QueryVariant | 'mutation'
 
-/**
- * The file variant of each hook, by {@link KeyVariant}. Each hook has its own file, named by `hookFileName` with this variant.
- */
+/** The file variant of each hook, which `hookFileName` names its file with. */
 export const hookFileVariants = {
   query: '',
   suspenseQuery: 'Suspense',
