@@ -146,6 +146,24 @@ export function resolveQueryHook(node: ast.OperationNode, { variant, resolver, o
   }
 }
 
+export type ResolveMutationHookOptions = {
+  /** The `ctx.variant` of the render call. The mutation hook has no variants, so only `default` writes it. */
+  variant: string
+  options: ResolveHookVariantsOptions & { client: { pluginName: string }; returnType?: ReturnTypeOption }
+}
+
+/**
+ * Resolves the file of one mutation hook, with the client operation it calls. Returns `null` when the operation does not get a mutation hook.
+ */
+export function resolveMutationHook(node: ast.OperationNode, { variant, options }: ResolveMutationHookOptions): ResolvedHookFile | null {
+  if (variant !== 'default' || !resolveHookVariants(node, options).mutation) return null
+  // The registered contract client plugin owns the `<op>` the hook imports and calls.
+  const contractOp = resolveClientOperation({ node, pluginName: options.client.pluginName })
+  if (!contractOp) return null
+
+  return resolveHookFile(node, { variant: 'mutation', contractOp, returnType: options.returnType })
+}
+
 export type HookFileProps = {
   hook: ResolvedHookFile
   /**

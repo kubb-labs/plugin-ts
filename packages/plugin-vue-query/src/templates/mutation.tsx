@@ -1,7 +1,6 @@
 import { ast } from '@internals/ast'
 import { requestGroupOrder } from '@internals/shared'
-import { resolveClientOperation } from '@internals/client'
-import { HookFile, MutationKey, resolveHookFile, resolveHookVariants } from '@internals/tanstack-query'
+import { HookFile, MutationKey, resolveMutationHook } from '@internals/tanstack-query'
 import { defineTemplate } from '@kubb/kit'
 import { File } from '@kubb/renderer-jsx'
 import { Mutation } from '../components/Mutation.tsx'
@@ -15,20 +14,14 @@ import type { PluginVueQuery } from '../types'
 export const mutationOperation = defineTemplate<PluginVueQuery>({
   kind: ast.node.kinds.operation,
   render(node, ctx) {
-    // The mutation composable has no variants, so a variant the config adds writes nothing.
-    if (ctx.variant !== 'default' || !ast.http.isOperation(node) || !resolveHookVariants(node, ctx.options).mutation) return null
-    const { mutation, client, hooks } = ctx.options
+    const hook = resolveMutationHook(node, { variant: ctx.variant, options: ctx.options })
+    if (!hook) return null
+    const { mutation, hooks } = ctx.options
 
     const importPath = mutation ? mutation.importPath : '@tanstack/vue-query'
 
-    // The registered contract client plugin owns the `<op>` the composable imports and calls.
-    const contractOp = resolveClientOperation({ node, pluginName: client.pluginName })
-    if (!contractOp) return null
-
     const mutationHookName = ctx.resolver.mutation.name(node)
     const mutationKeyName = ctx.resolver.mutation.keyName(node)
-
-    const hook = resolveHookFile(node, { variant: 'mutation', contractOp, returnType: ctx.options.returnType })
 
     // The contract body unwraps each request group with `toValue()`, so it needs the runtime import.
     const groups = ast.http.getRequestGroups(node)
@@ -60,11 +53,11 @@ export const mutationOperation = defineTemplate<PluginVueQuery>({
             />
             <Mutation
               name={mutationHookName}
-              clientName={contractOp.name}
+              clientName={hook.contractOp.name}
               node={node}
               tsResolver={hook.tsResolver}
               mutationKeyName={mutationKeyName}
-              clientReturnType={contractOp.returnType}
+              clientReturnType={hook.contractOp.returnType}
               returnType={hook.returnType}
               typedHeaders={hook.contractOp.typedHeaders}
             />

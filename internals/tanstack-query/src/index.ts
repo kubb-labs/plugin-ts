@@ -1,4 +1,4 @@
-export { HookFile, type QueryHookVariant, resolveHookFile, resolveQueryHook } from './components/HookFile.tsx'
+export { HookFile, type QueryHookVariant, resolveHookFile, resolveMutationHook, resolveQueryHook } from './components/HookFile.tsx'
 export { InfiniteQueryOptions } from './components/InfiniteQueryOptions.tsx'
 export { MutationKey, mutationKeyTransformer } from './components/MutationKey.tsx'
 export {
