@@ -73,8 +73,7 @@ export const queryOperation = defineTemplate<PluginReactQuery>({
     const { variant, suspense, infinite, hookImport, observerImports } = flavor
     const { query, infinite: infiniteConfig, client, customOptions, hooks } = ctx.options
 
-    const infiniteOptions = infinite && infiniteConfig && typeof infiniteConfig === 'object' ? infiniteConfig : null
-    if (infinite && !infiniteOptions) return null
+    const infiniteOptions = infinite && infiniteConfig ? infiniteConfig : null
 
     // The suspense infinite template skips the warning: the infinite one already emits it for this operation.
     if (variant === 'infiniteQuery' && infiniteOptions) {
