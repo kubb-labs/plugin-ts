@@ -5,6 +5,7 @@ import { responseReturn } from '../utils.ts'
 
 export type ResponseProps = {
   typeName: string
+  /** The helper's name, from `resolver.handler.responseName`. */
   name: string
   response: ast.ResponseNode
 }
@@ -13,10 +14,8 @@ export function Response({ name, typeName, response }: ResponseProps): KubbReact
   // Optional, since a handler passes on the `data` it got, which may be left out.
   const params = `data?: ${typeName}`
 
-  const responseName = `${name}Response${response.statusCode}`
-
   return (
-    <Function name={responseName} export params={params}>
+    <Function name={name} export params={params}>
       {`
     ${responseReturn('data', ast.http.status.toCode(response), response)}`}
     </Function>

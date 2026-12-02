@@ -214,6 +214,23 @@ describe('mswGenerator operation', () => {
     expect(resolver.handler.name(showPetByIdNode)).toBe('showPetByIdMock')
   })
 
+  test('a handler.responseName override renames the response helpers and the call to them', async () => {
+    const resolver = Resolver.merge(resolverMsw, {
+      handler: {
+        responseName(node: ast.OperationNode, statusCode: ast.StatusCode) {
+          return `${node.operationId}Reply${statusCode}`
+        },
+      },
+    })
+    const files = await renderOperation({ name: 'responseNameOverride', node: showPetByIdNode, options: {}, resolver })
+    const source = rawSources(files).join('\n')
+
+    expect(resolverMsw.handler.responseName(showPetByIdNode, '200')).toBe('showPetByIdHandlerResponse200')
+    expect(source).toContain('export function showPetByIdReply200(')
+    expect(source).toContain('return showPetByIdReply200(')
+    expect(source).not.toContain('HandlerResponse200')
+  })
+
   const testData: Array<RenderProps> = [
     { name: 'showPetById', node: showPetByIdNode, options: {} },
     { name: 'getPets', node: listPetsNode, options: {} },

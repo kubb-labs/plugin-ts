@@ -14,6 +14,7 @@ import type { PluginMsw } from '../types.ts'
  * import { resolverMsw } from '@kubb/plugin-msw'
  *
  * resolverMsw.name('addPet') // 'addPetHandler'
+ * resolverMsw.handler.responseName(node, 200) // 'addPetHandlerResponse200'
  * ```
  */
 export const resolverMsw = createResolver<PluginMsw>({
@@ -31,6 +32,10 @@ export const resolverMsw = createResolver<PluginMsw>({
     name(node) {
       const name = this.name(node.operationId)
       return this.resolveName({ key: operationKey(node, 'handler', 'name'), name })
+    },
+    responseName(node, statusCode) {
+      const name = `${this.handler.name(node)}Response${statusCode}`
+      return this.resolveName({ key: operationKey(node, 'handler', 'response', statusCode), name })
     },
     listName() {
       return this.resolveName({ key: ['handlers', 'list'], name: 'handlers' })
