@@ -21,7 +21,7 @@ export type ZodProps = {
   inferTypeName?: string | null
   /**
    * The helper the `inferTypeName` alias is printed with. `infer` and `output` name the parsed value,
-   * `input` the value the schema accepts; they differ only for a codec.
+   * `input` the value the schema accepts; they differ when the schema has a default, a transform, a pipe, a coercion, or a codec.
    *
    * @default 'infer'
    */
@@ -118,7 +118,8 @@ export function Zod({
   const shouldCompile = Boolean(compile) && !isAlias && !isCyclic && !throwsOnCompile
   const toValue = (output: string) => (shouldCompile ? (isStrict ? `z.compile(${output}, { strict: true })` : `z.compile(${output})`) : output)
 
-  const targetType = inferTypeName ?? `z.infer<typeof ${name}>`
+  // `validate` checks the value the schema accepts, before defaults or transforms run, so the guards narrow to `z.input`.
+  const targetType = `z.input<typeof ${name}>`
   const guards = resolveTypeGuards(typeGuards)
   const shouldGenerateIs = isName && guards.is
   const shouldGenerateAssert = assertName && guards.assert

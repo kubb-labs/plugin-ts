@@ -221,7 +221,7 @@ status: z.optional(z.string()),
 
 ### typeGuards
 
-Generates `is*` type guards and `assert*` assertions with Zod's `validate` API. Needs Zod 4.6 or later.
+Generates `is*` type guards and `assert*` assertions with Zod's `validate` API. Needs Zod 4.6 or later. Both narrow to `z.input`, the value the schema accepts before defaults and transforms run. Call `parse` to get the output type.
 
 |          |                                                 |
 | -------- | ----------------------------------------------- |
@@ -244,9 +244,9 @@ Both default to `true`, so `{ assert: false }` writes only the `is*` guards.
 ::code-collapse{name="Guards added to petSchema.ts with typeGuards: true"}
 
 ```typescript [src/gen/zod/petSchema.ts]
-export const isPet = (data: unknown): data is z.infer<typeof petSchema> => petSchema.validate(data)
+export const isPet = (data: unknown): data is z.input<typeof petSchema> => petSchema.validate(data)
 
-export function assertPet(data: unknown): asserts data is z.infer<typeof petSchema> {
+export function assertPet(data: unknown): asserts data is z.input<typeof petSchema> {
   if (!petSchema.validate(data)) {
     petSchema.parse(data)
   }
