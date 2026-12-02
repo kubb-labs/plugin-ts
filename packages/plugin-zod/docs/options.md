@@ -284,7 +284,7 @@ To convert requests and responses differently, branch on `this.options.direction
 
 `resolver` takes one patch or an array of patches. An array merges over `resolverZod` from left to right.
 
-A body or response with several content types has one declaration per content type. `status` and `body` name it when they get `{ variant }`, such as `uploadFileBodyFormDataSchema` for `{ variant: 'formData' }`.
+A body or response with several content types has one declaration per content type. `status` and `body` name it when they get `{ variant }`, such as `uploadFileBodySchemaFormData` for `{ variant: 'formData' }`.
 
 Besides the shared members of [`resolver`](https://kubb.dev/docs/5.x/reference/plugin-options#resolver), `resolverZod` has these. Members you leave out keep the default.
 

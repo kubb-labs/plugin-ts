@@ -1,5 +1,6 @@
 import { ensureValidVarName } from '@internals/utils'
-import { casing, createResolver, operationKey, resolverCasedFile, resolverOperationParams, resolverOperationResponse } from '@kubb/kit'
+import { resolverVariantResponse } from '@internals/shared'
+import { casing, createResolver, operationKey, resolverCasedFile, resolverOperationParams } from '@kubb/kit'
 import type { PluginTs } from '../types.ts'
 
 /**
@@ -28,7 +29,7 @@ export const resolverTs = createResolver<PluginTs>({
   ...resolverCasedFile(casing.pascal),
   ...resolverOperationParams,
   response: {
-    ...resolverOperationResponse.response,
+    ...resolverVariantResponse.response,
     options(node) {
       const name = this.name(`${node.operationId} Options`)
       return this.resolveName({ key: operationKey(node, 'response', 'options'), name })

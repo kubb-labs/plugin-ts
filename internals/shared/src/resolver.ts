@@ -1,6 +1,6 @@
 import { ast } from '@internals/ast'
 import { ensureValidVarName } from '@internals/utils'
-import { casing, memo, useKubb } from '@kubb/kit'
+import { casing, defineResolver, memo, operationKey, resolverOperationResponse, useKubb } from '@kubb/kit'
 import type { FileTarget, TemplateContext, Group, Output, PrinterContext, Resolver, ResolverFileParams } from '@kubb/kit'
 
 /**
@@ -9,6 +9,45 @@ import type { FileTarget, TemplateContext, Group, Output, PrinterContext, Resolv
 export function resolveOperationName(this: Resolver, name: string): string {
   return this.memo(`operation:${name}`, () => ensureValidVarName(casing.camel(name)))
 }
+
+/**
+ * Appends a content-type suffix to a base name, keeping a trailing `Data` segment last
+ * (e.g. `AddPetData` + `Json` → `AddPetJsonData`, `AddPetStatus200` + `Xml` → `AddPetStatus200Xml`).
+ */
+export function getPerContentTypeName(baseName: string, suffix: string): string {
+  if (baseName.endsWith('Data')) {
+    return suffix.endsWith('Data') ? baseName.slice(0, -4) + suffix : `${baseName.slice(0, -4)}${suffix}Data`
+  }
+  return baseName + suffix
+}
+
+type VariantName = { variant?: string }
+
+/**
+ * `resolverOperationResponse` whose `response.status` and `response.body` also name one variant, such as `{ variant: 'json' }`
+ * for one content type. The variant is appended to the name without it, so the names match the ones before variants.
+ */
+export const resolverVariantResponse = defineResolver({
+  response: {
+    ...resolverOperationResponse.response,
+    status(node: ast.OperationNode, statusCode: ast.StatusCode, { variant }: VariantName = {}): string {
+      const name = resolverOperationResponse.response.status.call(this, node, statusCode)
+      if (variant === undefined) return name
+      return this.resolveName({
+        key: operationKey(node, 'response', 'status', statusCode, 'variant', variant),
+        name: getPerContentTypeName(name, casing.capitalize(variant)),
+      })
+    },
+    body(node: ast.OperationNode, { variant }: VariantName = {}): string {
+      const name = resolverOperationResponse.response.body.call(this, node)
+      if (variant === undefined) return name
+      return this.resolveName({
+        key: operationKey(node, 'response', 'body', 'variant', variant),
+        name: getPerContentTypeName(name, casing.capitalize(variant)),
+      })
+    },
+  },
+})
 
 /** `ctx.file(node)` for a file that no single node owns, such as `handlers.ts`: path, banner and footer from the current plugin. */
 export function namedFile(entry: Pick<ResolverFileParams, 'name' | 'tag'> & { extname?: ResolverFileParams['extname'] }): FileTarget {

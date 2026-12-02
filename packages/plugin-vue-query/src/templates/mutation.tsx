@@ -15,7 +15,8 @@ import type { PluginVueQuery } from '../types'
 export const mutationOperation = defineTemplate<PluginVueQuery>({
   kind: ast.node.kinds.operation,
   render(node, ctx) {
-    if (!ast.http.isOperation(node) || !resolveHookVariants(node, ctx.options).mutation) return null
+    // The mutation composable has no variants, so a variant the config adds writes nothing.
+    if (ctx.variant !== 'default' || !ast.http.isOperation(node) || !resolveHookVariants(node, ctx.options).mutation) return null
     const { mutation, client, hooks } = ctx.options
 
     const importPath = mutation ? mutation.importPath : '@tanstack/vue-query'

@@ -11,11 +11,11 @@ import { petSchema } from '../petSchema'
  */
 export const findPetsByStatusQueryStatusSchema = v.optional(v.pipe(v.picklist(['available', 'pending', 'sold']), v.description('Status values that need to be considered for filter')), 'available')
 
-export const findPetsByStatusStatus200JsonSchema = v.array(petSchema)
+export const findPetsByStatusStatus200SchemaJson = v.array(petSchema)
 
-export const findPetsByStatusStatus200XmlSchema = v.string()
+export const findPetsByStatusStatus200SchemaXml = v.string()
 
-export const findPetsByStatusStatus200Schema = v.union([findPetsByStatusStatus200JsonSchema, findPetsByStatusStatus200XmlSchema])
+export const findPetsByStatusStatus200Schema = v.union([findPetsByStatusStatus200SchemaJson, findPetsByStatusStatus200SchemaXml])
 
 export const findPetsByStatusStatus400Schema = v.unknown()
 

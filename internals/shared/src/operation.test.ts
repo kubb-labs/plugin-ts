@@ -1,5 +1,5 @@
 import { ast } from '@internals/ast'
-import { createResolver } from '@kubb/kit'
+import { casing, createResolver } from '@kubb/kit'
 import type { PluginType, Resolver } from '@kubb/kit'
 import { describe, expect, test } from 'vitest'
 import {
@@ -21,6 +21,7 @@ import {
   type ResponseNameResolver,
   type ResponseStatusNameResolver,
 } from './operation.ts'
+import { resolverVariantResponse } from './resolver.ts'
 
 type TestPlugin = PluginType<
   'test',
@@ -418,9 +419,34 @@ describe('schema builders for an operation', () => {
     )
 
     expect(legacy.map((entry) => entry.name)).toStrictEqual(['bodyJson', 'bodyJson2', 'body'])
+    // The same patch with a name that ends in `Data` keeps `Data` last.
+    const data = buildContentTypeEntries(
+      [
+        { contentType: 'application/json', schema: string },
+        { contentType: 'multipart/form-data', schema: string },
+      ],
+      () => 'AddPetData',
+    )
+
+    expect(data.map((entry) => entry.name)).toStrictEqual(['AddPetJsonData', 'AddPetFormData', 'AddPetData'])
 
     expect(entries.map((entry) => entry.name)).toStrictEqual(['body_json', 'body_xml', 'body'])
     expect(entries.at(-1)?.schema).toMatchObject({ type: 'union', members: [{ name: 'body_json' }, { name: 'body_xml' }] })
+  })
+
+  test('resolverVariantResponse appends the variant to the name without one', () => {
+    const resolver = createResolver<PluginType<string, object, object, Resolver & typeof resolverVariantResponse>>({
+      pluginName: 'plugin-test',
+      name: (name) => casing.pascal(name),
+      ...resolverVariantResponse,
+    })
+    const clip = ast.factory.createOperation({ operationId: 'getClip', method: 'GET', path: '/clip' })
+
+    expect(resolver.response.status(clip, '200', { variant: 'json' })).toBe('GetClipStatus200Json')
+    // A subtype that starts with a digit, such as `video/3gpp`, keeps its case.
+    expect(resolver.response.status(clip, '200', { variant: '3gpp' })).toBe('GetClipStatus2003gpp')
+    expect(resolver.response.body(clip, { variant: 'formData' })).toBe('GetClipBodyFormData')
+    expect(resolver.response.body(clip)).toBe('GetClipBody')
   })
 
   test('buildResponseUnionSchema returns one ref, a union, an unknown fallback, or nothing', () => {

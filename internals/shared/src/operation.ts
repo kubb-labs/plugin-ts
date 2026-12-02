@@ -2,6 +2,7 @@ import { ast } from '@internals/ast'
 import { jsDocEscape } from '@internals/utils'
 import { casing, type Resolver } from '@kubb/kit'
 import type { Direction } from './types.ts'
+import { getPerContentTypeName } from './resolver.ts'
 
 export type ContentTypeInfo = {
   contentTypes: Array<string>
@@ -232,7 +233,7 @@ export function resolveContentTypeVariants(entries: Array<ContentVariantInput>, 
       const variantName = name(variant)
       return {
         // A resolver patch written before variants ignores `variant` and returns the shared name, so the variant is appended.
-        name: variantName === baseName ? `${baseName}${casing.capitalize(variant)}` : variantName,
+        name: variantName === baseName ? getPerContentTypeName(baseName, casing.capitalize(variant)) : variantName,
         variant,
         schema: entry.schema!,
         keysToOmit: entry.keysToOmit,

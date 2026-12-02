@@ -12,6 +12,7 @@ import { Resolver } from '@kubb/kit'
 import type { KeyTransformer } from '@internals/tanstack-query'
 import { resolverReactQuery } from '../resolvers/resolverReactQuery.ts'
 import type { PluginReactQuery } from '../types.ts'
+import { mutationOperation } from './mutation.tsx'
 import { queryOperation } from './query.tsx'
 
 const defaultOptions: PluginReactQuery['resolvedOptions'] = {
@@ -322,6 +323,27 @@ describe('queryGenerator queryKey', () => {
     })
 
     expect(driver.fileManager.files.map((file) => file.baseName)).toEqual(files)
+  })
+
+  test('writes the mutation hook for the default variant only', async () => {
+    const node = ast.factory.createOperation({ ...findByTagsNode, operationId: 'addPet', method: 'POST' })
+    const render = async (variant: string) => {
+      const plugin = createMockedPlugin<PluginReactQuery>({ name: 'plugin-react-query', options: defaultOptions, resolver: resolverReactQuery })
+      const driver = createMultiPluginDriver('mutationVariants', plugins)
+      await renderTemplate(mutationOperation, node, {
+        variant,
+        config: testConfig,
+        adapter: createMockedAdapter(),
+        driver,
+        plugin,
+        options: defaultOptions,
+        resolver: resolverReactQuery,
+      })
+      return driver.fileManager.files.map((file) => file.baseName)
+    }
+
+    expect(await render('default')).toEqual(['useAddPet.ts'])
+    expect(await render('error')).toEqual([])
   })
 
   test('wraps queryKeyTransformer and customizes the key based on variant', async () => {

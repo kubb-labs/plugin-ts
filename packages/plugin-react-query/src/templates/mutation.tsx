@@ -15,7 +15,8 @@ import type { PluginReactQuery } from '../types'
 export const mutationOperation = defineTemplate<PluginReactQuery>({
   kind: ast.node.kinds.operation,
   render(node, ctx) {
-    if (!ast.http.isOperation(node) || !resolveHookVariants(node, ctx.options).mutation) return null
+    // The mutation hook has no variants, so a variant the config adds writes nothing.
+    if (ctx.variant !== 'default' || !ast.http.isOperation(node) || !resolveHookVariants(node, ctx.options).mutation) return null
     const { mutation, client, customOptions, hooks } = ctx.options
 
     const importPath = mutation ? mutation.importPath : '@tanstack/react-query'

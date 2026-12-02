@@ -1,6 +1,7 @@
 import type { ast } from '@internals/ast'
 import { ensureValidVarName } from '@internals/utils'
-import { casing, createResolver, operationKey, resolverCasedFile, resolverOperationParams, resolverOperationResponse } from '@kubb/kit'
+import { casing, createResolver, operationKey, resolverCasedFile, resolverOperationParams } from '@kubb/kit'
+import { resolverVariantResponse } from './resolver.ts'
 import type { PluginType, Resolver } from '@kubb/kit'
 
 type SchemaResolver = Resolver & {
@@ -44,7 +45,7 @@ export function createSchemaResolver<TPlugin extends PluginType>(pluginName: TPl
     },
     ...resolverOperationParams,
     response: {
-      ...resolverOperationResponse.response,
+      ...resolverVariantResponse.response,
       error(node) {
         const name = this.name(`${node.operationId} Error`)
         return this.resolveName({ key: operationKey(node, 'response', 'error'), name })

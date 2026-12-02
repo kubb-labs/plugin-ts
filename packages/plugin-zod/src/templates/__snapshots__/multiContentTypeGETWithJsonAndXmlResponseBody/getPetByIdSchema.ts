@@ -6,12 +6,12 @@
 
 import * as z from 'zod'
 
-export const getPetByIdStatus200JsonSchema = z.object({
+export const getPetByIdStatus200SchemaJson = z.object({
   name: z.string(),
 })
 
-export const getPetByIdStatus200XmlSchema = z.string()
+export const getPetByIdStatus200SchemaXml = z.string()
 
-export const getPetByIdStatus200Schema = z.union([getPetByIdStatus200JsonSchema, getPetByIdStatus200XmlSchema])
+export const getPetByIdStatus200Schema = z.union([getPetByIdStatus200SchemaJson, getPetByIdStatus200SchemaXml])
 
 export const getPetByIdResponseSchema = getPetByIdStatus200Schema

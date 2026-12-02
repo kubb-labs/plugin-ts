@@ -2,7 +2,7 @@ import { ast } from '@internals/ast'
 import { resolveClientOperation } from '@internals/client'
 import { namedFile } from '@internals/shared'
 import { hookFileName, hookFileVariants, resolveHookVariants } from '@internals/tanstack-query'
-import { defineTemplate } from '@kubb/kit'
+import { defineTemplate, file, withContext } from '@kubb/kit'
 import { File, Type } from '@kubb/renderer-jsx'
 import type { PluginReactQuery } from '../types'
 
@@ -43,12 +43,15 @@ export const hookOptionsOperations = defineTemplate<PluginReactQuery>({
         if (!enabled[namespace]) continue
         // The plain query and the mutation are the `default` output of their template. Every other hook is a variant a filter can leave out.
         const variant = namespace === 'query' || namespace === 'mutation' ? 'default' : namespace
-        if (!ctx.resolver.default.options(node, { options: ctx.options, exclude, include, override, variant })) continue
+        // The variant's own options decide whether its hook is written and where, as in the template that writes it.
+        const variantOptions = ctx.resolver.default.options(node, { options: ctx.options, exclude, include, override, variant })
+        if (!variantOptions || !resolveHookVariants(node, variantOptions)[namespace]) continue
         const ns = ctx.resolver[namespace]
         const optionsName = ns.optionsName(node)
         const hookName = ns.name(node)
         // Each hook's options live in that hook's own file.
-        const { path } = ctx.file(node, { plugin: ctx.plugin.name, name: hookFileName({ resolver: ctx.resolver, node, variant: hookFileVariants[namespace] }) })
+        const name = hookFileName({ resolver: ctx.resolver, node, variant: hookFileVariants[namespace] })
+        const { path } = withContext({ ...ctx, options: variantOptions }, () => file(node, { name }))
         optionsImports.push(ast.factory.createImport({ names: [{ name: optionsName, space: 'value' }], path }))
         hookOptions[hookName] = `Partial<ReturnType<typeof ${optionsName}>>`
       }

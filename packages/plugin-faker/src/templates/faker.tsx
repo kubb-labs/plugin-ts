@@ -114,7 +114,7 @@ export const fakerOperation = defineTemplate<PluginFaker>({
         typeName: group.typeName(node, group.params[0]!),
       }))
     // Expands a content array into render units: one faker per content type plus a union faker
-    // (named `baseName`) when more than one content type carries a schema, else a single faker.
+    // (named `resolveName()`) when more than one content type carries a schema, else a single faker.
     function expandContentUnits(
       entries: Array<ast.ContentNode>,
       resolveName: (variant?: string) => string,

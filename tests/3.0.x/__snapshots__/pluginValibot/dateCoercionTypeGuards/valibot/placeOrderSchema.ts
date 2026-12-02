@@ -22,19 +22,19 @@ export const placeOrderErrorSchema = placeOrderStatus405Schema
 
 export type PlaceOrderErrorSchemaType = v.InferOutput<typeof placeOrderErrorSchema>
 
-export const placeOrderBodyJsonSchema = v.optional(orderInputSchema)
+export const placeOrderBodySchemaJson = v.optional(orderInputSchema)
 
-export type PlaceOrderBodyJsonSchemaType = v.InferInput<typeof placeOrderBodyJsonSchema>
+export type PlaceOrderBodySchemaJsonType = v.InferInput<typeof placeOrderBodySchemaJson>
 
-export const placeOrderBodyXmlSchema = v.optional(orderInputSchema)
+export const placeOrderBodySchemaXml = v.optional(orderInputSchema)
 
-export type PlaceOrderBodyXmlSchemaType = v.InferInput<typeof placeOrderBodyXmlSchema>
+export type PlaceOrderBodySchemaXmlType = v.InferInput<typeof placeOrderBodySchemaXml>
 
-export const placeOrderBodyFormUrlEncodedSchema = v.optional(orderInputSchema)
+export const placeOrderBodySchemaFormUrlEncoded = v.optional(orderInputSchema)
 
-export type PlaceOrderBodyFormUrlEncodedSchemaType = v.InferInput<typeof placeOrderBodyFormUrlEncodedSchema>
+export type PlaceOrderBodySchemaFormUrlEncodedType = v.InferInput<typeof placeOrderBodySchemaFormUrlEncoded>
 
-export const placeOrderBodySchema = v.union([placeOrderBodyJsonSchema, placeOrderBodyXmlSchema, placeOrderBodyFormUrlEncodedSchema])
+export const placeOrderBodySchema = v.union([placeOrderBodySchemaJson, placeOrderBodySchemaXml, placeOrderBodySchemaFormUrlEncoded])
 
 export type PlaceOrderBodySchemaType = v.InferInput<typeof placeOrderBodySchema>
 

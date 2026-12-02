@@ -34,7 +34,7 @@ const operationNodes = [
   ast.factory.createOperation({ operationId: 'deletePet', method: 'DELETE', path: '/pet/{petId}', tags: ['pet'], responses: [] }),
 ]
 
-async function renderHookOptionsSource(options: PluginReactQuery['resolvedOptions'], clientOptions: Partial<ClientResolvedOptions> = {}) {
+async function renderHookOptionsFiles(options: PluginReactQuery['resolvedOptions'], clientOptions: Partial<ClientResolvedOptions> = {}) {
   const plugin = createMockedPlugin<PluginReactQuery>({ name: 'plugin-react-query', options, resolver: resolverReactQuery })
   const axiosPlugin = createMockedPlugin({
     name: 'plugin-axios',
@@ -52,7 +52,12 @@ async function renderHookOptionsSource(options: PluginReactQuery['resolvedOption
     resolver: resolverReactQuery,
   })
 
-  return driver.fileManager.files.flatMap((file) => file.sources.flatMap((source) => ast.node.getText(source.nodes ?? []))).join('\n')
+  return driver.fileManager.files
+}
+
+async function renderHookOptionsSource(options: PluginReactQuery['resolvedOptions'], clientOptions: Partial<ClientResolvedOptions> = {}) {
+  const files = await renderHookOptionsFiles(options, clientOptions)
+  return files.flatMap((file) => file.sources.flatMap((source) => ast.node.getText(source.nodes ?? []))).join('\n')
 }
 
 describe('hookOptionsGenerator operations', () => {
@@ -90,6 +95,24 @@ describe('hookOptionsGenerator operations', () => {
     expect(withoutDefault).toContain('"useGetPetByIdSuspense"')
     expect(withoutDefault).not.toContain('"useGetPetById"')
     expect(withoutDefault).not.toContain('"useDeletePet"')
+  })
+
+  test('follows a variant override that turns a hook off or moves its file', async () => {
+    const off = await renderHookOptionsSource(
+      createOptions({ suspense: {}, override: [{ type: 'variant', pattern: '^suspenseQuery$', options: { suspense: false } }] }),
+    )
+    const moved = await renderHookOptionsFiles(
+      createOptions({
+        suspense: {},
+        override: [{ type: 'variant', pattern: '^suspenseQuery$', options: { output: { path: 'suspense', mode: 'directory' } } }],
+      }),
+    )
+    const importPaths = moved.flatMap((file) => file.imports.map((item) => item.path))
+
+    expect(off).toContain('"useGetPetById"')
+    expect(off).not.toContain('Suspense')
+    expect(importPaths.filter((path) => path.includes('Suspense'))).toEqual([expect.stringContaining('/suspense/useGetPetByIdSuspense')])
+    expect(importPaths.filter((path) => !path.includes('Suspense'))).not.toContainEqual(expect.stringContaining('/suspense/'))
   })
 
   test('skips an operation the client plugin excludes', async () => {

@@ -1,5 +1,6 @@
 import { ensureValidVarName } from '@internals/utils'
-import { casing, createResolver, resolverCasedFile, resolverOperationParams, resolverOperationResponse } from '@kubb/kit'
+import { resolverVariantResponse } from '@internals/shared'
+import { casing, createResolver, resolverCasedFile, resolverOperationParams } from '@kubb/kit'
 import type { PluginFaker } from '../types.ts'
 
 /**
@@ -21,5 +22,5 @@ export const resolverFaker = createResolver<PluginFaker>({
   },
   ...resolverCasedFile((part) => casing.camel(part, { prefix: 'create' })),
   ...resolverOperationParams,
-  ...resolverOperationResponse,
+  ...resolverVariantResponse,
 })
