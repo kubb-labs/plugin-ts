@@ -20,6 +20,20 @@ type RenderUnit = {
   factories?: Array<RenderUnit>
 }
 
+// The imports every mock file starts with: Faker in the configured locale, and the regex and date libraries the options select.
+function FakerImports({ options: { locale, regexGenerator, dateParser } }: { options: PluginFaker['resolvedOptions'] }) {
+  return (
+    <>
+      <File.Import
+        names={[locale ? { name: localeToFakerImport(locale), alias: 'faker', space: 'value' } : { name: 'faker', space: 'value' }]}
+        path="@faker-js/faker"
+      />
+      {regexGenerator === 'randexp' && <File.Import names={[{ name: 'default', alias: 'RandExp', space: 'value' }]} path={'randexp'} />}
+      {dateParser !== 'faker' && <File.Import names={[{ name: 'default', alias: dateParserName(dateParser), space: 'value' }]} path={dateParser} />}
+    </>
+  )
+}
+
 /**
  * Built-in template for `@kubb/plugin-faker`. Emits one `createX` factory
  * per schema in the spec plus per-operation request/response factories. Each
@@ -29,7 +43,7 @@ type RenderUnit = {
 export const fakerSchema = defineTemplate<PluginFaker>({
   kind: ast.node.kinds.schema,
   render(node, ctx) {
-    const { output, group, dateParser, regexGenerator, seed, locale, typeMode } = ctx.options
+    const { output, group, seed, typeMode } = ctx.options
     const pluginTs = ctx.requirePlugin(pluginTsName)
     const printer = requirePrinter(ctx)
 
@@ -64,12 +78,7 @@ export const fakerSchema = defineTemplate<PluginFaker>({
 
     return (
       <File {...meta.file}>
-        <File.Import
-          names={[locale ? { name: localeToFakerImport(locale), alias: 'faker', space: 'value' } : { name: 'faker', space: 'value' }]}
-          path="@faker-js/faker"
-        />
-        {regexGenerator === 'randexp' && <File.Import names={[{ name: 'default', alias: 'RandExp', space: 'value' }]} path={'randexp'} />}
-        {dateParser !== 'faker' && <File.Import names={[{ name: 'default', alias: dateParserName(dateParser), space: 'value' }]} path={dateParser} />}
+        <FakerImports options={ctx.options} />
         {typeReference.import && <File.Import names={ast.imports.asType(typeReference.import)} root={meta.file.path} path={typeReference.import.path} />}
         {usedImports.map((imp, index) => (
           <File.Import key={index} names={ast.file.getNames(imp)} root={meta.file.path} path={imp.path} />
@@ -92,7 +101,7 @@ export const fakerSchema = defineTemplate<PluginFaker>({
 export const fakerOperation = defineTemplate<PluginFaker>({
   kind: ast.node.kinds.operation,
   render(node, ctx) {
-    const { output, group, dateParser, regexGenerator, seed, locale, typeMode } = ctx.options
+    const { output, group, seed, typeMode } = ctx.options
     ctx.requirePlugin(pluginTsName)
     const printer = requirePrinter(ctx)
 
@@ -282,12 +291,7 @@ export const fakerOperation = defineTemplate<PluginFaker>({
 
     return (
       <File {...meta.file}>
-        <File.Import
-          names={[locale ? { name: localeToFakerImport(locale), alias: 'faker', space: 'value' } : { name: 'faker', space: 'value' }]}
-          path="@faker-js/faker"
-        />
-        {regexGenerator === 'randexp' && <File.Import names={[{ name: 'default', alias: 'RandExp', space: 'value' }]} path={'randexp'} />}
-        {dateParser !== 'faker' && <File.Import names={[{ name: 'default', alias: dateParserName(dateParser), space: 'value' }]} path={dateParser} />}
+        <FakerImports options={ctx.options} />
         {seed !== undefined ? <Raw name="faker-seed">{`faker.seed(${JSON.stringify(seed)})`}</Raw> : undefined}
         {paramGroups.map((group) => renderEntry(group))}
         {responseUnits.map((unit) => renderEntry(unit))}
