@@ -3,7 +3,7 @@
 '@kubb/plugin-valibot': patch
 ---
 
-Close a `prefixItems` tuple when `maxItems` matches its length, so the schema rejects extra items like the TypeScript type.
+Close a `prefixItems` tuple when `maxItems` matches its length, so the schema infers a closed tuple like the TypeScript type. Zod rejects extra items. Valibot removes them during parsing.
 
 ```diff
 - export const coordinateSchema = z.tuple([z.number(), z.number()], z.unknown())
