@@ -2,6 +2,7 @@ import { ast } from '@internals/ast'
 import { ensureValidVarName } from '@internals/utils'
 import { casing, defineResolver, memo, operationKey, resolverOperationResponse, useKubb } from '@kubb/kit'
 import type { FileTarget, TemplateContext, Group, Output, PrinterContext, Resolver, ResolverFileParams } from '@kubb/kit'
+import type { VariantNameOptions } from './types.ts'
 
 /**
  * The shared top-level `name` of the operation plugins, computed once per operation name and build.
@@ -20,9 +21,6 @@ export function getPerContentTypeName(baseName: string, suffix: string): string 
   }
   return baseName + suffix
 }
-
-/** Names one variant of a body or response, such as `json` for one of its content types. */
-export type VariantNameOptions = { variant?: string }
 
 /**
  * `resolverOperationResponse` whose `response.status` and `response.body` also name one variant, such as `{ variant: 'json' }`

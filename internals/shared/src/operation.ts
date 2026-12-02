@@ -1,8 +1,8 @@
 import { ast } from '@internals/ast'
 import { jsDocEscape } from '@internals/utils'
 import { casing, type Resolver } from '@kubb/kit'
-import type { Direction } from './types.ts'
-import { getPerContentTypeName, type VariantNameOptions } from './resolver.ts'
+import type { Direction, ParamNames, VariantNameOptions } from './types.ts'
+import { getPerContentTypeName } from './resolver.ts'
 
 export type ContentTypeInfo = {
   contentTypes: Array<string>
@@ -32,12 +32,7 @@ export type ResponseNameResolver = ResponseStatusNameResolver & {
 
 export type OperationTypeNameResolver = RequestConfigResolver &
   ResponseNameResolver & {
-    param: {
-      path(node: ast.OperationNode, param: ast.ParameterNode): string
-      query(node: ast.OperationNode, param: ast.ParameterNode): string
-      headers(node: ast.OperationNode, param: ast.ParameterNode): string
-      cookies(node: ast.OperationNode, param: ast.ParameterNode): string
-    }
+    param: Omit<ParamNames, 'name'>
   }
 
 export type BuildOperationCommentsOptions = {

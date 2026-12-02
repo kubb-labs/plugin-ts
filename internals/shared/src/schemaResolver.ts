@@ -3,9 +3,10 @@ import { ensureValidVarName } from '@internals/utils'
 import { casing, createResolver, operationKey, resolverCasedFile, resolverOperationParams } from '@kubb/kit'
 import { resolverVariantResponse } from './resolver.ts'
 import type { PluginType, Resolver } from '@kubb/kit'
+import type { SchemaNames } from './types.ts'
 
 type SchemaResolver = Resolver & {
-  schema: Record<'typeName' | 'type' | 'inputName' | 'inputTypeName' | 'isName' | 'assertName', (name: string) => string>
+  schema: SchemaNames
   response: Record<'error' | 'options', (node: ast.OperationNode) => string>
 }
 

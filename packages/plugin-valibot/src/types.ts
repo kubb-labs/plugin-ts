@@ -1,5 +1,5 @@
 import type { ast } from '@internals/ast'
-import type { ResolvedPluginOptions } from '@internals/shared/types'
+import type { ParamNames, ResolvedPluginOptions, SchemaNames, SchemaResponseNames } from '@internals/shared/types'
 import type { Exclude, Include, OutputOptions, Override, PluginType, Resolver, ResolverInput } from '@kubb/kit'
 import type { PrinterValibotFactory, PrinterValibotNodes } from './printers/printerValibot.ts'
 import type { CoercionOptions, TypeGuardsOptions } from '@internals/shared/types'
@@ -8,80 +8,10 @@ import type { CoercionOptions, TypeGuardsOptions } from '@internals/shared/types
  * The names the plugin gives to generated schemas and their inferred types.
  */
 export type ResolverValibot = Resolver & {
-  schema: {
-    /**
-     * The inferred type name of a component schema.
-     *
-     * @example
-     * ```ts
-     * resolver.schema.typeName('pet') // 'PetSchemaType'
-     * ```
-     */
-    typeName(name: string): string
-    /**
-     * The inferred type name of an operation schema, which already ends in `Schema`.
-     *
-     * @example
-     * ```ts
-     * resolver.schema.type('addPetBodySchema') // 'AddPetBodySchemaType'
-     * ```
-     */
-    type(name: string): string
-    /**
-     * The name of the request variant of a component schema, which encodes where the schema decodes.
-     *
-     * @example
-     * ```ts
-     * resolver.schema.inputName('pet') // 'petInputSchema'
-     * ```
-     */
-    inputName(name: string): string
-    /**
-     * The inferred type name of the request variant.
-     */
-    inputTypeName(name: string): string
-    /**
-     * The name of the type guard of a component schema.
-     *
-     * @example
-     * ```ts
-     * resolver.schema.isName('pet') // 'isPet'
-     * ```
-     */
-    isName(name: string): string
-    /**
-     * The name of the assertion function of a component schema.
-     *
-     * @example
-     * ```ts
-     * resolver.schema.assertName('pet') // 'assertPet'
-     * ```
-     */
-    assertName(name: string): string
-  }
-  param: {
-    name(node: ast.OperationNode, param: ast.ParameterNode): string
-    path(node: ast.OperationNode, param: ast.ParameterNode): string
-    query(node: ast.OperationNode, param: ast.ParameterNode): string
-    headers(node: ast.OperationNode, param: ast.ParameterNode): string
-    cookies(node: ast.OperationNode, param: ast.ParameterNode): string
-  }
-  response: {
-    status(node: ast.OperationNode, statusCode: ast.StatusCode, options?: { variant?: string }): string
-    headers(node: ast.OperationNode, statusCode: ast.StatusCode): string
-    body(node: ast.OperationNode, options?: { variant?: string }): string
-    /**
-     * Name of the per-status record of an operation's responses. Generated only with `inferred: true`.
-     */
-    responses(node: ast.OperationNode): string
-    response(node: ast.OperationNode): string
-    error(node: ast.OperationNode): string
-    /**
-     * Inferred type name of an operation's combined `{ body, path, query, headers }` object.
-     * Generated only with `inferred: true`.
-     */
-    options(node: ast.OperationNode): string
-  }
+  /** Names derived from a component schema, such as `resolver.schema.inputName('pet') // 'petInputSchema'`. */
+  schema: SchemaNames
+  param: ParamNames
+  response: SchemaResponseNames
 }
 
 export type PluginValibotOptions = OutputOptions & {
