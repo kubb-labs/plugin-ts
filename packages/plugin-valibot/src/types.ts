@@ -1,6 +1,6 @@
 import type { ast } from '@internals/ast'
-import type { ParamNames, ResolvedPluginOptions, SchemaNames, SchemaResponseNames } from '@internals/shared/types'
-import type { Exclude, Include, OutputOptions, Override, PluginType, Resolver, ResolverInput } from '@kubb/kit'
+import type { ParamNames, PluginOptions, ResolvedPluginOptions, SchemaNames, SchemaResponseNames } from '@internals/shared/types'
+import type { PluginType, Resolver, ResolverInput } from '@kubb/kit'
 import type { PrinterValibotFactory, PrinterValibotNodes } from './printers/printerValibot.ts'
 import type { CoercionOptions, TypeGuardsOptions } from '@internals/shared/types'
 
@@ -14,19 +14,7 @@ export type ResolverValibot = Resolver & {
   response: SchemaResponseNames
 }
 
-export type PluginValibotOptions = OutputOptions & {
-  /**
-   * Skip any operation, tag, path, or schema that matches one of these patterns.
-   */
-  exclude?: Array<Exclude>
-  /**
-   * Generate only the operations, tags, paths, or schemas that match one of these patterns.
-   */
-  include?: Array<Include>
-  /**
-   * Apply different plugin options to the operations or schemas that match a pattern.
-   */
-  override?: Array<Override<PluginValibotResolvedOptions>>
+export type PluginValibotOptions = PluginOptions<PluginValibotResolvedOptions> & {
   /**
    * Module specifier the generated files import `v` from.
    *

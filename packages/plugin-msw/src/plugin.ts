@@ -52,6 +52,7 @@ export const pluginMsw = defineExtension<PluginMsw>({
       exclude = [],
       include,
       override = [],
+      variants,
       handlers = false,
       parser = 'data',
       baseURL,
@@ -78,6 +79,7 @@ export const pluginMsw = defineExtension<PluginMsw>({
       exclude,
       include,
       override,
+      variants,
       handlers,
     }
   },

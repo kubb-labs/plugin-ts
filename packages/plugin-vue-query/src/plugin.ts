@@ -49,6 +49,7 @@ export const pluginVueQuery = defineExtension<PluginVueQuery>({
       exclude = [],
       include,
       override = [],
+      variants,
       infinite = false,
       mutation = {},
       query = {},
@@ -83,6 +84,7 @@ export const pluginVueQuery = defineExtension<PluginVueQuery>({
       exclude,
       include,
       override,
+      variants,
       resolver,
     }
   },

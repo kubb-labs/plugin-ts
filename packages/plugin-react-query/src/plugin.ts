@@ -51,6 +51,7 @@ export const pluginReactQuery = defineExtension<PluginReactQuery>({
       exclude = [],
       include,
       override = [],
+      variants,
       suspense = false,
       infinite = false,
       mutation = {},
@@ -94,6 +95,7 @@ export const pluginReactQuery = defineExtension<PluginReactQuery>({
       exclude,
       include,
       override,
+      variants,
       resolver,
     }
   },
