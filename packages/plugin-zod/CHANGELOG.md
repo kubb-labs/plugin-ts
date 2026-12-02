@@ -1,5 +1,30 @@
 # @kubb/plugin-zod
 
+## 5.13.6
+
+### Patch Changes
+
+- [#1662](https://github.com/kubb-labs/plugins/pull/1662) [`780c4cf`](https://github.com/kubb-labs/plugins/commit/780c4cf1165e5fe14e73120105f6a6d3b960a196) Thanks [@stijnvanhulle](https://github.com/stijnvanhulle)! - Print the referenced schema for an `additionalProperties` value that is a single-member `allOf`, instead of `unknown`.
+  
+  ```yaml
+  FlattenedMapSource:
+    type: object
+    additionalProperties:
+      allOf:
+        - $ref: '#/components/schemas/TargetOne'
+  ```
+  
+  now generates `{ [key: string]: TargetOne }` and `z.record(z.string(), targetOneSchema)`.
+
+- [#1661](https://github.com/kubb-labs/plugins/pull/1661) [`622abb1`](https://github.com/kubb-labs/plugins/commit/622abb1f15f1e230632e1145256b6e3fbf6debb3) Thanks [@stijnvanhulle](https://github.com/stijnvanhulle)! - Narrow the `is*` and `assert*` type guards to `z.input<typeof schema>` instead of the output type. `validate` checks the value before defaults and transforms run, so a guard that passed could promise a field the value does not have. Call `parse` to get the output type.
+
+- [#1666](https://github.com/kubb-labs/plugins/pull/1666) [`680712b`](https://github.com/kubb-labs/plugins/commit/680712b22df569441879ed0bd40d94bb3e323256) Thanks [@stijnvanhulle](https://github.com/stijnvanhulle)! - Close a `prefixItems` tuple when `maxItems` matches its length, so the schema infers a closed tuple like the TypeScript type. Zod rejects extra items. Valibot removes them during parsing. The fix comes from `@kubb/adapter-oas`.
+  
+  ```diff
+  - export const coordinateSchema = z.tuple([z.number(), z.number()], z.unknown())
+  + export const coordinateSchema = z.tuple([z.number(), z.number()])
+  ```
+
 ## 5.13.5
 
 ### Patch Changes
