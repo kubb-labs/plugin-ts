@@ -161,6 +161,13 @@ describe('printerTs', () => {
 
       expect(await formatTS(result)).toBe('OrderSchema')
     })
+
+    it('ref without name resolves the target from its $ref path', async () => {
+      // A single-member allOf under `additionalProperties` flattens to a ref that carries no name.
+      const result = printer.transform(ast.factory.createSchema({ type: 'ref', ref: '#/components/schemas/TargetOne' }))
+
+      expect(await formatTS(result)).toBe('TargetOne')
+    })
   })
 
   describe('enum', () => {

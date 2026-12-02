@@ -281,6 +281,10 @@ describe('printerValibot', () => {
       expect(print(ref('Pet', petNode))).toBe('petSchema')
     })
 
+    test('resolves a ref without name from its $ref path', () => {
+      expect(print(createSchema({ type: 'ref', ref: '#/components/schemas/Pet', schema: petNode }))).toBe('petSchema')
+    })
+
     test('wraps a circular ref in v.lazy', () => {
       const cyclic = printerValibot({ resolver, cyclicSchemas: new Set(['Pet']) })
 

@@ -255,11 +255,9 @@ export const printerTs = createPrinter<PrinterTsFactory>((options) => {
       date: factory.dateOrStringNode,
       time: factory.dateOrStringNode,
       ref(node) {
-        if (!node.name) {
-          return null
-        }
-        // `node.name` may have been overridden (e.g. by the single-member allOf flatten using the
-        // property-derived child name), so resolve the target through `ast.ref.getName` instead.
+        // `node.name` may be overridden (e.g. by the single-member allOf flatten using the
+        // property-derived child name) or missing (e.g. an `additionalProperties` schema), so
+        // resolve the target through `ast.ref.getName`, which reads the `$ref` path first.
         const refName = ast.ref.getName(node)
         if (!refName) {
           return null

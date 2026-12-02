@@ -734,6 +734,12 @@ describe('printerZod', () => {
       expect(p.print(node)).toBe('OrderSchema')
     })
 
+    test('ref without name resolves the target from its $ref path', () => {
+      const node = ast.factory.createSchema({ type: 'ref', ref: '#/components/schemas/TargetOne' })
+
+      expect(printer.print(node)).toBe('TargetOne')
+    })
+
     test('self-ref wraps in z.lazy()', () => {
       const p = printerZod({ cyclicSchemas: new Set(['TreeNode']) })
       const node = ast.factory.createSchema({ type: 'ref', name: 'TreeNode', ref: '#/components/schemas/TreeNode' })
