@@ -406,11 +406,21 @@ describe('schema builders for an operation', () => {
         { contentType: 'application/json', schema: string },
         { contentType: 'application/xml', schema: string },
       ],
-      'body',
+      (variant) => (variant ? `body_${variant}` : 'body'),
+    )
+    // A resolver patch that ignores the variant still gets one name per content type.
+    const legacy = buildContentTypeEntries(
+      [
+        { contentType: 'application/json', schema: string },
+        { contentType: 'application/json; charset=utf-8', schema: string },
+      ],
+      () => 'body',
     )
 
-    expect(entries.map((entry) => entry.name)).toStrictEqual(['bodyJson', 'bodyXml', 'body'])
-    expect(entries.at(-1)?.schema).toMatchObject({ type: 'union', members: [{ name: 'bodyJson' }, { name: 'bodyXml' }] })
+    expect(legacy.map((entry) => entry.name)).toStrictEqual(['bodyJson', 'bodyJson2', 'body'])
+
+    expect(entries.map((entry) => entry.name)).toStrictEqual(['body_json', 'body_xml', 'body'])
+    expect(entries.at(-1)?.schema).toMatchObject({ type: 'union', members: [{ name: 'body_json' }, { name: 'body_xml' }] })
   })
 
   test('buildResponseUnionSchema returns one ref, a union, an unknown fallback, or nothing', () => {

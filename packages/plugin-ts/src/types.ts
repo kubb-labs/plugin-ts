@@ -60,7 +60,7 @@ export type ResolverTs = Resolver & {
      * @example Response status names
      * `resolver.response.status(node, '200') // → 'ListPetsStatus200'`
      */
-    status(node: ast.OperationNode, statusCode: ast.StatusCode): string
+    status(node: ast.OperationNode, statusCode: ast.StatusCode, options?: { variant?: string }): string
     /**
      * Resolves the name for the headers a response declares.
      *
@@ -96,7 +96,7 @@ export type ResolverTs = Resolver & {
      * @example Request body type name
      * `resolver.response.body(node) // → 'CreatePetBody'`
      */
-    body(node: ast.OperationNode): string
+    body(node: ast.OperationNode, options?: { variant?: string }): string
   }
   /**
    * Naming for enum schemas.

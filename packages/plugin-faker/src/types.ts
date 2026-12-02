@@ -60,14 +60,14 @@ export type ResolverFaker = Resolver & {
      * @example Response status name
      * `resolver.response.status(node, 200) // -> 'createListPetsStatus200'`
      */
-    status(node: ast.OperationNode, statusCode: ast.StatusCode): string
+    status(node: ast.OperationNode, statusCode: ast.StatusCode, options?: { variant?: string }): string
     /**
      * Resolves the faker function name for a request body.
      *
      * @example Request body name
      * `resolver.response.body(node) // -> 'createCreatePetsBody'`
      */
-    body(node: ast.OperationNode): string
+    body(node: ast.OperationNode, options?: { variant?: string }): string
     /**
      * Resolves the faker function name for the response union.
      *

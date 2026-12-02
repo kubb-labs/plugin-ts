@@ -16,7 +16,6 @@ export {
   buildOperationSchemaEntries,
   buildResponseUnionSchema,
   getContentTypeInfo,
-  getPerContentTypeName,
   getStream,
   getResponseContentTypeInfo,
   requestGroupOrder,

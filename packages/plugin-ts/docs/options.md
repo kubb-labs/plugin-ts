@@ -280,6 +280,8 @@ Replaces the handler for a schema type such as `'integer'` or `'date'`. Each han
 
 Members you leave out of a `resolver` patch keep `resolverTs`. Besides the shared `name`, `file`, and `imports` members of [`resolver`](https://kubb.dev/docs/5.x/reference/plugin-options#resolver), `resolverTs` has these:
 
+A body or response with several content types has one declaration per content type. `status` and `body` name it when they get `{ variant }`, such as `UploadFileBodyFormData` for `{ variant: 'formData' }`.
+
 ::code-collapse{name="ResolverTs patch members"}
 
 ```typescript [Partial override]
@@ -292,12 +294,12 @@ type ResolverTsPatch = {
     cookies?(node: OperationNode, param: ParameterNode): string  // → 'GetCookiesCookies'
   }
   response?: {
-    status?(node: OperationNode, statusCode: StatusCode): string // → 'ListPetsStatus200'
+    status?(node: OperationNode, statusCode: StatusCode, options?: { variant?: string }): string // → 'ListPetsStatus200'
     headers?(node: OperationNode, statusCode: StatusCode): string // → 'ListPetsStatus200Headers'
     options?(node: OperationNode): string                        // → 'ListPetsOptions'
     responses?(node: OperationNode): string                      // → 'ListPetsResponses'
     response?(node: OperationNode): string                       // → 'ListPetsResponse'
-    body?(node: OperationNode): string                           // → 'CreatePetBody'
+    body?(node: OperationNode, options?: { variant?: string }): string // → 'CreatePetBody'
   }
   enum?: {
     keyName?(node: { name?: string | null }, enumTypeSuffix?: string): string // → 'PetStatusKey'

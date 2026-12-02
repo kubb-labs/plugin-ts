@@ -11,11 +11,11 @@ import { petSchema } from '../petSchema'
  */
 export const getPetByIdPathPetIdSchema = v.pipe(v.pipe(v.union([v.bigint(), v.number(), v.string()]), v.toBigint(), v.minValue(BigInt('-9223372036854775808')), v.maxValue(BigInt('9223372036854775807'))), v.description('ID of pet to return'))
 
-export const getPetByIdStatus200SchemaJson = petSchema
+export const getPetByIdStatus200JsonSchema = petSchema
 
-export const getPetByIdStatus200SchemaXml = v.string()
+export const getPetByIdStatus200XmlSchema = v.string()
 
-export const getPetByIdStatus200Schema = v.union([getPetByIdStatus200SchemaJson, getPetByIdStatus200SchemaXml])
+export const getPetByIdStatus200Schema = v.union([getPetByIdStatus200JsonSchema, getPetByIdStatus200XmlSchema])
 
 export const getPetByIdStatus400Schema = v.unknown()
 

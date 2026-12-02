@@ -9,11 +9,11 @@ import { petSchema } from './petSchema'
 
 export const findPetsByStatusQueryStatusSchema = findPetsByStatusStatusEnumSchema.optional().default('available').describe('Status values that need to be considered for filter')
 
-export const findPetsByStatusStatus200SchemaJson = z.array(petSchema)
+export const findPetsByStatusStatus200JsonSchema = z.array(petSchema)
 
-export const findPetsByStatusStatus200SchemaXml = z.string()
+export const findPetsByStatusStatus200XmlSchema = z.string()
 
-export const findPetsByStatusStatus200Schema = z.union([findPetsByStatusStatus200SchemaJson, findPetsByStatusStatus200SchemaXml])
+export const findPetsByStatusStatus200Schema = z.union([findPetsByStatusStatus200JsonSchema, findPetsByStatusStatus200XmlSchema])
 
 export const findPetsByStatusStatus400Schema = z.unknown()
 

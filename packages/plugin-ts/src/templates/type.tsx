@@ -108,11 +108,11 @@ export const typeOperation = defineTemplate<PluginTs>({
      */
     function buildContentTypeVariants(
       entries: Array<{ contentType: string; schema?: ast.SchemaNode | null; keysToOmit?: Array<string> | null }>,
-      baseName: string,
+      resolveName: (variant?: string) => string,
       pointer: string | undefined,
       { decorate, comments }: { decorate?: (schema: ast.SchemaNode) => ast.SchemaNode; comments?: Array<string> },
     ) {
-      const variants = resolveContentTypeVariants(entries, baseName)
+      const variants = resolveContentTypeVariants(entries, resolveName)
       // Inline, content types that print the same type would repeat it in the union (`Order | Order`).
       const keys = variants.map((variant) => (inlinePrinter ? `${inlinePrinter.print(variant.schema)}:${variant.keysToOmit ?? ''}` : variant.name))
       const members = variants.filter((_, index) => keys.indexOf(keys[index]!) === index)
@@ -130,7 +130,7 @@ export const typeOperation = defineTemplate<PluginTs>({
               keysToOmit: variant.keysToOmit,
             }),
           )}
-          {renderSchemaType({ schema: unionSchema, name: baseName, comments })}
+          {renderSchemaType({ schema: unionSchema, name: resolveName(), comments })}
         </>
       )
     }
@@ -168,7 +168,7 @@ export const typeOperation = defineTemplate<PluginTs>({
         })
       }
       // Multiple content types — generate individual types + union alias
-      return buildContentTypeVariants(requestBodyContent, resolver.response.body(node), node.requestBody!.pointer, {
+      return buildContentTypeVariants(requestBodyContent, (variant) => resolver.response.body(node, { variant }), node.requestBody!.pointer, {
         decorate: (schema) => ({ ...schema, description: node.requestBody!.description ?? schema.description }),
       })
     }
@@ -181,7 +181,9 @@ export const typeOperation = defineTemplate<PluginTs>({
       // Multiple content types for a single status code — generate per-variant types + a plain union.
       // The `<Name>Responses` record discriminates them by content type (see buildResponses).
       if (variants.length > 1) {
-        return buildContentTypeVariants(variants, resolver.response.status(node, res.statusCode), res.pointer, { comments: buildResponseComments(res) })
+        return buildContentTypeVariants(variants, (variant) => resolver.response.status(node, res.statusCode, { variant }), res.pointer, {
+          comments: buildResponseComments(res),
+        })
       }
       const primary = variants[0] ?? content[0]
       return renderSchemaType({

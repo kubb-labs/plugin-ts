@@ -6,8 +6,8 @@
 
 import * as v from 'valibot'
 
-export const uploadFileBodySchemaOctetStream = v.blob()
+export const uploadFileBodyOctetStreamSchema = v.blob()
 
-export const uploadFileBodySchemaJson = v.pipe(v.string(), v.base64())
+export const uploadFileBodyJsonSchema = v.pipe(v.string(), v.base64())
 
-export const uploadFileBodySchema = v.union([uploadFileBodySchemaOctetStream, uploadFileBodySchemaJson])
+export const uploadFileBodySchema = v.union([uploadFileBodyOctetStreamSchema, uploadFileBodyJsonSchema])

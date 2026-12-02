@@ -11,11 +11,11 @@ import { petSchema } from '../petSchema'
  */
 export const getPetByIdPathPetIdSchema = z.coerce.bigint().pipe(z.int64()).describe('ID of pet to return')
 
-export const getPetByIdStatus200SchemaJson = petSchema
+export const getPetByIdStatus200JsonSchema = petSchema
 
-export const getPetByIdStatus200SchemaXml = z.string()
+export const getPetByIdStatus200XmlSchema = z.string()
 
-export const getPetByIdStatus200Schema = z.union([getPetByIdStatus200SchemaJson, getPetByIdStatus200SchemaXml])
+export const getPetByIdStatus200Schema = z.union([getPetByIdStatus200JsonSchema, getPetByIdStatus200XmlSchema])
 
 export const getPetByIdStatus400Schema = z.unknown()
 

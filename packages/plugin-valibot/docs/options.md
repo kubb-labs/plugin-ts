@@ -177,6 +177,8 @@ pluginValibot({
 
 `resolver` takes one patch or an array of patches. An array merges over `resolverValibot` from left to right.
 
+A body or response with several content types has one declaration per content type. `status` and `body` name it when they get `{ variant }`, such as `uploadFileBodyFormDataSchema` for `{ variant: 'formData' }`.
+
 Besides the shared members of [`resolver`](https://kubb.dev/docs/5.x/reference/plugin-options#resolver), `resolverValibot` has these. Members you leave out keep the default.
 
 ::code-collapse{name="ResolverValibot patch members"}
@@ -199,9 +201,9 @@ type ResolverValibotPatch = {
     cookies?(node: OperationNode, param: ParameterNode): string
   }
   response?: {
-    status?(node: OperationNode, statusCode: StatusCode): string
+    status?(node: OperationNode, statusCode: StatusCode, options?: { variant?: string }): string
     headers?(node: OperationNode, statusCode: StatusCode): string
-    body?(node: OperationNode): string
+    body?(node: OperationNode, options?: { variant?: string }): string
     responses?(node: OperationNode): string
     response?(node: OperationNode): string
     error?(node: OperationNode): string

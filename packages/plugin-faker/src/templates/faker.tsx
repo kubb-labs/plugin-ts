@@ -1,5 +1,5 @@
 import { ast } from '@internals/ast'
-import { getPerContentTypeName, requirePrinter, resolveContentTypeVariants, toResponseContent } from '@internals/shared'
+import { requirePrinter, resolveContentTypeVariants, toResponseContent } from '@internals/shared'
 import { jsDocEscape } from '@internals/utils'
 import { createImportAliases, filterUsedImports } from '../utils/imports.ts'
 import { defineTemplate } from '@kubb/kit'
@@ -117,8 +117,8 @@ export const fakerOperation = defineTemplate<PluginFaker>({
     // (named `baseName`) when more than one content type carries a schema, else a single faker.
     function expandContentUnits(
       entries: Array<ast.ContentNode>,
-      baseName: string,
-      tsBaseName: string,
+      resolveName: (variant?: string) => string,
+      resolveTypeName: (variant?: string) => string,
       description: string | undefined,
       decorate?: (schema: ast.SchemaNode) => ast.SchemaNode,
     ): Array<RenderUnit> {
@@ -129,40 +129,42 @@ export const fakerOperation = defineTemplate<PluginFaker>({
         return [
           {
             schema: decorate ? decorate(primary.schema) : primary.schema,
-            name: baseName,
-            typeName: tsBaseName,
+            name: resolveName(),
+            typeName: resolveTypeName(),
             description,
             keysToOmit: primary.keysToOmit,
           },
         ]
       }
-      const variants = resolveContentTypeVariants(entries, baseName)
+      const variants = resolveContentTypeVariants(entries, resolveName)
+      // The same call on the plugin-ts resolver gives the type each factory returns.
+      const types = resolveContentTypeVariants(entries, resolveTypeName)
       const unionSchema = ast.factory.createSchema({
         type: 'union',
         members: variants.map((variant) => ast.factory.createSchema({ type: 'ref', name: variant.name, schema: variant.schema })),
       })
-      const variantUnits = variants.map((variant) => ({
+      const variantUnits = variants.map((variant, index) => ({
         schema: decorate ? decorate(variant.schema) : variant.schema,
         name: variant.name,
-        typeName: getPerContentTypeName(tsBaseName, variant.suffix),
+        typeName: types[index]!.name,
         description,
         keysToOmit: variant.keysToOmit,
       }))
-      return [...variantUnits, { schema: unionSchema, name: baseName, typeName: tsBaseName, description, factories: variantUnits }]
+      return [...variantUnits, { schema: unionSchema, name: resolveName(), typeName: resolveTypeName(), description, factories: variantUnits }]
     }
 
     const responseUnits = node.responses.flatMap((response) =>
       expandContentUnits(
         (response.content ?? []).map((entry, _, content) => toResponseContent(entry, content)),
-        ctx.resolver.response.status(node, response.statusCode),
-        tsResolver.response.status(node, response.statusCode),
+        (variant) => ctx.resolver.response.status(node, response.statusCode, { variant }),
+        (variant) => tsResolver.response.status(node, response.statusCode, { variant }),
         response.description,
       ),
     )
     const dataUnits = expandContentUnits(
       node.requestBody?.content ?? [],
-      ctx.resolver.response.body(node),
-      tsResolver.response.body(node),
+      (variant) => ctx.resolver.response.body(node, { variant }),
+      (variant) => tsResolver.response.body(node, { variant }),
       node.requestBody?.description,
       (schema) => ({ ...schema, description: node.requestBody?.description ?? schema.description }),
     )

@@ -7,11 +7,11 @@ import * as z from 'zod'
 import { addPetRequestSchema } from '../addPetRequestSchema'
 import { petSchema } from '../petSchema'
 
-export const addPetStatus200SchemaJson = petSchema
+export const addPetStatus200JsonSchema = petSchema
 
-export const addPetStatus200SchemaXml = z.string()
+export const addPetStatus200XmlSchema = z.string()
 
-export const addPetStatus200Schema = z.union([addPetStatus200SchemaJson, addPetStatus200SchemaXml])
+export const addPetStatus200Schema = z.union([addPetStatus200JsonSchema, addPetStatus200XmlSchema])
 
 export const addPetStatus405Schema = z.unknown()
 
@@ -19,10 +19,10 @@ export const addPetResponseSchema = addPetStatus200Schema
 
 export const addPetErrorSchema = addPetStatus405Schema
 
-export const addPetBodySchemaJson = addPetRequestSchema.describe('Create a new pet in the store')
+export const addPetBodyJsonSchema = addPetRequestSchema.describe('Create a new pet in the store')
 
-export const addPetBodySchemaXml = petSchema.describe('Create a new pet in the store')
+export const addPetBodyXmlSchema = petSchema.describe('Create a new pet in the store')
 
-export const addPetBodySchemaFormUrlEncoded = petSchema.describe('Create a new pet in the store')
+export const addPetBodyFormUrlEncodedSchema = petSchema.describe('Create a new pet in the store')
 
-export const addPetBodySchema = z.union([addPetBodySchemaJson, addPetBodySchemaXml, addPetBodySchemaFormUrlEncoded])
+export const addPetBodySchema = z.union([addPetBodyJsonSchema, addPetBodyXmlSchema, addPetBodyFormUrlEncodedSchema])

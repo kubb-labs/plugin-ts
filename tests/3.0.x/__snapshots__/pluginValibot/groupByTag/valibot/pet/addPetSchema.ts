@@ -7,11 +7,11 @@ import * as v from 'valibot'
 import { addPetRequestSchema } from '../addPetRequestSchema'
 import { petSchema } from '../petSchema'
 
-export const addPetStatus200SchemaJson = petSchema
+export const addPetStatus200JsonSchema = petSchema
 
-export const addPetStatus200SchemaXml = v.string()
+export const addPetStatus200XmlSchema = v.string()
 
-export const addPetStatus200Schema = v.union([addPetStatus200SchemaJson, addPetStatus200SchemaXml])
+export const addPetStatus200Schema = v.union([addPetStatus200JsonSchema, addPetStatus200XmlSchema])
 
 export const addPetStatus405Schema = v.unknown()
 
@@ -19,10 +19,10 @@ export const addPetResponseSchema = addPetStatus200Schema
 
 export const addPetErrorSchema = addPetStatus405Schema
 
-export const addPetBodySchemaJson = addPetRequestSchema
+export const addPetBodyJsonSchema = addPetRequestSchema
 
-export const addPetBodySchemaXml = petSchema
+export const addPetBodyXmlSchema = petSchema
 
-export const addPetBodySchemaFormUrlEncoded = petSchema
+export const addPetBodyFormUrlEncodedSchema = petSchema
 
-export const addPetBodySchema = v.union([addPetBodySchemaJson, addPetBodySchemaXml, addPetBodySchemaFormUrlEncoded])
+export const addPetBodySchema = v.union([addPetBodyJsonSchema, addPetBodyXmlSchema, addPetBodyFormUrlEncodedSchema])

@@ -67,9 +67,9 @@ export type ResolverValibot = Resolver & {
     cookies(node: ast.OperationNode, param: ast.ParameterNode): string
   }
   response: {
-    status(node: ast.OperationNode, statusCode: ast.StatusCode): string
+    status(node: ast.OperationNode, statusCode: ast.StatusCode, options?: { variant?: string }): string
     headers(node: ast.OperationNode, statusCode: ast.StatusCode): string
-    body(node: ast.OperationNode): string
+    body(node: ast.OperationNode, options?: { variant?: string }): string
     /**
      * Name of the per-status record of an operation's responses. Generated only with `inferred: true`.
      */

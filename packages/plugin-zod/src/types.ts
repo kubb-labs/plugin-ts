@@ -114,7 +114,7 @@ export type ResolverZod = Resolver & {
      * @example Response status names
      * `resolver.response.status(node, '200') // → 'listPetsStatus200Schema'`
      */
-    status(node: ast.OperationNode, statusCode: ast.StatusCode): string
+    status(node: ast.OperationNode, statusCode: ast.StatusCode, options?: { variant?: string }): string
     /**
      * Resolves the name for the headers a response declares. The schema holds the spec's header names and types,
      * so it does not parse a fetch `Headers` object, whose names are lower case and whose values are strings.
@@ -129,7 +129,7 @@ export type ResolverZod = Resolver & {
      * @example Request body names
      * `resolver.response.body(node) // → 'createPetBodySchema'`
      */
-    body(node: ast.OperationNode): string
+    body(node: ast.OperationNode, options?: { variant?: string }): string
     /**
      * Resolves the name for the per-status record of all operation responses. Only meaningful when
      * `inferred: true`, since the schema and type this name points to are generated only in that

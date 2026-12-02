@@ -14,10 +14,10 @@ export const placeOrderResponseSchema = placeOrderStatus200Schema
 
 export const placeOrderErrorSchema = placeOrderStatus405Schema
 
-export const placeOrderBodySchemaJson = orderInputSchema.optional()
+export const placeOrderBodyJsonSchema = orderInputSchema.optional()
 
-export const placeOrderBodySchemaXml = orderInputSchema.optional()
+export const placeOrderBodyXmlSchema = orderInputSchema.optional()
 
-export const placeOrderBodySchemaFormUrlEncoded = orderInputSchema.optional()
+export const placeOrderBodyFormUrlEncodedSchema = orderInputSchema.optional()
 
-export const placeOrderBodySchema = z.union([placeOrderBodySchemaJson, placeOrderBodySchemaXml, placeOrderBodySchemaFormUrlEncoded])
+export const placeOrderBodySchema = z.union([placeOrderBodyJsonSchema, placeOrderBodyXmlSchema, placeOrderBodyFormUrlEncodedSchema])
