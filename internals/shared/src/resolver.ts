@@ -26,7 +26,7 @@ export function getPerContentTypeName(baseName: string, suffix: string): string 
  * The naming of the handler plugins, such as `@kubb/plugin-msw`: the top-level `name` gets a `Handler` suffix, and
  * `handler.name` names the handler of one operation.
  */
-export const resolverHandler = defineResolver({
+export const resolverHandler = /* @__PURE__ */ defineResolver({
   name(name: string): string {
     return this.memo(`name:${name}`, () => casing.camel(name, { suffix: 'handler' }))
   },
@@ -42,7 +42,7 @@ export const resolverHandler = defineResolver({
  * `resolverOperationResponse` whose `response.status` and `response.body` also name one variant, such as `{ variant: 'json' }`
  * for one content type. The variant is appended to the name without it, so the names match the ones before variants.
  */
-export const resolverVariantResponse = defineResolver({
+export const resolverVariantResponse = /* @__PURE__ */ defineResolver({
   response: {
     ...resolverOperationResponse.response,
     status(node: ast.OperationNode, statusCode: ast.StatusCode, { variant }: VariantNameOptions = {}): string {
