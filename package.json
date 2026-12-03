@@ -40,7 +40,7 @@
     "@kubb/renderer-jsx": "catalog:",
     "@types/node": "catalog:",
     "@vitest/coverage-v8": "catalog:",
-    "fallow": "3.50.0",
+    "fallow": "3.51.0",
     "kubb": "catalog:",
     "oxfmt": "catalog:",
     "oxlint": "catalog:",
