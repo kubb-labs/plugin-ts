@@ -1,5 +1,21 @@
 # @kubb/plugin-ts
 
+## 6.0.6
+
+### Patch Changes
+
+- [#1662](https://github.com/kubb-labs/plugins/pull/1662) [`780c4cf`](https://github.com/kubb-labs/plugins/commit/780c4cf1165e5fe14e73120105f6a6d3b960a196) Thanks [@stijnvanhulle](https://github.com/stijnvanhulle)! - Print the referenced schema for an `additionalProperties` value that is a single-member `allOf`, instead of `unknown`.
+  
+  ```yaml
+  FlattenedMapSource:
+    type: object
+    additionalProperties:
+      allOf:
+        - $ref: '#/components/schemas/TargetOne'
+  ```
+  
+  now generates `{ [key: string]: TargetOne }` and `z.record(z.string(), targetOneSchema)`.
+
 ## 6.0.5
 
 ### Patch Changes

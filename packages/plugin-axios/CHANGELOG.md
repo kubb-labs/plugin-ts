@@ -1,5 +1,11 @@
 # @kubb/plugin-axios
 
+## 6.7.6
+
+### Patch Changes
+
+- [#1659](https://github.com/kubb-labs/plugins/pull/1659) [`996b15d`](https://github.com/kubb-labs/plugins/commit/996b15ddcc55807d748d7e96148f4d253deb3870) Thanks [@Beehtrix](https://github.com/Beehtrix)! - Fix the generated axios client failing to type-check in Node-only projects (`@types/node` without the `dom` lib). `.kubb/client.ts` no longer references the global `XMLHttpRequest` and `BodyInit` names. It now checks `typeof (globalThis as { XMLHttpRequest?: unknown }).XMLHttpRequest !== 'undefined'` and casts the response body as `NonNullable<RequestInit['body']>`.
+
 ## 6.7.5
 
 ### Patch Changes
