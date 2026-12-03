@@ -141,7 +141,7 @@ How a `oneOf` without a discriminator is validated. Use `'xor'` when values may 
 ::field-group
 
 :::field{name="'union'"}
-Writes `v.union([...])` with strict object members, so extra keys fail, even keys the spec allows. Members that only list `required` keys stay open and get the `'xor'` check.
+Writes `v.union([...])` with strict object members, so extra keys fail, even keys the spec allows. When every member only lists `required` keys, the members stay open, and a `v.check` on the raw input requires the keys of exactly one member.
 :::
 
 :::field{name="'xor'"}

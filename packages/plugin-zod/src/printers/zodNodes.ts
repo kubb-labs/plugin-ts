@@ -11,6 +11,7 @@ import {
   isPresenceOnly,
   hasInputChecks,
   integerFormatPattern,
+  presenceExpression,
   preserveRequiredProperties,
   shouldCoerce,
   strictOneOfNode,
@@ -165,12 +166,6 @@ function notCheck(ctx: { transform: (node: ast.SchemaNode) => string | null | un
   const [member] = ast.schema.narrow(node, ast.schema.types.not)?.members ?? []
   const schema = member ? ctx.transform(member) : null
   return schema ? `(value) => !${schema}.safeParse(value).success, { message: "Value must not match the schema" }` : null
-}
-
-// The `refine` callback of a `oneOf` whose members only require keys: exactly one member finds all of its keys.
-function presenceCheck(members: ReadonlyArray<ast.ObjectSchemaNode>): string {
-  const keySets = members.map(({ properties }) => `[${properties.map(({ name }) => text.quote(name)).join(', ')}]`)
-  return `(value) => [${keySets.join(', ')}].filter((keys) => keys.every((key) => key in value)).length === 1, { message: "Value must match exactly one schema" }`
 }
 
 // `.extend()` replaces a key, while `allOf` keeps only the values every member allows. Drops the enum values an earlier
@@ -405,16 +400,18 @@ export function buildZodNodes<TOptions extends ZodNodeOptions>(
       const isXor = node.strategy === 'one' && !isDiscriminated && this.options.oneOfType === 'xor'
       // `z.xor` already rejects a value matching several members, and the discriminator already picks one
       // member of a `z.discriminatedUnion`, so their members stay as declared.
-      const isStrict = node.strategy === 'one' && !isXor && !isDiscriminated && !unionsWithSiblings.has(node)
-      // Members that only require keys stay open instead. They keep the other keys too, because the check after the union reads the parsed value.
-      const presenceMembers = isStrict && nodeMembers.every(isPresenceOnly) ? nodeMembers : undefined
-      const outputs = presenceMembers
-        ? presenceMembers.map((memberNode) => this.transform({ ...memberNode, additionalProperties: true }))
-        : nodeMembers.map((memberNode) => {
-            const output = this.transform(isStrict ? strictOneOfNode(memberNode) : memberNode)
-            return output && isStrict && dialect.strictMember ? dialect.strictMember(output, memberNode, cyclicSchemas) : output
-          })
-      const members = outputs.map((output, index) => printNullable(nodeMembers[index]!, output)).filter(Boolean)
+      const isStrictOneOf = node.strategy === 'one' && !isXor && !isDiscriminated && !unionsWithSiblings.has(node)
+      // Members that only require keys must allow the other keys, so they stay as declared and a check on the raw input
+      // counts the members whose keys are present.
+      const presenceMembers = isStrictOneOf && nodeMembers.every(isPresenceOnly) ? nodeMembers : undefined
+      const isStrict = isStrictOneOf && !presenceMembers
+      const members = (node.members ?? [])
+        .map((memberNode) => {
+          const output = this.transform(isStrict ? strictOneOfNode(memberNode) : memberNode)
+          return output && isStrict && dialect.strictMember ? dialect.strictMember(output, memberNode, cyclicSchemas) : output
+        })
+        .map((output, index) => printNullable(nodeMembers[index]!, output))
+        .filter(Boolean)
       if (members.length === 0) return ''
       if (members.length === 1) return members[0]!
       if (isDiscriminated) {
@@ -423,7 +420,11 @@ export function buildZodNodes<TOptions extends ZodNodeOptions>(
       if (isXor) return `z.xor(${buildList(members)})`
 
       const union = `z.union(${buildList(members)})`
-      return presenceMembers ? dialect.refine(union, presenceCheck(presenceMembers)) : union
+      if (!presenceMembers) return union
+      // `abort`, because an intersection still merges the value of a side whose check failed, and the raw input would
+      // clash with the value a sibling coerced.
+      const presenceCheck = `(value) => ${presenceExpression(presenceMembers)}, { message: "Value must match exactly one schema", abort: true }`
+      return dialect.pipe(dialect.refine('z.unknown()', presenceCheck), union)
     },
     intersection(node) {
       const members = node.members ?? []

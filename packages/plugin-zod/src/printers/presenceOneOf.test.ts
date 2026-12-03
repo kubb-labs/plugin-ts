@@ -26,6 +26,9 @@ const document = {
       ExactlyOne: closedObject({ anyOf: [someButNotOne, { not: { anyOf: fields.map((name) => present(name)) } }] }),
       AtMostOnePair: closedObject({ anyOf: [present('a', 'b'), present('a', 'c'), present('b', 'c')] }),
       OneOfKeys: { oneOf: [present('a'), present('b', 'c')] },
+      OwnKeys: { oneOf: [present('toString'), present('a')] },
+      Counted: { type: 'object', properties: { count: { type: 'number' } } },
+      NextToRef: { allOf: [{ $ref: '#/components/schemas/Counted' }, { oneOf: [present('a'), present('b')] }] },
       OneOfObjects: {
         oneOf: [
           { type: 'object', properties: { a: { type: 'string' } }, required: ['a'] },
@@ -37,12 +40,14 @@ const document = {
 }
 
 describe.each([
-  { name: 'Zod', createPrinter: printerZod, runtime: z, check: ".refine((value) => [['a'], ['b', 'c']].filter(" },
-  { name: 'Zod Mini', createPrinter: printerZodMini, runtime: mini, check: ".check(z.refine((value) => [['a'], ['b', 'c']].filter(" },
+  { name: 'Zod', createPrinter: printerZod, runtime: z, check: 'z.unknown().refine((value) => ' },
+  { name: 'Zod Mini', createPrinter: printerZodMini, runtime: mini, check: 'z.pipe(z.unknown().check(z.refine((value) => ' },
 ])('$name oneOf of members that only require keys', async ({ createPrinter, runtime, check }) => {
   const { node: root } = await adapterOas({ validate: false }).parse({ type: 'data', data: JSON.stringify(document) })
-  const print = (name: string, options: { oneOfType?: 'union' | 'xor' } = {}) => createPrinter(options).print(root.schemas.find((node) => node.name === name)!)
-  const evaluate = (code: string | null): z.ZodType => new Function('z', `return ${code}`)(runtime)
+  const print = (name: string, options: { oneOfType?: 'union' | 'xor'; coercion?: { numbers: boolean } } = {}) =>
+    createPrinter(options).print(root.schemas.find((node) => node.name === name)!)
+  const evaluate = (code: string | null, scope: Record<string, unknown> = {}): z.ZodType =>
+    new Function('z', ...Object.keys(scope), `return ${code}`)(runtime, ...Object.values(scope))
 
   test.each([
     { input: { id: '1' }, valid: true },
@@ -70,17 +75,33 @@ describe.each([
     expect(evaluate(print('AtMostOnePair')).safeParse(input).success).toBe(valid)
   })
 
-  test('keeps the members open and checks that exactly one member finds its keys', () => {
+  test('accepts other keys and checks the raw input for the keys of exactly one member', () => {
     const code = print('OneOfKeys')
     const schema = evaluate(code)
 
     expect(code).toContain(check)
-    expect(schema.parse({ a: 1, other: 2 })).toEqual({ a: 1, other: 2 })
+    expect(schema.parse({ a: 1, other: 2 })).toEqual({ a: 1 })
     expect(schema.safeParse({ b: 1, c: 2 }).success).toBe(true)
     expect(schema.safeParse({ b: 1 }).success).toBe(false)
     expect(schema.safeParse({ a: 1, b: 2, c: 3 }).success).toBe(false)
     expect(schema.safeParse({}).success).toBe(false)
     expect(schema.safeParse('a').success).toBe(false)
+  })
+
+  test('finds only own keys, not inherited ones such as toString', () => {
+    const schema = evaluate(print('OwnKeys'))
+
+    expect(schema.safeParse({ a: 1 }).success).toBe(true)
+    expect(schema.safeParse({ toString: 1 }).success).toBe(true)
+    expect(schema.safeParse({}).success).toBe(false)
+  })
+
+  test('merges with a $ref sibling that coerces its property', () => {
+    const counted = evaluate(print('Counted', { coercion: { numbers: true } }))
+    const schema = evaluate(print('NextToRef', { coercion: { numbers: true } }), { Counted: counted })
+
+    expect(schema.parse({ count: '1', a: 'x' })).toEqual({ count: 1, a: 'x' })
+    expect(schema.safeParse({ count: '1', a: 'x', b: 'y' }).success).toBe(false)
   })
 
   test("prints the members as declared under oneOfType 'xor'", () => {

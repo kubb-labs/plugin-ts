@@ -1,4 +1,5 @@
 import { ast } from '@internals/ast'
+import { text } from '@kubb/kit'
 import { getChecks } from './schema.ts'
 import type { TypeGuardsOptions } from './types.ts'
 
@@ -31,6 +32,15 @@ export function conditionExpression({ schema, matches }: ConditionExpressionOpti
   ]
     .filter(Boolean)
     .join(' && ')
+}
+
+/**
+ * Tests that `value` has the keys of exactly one member, for a `oneOf` whose members only require keys (`isPresenceOnly`).
+ * Own keys only, since `in` also finds inherited keys such as `toString`. A value that is not an object passes, so the union rejects it.
+ */
+export function presenceExpression(members: ReadonlyArray<ast.ObjectSchemaNode>): string {
+  const keySets = members.map(({ properties }) => `[${properties.map(({ name }) => text.quote(name)).join(', ')}]`)
+  return `typeof value !== "object" || value === null || Array.isArray(value) || [${keySets.join(', ')}].filter((keys) => keys.every((key) => Object.prototype.hasOwnProperty.call(value, key))).length === 1`
 }
 
 export type ContainsCount = { bounds: string; message: string }
