@@ -1,5 +1,13 @@
 # @kubb/plugin-fetch
 
+## 6.7.6
+
+### Patch Changes
+
+- [#1679](https://github.com/kubb-labs/plugins/pull/1679) [`518dfed`](https://github.com/kubb-labs/plugins/commit/518dfed3b94ad53192e7bcf0f6ee1eb037fda6bc) Thanks [@stijnvanhulle](https://github.com/stijnvanhulle)! - Use Kubb 5.30.1. The generated code is the same.
+- Updated dependencies [[`518dfed`](https://github.com/kubb-labs/plugins/commit/518dfed3b94ad53192e7bcf0f6ee1eb037fda6bc)]:
+  - @kubb/plugin-client@6.7.6
+
 ## 6.7.5
 
 ### Patch Changes
