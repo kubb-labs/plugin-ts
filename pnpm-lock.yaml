@@ -174,26 +174,26 @@ settings:
 catalogs:
   default:
     '@kubb/adapter-oas':
-      specifier: ^5.29.4
-      version: 5.29.4
+      specifier: ^5.30.1
+      version: 5.30.1
     '@kubb/ast':
-      specifier: ^5.29.4
-      version: 5.29.4
+      specifier: ^5.30.1
+      version: 5.30.1
     '@kubb/core':
-      specifier: ^5.29.4
-      version: 5.29.4
+      specifier: ^5.30.1
+      version: 5.30.1
     '@kubb/kit':
-      specifier: ^5.29.4
-      version: 5.29.4
+      specifier: ^5.30.1
+      version: 5.30.1
     '@kubb/parser-ts':
-      specifier: ^5.29.4
-      version: 5.29.4
+      specifier: ^5.30.1
+      version: 5.30.1
     '@kubb/plugin-barrel':
-      specifier: ^5.29.4
-      version: 5.29.4
+      specifier: ^5.30.1
+      version: 5.30.1
     '@kubb/renderer-jsx':
-      specifier: ^5.29.4
-      version: 5.29.4
+      specifier: ^5.30.1
+      version: 5.30.1
     '@types/node':
       specifier: 22.20.7
       version: 22.20.7
@@ -204,8 +204,8 @@ catalogs:
       specifier: ^5.1.2
       version: 5.1.2
     kubb:
-      specifier: ^5.29.4
-      version: 5.29.4
+      specifier: ^5.30.1
+      version: 5.30.1
     oxfmt:
       specifier: ^0.81.0
       version: 0.81.0
@@ -237,22 +237,22 @@ importers:
         version: 3.1.0
       '@kubb/adapter-oas':
         specifier: 'catalog:'
-        version: 5.29.4(@scalar/openapi-types@0.9.10)
+        version: 5.30.1(@scalar/openapi-types@0.9.10)
       '@kubb/core':
         specifier: 'catalog:'
-        version: 5.29.4
+        version: 5.30.1
       '@kubb/kit':
         specifier: 'catalog:'
-        version: 5.29.4(@kubb/ast@5.29.4)(@kubb/core@5.29.4)
+        version: 5.30.1(@kubb/ast@5.30.1)(@kubb/core@5.30.1)
       '@kubb/parser-ts':
         specifier: 'catalog:'
-        version: 5.29.4(@kubb/ast@5.29.4)(@kubb/core@5.29.4)
+        version: 5.30.1(@kubb/ast@5.30.1)(@kubb/core@5.30.1)
       '@kubb/plugin-barrel':
         specifier: 'catalog:'
-        version: 5.29.4(@kubb/ast@5.29.4)(@kubb/core@5.29.4)
+        version: 5.30.1(@kubb/ast@5.30.1)(@kubb/core@5.30.1)
       '@kubb/renderer-jsx':
         specifier: 'catalog:'
-        version: 5.29.4(@kubb/ast@5.29.4)
+        version: 5.30.1(@kubb/ast@5.30.1)
       '@types/node':
         specifier: 'catalog:'
         version: 22.20.7
@@ -264,7 +264,7 @@ importers:
         version: 3.51.0
       kubb:
         specifier: 'catalog:'
-        version: 5.29.4(@scalar/openapi-types@0.9.10)(rolldown@1.3.4)(tsdown@0.23.7(typescript@7.0.2))(typescript@7.0.2)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
+        version: 5.30.1(@scalar/openapi-types@0.9.10)(rolldown@1.3.4)(tsdown@0.23.7(typescript@7.0.2))(typescript@7.0.2)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
       oxfmt:
         specifier: 'catalog:'
         version: 0.81.0(svelte@5.59.2)
@@ -367,13 +367,13 @@ importers:
     devDependencies:
       '@kubb/adapter-oas':
         specifier: 'catalog:'
-        version: 5.29.4(@scalar/openapi-types@0.9.10)
+        version: 5.30.1(@scalar/openapi-types@0.9.10)
       '@kubb/plugin-ts':
         specifier: workspace:*
         version: link:../../packages/plugin-ts
       kubb:
         specifier: 'catalog:'
-        version: 5.29.4(@scalar/openapi-types@0.9.10)(rolldown@1.3.4)(tsdown@0.23.7(typescript@7.0.2))(typescript@7.0.2)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
+        version: 5.30.1(@scalar/openapi-types@0.9.10)(rolldown@1.3.4)(tsdown@0.23.7(typescript@7.0.2))(typescript@7.0.2)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
       typescript:
         specifier: 'catalog:'
         version: 7.0.2
@@ -382,7 +382,7 @@ importers:
     dependencies:
       '@kubb/adapter-oas':
         specifier: 'catalog:'
-        version: 5.29.4(@scalar/openapi-types@0.9.10)
+        version: 5.30.1(@scalar/openapi-types@0.9.10)
       '@kubb/plugin-axios':
         specifier: workspace:*
         version: link:../../packages/plugin-axios
@@ -394,7 +394,7 @@ importers:
         version: 1.21.1(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
       kubb:
         specifier: 'catalog:'
-        version: 5.29.4(@scalar/openapi-types@0.9.10)(rolldown@1.3.4)(tsdown@0.23.7(typescript@7.0.2))(typescript@7.0.2)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
+        version: 5.30.1(@scalar/openapi-types@0.9.10)(rolldown@1.3.4)(tsdown@0.23.7(typescript@7.0.2))(typescript@7.0.2)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
     devDependencies:
       typescript:
         specifier: 'catalog:'
@@ -404,7 +404,7 @@ importers:
     dependencies:
       '@kubb/adapter-oas':
         specifier: 'catalog:'
-        version: 5.29.4(@scalar/openapi-types@0.9.10)
+        version: 5.30.1(@scalar/openapi-types@0.9.10)
       '@kubb/plugin-client':
         specifier: workspace:*
         version: link:../../packages/plugin-client
@@ -413,7 +413,7 @@ importers:
         version: link:../../packages/plugin-ts
       kubb:
         specifier: 'catalog:'
-        version: 5.29.4(@scalar/openapi-types@0.9.10)(rolldown@1.3.4)(tsdown@0.23.7(typescript@7.0.2))(typescript@7.0.2)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
+        version: 5.30.1(@scalar/openapi-types@0.9.10)(rolldown@1.3.4)(tsdown@0.23.7(typescript@7.0.2))(typescript@7.0.2)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
     devDependencies:
       typescript:
         specifier: 'catalog:'
@@ -423,7 +423,7 @@ importers:
     dependencies:
       '@kubb/adapter-oas':
         specifier: 'catalog:'
-        version: 5.29.4(@scalar/openapi-types@0.9.10)
+        version: 5.30.1(@scalar/openapi-types@0.9.10)
       '@kubb/plugin-cypress':
         specifier: workspace:*
         version: link:../../packages/plugin-cypress
@@ -432,7 +432,7 @@ importers:
         version: link:../../packages/plugin-ts
       kubb:
         specifier: 'catalog:'
-        version: 5.29.4(@scalar/openapi-types@0.9.10)(rolldown@1.3.4)(tsdown@0.23.7(typescript@7.0.2))(typescript@7.0.2)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
+        version: 5.30.1(@scalar/openapi-types@0.9.10)(rolldown@1.3.4)(tsdown@0.23.7(typescript@7.0.2))(typescript@7.0.2)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
       react:
         specifier: ^19.3.1
         version: 19.3.1
@@ -451,7 +451,7 @@ importers:
         version: 10.6.0
       '@kubb/adapter-oas':
         specifier: 'catalog:'
-        version: 5.29.4(@scalar/openapi-types@0.9.10)
+        version: 5.30.1(@scalar/openapi-types@0.9.10)
       '@kubb/plugin-faker':
         specifier: workspace:*
         version: link:../../packages/plugin-faker
@@ -463,7 +463,7 @@ importers:
         version: 1.11.23
       kubb:
         specifier: 'catalog:'
-        version: 5.29.4(@scalar/openapi-types@0.9.10)(rolldown@1.3.4)(tsdown@0.23.7(typescript@7.0.2))(typescript@7.0.2)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
+        version: 5.30.1(@scalar/openapi-types@0.9.10)(rolldown@1.3.4)(tsdown@0.23.7(typescript@7.0.2))(typescript@7.0.2)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
       react:
         specifier: ^19.3.1
         version: 19.3.1
@@ -476,7 +476,7 @@ importers:
     dependencies:
       '@kubb/adapter-oas':
         specifier: 'catalog:'
-        version: 5.29.4(@scalar/openapi-types@0.9.10)
+        version: 5.30.1(@scalar/openapi-types@0.9.10)
       '@kubb/plugin-fetch':
         specifier: workspace:*
         version: link:../../packages/plugin-fetch
@@ -485,7 +485,7 @@ importers:
         version: link:../../packages/plugin-ts
       kubb:
         specifier: 'catalog:'
-        version: 5.29.4(@scalar/openapi-types@0.9.10)(rolldown@1.3.4)(tsdown@0.23.7(typescript@7.0.2))(typescript@7.0.2)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
+        version: 5.30.1(@scalar/openapi-types@0.9.10)(rolldown@1.3.4)(tsdown@0.23.7(typescript@7.0.2))(typescript@7.0.2)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
     devDependencies:
       typescript:
         specifier: 'catalog:'
@@ -495,7 +495,7 @@ importers:
     dependencies:
       '@kubb/adapter-oas':
         specifier: 'catalog:'
-        version: 5.29.4(@scalar/openapi-types@0.9.10)
+        version: 5.30.1(@scalar/openapi-types@0.9.10)
       '@kubb/plugin-ky':
         specifier: workspace:*
         version: link:../../packages/plugin-ky
@@ -504,7 +504,7 @@ importers:
         version: link:../../packages/plugin-ts
       kubb:
         specifier: 'catalog:'
-        version: 5.29.4(@scalar/openapi-types@0.9.10)(rolldown@1.3.4)(tsdown@0.23.7(typescript@7.0.2))(typescript@7.0.2)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
+        version: 5.30.1(@scalar/openapi-types@0.9.10)(rolldown@1.3.4)(tsdown@0.23.7(typescript@7.0.2))(typescript@7.0.2)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
       ky:
         specifier: ^2.2.0
         version: 2.2.0
@@ -517,10 +517,10 @@ importers:
     dependencies:
       '@kubb/adapter-oas':
         specifier: 'catalog:'
-        version: 5.29.4(@scalar/openapi-types@0.9.10)
+        version: 5.30.1(@scalar/openapi-types@0.9.10)
       '@kubb/parser-ts':
         specifier: 'catalog:'
-        version: 5.29.4(@kubb/ast@5.29.4)(@kubb/core@5.29.4)
+        version: 5.30.1(@kubb/ast@5.30.1)(@kubb/core@5.30.1)
       '@kubb/plugin-axios':
         specifier: workspace:*
         version: link:../../packages/plugin-axios
@@ -541,7 +541,7 @@ importers:
         version: 1.21.1(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
       kubb:
         specifier: 'catalog:'
-        version: 5.29.4(@scalar/openapi-types@0.9.10)(rolldown@1.3.4)(tsdown@0.23.7(typescript@7.0.2))(typescript@7.0.2)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
+        version: 5.30.1(@scalar/openapi-types@0.9.10)(rolldown@1.3.4)(tsdown@0.23.7(typescript@7.0.2))(typescript@7.0.2)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
       zod:
         specifier: ^4.6.7
         version: 4.6.7
@@ -557,7 +557,7 @@ importers:
         version: 10.6.0
       '@kubb/adapter-oas':
         specifier: 'catalog:'
-        version: 5.29.4(@scalar/openapi-types@0.9.10)
+        version: 5.30.1(@scalar/openapi-types@0.9.10)
       '@kubb/plugin-faker':
         specifier: workspace:*
         version: link:../../packages/plugin-faker
@@ -572,7 +572,7 @@ importers:
         version: 0.11.0(msw@3.0.8(@types/node@22.20.7)(supports-color@8.1.1)(typescript@7.0.2)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1)))
       kubb:
         specifier: 'catalog:'
-        version: 5.29.4(@scalar/openapi-types@0.9.10)(rolldown@1.3.4)(tsdown@0.23.7(typescript@7.0.2))(typescript@7.0.2)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
+        version: 5.30.1(@scalar/openapi-types@0.9.10)(rolldown@1.3.4)(tsdown@0.23.7(typescript@7.0.2))(typescript@7.0.2)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
       msw:
         specifier: ^3.0.8
         version: 3.0.8(@types/node@22.20.7)(supports-color@8.1.1)(typescript@7.0.2)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
@@ -588,7 +588,7 @@ importers:
     dependencies:
       '@kubb/adapter-oas':
         specifier: 'catalog:'
-        version: 5.29.4(@scalar/openapi-types@0.9.10)
+        version: 5.30.1(@scalar/openapi-types@0.9.10)
       '@kubb/plugin-fetch':
         specifier: workspace:*
         version: link:../../packages/plugin-fetch
@@ -603,7 +603,7 @@ importers:
         version: 5.108.4(@types/react@19.3.3)(react@19.3.1)
       kubb:
         specifier: 'catalog:'
-        version: 5.29.4(@scalar/openapi-types@0.9.10)(rolldown@1.3.4)(tsdown@0.23.7(typescript@7.0.2))(typescript@7.0.2)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
+        version: 5.30.1(@scalar/openapi-types@0.9.10)(rolldown@1.3.4)(tsdown@0.23.7(typescript@7.0.2))(typescript@7.0.2)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
       react:
         specifier: ^19.3.1
         version: 19.3.1
@@ -619,7 +619,7 @@ importers:
     dependencies:
       '@kubb/adapter-oas':
         specifier: 'catalog:'
-        version: 5.29.4(@scalar/openapi-types@0.9.10)
+        version: 5.30.1(@scalar/openapi-types@0.9.10)
       '@kubb/plugin-fetch':
         specifier: workspace:*
         version: link:../../packages/plugin-fetch
@@ -628,7 +628,7 @@ importers:
         version: link:../../packages/plugin-ts
       kubb:
         specifier: 'catalog:'
-        version: 5.29.4(@scalar/openapi-types@0.9.10)(rolldown@1.3.4)(tsdown@0.23.7(typescript@7.0.2))(typescript@7.0.2)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
+        version: 5.30.1(@scalar/openapi-types@0.9.10)(rolldown@1.3.4)(tsdown@0.23.7(typescript@7.0.2))(typescript@7.0.2)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
     devDependencies:
       typescript:
         specifier: 'catalog:'
@@ -638,10 +638,10 @@ importers:
     dependencies:
       '@kubb/adapter-oas':
         specifier: 'catalog:'
-        version: 5.29.4(@scalar/openapi-types@0.9.10)
+        version: 5.30.1(@scalar/openapi-types@0.9.10)
       '@kubb/parser-ts':
         specifier: 'catalog:'
-        version: 5.29.4(@kubb/ast@5.29.4)(@kubb/core@5.29.4)
+        version: 5.30.1(@kubb/ast@5.30.1)(@kubb/core@5.30.1)
       '@kubb/plugin-fetch':
         specifier: workspace:*
         version: link:../../packages/plugin-fetch
@@ -665,7 +665,7 @@ importers:
         version: 1.21.1(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
       kubb:
         specifier: 'catalog:'
-        version: 5.29.4(@scalar/openapi-types@0.9.10)(rolldown@1.3.4)(tsdown@0.23.7(typescript@7.0.2))(typescript@7.0.2)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
+        version: 5.30.1(@scalar/openapi-types@0.9.10)(rolldown@1.3.4)(tsdown@0.23.7(typescript@7.0.2))(typescript@7.0.2)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
       react:
         specifier: ^19.3.1
         version: 19.3.1
@@ -680,7 +680,7 @@ importers:
     dependencies:
       '@kubb/adapter-oas':
         specifier: 'catalog:'
-        version: 5.29.4(@scalar/openapi-types@0.9.10)
+        version: 5.30.1(@scalar/openapi-types@0.9.10)
       '@kubb/plugin-fetch':
         specifier: workspace:*
         version: link:../../packages/plugin-fetch
@@ -692,7 +692,7 @@ importers:
         version: link:../../packages/plugin-ts
       kubb:
         specifier: 'catalog:'
-        version: 5.29.4(@scalar/openapi-types@0.9.10)(rolldown@1.3.4)(tsdown@0.23.7(typescript@7.0.2))(typescript@7.0.2)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
+        version: 5.30.1(@scalar/openapi-types@0.9.10)(rolldown@1.3.4)(tsdown@0.23.7(typescript@7.0.2))(typescript@7.0.2)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
       react:
         specifier: ^19.3.1
         version: 19.3.1
@@ -711,7 +711,7 @@ importers:
     dependencies:
       '@kubb/adapter-oas':
         specifier: 'catalog:'
-        version: 5.29.4(@scalar/openapi-types@0.9.10)
+        version: 5.30.1(@scalar/openapi-types@0.9.10)
       '@kubb/plugin-ts':
         specifier: workspace:*
         version: link:../../packages/plugin-ts
@@ -720,7 +720,7 @@ importers:
         version: 1.21.1(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
       kubb:
         specifier: 'catalog:'
-        version: 5.29.4(@scalar/openapi-types@0.9.10)(rolldown@1.3.4)(tsdown@0.23.7(typescript@7.0.2))(typescript@7.0.2)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
+        version: 5.30.1(@scalar/openapi-types@0.9.10)(rolldown@1.3.4)(tsdown@0.23.7(typescript@7.0.2))(typescript@7.0.2)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
     devDependencies:
       typescript:
         specifier: 'catalog:'
@@ -730,13 +730,13 @@ importers:
     dependencies:
       '@kubb/adapter-oas':
         specifier: 'catalog:'
-        version: 5.29.4(@scalar/openapi-types@0.9.10)
+        version: 5.30.1(@scalar/openapi-types@0.9.10)
       '@kubb/plugin-valibot':
         specifier: workspace:*
         version: link:../../packages/plugin-valibot
       kubb:
         specifier: 'catalog:'
-        version: 5.29.4(@scalar/openapi-types@0.9.10)(rolldown@1.3.4)(tsdown@0.23.7(typescript@7.0.2))(typescript@7.0.2)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
+        version: 5.30.1(@scalar/openapi-types@0.9.10)(rolldown@1.3.4)(tsdown@0.23.7(typescript@7.0.2))(typescript@7.0.2)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
       typescript:
         specifier: 'catalog:'
         version: 7.0.2
@@ -748,7 +748,7 @@ importers:
     dependencies:
       '@kubb/adapter-oas':
         specifier: 'catalog:'
-        version: 5.29.4(@scalar/openapi-types@0.9.10)
+        version: 5.30.1(@scalar/openapi-types@0.9.10)
       '@kubb/plugin-fetch':
         specifier: workspace:*
         version: link:../../packages/plugin-fetch
@@ -763,7 +763,7 @@ importers:
         version: 5.108.4(vue@3.5.46(typescript@7.0.2))
       kubb:
         specifier: 'catalog:'
-        version: 5.29.4(@scalar/openapi-types@0.9.10)(rolldown@1.3.4)(tsdown@0.23.7(typescript@7.0.2))(typescript@7.0.2)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
+        version: 5.30.1(@scalar/openapi-types@0.9.10)(rolldown@1.3.4)(tsdown@0.23.7(typescript@7.0.2))(typescript@7.0.2)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
       vue:
         specifier: ^3.5.46
         version: 3.5.46(typescript@7.0.2)
@@ -776,7 +776,7 @@ importers:
     dependencies:
       '@kubb/adapter-oas':
         specifier: 'catalog:'
-        version: 5.29.4(@scalar/openapi-types@0.9.10)
+        version: 5.30.1(@scalar/openapi-types@0.9.10)
       '@kubb/plugin-ts':
         specifier: workspace:*
         version: link:../../packages/plugin-ts
@@ -788,7 +788,7 @@ importers:
         version: 1.21.1(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
       kubb:
         specifier: 'catalog:'
-        version: 5.29.4(@scalar/openapi-types@0.9.10)(rolldown@1.3.4)(tsdown@0.23.7(typescript@7.0.2))(typescript@7.0.2)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
+        version: 5.30.1(@scalar/openapi-types@0.9.10)(rolldown@1.3.4)(tsdown@0.23.7(typescript@7.0.2))(typescript@7.0.2)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
       react:
         specifier: ^19.3.1
         version: 19.3.1
@@ -803,10 +803,10 @@ importers:
     dependencies:
       '@kubb/adapter-oas':
         specifier: 'catalog:'
-        version: 5.29.4(@scalar/openapi-types@0.9.10)
+        version: 5.30.1(@scalar/openapi-types@0.9.10)
       '@kubb/parser-ts':
         specifier: 'catalog:'
-        version: 5.29.4(@kubb/ast@5.29.4)(@kubb/core@5.29.4)
+        version: 5.30.1(@kubb/ast@5.30.1)(@kubb/core@5.30.1)
       '@kubb/plugin-fetch':
         specifier: workspace:*
         version: link:../../packages/plugin-fetch
@@ -815,7 +815,7 @@ importers:
         version: link:../../packages/plugin-zod
       kubb:
         specifier: 'catalog:'
-        version: 5.29.4(@scalar/openapi-types@0.9.10)(rolldown@1.3.4)(tsdown@0.23.7(typescript@7.0.2))(typescript@7.0.2)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
+        version: 5.30.1(@scalar/openapi-types@0.9.10)(rolldown@1.3.4)(tsdown@0.23.7(typescript@7.0.2))(typescript@7.0.2)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
       zod:
         specifier: ^4.6.7
         version: 4.6.7
@@ -831,10 +831,10 @@ importers:
     dependencies:
       '@kubb/ast':
         specifier: 'catalog:'
-        version: 5.29.4
+        version: 5.30.1
       '@kubb/kit':
         specifier: 'catalog:'
-        version: 5.29.4(@kubb/ast@5.29.4)(@kubb/core@5.29.4)
+        version: 5.30.1(@kubb/ast@5.30.1)(@kubb/core@5.30.1)
     devDependencies:
       '@types/node':
         specifier: 'catalog:'
@@ -847,7 +847,7 @@ importers:
         version: link:../ast
       '@kubb/kit':
         specifier: 'catalog:'
-        version: 5.29.4(@kubb/ast@5.29.4)(@kubb/core@5.29.4)
+        version: 5.30.1(@kubb/ast@5.30.1)(@kubb/core@5.30.1)
       '@kubb/plugin-ts':
         specifier: workspace:*
         version: link:../../packages/plugin-ts
@@ -869,7 +869,7 @@ importers:
         version: link:../utils
       '@kubb/kit':
         specifier: 'catalog:'
-        version: 5.29.4(@kubb/ast@5.29.4)(@kubb/core@5.29.4)
+        version: 5.30.1(@kubb/ast@5.30.1)(@kubb/core@5.30.1)
     devDependencies:
       '@types/node':
         specifier: 'catalog:'
@@ -891,13 +891,13 @@ importers:
         version: link:../utils
       '@kubb/kit':
         specifier: 'catalog:'
-        version: 5.29.4(@kubb/ast@5.29.4)(@kubb/core@5.29.4)
+        version: 5.30.1(@kubb/ast@5.30.1)(@kubb/core@5.30.1)
       '@kubb/plugin-ts':
         specifier: workspace:*
         version: link:../../packages/plugin-ts
       '@kubb/renderer-jsx':
         specifier: 'catalog:'
-        version: 5.29.4(@kubb/ast@5.29.4)
+        version: 5.30.1(@kubb/ast@5.30.1)
     devDependencies:
       '@types/node':
         specifier: 'catalog:'
@@ -907,7 +907,7 @@ importers:
     dependencies:
       '@kubb/kit':
         specifier: 'catalog:'
-        version: 5.29.4(@kubb/ast@5.29.4)(@kubb/core@5.29.4)
+        version: 5.30.1(@kubb/ast@5.30.1)(@kubb/core@5.30.1)
     devDependencies:
       '@types/node':
         specifier: 'catalog:'
@@ -917,7 +917,7 @@ importers:
     dependencies:
       '@kubb/kit':
         specifier: 'catalog:'
-        version: 5.29.4(@kubb/ast@5.29.4)(@kubb/core@5.29.4)
+        version: 5.30.1(@kubb/ast@5.30.1)(@kubb/core@5.30.1)
       '@kubb/plugin-client':
         specifier: workspace:^
         version: link:../plugin-client
@@ -933,16 +933,16 @@ importers:
     dependencies:
       '@kubb/ast':
         specifier: 'catalog:'
-        version: 5.29.4
+        version: 5.30.1
       '@kubb/kit':
         specifier: 'catalog:'
-        version: 5.29.4(@kubb/ast@5.29.4)(@kubb/core@5.29.4)
+        version: 5.30.1(@kubb/ast@5.30.1)(@kubb/core@5.30.1)
       '@kubb/plugin-ts':
         specifier: workspace:^
         version: link:../plugin-ts
       '@kubb/renderer-jsx':
         specifier: 'catalog:'
-        version: 5.29.4(@kubb/ast@5.29.4)
+        version: 5.30.1(@kubb/ast@5.30.1)
     devDependencies:
       '@internals/ast':
         specifier: workspace:*
@@ -970,16 +970,16 @@ importers:
     dependencies:
       '@kubb/ast':
         specifier: 'catalog:'
-        version: 5.29.4
+        version: 5.30.1
       '@kubb/kit':
         specifier: 'catalog:'
-        version: 5.29.4(@kubb/ast@5.29.4)(@kubb/core@5.29.4)
+        version: 5.30.1(@kubb/ast@5.30.1)(@kubb/core@5.30.1)
       '@kubb/plugin-ts':
         specifier: workspace:^
         version: link:../plugin-ts
       '@kubb/renderer-jsx':
         specifier: 'catalog:'
-        version: 5.29.4(@kubb/ast@5.29.4)
+        version: 5.30.1(@kubb/ast@5.30.1)
     devDependencies:
       '@internals/ast':
         specifier: workspace:*
@@ -998,16 +998,16 @@ importers:
     dependencies:
       '@kubb/ast':
         specifier: 'catalog:'
-        version: 5.29.4
+        version: 5.30.1
       '@kubb/kit':
         specifier: 'catalog:'
-        version: 5.29.4(@kubb/ast@5.29.4)(@kubb/core@5.29.4)
+        version: 5.30.1(@kubb/ast@5.30.1)(@kubb/core@5.30.1)
       '@kubb/plugin-ts':
         specifier: workspace:^
         version: link:../plugin-ts
       '@kubb/renderer-jsx':
         specifier: 'catalog:'
-        version: 5.29.4(@kubb/ast@5.29.4)
+        version: 5.30.1(@kubb/ast@5.30.1)
     devDependencies:
       '@faker-js/faker':
         specifier: ^10.6.0
@@ -1026,7 +1026,7 @@ importers:
     dependencies:
       '@kubb/kit':
         specifier: 'catalog:'
-        version: 5.29.4(@kubb/ast@5.29.4)(@kubb/core@5.29.4)
+        version: 5.30.1(@kubb/ast@5.30.1)(@kubb/core@5.30.1)
       '@kubb/plugin-client':
         specifier: workspace:^
         version: link:../plugin-client
@@ -1039,7 +1039,7 @@ importers:
     dependencies:
       '@kubb/kit':
         specifier: 'catalog:'
-        version: 5.29.4(@kubb/ast@5.29.4)(@kubb/core@5.29.4)
+        version: 5.30.1(@kubb/ast@5.30.1)(@kubb/core@5.30.1)
       '@kubb/plugin-client':
         specifier: workspace:^
         version: link:../plugin-client
@@ -1055,10 +1055,10 @@ importers:
     dependencies:
       '@kubb/ast':
         specifier: 'catalog:'
-        version: 5.29.4
+        version: 5.30.1
       '@kubb/kit':
         specifier: 'catalog:'
-        version: 5.29.4(@kubb/ast@5.29.4)(@kubb/core@5.29.4)
+        version: 5.30.1(@kubb/ast@5.30.1)(@kubb/core@5.30.1)
       '@kubb/plugin-ts':
         specifier: workspace:^
         version: link:../plugin-ts
@@ -1067,7 +1067,7 @@ importers:
         version: link:../plugin-zod
       '@kubb/renderer-jsx':
         specifier: 'catalog:'
-        version: 5.29.4(@kubb/ast@5.29.4)
+        version: 5.30.1(@kubb/ast@5.30.1)
     devDependencies:
       '@internals/ast':
         specifier: workspace:*
@@ -1095,10 +1095,10 @@ importers:
     dependencies:
       '@kubb/ast':
         specifier: 'catalog:'
-        version: 5.29.4
+        version: 5.30.1
       '@kubb/kit':
         specifier: 'catalog:'
-        version: 5.29.4(@kubb/ast@5.29.4)(@kubb/core@5.29.4)
+        version: 5.30.1(@kubb/ast@5.30.1)(@kubb/core@5.30.1)
       '@kubb/plugin-faker':
         specifier: workspace:^
         version: link:../plugin-faker
@@ -1107,7 +1107,7 @@ importers:
         version: link:../plugin-ts
       '@kubb/renderer-jsx':
         specifier: 'catalog:'
-        version: 5.29.4(@kubb/ast@5.29.4)
+        version: 5.30.1(@kubb/ast@5.30.1)
     devDependencies:
       '@internals/ast':
         specifier: workspace:*
@@ -1126,16 +1126,16 @@ importers:
     dependencies:
       '@kubb/ast':
         specifier: 'catalog:'
-        version: 5.29.4
+        version: 5.30.1
       '@kubb/kit':
         specifier: 'catalog:'
-        version: 5.29.4(@kubb/ast@5.29.4)(@kubb/core@5.29.4)
+        version: 5.30.1(@kubb/ast@5.30.1)(@kubb/core@5.30.1)
       '@kubb/plugin-ts':
         specifier: workspace:^
         version: link:../plugin-ts
       '@kubb/renderer-jsx':
         specifier: 'catalog:'
-        version: 5.29.4(@kubb/ast@5.29.4)
+        version: 5.30.1(@kubb/ast@5.30.1)
     devDependencies:
       '@internals/ast':
         specifier: workspace:*
@@ -1160,10 +1160,10 @@ importers:
     dependencies:
       '@kubb/ast':
         specifier: 'catalog:'
-        version: 5.29.4
+        version: 5.30.1
       '@kubb/kit':
         specifier: 'catalog:'
-        version: 5.29.4(@kubb/ast@5.29.4)(@kubb/core@5.29.4)
+        version: 5.30.1(@kubb/ast@5.30.1)(@kubb/core@5.30.1)
     devDependencies:
       '@internals/ast':
         specifier: workspace:*
@@ -1173,16 +1173,16 @@ importers:
     dependencies:
       '@kubb/ast':
         specifier: 'catalog:'
-        version: 5.29.4
+        version: 5.30.1
       '@kubb/kit':
         specifier: 'catalog:'
-        version: 5.29.4(@kubb/ast@5.29.4)(@kubb/core@5.29.4)
+        version: 5.30.1(@kubb/ast@5.30.1)(@kubb/core@5.30.1)
       '@kubb/plugin-ts':
         specifier: workspace:^
         version: link:../plugin-ts
       '@kubb/renderer-jsx':
         specifier: 'catalog:'
-        version: 5.29.4(@kubb/ast@5.29.4)
+        version: 5.30.1(@kubb/ast@5.30.1)
     devDependencies:
       '@internals/ast':
         specifier: workspace:*
@@ -1207,13 +1207,13 @@ importers:
     dependencies:
       '@kubb/ast':
         specifier: 'catalog:'
-        version: 5.29.4
+        version: 5.30.1
       '@kubb/kit':
         specifier: 'catalog:'
-        version: 5.29.4(@kubb/ast@5.29.4)(@kubb/core@5.29.4)
+        version: 5.30.1(@kubb/ast@5.30.1)(@kubb/core@5.30.1)
       '@kubb/renderer-jsx':
         specifier: 'catalog:'
-        version: 5.29.4(@kubb/ast@5.29.4)
+        version: 5.30.1(@kubb/ast@5.30.1)
       '@typescript/typescript6':
         specifier: ^6.0.2
         version: 6.0.2
@@ -1232,7 +1232,7 @@ importers:
         version: link:../../internals/utils
       '@kubb/parser-ts':
         specifier: 'catalog:'
-        version: 5.29.4(@kubb/ast@5.29.4)(@kubb/core@5.29.4)
+        version: 5.30.1(@kubb/ast@5.30.1)(@kubb/core@5.30.1)
       typescript:
         specifier: 'catalog:'
         version: 7.0.2
@@ -1241,13 +1241,13 @@ importers:
     dependencies:
       '@kubb/ast':
         specifier: 'catalog:'
-        version: 5.29.4
+        version: 5.30.1
       '@kubb/kit':
         specifier: 'catalog:'
-        version: 5.29.4(@kubb/ast@5.29.4)(@kubb/core@5.29.4)
+        version: 5.30.1(@kubb/ast@5.30.1)(@kubb/core@5.30.1)
       '@kubb/renderer-jsx':
         specifier: 'catalog:'
-        version: 5.29.4(@kubb/ast@5.29.4)
+        version: 5.30.1(@kubb/ast@5.30.1)
     devDependencies:
       '@internals/ast':
         specifier: workspace:*
@@ -1266,16 +1266,16 @@ importers:
     dependencies:
       '@kubb/ast':
         specifier: 'catalog:'
-        version: 5.29.4
+        version: 5.30.1
       '@kubb/kit':
         specifier: 'catalog:'
-        version: 5.29.4(@kubb/ast@5.29.4)(@kubb/core@5.29.4)
+        version: 5.30.1(@kubb/ast@5.30.1)(@kubb/core@5.30.1)
       '@kubb/plugin-ts':
         specifier: workspace:^
         version: link:../plugin-ts
       '@kubb/renderer-jsx':
         specifier: 'catalog:'
-        version: 5.29.4(@kubb/ast@5.29.4)
+        version: 5.30.1(@kubb/ast@5.30.1)
     devDependencies:
       '@internals/ast':
         specifier: workspace:*
@@ -1303,13 +1303,13 @@ importers:
     dependencies:
       '@kubb/ast':
         specifier: 'catalog:'
-        version: 5.29.4
+        version: 5.30.1
       '@kubb/kit':
         specifier: 'catalog:'
-        version: 5.29.4(@kubb/ast@5.29.4)(@kubb/core@5.29.4)
+        version: 5.30.1(@kubb/ast@5.30.1)(@kubb/core@5.30.1)
       '@kubb/renderer-jsx':
         specifier: 'catalog:'
-        version: 5.29.4(@kubb/ast@5.29.4)
+        version: 5.30.1(@kubb/ast@5.30.1)
     devDependencies:
       '@internals/ast':
         specifier: workspace:*
@@ -1334,13 +1334,13 @@ importers:
         version: link:../../internals/utils
       '@kubb/adapter-oas':
         specifier: 'catalog:'
-        version: 5.29.4(@scalar/openapi-types@0.9.10)
+        version: 5.30.1(@scalar/openapi-types@0.9.10)
       '@kubb/core':
         specifier: 'catalog:'
-        version: 5.29.4
+        version: 5.30.1
       '@kubb/parser-ts':
         specifier: 'catalog:'
-        version: 5.29.4(@kubb/ast@5.29.4)(@kubb/core@5.29.4)
+        version: 5.30.1(@kubb/ast@5.30.1)(@kubb/core@5.30.1)
       '@kubb/plugin-axios':
         specifier: workspace:*
         version: link:../../packages/plugin-axios
@@ -1388,7 +1388,7 @@ importers:
         version: link:../../packages/plugin-zod
       kubb:
         specifier: 'catalog:'
-        version: 5.29.4(@scalar/openapi-types@0.9.10)(rolldown@1.3.4)(tsdown@0.23.7(typescript@7.0.2))(typescript@7.0.2)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
+        version: 5.30.1(@scalar/openapi-types@0.9.10)(rolldown@1.3.4)(tsdown@0.23.7(typescript@7.0.2))(typescript@7.0.2)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
       zod:
         specifier: ^4.6.7
         version: 4.6.7
@@ -1410,10 +1410,10 @@ importers:
         version: 10.6.0
       '@kubb/adapter-oas':
         specifier: 'catalog:'
-        version: 5.29.4(@scalar/openapi-types@0.9.10)
+        version: 5.30.1(@scalar/openapi-types@0.9.10)
       '@kubb/parser-ts':
         specifier: 'catalog:'
-        version: 5.29.4(@kubb/ast@5.29.4)(@kubb/core@5.29.4)
+        version: 5.30.1(@kubb/ast@5.30.1)(@kubb/core@5.30.1)
       '@kubb/plugin-axios':
         specifier: workspace:*
         version: link:../../packages/plugin-axios
@@ -1461,7 +1461,7 @@ importers:
         version: 16.5.0
       kubb:
         specifier: 'catalog:'
-        version: 5.29.4(@scalar/openapi-types@0.9.10)(rolldown@1.3.4)(tsdown@0.23.7(typescript@7.0.2))(typescript@7.0.2)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
+        version: 5.30.1(@scalar/openapi-types@0.9.10)(rolldown@1.3.4)(tsdown@0.23.7(typescript@7.0.2))(typescript@7.0.2)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
       msw:
         specifier: ^3.0.8
         version: 3.0.8(@types/node@22.20.7)(supports-color@8.1.1)(typescript@7.0.2)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
@@ -1492,10 +1492,10 @@ importers:
     dependencies:
       '@kubb/adapter-oas':
         specifier: 'catalog:'
-        version: 5.29.4(@scalar/openapi-types@0.9.10)
+        version: 5.30.1(@scalar/openapi-types@0.9.10)
       '@kubb/core':
         specifier: 'catalog:'
-        version: 5.29.4
+        version: 5.30.1
       '@kubb/plugin-axios':
         specifier: workspace:*
         version: link:../../packages/plugin-axios
@@ -1510,7 +1510,7 @@ importers:
         version: link:../../packages/plugin-zod
       kubb:
         specifier: 'catalog:'
-        version: 5.29.4(@scalar/openapi-types@0.9.10)(rolldown@1.3.4)(tsdown@0.23.7(typescript@7.0.2))(typescript@7.0.2)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
+        version: 5.30.1(@scalar/openapi-types@0.9.10)(rolldown@1.3.4)(tsdown@0.23.7(typescript@7.0.2))(typescript@7.0.2)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
     devDependencies:
       typescript:
         specifier: 'catalog:'
@@ -1759,22 +1759,22 @@ packages:
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
 
-  '@kubb/adapter-oas@5.29.4':
-    resolution: {integrity: sha512-xsaQspFC/nuNjZuDtztnyqwlwVaLdTcGnjsN9rFRx2Wcz7YJcEqEBqqeyKcjFF18GM8K+i7yKWBCz6FkIBcjMQ==}
+  '@kubb/adapter-oas@5.30.1':
+    resolution: {integrity: sha512-SLoEwubI5es7CFCmEcxuhncsbDfPIPBlAjPnDLXiqNLewdY0FQQyqSttwnHlW2Rxs59FjLxtTIQC4RB3+Ju3Zw==}
     engines: {node: '>=22.22'}
 
-  '@kubb/ast@5.29.4':
-    resolution: {integrity: sha512-UpTZGLJ6RAgwKEFeChRKwm7zLIOhqxtxvIen4S8aMfiztAahxv8UwsQntEvbTPqo22jYTL5D9iq392LgHNrVtg==}
+  '@kubb/ast@5.30.1':
+    resolution: {integrity: sha512-MIiUvoGp9yANYhE3XwLe5unJ4HS8CM9OZPTi0vyMokHTDFKmgu7Ti2d2RGzno2Tux7OFNnV88x65JMblAkUwJQ==}
     engines: {node: '>=22.22'}
 
-  '@kubb/cli@5.29.4':
-    resolution: {integrity: sha512-CthBNkfWlHhkNbIUrb5clARztEc5I/ZofSSsLuKbMrhMiCyaD9w0WgM8YYPQ28+75eQcycLdB+c42QwGTHfmZQ==}
+  '@kubb/cli@5.30.1':
+    resolution: {integrity: sha512-gpfVdB2MJGuQ+HqWD4hz1+Sr9GYuKzQxh+yG3v1gxgRYRisuW2RZSEjI2LKlmGOQ8XeJnd58xskdFqKFgZEkjw==}
     engines: {node: '>=22.22'}
     hasBin: true
     peerDependencies:
-      '@kubb/adapter-oas': 5.29.4
-      '@kubb/mcp': 5.29.4
-      '@kubb/studio': 5.29.4
+      '@kubb/adapter-oas': 5.30.1
+      '@kubb/mcp': 5.30.1
+      '@kubb/studio': 5.30.1
     peerDependenciesMeta:
       '@kubb/adapter-oas':
         optional: true
@@ -1783,53 +1783,53 @@ packages:
       '@kubb/studio':
         optional: true
 
-  '@kubb/core@5.29.4':
-    resolution: {integrity: sha512-sK1kQMo3BW1ptKkw/khNv8hvVNwSo2IFzIDdWCLzlJcHwHKeuYmNuwZCbE2N0uJWXQpRzpnqOHohfMAJyMuOPg==}
+  '@kubb/core@5.30.1':
+    resolution: {integrity: sha512-tyJdlPi59joHjRum2TkBXaHz0elJLfYA3eBA26qmpvkE5U2cANu6L2b+u1Evaq8x9TwAlntwX9y9sTRrtypbbA==}
     engines: {node: '>=22.22'}
 
-  '@kubb/kit@5.29.4':
-    resolution: {integrity: sha512-b+E8oLCLwB5fX/BLOHVSj3b2PQokzTXKHewELwKPgdDznkErLQqpAb06kT7OEf0Ha2AKsbk//xIVxIQKe064vA==}
+  '@kubb/kit@5.30.1':
+    resolution: {integrity: sha512-ExhejoZIdg9du6OoNeFkRBC78RnTk671Y28zFU8Lx2ydu3EALZFMGtoCb0y8jNFVCPknP+YWKwCWHua5AGqOWQ==}
     engines: {node: '>=22.22'}
     peerDependencies:
-      '@kubb/ast': ^5.29.4
-      '@kubb/core': ^5.29.4
+      '@kubb/ast': ^5.30.1
+      '@kubb/core': ^5.30.1
 
-  '@kubb/mcp@5.29.4':
-    resolution: {integrity: sha512-kXOxDPp6x39FH2f/Lm0xdClj/C66eCqv1P2uzAjASQa50rRaXw4Z8ou354TgKO5MIpC2r3S+VOahls3dd/4IMg==}
+  '@kubb/mcp@5.30.1':
+    resolution: {integrity: sha512-pKUkMR8uaX+XP+c/5WAduvGLQ4Za3vloLShquyWJw+PSwfjbmOzqlnOIrcBMVRFyQLUJNXHdv3jScNcU9ykHww==}
     engines: {node: '>=22.22'}
     hasBin: true
     peerDependencies:
-      '@kubb/renderer-jsx': 5.29.4
+      '@kubb/renderer-jsx': 5.30.1
 
-  '@kubb/parser-md@5.29.4':
-    resolution: {integrity: sha512-KYduoFluQVv90qhqeuTcl2z112iqgXQ1dab9862Ex9Ds7eUrHvfxjZnDOK9MZmJz24jKbMRC3nBRyND1254pdQ==}
+  '@kubb/parser-md@5.30.1':
+    resolution: {integrity: sha512-mdFjRp8qiceo4Nwbn62t7GHjSw55LkfRBaaR/18/IIWd/aAkmuBByKH1iiyTM1dYIuS4Khk3TciSNqZF5JNXYQ==}
     engines: {node: '>=22.22'}
     peerDependencies:
-      '@kubb/ast': ^5.29.4
-      '@kubb/core': ^5.29.4
+      '@kubb/ast': ^5.30.1
+      '@kubb/core': ^5.30.1
 
-  '@kubb/parser-ts@5.29.4':
-    resolution: {integrity: sha512-2BZWc0Pxyu0A3kXfcwPf5y+xIF9NPYrPY5S4fYXbIKHZO1IJdD8ISM4bNZ0aKiI9JDMA/qm7Ls0+kwVYS++aWQ==}
+  '@kubb/parser-ts@5.30.1':
+    resolution: {integrity: sha512-UXOQ3CEmAYoix4usJ5DY/PFMdwJO8V4kcgGbf2Ce+OE8MUALKSMVpVz7rCSOJgffFygsZJ0t3uhyaIqZf0zx8A==}
     engines: {node: '>=22.22'}
     peerDependencies:
-      '@kubb/ast': ^5.29.4
-      '@kubb/core': ^5.29.4
+      '@kubb/ast': ^5.30.1
+      '@kubb/core': ^5.30.1
 
-  '@kubb/plugin-barrel@5.29.4':
-    resolution: {integrity: sha512-Fj2Q+Hg8zWWn+TtxPHNxZ9Ij3AVR/uw28OwN16hWrjLYvugn1N9O3D/+xQlkF2dGMlji4pnNybho6Y/wosjATg==}
+  '@kubb/plugin-barrel@5.30.1':
+    resolution: {integrity: sha512-9dRw81JEPpPZO/14nnxuHS8bBNHfhzuII374Rv+2Y+U7DxfkSYlWSBxYdR3SZoYieJQ4xe7EFgOG1iVhSuNhOA==}
     engines: {node: '>=22.22'}
     peerDependencies:
-      '@kubb/ast': ^5.29.4
-      '@kubb/core': ^5.29.4
+      '@kubb/ast': ^5.30.1
+      '@kubb/core': ^5.30.1
 
-  '@kubb/renderer-jsx@5.29.4':
-    resolution: {integrity: sha512-5AHlx0UylJSVLmIr+M2rTeYnteQkYFcNYzcgqcdwhygdxRgua+hW+oOXvdkreP5jGWp5E2ftxWW1gMY/gWZzlg==}
+  '@kubb/renderer-jsx@5.30.1':
+    resolution: {integrity: sha512-HB/A6nVa+qyatpz3TQUt/iWQqFSLQg5fPLeQcHLPDsyDmI6Ewc58yazsMlBMG8rQym5YfbEfr8zLgHJMLHObfQ==}
     engines: {node: '>=22.22'}
     peerDependencies:
-      '@kubb/ast': ^5.29.4
+      '@kubb/ast': ^5.30.1
 
-  '@kubb/studio@5.29.4':
-    resolution: {integrity: sha512-2aan9dsUkFg0CFNJ4SQcw8BxHrakPZfLtZ6dq5cVxj8LxM7cmmBtmiUvdVKaELU0Ti8j3F/Xu5gvuZ2AIlLGew==}
+  '@kubb/studio@5.30.1':
+    resolution: {integrity: sha512-Pf08KrgaHgwjRPo0DKzR1mfwV/PlJMCgReiXqTvRg6u+MNzqKlRDDYh7IMzjWhFEYpgi22pTwgie6G8dm+riHQ==}
     engines: {node: '>=22.22'}
     peerDependencies:
       tsdown: ^0.23.1
@@ -3332,8 +3332,8 @@ packages:
   jsprim@2.0.2:
     resolution: {integrity: sha512-gqXddjPqQ6G40VdnI6T6yObEC+pDNvyP95wdQhkWkg7crHH3km5qP1FsOXEkzEQwnz6gz5qGTn1c2Y52wP3OyQ==}
 
-  kubb@5.29.4:
-    resolution: {integrity: sha512-WzB4vLxLbOH9eAKHrz6WmmIoHPqlKWY+sZWoQ78qXED282ESdTX4Zz82Mq8kwFIcNyg0KcT0FP0ao9796r6vTA==}
+  kubb@5.30.1:
+    resolution: {integrity: sha512-DHpFkUE3omg5JhjZ4sLfCpdvvbrgDpnARrKNtuz5xm4msMkRA9w7/029fEUZ7//ahoCsn/hACOxCxG2VuiQjag==}
     engines: {node: '>=22.22'}
     hasBin: true
 
@@ -3980,8 +3980,8 @@ packages:
     resolution: {integrity: sha512-gptHNQghINnc/vTGIk0SOFGFNXw7JVrlRUtConJRlvaw6DuX0wO5Jeko9sWrMBhh+PsYAZ7oXAiOnf/UKogyiw==}
     engines: {node: '>= 10.0.0'}
 
-  unplugin-kubb@5.29.4:
-    resolution: {integrity: sha512-sie6brH8XBtyy2+88J4gQSO7wvaD8U32VoWGFV4YFQgNeiWa4zp+o+MlSl8kVp3tKB5P/luld49eBsiJEV6PrA==}
+  unplugin-kubb@5.30.1:
+    resolution: {integrity: sha512-oOHyqOpbq19ERrlTgRaEK7J81kLytQQjPbZYupgH21BoRNLDBsK+oh4178j5QzllA+fy+HrFWthldv1bxmRXjg==}
     engines: {node: '>=22.22'}
     peerDependencies:
       '@farmfe/core': ^1.7.0 || ^2.0.0
@@ -4542,11 +4542,11 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.3
       '@jridgewell/sourcemap-codec': 1.6.0
 
-  '@kubb/adapter-oas@5.29.4(@scalar/openapi-types@0.9.10)':
+  '@kubb/adapter-oas@5.30.1(@scalar/openapi-types@0.9.10)':
     dependencies:
-      '@kubb/ast': 5.29.4
-      '@kubb/core': 5.29.4
-      '@kubb/kit': 5.29.4(@kubb/ast@5.29.4)(@kubb/core@5.29.4)
+      '@kubb/ast': 5.30.1
+      '@kubb/core': 5.30.1
+      '@kubb/kit': 5.30.1(@kubb/ast@5.30.1)(@kubb/core@5.30.1)
       '@readme/openapi-parser': 11.0.0(@scalar/openapi-types@0.9.10)
       '@scalar/openapi-upgrader': 0.5.4
       api-ref-bundler: 1.0.0
@@ -4554,13 +4554,13 @@ snapshots:
     transitivePeerDependencies:
       - '@scalar/openapi-types'
 
-  '@kubb/ast@5.29.4': {}
+  '@kubb/ast@5.30.1': {}
 
-  '@kubb/cli@5.29.4(@kubb/adapter-oas@5.29.4(@scalar/openapi-types@0.9.10))(@kubb/mcp@5.29.4(@kubb/renderer-jsx@5.29.4(@kubb/ast@5.29.4))(@scalar/openapi-types@0.9.10)(typescript@7.0.2))(@kubb/studio@5.29.4(tsdown@0.23.7(typescript@7.0.2)))':
+  '@kubb/cli@5.30.1(@kubb/adapter-oas@5.30.1(@scalar/openapi-types@0.9.10))(@kubb/mcp@5.30.1(@kubb/renderer-jsx@5.30.1(@kubb/ast@5.30.1))(@scalar/openapi-types@0.9.10)(typescript@7.0.2))(@kubb/studio@5.30.1(tsdown@0.23.7(typescript@7.0.2)))':
     dependencies:
       '@clack/prompts': 1.9.0
       '@gunshi/plugin-dryrun': 0.37.3
-      '@kubb/core': 5.29.4
+      '@kubb/core': 5.30.1
       '@napi-rs/keyring': 2.1.2
       chokidar: 6.0.0
       diff: 9.0.0
@@ -4569,31 +4569,31 @@ snapshots:
       package-manager-detector: 1.10.0
       tinyexec: 1.4.0
       verkit: 0.5.0
-      yuku: 0.28.1
+      yuku: 0.29.0
     optionalDependencies:
-      '@kubb/adapter-oas': 5.29.4(@scalar/openapi-types@0.9.10)
-      '@kubb/mcp': 5.29.4(@kubb/renderer-jsx@5.29.4(@kubb/ast@5.29.4))(@scalar/openapi-types@0.9.10)(typescript@7.0.2)
-      '@kubb/studio': 5.29.4(tsdown@0.23.7(typescript@7.0.2))
+      '@kubb/adapter-oas': 5.30.1(@scalar/openapi-types@0.9.10)
+      '@kubb/mcp': 5.30.1(@kubb/renderer-jsx@5.30.1(@kubb/ast@5.30.1))(@scalar/openapi-types@0.9.10)(typescript@7.0.2)
+      '@kubb/studio': 5.30.1(tsdown@0.23.7(typescript@7.0.2))
     transitivePeerDependencies:
       - '@yuku-toolchain/wasm'
 
-  '@kubb/core@5.29.4':
+  '@kubb/core@5.30.1':
     dependencies:
-      '@kubb/ast': 5.29.4
+      '@kubb/ast': 5.30.1
       tinyexec: 1.4.0
       verkit: 0.5.0
 
-  '@kubb/kit@5.29.4(@kubb/ast@5.29.4)(@kubb/core@5.29.4)':
+  '@kubb/kit@5.30.1(@kubb/ast@5.30.1)(@kubb/core@5.30.1)':
     dependencies:
-      '@kubb/ast': 5.29.4
-      '@kubb/core': 5.29.4
-      '@kubb/renderer-jsx': 5.29.4(@kubb/ast@5.29.4)
+      '@kubb/ast': 5.30.1
+      '@kubb/core': 5.30.1
+      '@kubb/renderer-jsx': 5.30.1(@kubb/ast@5.30.1)
 
-  '@kubb/mcp@5.29.4(@kubb/renderer-jsx@5.29.4(@kubb/ast@5.29.4))(@scalar/openapi-types@0.9.10)(typescript@7.0.2)':
+  '@kubb/mcp@5.30.1(@kubb/renderer-jsx@5.30.1(@kubb/ast@5.30.1))(@scalar/openapi-types@0.9.10)(typescript@7.0.2)':
     dependencies:
-      '@kubb/adapter-oas': 5.29.4(@scalar/openapi-types@0.9.10)
-      '@kubb/core': 5.29.4
-      '@kubb/renderer-jsx': 5.29.4(@kubb/ast@5.29.4)
+      '@kubb/adapter-oas': 5.30.1(@scalar/openapi-types@0.9.10)
+      '@kubb/core': 5.30.1
+      '@kubb/renderer-jsx': 5.30.1(@kubb/ast@5.30.1)
       '@tmcp/adapter-valibot': 0.1.7(tmcp@1.20.1(typescript@7.0.2))(valibot@1.5.0(typescript@7.0.2))
       '@tmcp/transport-stdio': 0.5.2(tmcp@1.20.1(typescript@7.0.2))
       jiti: 2.7.0
@@ -4603,39 +4603,39 @@ snapshots:
       - '@scalar/openapi-types'
       - typescript
 
-  '@kubb/parser-md@5.29.4(@kubb/ast@5.29.4)(@kubb/core@5.29.4)':
+  '@kubb/parser-md@5.30.1(@kubb/ast@5.30.1)(@kubb/core@5.30.1)':
     dependencies:
-      '@kubb/ast': 5.29.4
-      '@kubb/core': 5.29.4
+      '@kubb/ast': 5.30.1
+      '@kubb/core': 5.30.1
       yaml: 2.9.1
 
-  '@kubb/parser-ts@5.29.4(@kubb/ast@5.29.4)(@kubb/core@5.29.4)':
+  '@kubb/parser-ts@5.30.1(@kubb/ast@5.30.1)(@kubb/core@5.30.1)':
     dependencies:
-      '@kubb/ast': 5.29.4
-      '@kubb/core': 5.29.4
-      yuku: 0.28.1
+      '@kubb/ast': 5.30.1
+      '@kubb/core': 5.30.1
+      yuku: 0.29.0
     transitivePeerDependencies:
       - '@yuku-toolchain/wasm'
 
-  '@kubb/plugin-barrel@5.29.4(@kubb/ast@5.29.4)(@kubb/core@5.29.4)':
+  '@kubb/plugin-barrel@5.30.1(@kubb/ast@5.30.1)(@kubb/core@5.30.1)':
     dependencies:
-      '@kubb/ast': 5.29.4
-      '@kubb/core': 5.29.4
-      '@kubb/kit': 5.29.4(@kubb/ast@5.29.4)(@kubb/core@5.29.4)
+      '@kubb/ast': 5.30.1
+      '@kubb/core': 5.30.1
+      '@kubb/kit': 5.30.1(@kubb/ast@5.30.1)(@kubb/core@5.30.1)
 
-  '@kubb/renderer-jsx@5.29.4(@kubb/ast@5.29.4)':
+  '@kubb/renderer-jsx@5.30.1(@kubb/ast@5.30.1)':
     dependencies:
-      '@kubb/ast': 5.29.4
+      '@kubb/ast': 5.30.1
       yaml: 2.9.1
 
-  '@kubb/studio@5.29.4(tsdown@0.23.7(typescript@7.0.2))':
+  '@kubb/studio@5.30.1(tsdown@0.23.7(typescript@7.0.2))':
     dependencies:
-      '@kubb/ast': 5.29.4
-      '@kubb/core': 5.29.4
+      '@kubb/ast': 5.30.1
+      '@kubb/core': 5.30.1
       capnweb: 0.13.1
       ofetch: 1.5.1
       tinyexec: 1.4.0
-      yuku: 0.28.1
+      yuku: 0.29.0
     optionalDependencies:
       tsdown: 0.23.7(typescript@7.0.2)
     transitivePeerDependencies:
@@ -5803,20 +5803,20 @@ snapshots:
       json-schema: 0.4.0
       verror: 1.10.0
 
-  kubb@5.29.4(@scalar/openapi-types@0.9.10)(rolldown@1.3.4)(tsdown@0.23.7(typescript@7.0.2))(typescript@7.0.2)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1)):
+  kubb@5.30.1(@scalar/openapi-types@0.9.10)(rolldown@1.3.4)(tsdown@0.23.7(typescript@7.0.2))(typescript@7.0.2)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1)):
     dependencies:
-      '@kubb/adapter-oas': 5.29.4(@scalar/openapi-types@0.9.10)
-      '@kubb/ast': 5.29.4
-      '@kubb/cli': 5.29.4(@kubb/adapter-oas@5.29.4(@scalar/openapi-types@0.9.10))(@kubb/mcp@5.29.4(@kubb/renderer-jsx@5.29.4(@kubb/ast@5.29.4))(@scalar/openapi-types@0.9.10)(typescript@7.0.2))(@kubb/studio@5.29.4(tsdown@0.23.7(typescript@7.0.2)))
-      '@kubb/core': 5.29.4
-      '@kubb/kit': 5.29.4(@kubb/ast@5.29.4)(@kubb/core@5.29.4)
-      '@kubb/mcp': 5.29.4(@kubb/renderer-jsx@5.29.4(@kubb/ast@5.29.4))(@scalar/openapi-types@0.9.10)(typescript@7.0.2)
-      '@kubb/parser-md': 5.29.4(@kubb/ast@5.29.4)(@kubb/core@5.29.4)
-      '@kubb/parser-ts': 5.29.4(@kubb/ast@5.29.4)(@kubb/core@5.29.4)
-      '@kubb/plugin-barrel': 5.29.4(@kubb/ast@5.29.4)(@kubb/core@5.29.4)
-      '@kubb/renderer-jsx': 5.29.4(@kubb/ast@5.29.4)
-      '@kubb/studio': 5.29.4(tsdown@0.23.7(typescript@7.0.2))
-      unplugin-kubb: 5.29.4(@scalar/openapi-types@0.9.10)(rolldown@1.3.4)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
+      '@kubb/adapter-oas': 5.30.1(@scalar/openapi-types@0.9.10)
+      '@kubb/ast': 5.30.1
+      '@kubb/cli': 5.30.1(@kubb/adapter-oas@5.30.1(@scalar/openapi-types@0.9.10))(@kubb/mcp@5.30.1(@kubb/renderer-jsx@5.30.1(@kubb/ast@5.30.1))(@scalar/openapi-types@0.9.10)(typescript@7.0.2))(@kubb/studio@5.30.1(tsdown@0.23.7(typescript@7.0.2)))
+      '@kubb/core': 5.30.1
+      '@kubb/kit': 5.30.1(@kubb/ast@5.30.1)(@kubb/core@5.30.1)
+      '@kubb/mcp': 5.30.1(@kubb/renderer-jsx@5.30.1(@kubb/ast@5.30.1))(@scalar/openapi-types@0.9.10)(typescript@7.0.2)
+      '@kubb/parser-md': 5.30.1(@kubb/ast@5.30.1)(@kubb/core@5.30.1)
+      '@kubb/parser-ts': 5.30.1(@kubb/ast@5.30.1)(@kubb/core@5.30.1)
+      '@kubb/plugin-barrel': 5.30.1(@kubb/ast@5.30.1)(@kubb/core@5.30.1)
+      '@kubb/renderer-jsx': 5.30.1(@kubb/ast@5.30.1)
+      '@kubb/studio': 5.30.1(tsdown@0.23.7(typescript@7.0.2))
+      unplugin-kubb: 5.30.1(@scalar/openapi-types@0.9.10)(rolldown@1.3.4)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
     transitivePeerDependencies:
       - '@farmfe/core'
       - '@nuxt/kit'
@@ -6481,17 +6481,17 @@ snapshots:
 
   universalify@2.0.1: {}
 
-  unplugin-kubb@5.29.4(@scalar/openapi-types@0.9.10)(rolldown@1.3.4)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1)):
+  unplugin-kubb@5.30.1(@scalar/openapi-types@0.9.10)(rolldown@1.3.4)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1)):
     dependencies:
-      '@kubb/adapter-oas': 5.29.4(@scalar/openapi-types@0.9.10)
-      '@kubb/ast': 5.29.4
-      '@kubb/core': 5.29.4
-      '@kubb/parser-md': 5.29.4(@kubb/ast@5.29.4)(@kubb/core@5.29.4)
-      '@kubb/parser-ts': 5.29.4(@kubb/ast@5.29.4)(@kubb/core@5.29.4)
-      '@kubb/plugin-barrel': 5.29.4(@kubb/ast@5.29.4)(@kubb/core@5.29.4)
+      '@kubb/adapter-oas': 5.30.1(@scalar/openapi-types@0.9.10)
+      '@kubb/ast': 5.30.1
+      '@kubb/core': 5.30.1
+      '@kubb/parser-md': 5.30.1(@kubb/ast@5.30.1)(@kubb/core@5.30.1)
+      '@kubb/parser-ts': 5.30.1(@kubb/ast@5.30.1)(@kubb/core@5.30.1)
+      '@kubb/plugin-barrel': 5.30.1(@kubb/ast@5.30.1)(@kubb/core@5.30.1)
       jiti: 2.7.0
       unplugin: 3.7.0(rolldown@1.3.4)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
-      yuku: 0.28.1
+      yuku: 0.29.0
     optionalDependencies:
       rolldown: 1.3.4
       vite: 8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1)
