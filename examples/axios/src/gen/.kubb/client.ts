@@ -155,7 +155,8 @@ export function createAxiosTransport(instance: AxiosInstance): (request: core.Re
     const instanceAdapter = instance.defaults?.adapter
     const defaultAdapter = !instanceAdapter || String(instanceAdapter) === axiosDefaultAdapters
     const needsFetch = request.stream || request.credentials === 'omit'
-    if (needsFetch && !config.adapter && defaultAdapter && typeof (globalThis as { XMLHttpRequest?: unknown }).XMLHttpRequest !== 'undefined') config.adapter = 'fetch'
+    if (needsFetch && !config.adapter && defaultAdapter && typeof (globalThis as { XMLHttpRequest?: unknown }).XMLHttpRequest !== 'undefined')
+      config.adapter = 'fetch'
     // The Node and XHR adapters cannot send a web `ReadableStream`, so it goes through fetch everywhere.
     if (request.body instanceof ReadableStream && !config.adapter && defaultAdapter) config.adapter = 'fetch'
 
