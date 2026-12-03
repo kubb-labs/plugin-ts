@@ -7,6 +7,7 @@ import {
   isComposedObject,
   integerFormatPattern,
   isPresenceOnly,
+  memberPresenceExpression,
   presenceExpression,
   preserveRequiredProperties,
   shouldCoerce,
@@ -359,12 +360,14 @@ export const printerValibot = createPrinter<PrinterValibotFactory>((options) => 
         !!allOf?.members?.includes(node) && allOf.members.some((member) => member.type === ast.schema.types.object && member.properties.length > 0)
       const isStrictOneOf = node.strategy === 'one' && !isXor && !isDiscriminated && !hasSiblingProperties
       // Members that only require keys must allow the other keys, so they stay as declared and a check on the raw input
-      // counts the members whose keys are present.
+      // counts the members whose keys are present. Each member checks its own keys too, so the union picks that member.
       const presenceMembers = isStrictOneOf && nodeMembers.every(isPresenceOnly) ? nodeMembers : undefined
       const isStrict = isStrictOneOf && !presenceMembers
       const members = nodeMembers
-        .map((member) => {
+        .map((member, index) => {
           const output = this.transform(isStrict ? strictOneOfNode(member) : member)
+          const presenceMember = presenceMembers?.[index]
+          if (output && presenceMember) return printNullable(member, pipe(UNKNOWN, [`v.check((value) => ${memberPresenceExpression(presenceMember)})`, output]))
           return printNullable(member, output && isStrict ? strictMember({ member: output, node: member, cyclicSchemas }) : output)
         })
         .filter((member): member is string => Boolean(member))

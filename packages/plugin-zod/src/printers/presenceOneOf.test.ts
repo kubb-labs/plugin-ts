@@ -81,7 +81,7 @@ describe.each([
 
     expect(code).toContain(check)
     expect(schema.parse({ a: 1, other: 2 })).toEqual({ a: 1 })
-    expect(schema.safeParse({ b: 1, c: 2 }).success).toBe(true)
+    expect(schema.parse({ b: 1, c: 2, other: 3 })).toEqual({ b: 1, c: 2 })
     expect(schema.safeParse({ b: 1 }).success).toBe(false)
     expect(schema.safeParse({ a: 1, b: 2, c: 3 }).success).toBe(false)
     expect(schema.safeParse({}).success).toBe(false)
@@ -91,8 +91,8 @@ describe.each([
   test('finds only own keys, not inherited ones such as toString', () => {
     const schema = evaluate(print('OwnKeys'))
 
-    expect(schema.safeParse({ a: 1 }).success).toBe(true)
-    expect(schema.safeParse({ toString: 1 }).success).toBe(true)
+    expect(schema.parse({ a: 1 })).toEqual({ a: 1 })
+    expect(schema.parse({ toString: 1 })).toEqual({ toString: 1 })
     expect(schema.safeParse({}).success).toBe(false)
   })
 
@@ -101,6 +101,7 @@ describe.each([
     const schema = evaluate(print('NextToRef', { coercion: { numbers: true } }), { Counted: counted })
 
     expect(schema.parse({ count: '1', a: 'x' })).toEqual({ count: 1, a: 'x' })
+    expect(schema.parse({ count: '1', b: 'y' })).toEqual({ count: 1, b: 'y' })
     expect(schema.safeParse({ count: '1', a: 'x', b: 'y' }).success).toBe(false)
   })
 

@@ -411,8 +411,8 @@ describe('printerValibot', () => {
       const node = createSchema({ type: 'union', strategy: 'one', members: [present('a'), present('b', 'c')] })
       const schema = build(print(node))
 
-      expect(v.is(schema, { a: 1, other: 2 })).toBe(true)
-      expect(v.is(schema, { b: 1, c: 2 })).toBe(true)
+      expect(v.parse(schema, { a: 1, other: 2 })).toEqual({ a: 1 })
+      expect(v.parse(schema, { b: 1, c: 2, other: 3 })).toEqual({ b: 1, c: 2 })
       expect(v.is(schema, { b: 1 })).toBe(false)
       expect(v.is(schema, { a: 1, b: 2, c: 3 })).toBe(false)
       expect(v.is(schema, {})).toBe(false)
@@ -421,8 +421,8 @@ describe('printerValibot', () => {
     test('oneOf members that only require keys find own keys, not inherited ones such as toString', () => {
       const schema = build(print(createSchema({ type: 'union', strategy: 'one', members: [present('toString'), present('a')] })))
 
-      expect(v.is(schema, { a: 1 })).toBe(true)
-      expect(v.is(schema, { toString: 1 })).toBe(true)
+      expect(v.parse(schema, { a: 1 })).toEqual({ a: 1 })
+      expect(v.parse(schema, { toString: 1 })).toEqual({ toString: 1 })
       expect(v.is(schema, {})).toBe(false)
     })
 
@@ -435,6 +435,7 @@ describe('printerValibot', () => {
       })
 
       expect(v.parse(schema, { count: '1', a: 'x' })).toEqual({ count: 1, a: 'x' })
+      expect(v.parse(schema, { count: '1', b: 'y' })).toEqual({ count: 1, b: 'y' })
       expect(v.is(schema, { count: '1', a: 'x', b: 'y' })).toBe(false)
     })
 

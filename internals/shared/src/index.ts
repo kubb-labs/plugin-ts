@@ -1,4 +1,4 @@
-export { conditionExpression, getContainsCount, presenceExpression, resolveTypeGuards } from './checks.ts'
+export { conditionExpression, getContainsCount, memberPresenceExpression, presenceExpression, resolveTypeGuards } from './checks.ts'
 export type { ConditionExpressionOptions, ContainsCount, TypeGuards } from './checks.ts'
 export { createSchemaResolver } from './schemaResolver.ts'
 export { collectDirectionalRefNames, containsDirectionalNode, variesByDirection } from './direction.ts'
