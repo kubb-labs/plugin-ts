@@ -360,13 +360,16 @@ export const printerValibot = createPrinter<PrinterValibotFactory>((options) => 
         !!allOf?.members?.includes(node) && allOf.members.some((member) => member.type === ast.schema.types.object && member.properties.length > 0)
       const isStrictOneOf = node.strategy === 'one' && !isXor && !isDiscriminated && !hasSiblingProperties
       // Members that only require keys must allow the other keys, so they stay as declared and a check on the raw input
-      // counts the members whose keys are present. Each member checks its own keys too, so the union picks that member.
+      // counts the members whose keys are present.
       const presenceMembers = isStrictOneOf && nodeMembers.every(isPresenceOnly) ? nodeMembers : undefined
       const isStrict = isStrictOneOf && !presenceMembers
+      // Several members each check their own keys too, so the union picks the member whose keys are present. A single
+      // member stays a bare object, which an `allOf` can extend.
+      const guardedMembers = presenceMembers && presenceMembers.length > 1 ? presenceMembers : undefined
       const members = nodeMembers
         .map((member, index) => {
           const output = this.transform(isStrict ? strictOneOfNode(member) : member)
-          const presenceMember = presenceMembers?.[index]
+          const presenceMember = guardedMembers?.[index]
           if (output && presenceMember) return printNullable(member, pipe(UNKNOWN, [`v.check((value) => ${memberPresenceExpression(presenceMember)})`, output]))
           return printNullable(member, output && isStrict ? strictMember({ member: output, node: member, cyclicSchemas }) : output)
         })

@@ -403,13 +403,16 @@ export function buildZodNodes<TOptions extends ZodNodeOptions>(
       // member of a `z.discriminatedUnion`, so their members stay as declared.
       const isStrictOneOf = node.strategy === 'one' && !isXor && !isDiscriminated && !unionsWithSiblings.has(node)
       // Members that only require keys must allow the other keys, so they stay as declared and a check on the raw input
-      // counts the members whose keys are present. Each member checks its own keys too, so the union picks that member.
+      // counts the members whose keys are present.
       const presenceMembers = isStrictOneOf && nodeMembers.every(isPresenceOnly) ? nodeMembers : undefined
       const isStrict = isStrictOneOf && !presenceMembers
+      // Several members each check their own keys too, so the union picks the member whose keys are present. A single
+      // member stays a bare object, which an `allOf` can extend.
+      const guardedMembers = presenceMembers && presenceMembers.length > 1 ? presenceMembers : undefined
       const members = (node.members ?? [])
         .map((memberNode, index) => {
           const output = this.transform(isStrict ? strictOneOfNode(memberNode) : memberNode)
-          const presenceMember = presenceMembers?.[index]
+          const presenceMember = guardedMembers?.[index]
           if (output && presenceMember) return dialect.pipe(dialect.refine('z.unknown()', `(value) => ${memberPresenceExpression(presenceMember)}`), output)
           return output && isStrict && dialect.strictMember ? dialect.strictMember(output, memberNode, cyclicSchemas) : output
         })

@@ -29,6 +29,9 @@ const document = {
       OwnKeys: { oneOf: [present('toString'), present('a')] },
       Counted: { type: 'object', properties: { count: { type: 'number' } } },
       NextToRef: { allOf: [{ $ref: '#/components/schemas/Counted' }, { oneOf: [present('a'), present('b')] }] },
+      Single: { oneOf: [present('a')] },
+      ExtendsSingle: { allOf: [{ $ref: '#/components/schemas/Single' }, { type: 'object', properties: { d: { type: 'string' } } }] },
+      ExtendsOneOfKeys: { allOf: [{ $ref: '#/components/schemas/OneOfKeys' }, { type: 'object', properties: { d: { type: 'string' } } }] },
       OneOfObjects: {
         oneOf: [
           { type: 'object', properties: { a: { type: 'string' } }, required: ['a'] },
@@ -103,6 +106,16 @@ describe.each([
     expect(schema.parse({ count: '1', a: 'x' })).toEqual({ count: 1, a: 'x' })
     expect(schema.parse({ count: '1', b: 'y' })).toEqual({ count: 1, b: 'y' })
     expect(schema.safeParse({ count: '1', a: 'x', b: 'y' }).success).toBe(false)
+  })
+
+  test('keeps its keys and checks as the base of an allOf with properties', () => {
+    const extendsSingle = evaluate(print('ExtendsSingle'), { Single: evaluate(print('Single')) })
+    const extendsOneOfKeys = evaluate(print('ExtendsOneOfKeys'), { OneOfKeys: evaluate(print('OneOfKeys')) })
+
+    expect(extendsSingle.parse({ a: 1, d: 'x', other: 2 })).toEqual({ a: 1, d: 'x' })
+    expect(extendsSingle.safeParse({ d: 'x' }).success).toBe(false)
+    expect(extendsOneOfKeys.parse({ b: 1, c: 2, d: 'x' })).toEqual({ b: 1, c: 2, d: 'x' })
+    expect(extendsOneOfKeys.safeParse({ a: 1, b: 2, c: 3, d: 'x' }).success).toBe(false)
   })
 
   test("prints the members as declared under oneOfType 'xor'", () => {

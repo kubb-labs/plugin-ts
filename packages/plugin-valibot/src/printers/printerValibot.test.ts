@@ -439,6 +439,22 @@ describe('printerValibot', () => {
       expect(v.is(schema, { count: '1', a: 'x', b: 'y' })).toBe(false)
     })
 
+    test('a oneOf of members that only require keys keeps its entries and checks as the base of an allOf with properties', () => {
+      const single = createSchema({ type: 'union', strategy: 'one', members: [present('a')] })
+      const many = createSchema({ type: 'union', strategy: 'one', members: [present('a'), present('b', 'c')] })
+      const extendsSingle = build(print(createSchema({ type: 'intersection', members: [ref('Single', single), object({ 'd?': string() })] })), {
+        singleSchema: build(print(single)),
+      })
+      const extendsMany = build(print(createSchema({ type: 'intersection', members: [ref('Many', many), object({ 'd?': string() })] })), {
+        manySchema: build(print(many)),
+      })
+
+      expect(v.parse(extendsSingle, { a: 1, d: 'x', other: 2 })).toEqual({ a: 1, d: 'x' })
+      expect(v.is(extendsSingle, { d: 'x' })).toBe(false)
+      expect(v.parse(extendsMany, { b: 1, c: 2, d: 'x' })).toEqual({ b: 1, c: 2, d: 'x' })
+      expect(v.is(extendsMany, { a: 1, b: 2, c: 3, d: 'x' })).toBe(false)
+    })
+
     test('a not over "some field set, but not exactly one" accepts one field next to the other properties', async () => {
       const fields = ['a', 'b', 'c', 'd', 'e']
       const present = fields.map((name) => ({ required: [name] }))
