@@ -8,6 +8,7 @@ import {
   getContainsCount,
   getObjectKind,
   isComposedObject,
+  isPresenceOnly,
   hasInputChecks,
   integerFormatPattern,
   preserveRequiredProperties,
@@ -164,6 +165,12 @@ function notCheck(ctx: { transform: (node: ast.SchemaNode) => string | null | un
   const [member] = ast.schema.narrow(node, ast.schema.types.not)?.members ?? []
   const schema = member ? ctx.transform(member) : null
   return schema ? `(value) => !${schema}.safeParse(value).success, { message: "Value must not match the schema" }` : null
+}
+
+// The `refine` callback of a `oneOf` whose members only require keys: exactly one member finds all of its keys.
+function presenceCheck(members: ReadonlyArray<ast.ObjectSchemaNode>): string {
+  const keySets = members.map(({ properties }) => `[${properties.map(({ name }) => text.quote(name)).join(', ')}]`)
+  return `(value) => [${keySets.join(', ')}].filter((keys) => keys.every((key) => key in value)).length === 1, { message: "Value must match exactly one schema" }`
 }
 
 // `.extend()` replaces a key, while `allOf` keeps only the values every member allows. Drops the enum values an earlier
@@ -399,13 +406,15 @@ export function buildZodNodes<TOptions extends ZodNodeOptions>(
       // `z.xor` already rejects a value matching several members, and the discriminator already picks one
       // member of a `z.discriminatedUnion`, so their members stay as declared.
       const isStrict = node.strategy === 'one' && !isXor && !isDiscriminated && !unionsWithSiblings.has(node)
-      const members = (node.members ?? [])
-        .map((memberNode) => {
-          const output = this.transform(isStrict ? strictOneOfNode(memberNode) : memberNode)
-          return output && isStrict && dialect.strictMember ? dialect.strictMember(output, memberNode, cyclicSchemas) : output
-        })
-        .map((output, index) => printNullable(nodeMembers[index]!, output))
-        .filter(Boolean)
+      // Members that only require keys stay open instead. They keep the other keys too, because the check after the union reads the parsed value.
+      const presenceMembers = isStrict && nodeMembers.every(isPresenceOnly) ? nodeMembers : undefined
+      const outputs = presenceMembers
+        ? presenceMembers.map((memberNode) => this.transform({ ...memberNode, additionalProperties: true }))
+        : nodeMembers.map((memberNode) => {
+            const output = this.transform(isStrict ? strictOneOfNode(memberNode) : memberNode)
+            return output && isStrict && dialect.strictMember ? dialect.strictMember(output, memberNode, cyclicSchemas) : output
+          })
+      const members = outputs.map((output, index) => printNullable(nodeMembers[index]!, output)).filter(Boolean)
       if (members.length === 0) return ''
       if (members.length === 1) return members[0]!
       if (isDiscriminated) {
@@ -413,7 +422,8 @@ export function buildZodNodes<TOptions extends ZodNodeOptions>(
       }
       if (isXor) return `z.xor(${buildList(members)})`
 
-      return `z.union(${buildList(members)})`
+      const union = `z.union(${buildList(members)})`
+      return presenceMembers ? dialect.refine(union, presenceCheck(presenceMembers)) : union
     },
     intersection(node) {
       const members = node.members ?? []

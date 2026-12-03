@@ -6,6 +6,7 @@ import {
   getObjectKind,
   isComposedObject,
   integerFormatPattern,
+  isPresenceOnly,
   preserveRequiredProperties,
   shouldCoerce,
   strictOneOfNode,
@@ -348,13 +349,15 @@ export const printerValibot = createPrinter<PrinterValibotFactory>((options) => 
       const { discriminatorPropertyName } = node
       // `v.variant` takes object schemas only. Intersections, wrapped objects, and `v.lazy` refs fall back to `v.union`.
       const isDiscriminated = !!discriminatorPropertyName && nodeMembers.every(isObjectNode)
-      // `v.union` returns the first member that matches, and an object member drops the keys it does not
-      // know. A strict member rejects those keys instead, so a `oneOf` value reaches the member it belongs to.
-      const isXor = node.strategy === 'one' && !isDiscriminated && this.options.oneOfType === 'xor'
       // A union next to sibling properties in an `allOf` shares its value with them, so its members cannot be strict.
       const allOf = ast.schema.narrow(this.parent, ast.schema.types.intersection)
       const hasSiblingProperties =
         !!allOf?.members?.includes(node) && allOf.members.some((member) => member.type === ast.schema.types.object && member.properties.length > 0)
+      // `v.union` returns the first member that matches, and an object member drops the keys it does not
+      // know. A strict member rejects those keys instead, so a `oneOf` value reaches the member it belongs to.
+      // Members that only require keys must allow the other keys, so they take the `xor` check instead.
+      const isXor =
+        node.strategy === 'one' && !isDiscriminated && (this.options.oneOfType === 'xor' || (!hasSiblingProperties && nodeMembers.every(isPresenceOnly)))
       const isStrict = node.strategy === 'one' && !isXor && !isDiscriminated && !hasSiblingProperties
       const members = nodeMembers
         .map((member) => {

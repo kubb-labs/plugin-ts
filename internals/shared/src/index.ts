@@ -38,6 +38,7 @@ export {
   hasInputChecks,
   isComposedObject,
   integerFormatPattern,
+  isPresenceOnly,
   numericLiteral,
   preserveRequiredProperties,
   schemaComments,

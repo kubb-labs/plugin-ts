@@ -403,6 +403,46 @@ describe('printerValibot', () => {
       expect(v.is(schema, {})).toBe(false)
     })
 
+    test('oneOf members that only require keys stay open, and exactly one member must find its keys', () => {
+      const present = (...keys: Array<string>) => object(Object.fromEntries(keys.map((key) => [key, createSchema({ type: 'unknown' })])))
+      const node = createSchema({ type: 'union', strategy: 'one', members: [present('a'), present('b', 'c')] })
+      const schema = build(print(node))
+
+      expect(v.is(schema, { a: 1, other: 2 })).toBe(true)
+      expect(v.is(schema, { b: 1, c: 2 })).toBe(true)
+      expect(v.is(schema, { b: 1 })).toBe(false)
+      expect(v.is(schema, { a: 1, b: 2, c: 3 })).toBe(false)
+      expect(v.is(schema, {})).toBe(false)
+    })
+
+    test('a not over "some field set, but not exactly one" accepts one field next to the other properties', async () => {
+      const fields = ['a', 'b', 'c', 'd', 'e']
+      const present = fields.map((name) => ({ required: [name] }))
+      const { node: root } = await adapterOas({ validate: false }).parse({
+        type: 'data',
+        data: JSON.stringify({
+          openapi: '3.1.0',
+          info: { title: 'r', version: '1' },
+          paths: {},
+          components: {
+            schemas: {
+              AtMostOne: {
+                type: 'object',
+                additionalProperties: false,
+                properties: Object.fromEntries(['id', ...fields].map((name) => [name, { type: 'string' }])),
+                not: { allOf: [{ anyOf: present }, { not: { oneOf: present } }] },
+              },
+            },
+          },
+        }),
+      })
+      const schema = build(print(root.schemas.find((node) => node.name === 'AtMostOne')!))
+
+      expect(v.is(schema, { id: '1' })).toBe(true)
+      expect(v.is(schema, { id: '1', a: 'x' })).toBe(true)
+      expect(v.is(schema, { id: '1', a: 'x', b: 'y' })).toBe(false)
+    })
+
     test('a oneOf ref that is not a plain object stays as it is', () => {
       const record = object({}, { additionalProperties: string() })
       const node = createSchema({ type: 'union', strategy: 'one', members: [ref('Tags', record), ref('Pet', { ...petNode, nullable: true })] })
