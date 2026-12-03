@@ -1,5 +1,14 @@
 # @kubb/plugin-msw
 
+## 6.3.10
+
+### Patch Changes
+
+- [#1679](https://github.com/kubb-labs/plugins/pull/1679) [`518dfed`](https://github.com/kubb-labs/plugins/commit/518dfed3b94ad53192e7bcf0f6ee1eb037fda6bc) Thanks [@stijnvanhulle](https://github.com/stijnvanhulle)! - Use Kubb 5.30.1. The generated code is the same.
+- Updated dependencies [[`518dfed`](https://github.com/kubb-labs/plugins/commit/518dfed3b94ad53192e7bcf0f6ee1eb037fda6bc), [`ac77e95`](https://github.com/kubb-labs/plugins/commit/ac77e95a912c0374279ee720d25530ab33f50e87)]:
+  - @kubb/plugin-faker@5.6.8
+  - @kubb/plugin-ts@6.0.7
+
 ## 6.3.9
 
 ### Patch Changes
