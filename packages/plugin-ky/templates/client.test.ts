@@ -188,12 +188,23 @@ describe('client.stream', () => {
   })
 })
 
-test('createKy takes its config and nothing from the shared client', async () => {
-  const { client, createKy } = await import('./client.ts')
-  const transport = vi.fn<Transport>(async () => new Response('{}', { headers: { 'Content-Type': 'application/json' } }))
-  client.setConfig({ headers: { 'X-Shared': '1' } })
-  const api = createKy({ baseURL: 'https://example.test', transport })
-  await api({ method: 'GET', url: '/pet' })
-  expect(transport.mock.calls[0]?.[0]?.url).toBe('https://example.test/pet')
-  expect(transport.mock.calls[0]?.[0]?.headers).not.toHaveProperty('X-Shared')
+describe('createKy', () => {
+  test('takes its config and nothing from the shared client', async () => {
+    vi.resetModules()
+    const { client: shared, createKy } = await import('./client.ts')
+    const transport = vi.fn<Transport>(async () => new Response('{}', { headers: { 'Content-Type': 'application/json' } }))
+    shared.setConfig({ headers: { 'X-Shared': '1' } })
+    const api = createKy({ baseURL: 'https://example.test', transport })
+    await api({ method: 'GET', url: '/pet' })
+    expect(transport.mock.calls[0]?.[0]?.url).toBe('https://example.test/pet')
+    expect(transport.mock.calls[0]?.[0]?.headers).not.toHaveProperty('X-Shared')
+  })
+
+  test('sends through Ky without a transport', async () => {
+    vi.resetModules()
+    const { createKy } = await import('./client.ts')
+    const result = await createKy({ baseURL })({ method: 'GET', url: '/standalone' })
+    expect(result.data).toStrictEqual({ ok: true })
+    expect(hits.some((hit) => hit.url === '/standalone')).toBe(true)
+  })
 })

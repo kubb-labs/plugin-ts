@@ -97,11 +97,14 @@ client.setConfig(defaultConfig)
 
 export const createClient: ClientInstance['createClient'] = client.createClient
 
-/** A client that sends through Ky from the spec's config, with nothing from the shared `client`. */
+/**
+ * Creates a client from `.kubb/config.ts` and `config` that sends through Ky. It takes nothing from the shared `client`.
+ */
 export function createKy(config: ClientConfig = {}): ClientInstance {
-  const instance = createClientCore({ defaultTransport, ...defaultConfig })
-  instance.setConfig(config)
-  return instance
+  const api = createClientCore({ defaultTransport, ...defaultConfig })
+  api.setConfig(config)
+
+  return api
 }
 
 /**

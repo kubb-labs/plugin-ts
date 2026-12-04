@@ -50,12 +50,24 @@ describe('defaultTransport', () => {
   })
 })
 
-test('createFetch takes its config and nothing from the shared client', async () => {
-  const { client, createFetch } = await import('./client.ts')
-  const transport = vi.fn<Transport>(async () => new Response('{}', { headers: { 'Content-Type': 'application/json' } }))
-  client.setConfig({ headers: { 'X-Shared': '1' } })
-  const api = createFetch({ baseURL: 'https://example.test', transport })
-  await api({ method: 'GET', url: '/pet' })
-  expect(transport.mock.calls[0]?.[0]?.url).toBe('https://example.test/pet')
-  expect(transport.mock.calls[0]?.[0]?.headers).not.toHaveProperty('X-Shared')
+describe('createFetch', () => {
+  test('takes its config and nothing from the shared client', async () => {
+    vi.resetModules()
+    const { client: shared, createFetch } = await import('./client.ts')
+    const transport = vi.fn<Transport>(async () => new Response('{}', { headers: { 'Content-Type': 'application/json' } }))
+    shared.setConfig({ headers: { 'X-Shared': '1' } })
+    const api = createFetch({ baseURL: 'https://example.test', transport })
+    await api({ method: 'GET', url: '/pet' })
+    expect(transport.mock.calls[0]?.[0]?.url).toBe('https://example.test/pet')
+    expect(transport.mock.calls[0]?.[0]?.headers).not.toHaveProperty('X-Shared')
+  })
+
+  test('sends through the global fetch without a transport', async () => {
+    vi.resetModules()
+    const fetch = vi.fn(async (_input: Request) => new Response('{}', { headers: { 'Content-Type': 'application/json' } }))
+    vi.stubGlobal('fetch', fetch)
+    const { createFetch } = await import('./client.ts')
+    await createFetch({ baseURL: 'https://example.test' })({ method: 'GET', url: '/pet' })
+    expect(fetch.mock.calls[0]?.[0]?.url).toBe('https://example.test/pet')
+  })
 })
