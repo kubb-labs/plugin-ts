@@ -56,8 +56,8 @@ async function missingImports(output: string): Promise<Array<string>> {
 
 describe('the variants option', () => {
   test('a variant in its own folder imports the schemas it references from where they are written', async () => {
-    const legacy = { options: { output: { path: './legacy', barrel: false } } }
-    const alt = { options: { output: { path: './alt', barrel: false } } }
+    const legacy = { options: { output: { path: './legacy', barrel: false } } } as const
+    const alt = { options: { output: { path: './alt', barrel: false } } } as const
 
     await generate(
       [
