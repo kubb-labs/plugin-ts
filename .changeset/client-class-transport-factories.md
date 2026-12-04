@@ -9,6 +9,7 @@ Add `createFetch`, `createAxios`, and `createKy` to the generated `.kubb/client.
 
 ```ts
 import { createFetch } from './gen/.kubb/client'
+import { getPetById } from './gen/clients/getPetById'
 
 const api = createFetch({ baseURL: 'https://petstore.swagger.io/v2' })
 await getPetById({ path: { petId: 1 }, client: api })

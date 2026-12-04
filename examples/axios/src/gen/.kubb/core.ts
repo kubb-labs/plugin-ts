@@ -441,14 +441,13 @@ class Client<TRequest = NativeRequest, TResponse = NativeResponse> {
   }
 
   async #send(requestConfig: RequestConfig<unknown, TRequest, TResponse> & EventStreamOptions, streaming: boolean) {
-    const config = this.#config
     const run = this.#run
-    const transport = requestConfig.transport ?? config.transport ?? this.#defaultTransport
+    const transport = requestConfig.transport ?? this.#config.transport ?? this.#defaultTransport
     // Read before the first await, so a `setConfig` during the call does not change it.
-    const throwOnError = requestConfig.throwOnError ?? config.throwOnError ?? true
-    const onValidationError = requestConfig.onValidationError ?? config.onValidationError
-    const retry = resolveRetry(config.retry, requestConfig.retry)
-    const { request, mediaTypes, validate, responseContentType } = await resolveRequest({ config, requestConfig })
+    const throwOnError = requestConfig.throwOnError ?? this.#config.throwOnError ?? true
+    const onValidationError = requestConfig.onValidationError ?? this.#config.onValidationError
+    const retry = resolveRetry(this.#config.retry, requestConfig.retry)
+    const { request, mediaTypes, validate, responseContentType } = await resolveRequest({ config: this.#config, requestConfig })
     if (streaming) {
       request.stream = true
       // `client.stream` without a response content type would otherwise ask for the default, often JSON.

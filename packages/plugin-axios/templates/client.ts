@@ -201,10 +201,10 @@ client.setConfig(defaultConfig)
 export const createClient: ClientInstance['createClient'] = client.createClient
 
 /**
- * Creates a client from `.kubb/config.ts` and `config` that sends through axios. It takes nothing from the shared `client`.
+ * Creates a client from `.kubb/config.ts` and `config` that sends through its own axios instance. It takes nothing from the shared `client` or `getAxiosInstance()`.
  */
 export function createAxios(config: ClientConfig = {}): ClientInstance {
-  const api = createClientCore({ defaultTransport, ...defaultConfig })
+  const api = createClientCore({ defaultTransport: createAxiosTransport(axios.create()), ...defaultConfig })
   api.setConfig(config)
 
   return api

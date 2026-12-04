@@ -529,12 +529,16 @@ describe('createAxios', () => {
     expect(transport.mock.calls[0]?.[0]?.headers).not.toHaveProperty('X-Shared')
   })
 
-  test('sends through the shared axios instance without a transport', async () => {
+  test('sends through its own axios instance, without the native interceptors of the shared one', async () => {
     vi.resetModules()
     const { createAxios, getAxiosInstance } = await import('./client.ts')
+    getAxiosInstance().interceptors.request.use((config) => {
+      config.headers.set('Authorization', 'Bearer shared')
+      return config
+    })
     const adapter = vi.fn(async (config: InternalAxiosRequestConfig) => ({ data: '{}', status: 200, statusText: 'OK', headers: {}, config }))
-    getAxiosInstance().defaults.adapter = adapter
-    await createAxios({ baseURL: 'https://example.test' })({ method: 'GET', url: '/pet' })
+    await createAxios({ baseURL: 'https://example.test', options: { adapter } })({ method: 'GET', url: '/pet' })
     expect(adapter.mock.calls[0]?.[0]?.url).toBe('https://example.test/pet')
+    expect(adapter.mock.calls[0]?.[0]?.headers.get('Authorization')).toBeUndefined()
   })
 })
