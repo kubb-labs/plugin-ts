@@ -200,6 +200,16 @@ client.setConfig(defaultConfig)
 export const createClient: ClientInstance['createClient'] = client.createClient
 
 /**
+ * Creates a client from `.kubb/config.ts` and `config` that sends through its own axios instance. It takes nothing from the shared `client` or `getAxiosInstance()`.
+ */
+export function createAxios(config: ClientConfig = {}): ClientInstance {
+  const api = createClientCore({ defaultTransport: createAxiosTransport(axios.create()), ...defaultConfig })
+  api.setConfig(config)
+
+  return api
+}
+
+/**
  * The servers from the spec by name, for `baseURL`.
  */
 export const servers = { production: 'https://petstore3.swagger.io/api/v3', staging: 'https://staging.petstore3.swagger.io/api/v3' } as const

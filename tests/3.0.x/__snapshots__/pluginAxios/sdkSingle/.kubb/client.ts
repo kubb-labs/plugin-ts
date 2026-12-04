@@ -200,6 +200,16 @@ client.setConfig(defaultConfig)
 export const createClient: ClientInstance['createClient'] = client.createClient
 
 /**
+ * Creates a client from `.kubb/config.ts` and `config` that sends through its own axios instance. It takes nothing from the shared `client` or `getAxiosInstance()`.
+ */
+export function createAxios(config: ClientConfig = {}): ClientInstance {
+  const api = createClientCore({ defaultTransport: createAxiosTransport(axios.create()), ...defaultConfig })
+  api.setConfig(config)
+
+  return api
+}
+
+/**
  * The security schemes from the spec by name. A generated call sends one of them to the `auth` resolver.
  */
 export const securitySchemes = { petstore_auth: { type: 'oauth2', flows: { implicit: { authorizationUrl: 'https://petstore3.swagger.io/oauth/authorize' } } }, api_key: { type: 'apiKey', name: 'api_key', in: 'header' } } as const

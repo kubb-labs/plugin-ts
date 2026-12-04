@@ -11,7 +11,7 @@ import { serializeHeaders } from '../../plugin-client/templates/serializers/head
 import { serializeStyledPath } from '../../plugin-client/templates/serializers/pathStyles.ts'
 import { serializeStyledQuery } from '../../plugin-client/templates/serializers/queryStyles.ts'
 import { client, createAxiosTransport, createClient, createClientCore as createCore, getAxiosInstance, ResponseError } from './client.ts'
-import type { NativeRequest, NativeResponse } from './client.ts'
+import type { NativeRequest, NativeResponse, Transport } from './client.ts'
 
 const formMediaTypes = { 'multipart/form-data': multipartFormData, 'application/x-www-form-urlencoded': urlencoded }
 
@@ -514,5 +514,31 @@ describe('client', () => {
     await expect(own({ method: 'GET', url: '/fail', options: { adapter } })).rejects.toBeInstanceOf(ResponseError)
 
     expect(seen).toStrictEqual(['request a', 'response 200', 'updated', 'response 200', 'response 500', 'error 500'])
+  })
+})
+
+describe('createAxios', () => {
+  test('takes its config and nothing from the shared client', async () => {
+    vi.resetModules()
+    const { client: shared, createAxios } = await import('./client.ts')
+    const transport = vi.fn<Transport>(async () => new Response('{}', { headers: { 'Content-Type': 'application/json' } }))
+    shared.setConfig({ headers: { 'X-Shared': '1' } })
+    const api = createAxios({ baseURL: 'https://example.test', transport })
+    await api({ method: 'GET', url: '/pet' })
+    expect(transport.mock.calls[0]?.[0]?.url).toBe('https://example.test/pet')
+    expect(transport.mock.calls[0]?.[0]?.headers).not.toHaveProperty('X-Shared')
+  })
+
+  test('sends through its own axios instance, without the native interceptors of the shared one', async () => {
+    vi.resetModules()
+    const { createAxios, getAxiosInstance } = await import('./client.ts')
+    getAxiosInstance().interceptors.request.use((config) => {
+      config.headers.set('Authorization', 'Bearer shared')
+      return config
+    })
+    const adapter = vi.fn(async (config: InternalAxiosRequestConfig) => ({ data: '{}', status: 200, statusText: 'OK', headers: {}, config }))
+    await createAxios({ baseURL: 'https://example.test', options: { adapter } })({ method: 'GET', url: '/pet' })
+    expect(adapter.mock.calls[0]?.[0]?.url).toBe('https://example.test/pet')
+    expect(adapter.mock.calls[0]?.[0]?.headers.get('Authorization')).toBeUndefined()
   })
 })
