@@ -324,7 +324,7 @@ pluginVueQuery({
 })
 ```
 
-A [`variants`](https://kubb.dev/docs/5.x/reference/plugin-options#variants) entry under one of these names adds that variant for the operations it matches. Under any other name, it writes the `default` composables again with the variant's options, so give it its own `output.path`.
+A [`variants`](https://kubb.dev/docs/5.x/reference/plugin-options#variants) entry under `infiniteQuery` adds that variant for the operations it matches. Under any other name, it writes the `default` composables again with the variant's options, so give it its own `output.path`.
 
 ### resolver
 

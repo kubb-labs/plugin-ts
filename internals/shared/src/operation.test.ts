@@ -409,8 +409,13 @@ describe('schema builders for an operation', () => {
       ],
       (variant) => (variant ? `body_${variant}` : 'body'),
     )
-    // A resolver patch that ignores the variant still gets one name per content type.
-    const legacy = buildContentTypeEntries(
+
+    expect(entries.map((entry) => entry.name)).toStrictEqual(['body_json', 'body_xml', 'body'])
+    expect(entries.at(-1)?.schema).toMatchObject({ type: 'union', members: [{ name: 'body_json' }, { name: 'body_xml' }] })
+  })
+
+  test('buildContentTypeEntries numbers a taken name when a resolver patch ignores the variant', () => {
+    const entries = buildContentTypeEntries(
       [
         { contentType: 'application/json', schema: string },
         { contentType: 'application/json; charset=utf-8', schema: string },
@@ -418,9 +423,11 @@ describe('schema builders for an operation', () => {
       () => 'body',
     )
 
-    expect(legacy.map((entry) => entry.name)).toStrictEqual(['bodyJson', 'bodyJson2', 'body'])
-    // The same patch with a name that ends in `Data` keeps `Data` last.
-    const data = buildContentTypeEntries(
+    expect(entries.map((entry) => entry.name)).toStrictEqual(['bodyJson', 'bodyJson2', 'body'])
+  })
+
+  test('buildContentTypeEntries keeps a trailing `Data` last when a resolver patch ignores the variant', () => {
+    const entries = buildContentTypeEntries(
       [
         { contentType: 'application/json', schema: string },
         { contentType: 'multipart/form-data', schema: string },
@@ -428,10 +435,7 @@ describe('schema builders for an operation', () => {
       () => 'AddPetData',
     )
 
-    expect(data.map((entry) => entry.name)).toStrictEqual(['AddPetJsonData', 'AddPetFormData', 'AddPetData'])
-
-    expect(entries.map((entry) => entry.name)).toStrictEqual(['body_json', 'body_xml', 'body'])
-    expect(entries.at(-1)?.schema).toMatchObject({ type: 'union', members: [{ name: 'body_json' }, { name: 'body_xml' }] })
+    expect(entries.map((entry) => entry.name)).toStrictEqual(['AddPetJsonData', 'AddPetFormData', 'AddPetData'])
   })
 
   test('resolverVariantResponse appends the variant to the name without one', () => {

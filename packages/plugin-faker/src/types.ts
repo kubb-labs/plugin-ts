@@ -13,13 +13,15 @@ export type ResolverFaker = Resolver & {
   /**
    * Naming for operation parameters, keyed by their location.
    *
-   * @example `resolver.param.path(node, param) // -> 'createShowPetByIdPath'`
+   * @example Path parameter names
+   * `resolver.param.path(node, param) // -> 'createShowPetByIdPath'`
    */
   param: ParamNames
   /**
    * Naming for operation request bodies and responses.
    *
-   * @example `resolver.response.status(node, 200) // -> 'createListPetsStatus200'`
+   * @example Response status names
+   * `resolver.response.status(node, 200) // -> 'createListPetsStatus200'`
    */
   response: ResponseNames
 }

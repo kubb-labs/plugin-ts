@@ -12,13 +12,15 @@ export type ResolverTs = Resolver & {
   /**
    * Naming for an operation's parameters, grouped by location.
    *
-   * @example `resolver.param.path(node, param) // → 'GetPetByIdPath'`
+   * @example Path parameter names
+   * `resolver.param.path(node, param) // → 'GetPetByIdPath'`
    */
   param: ParamNames
   /**
    * Naming for an operation's request and response types.
    *
-   * @example `resolver.response.status(node, '200') // → 'ListPetsStatus200'`
+   * @example Response status names
+   * `resolver.response.status(node, '200') // → 'ListPetsStatus200'`
    */
   response: ResponseNames & {
     /**

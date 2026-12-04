@@ -305,10 +305,10 @@ describe('queryGenerator queryKey', () => {
   })
 
   test.each([
-    { title: 'a variant its options turn off', variant: 'suspenseQuery', files: [] },
-    { title: 'the plain query for a variant the config adds', variant: 'error', files: ['useFindPetsByTags.ts'] },
-    { title: 'the default variant', variant: 'default', files: ['useFindPetsByTags.ts'] },
-  ])('renders $title', async ({ variant, files }) => {
+    { title: 'writes no file for a variant its options turn off', variant: 'suspenseQuery', files: [] },
+    { title: 'writes the plain query for a variant the config adds', variant: 'error', files: ['useFindPetsByTags.ts'] },
+    { title: 'writes the plain query for the default variant', variant: 'default', files: ['useFindPetsByTags.ts'] },
+  ])('$title', async ({ variant, files }) => {
     const plugin = createMockedPlugin<PluginReactQuery>({ name: 'plugin-react-query', options: defaultOptions, resolver: resolverReactQuery })
     const driver = createMultiPluginDriver('variants', plugins)
 
@@ -325,26 +325,26 @@ describe('queryGenerator queryKey', () => {
     expect(driver.fileManager.files.map((file) => file.baseName)).toEqual(files)
   })
 
-  test('writes the mutation hook for the default variant and for a variant the config adds', async () => {
+  test.each([
+    { title: 'writes the mutation hook for the default variant', variant: 'default', files: ['useAddPet.ts'] },
+    { title: 'writes the mutation hook for a variant the config adds', variant: 'error', files: ['useAddPet.ts'] },
+    { title: 'writes no mutation hook for a built-in query variant', variant: 'suspenseQuery', files: [] },
+  ])('$title', async ({ variant, files }) => {
     const node = ast.factory.createOperation({ ...findByTagsNode, operationId: 'addPet', method: 'POST' })
-    const render = async (variant: string) => {
-      const plugin = createMockedPlugin<PluginReactQuery>({ name: 'plugin-react-query', options: defaultOptions, resolver: resolverReactQuery })
-      const driver = createMultiPluginDriver('mutationVariants', plugins)
-      await renderTemplate(mutationOperation, node, {
-        variant,
-        config: testConfig,
-        adapter: createMockedAdapter(),
-        driver,
-        plugin,
-        options: defaultOptions,
-        resolver: resolverReactQuery,
-      })
-      return driver.fileManager.files.map((file) => file.baseName)
-    }
+    const plugin = createMockedPlugin<PluginReactQuery>({ name: 'plugin-react-query', options: defaultOptions, resolver: resolverReactQuery })
+    const driver = createMultiPluginDriver('mutationVariants', plugins)
 
-    expect(await render('default')).toEqual(['useAddPet.ts'])
-    expect(await render('error')).toEqual(['useAddPet.ts'])
-    expect(await render('suspenseQuery')).toEqual([])
+    await renderTemplate(mutationOperation, node, {
+      variant,
+      config: testConfig,
+      adapter: createMockedAdapter(),
+      driver,
+      plugin,
+      options: defaultOptions,
+      resolver: resolverReactQuery,
+    })
+
+    expect(driver.fileManager.files.map((file) => file.baseName)).toEqual(files)
   })
 
   test('wraps queryKeyTransformer and customizes the key based on variant', async () => {

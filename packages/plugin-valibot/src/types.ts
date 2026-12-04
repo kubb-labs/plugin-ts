@@ -8,7 +8,9 @@ import type { CoercionOptions, TypeGuardsOptions } from '@internals/shared/types
  * The names the plugin gives to generated schemas and their inferred types.
  */
 export type ResolverValibot = Resolver & {
-  /** Names derived from a component schema, such as `resolver.schema.inputName('pet') // 'petInputSchema'`. */
+  /**
+   * Names derived from a component schema, such as `resolver.schema.inputName('pet') // 'petInputSchema'`.
+   */
   schema: SchemaNames
   param: ParamNames
   response: SchemaResponseNames

@@ -329,7 +329,7 @@ Pass `{}` to add `useSuspenseQuery` hooks, plus `useSuspenseInfiniteQuery` when 
 
 ### Variants
 
-Each hook an operation gets besides `useQuery` is a [variant](https://kubb.dev/docs/5.x/reference/plugin-options#variant-filters) with its own file. Name one in a `variant` entry of `exclude`, `include`, or `override` to skip it or give it other options.
+Each hook an operation gets belongs to a [variant](https://kubb.dev/docs/5.x/reference/plugin-options#variant-filters). `useFoo` and the mutation hook are the `default` variant. Each other variant writes its own file. Name one in a `variant` entry of `exclude`, `include`, or `override` to skip it or give it other options.
 
 | Variant                 | Hook                            | Needs                                               |
 | ----------------------- | ------------------------------- | --------------------------------------------------- |

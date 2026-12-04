@@ -90,14 +90,19 @@ export function resolveHookFile(node: ast.OperationNode, options: ResolveHookFil
 export type QueryHookVariant = Exclude<KeyVariant, 'mutation'>
 
 export type ResolveQueryHookOptions = {
-  /** The hook to write. */
+  /**
+   * The hook to write.
+   */
   variant: QueryHookVariant
   resolver: Partial<Record<QueryHookVariant, Record<'name' | 'optionsName' | 'keyName' | 'keyTypeName', (node: ast.OperationNode) => string>>>
   options: ResolveHookVariantsOptions & { client: { pluginName: string }; returnType?: ReturnTypeOption }
 }
 
 // The infinite options of an infinite hook. The suspense infinite hook skips the warning: the infinite one already emits it.
-function resolveInfinite(node: ast.OperationNode, variant: QueryHookVariant, infinite: InfiniteConfig | false | undefined): InfiniteConfig | undefined {
+function resolveInfinite(
+  node: ast.OperationNode,
+  { variant, infinite }: { variant: QueryHookVariant; infinite: InfiniteConfig | false | undefined },
+): InfiniteConfig | undefined {
   if (!infinite || (variant !== 'infiniteQuery' && variant !== 'suspenseInfiniteQuery')) return undefined
   const warning = variant === 'infiniteQuery' ? getDefaultPageParamsWarning(node, infinite) : null
   if (warning) useKubb<TemplateContext>().warn(warning)
@@ -115,7 +120,7 @@ export function resolveQueryHook(node: ast.OperationNode, { variant, resolver, o
   const contractOp = resolveClientOperation({ node, pluginName: options.client.pluginName })
   if (!contractOp) return null
 
-  const infinite = resolveInfinite(node, variant, options.infinite)
+  const infinite = resolveInfinite(node, { variant, infinite: options.infinite })
   const keyTypeName = names.keyTypeName(node)
   const hook = resolveHookFile(node, {
     variant: hookFileVariants[variant],

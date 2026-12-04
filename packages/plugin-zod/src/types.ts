@@ -17,21 +17,24 @@ export type ResolverZod = Resolver & {
    * Names derived from a component schema: its inferred types and the request (input) direction
    * variant, where a date-bearing component encodes `Date` back to a wire `string`.
    *
-   * @example `resolver.schema.inputName('order') // → 'orderInputSchema'`
+   * @example Input schema names
+   * `resolver.schema.inputName('order') // → 'orderInputSchema'`
    */
   schema: SchemaNames
   /**
    * Names for an operation's parameters: an individual parameter and the grouped path, query, and
    * header schemas.
    *
-   * @example `resolver.param.path(node, param) // → 'deletePetPathSchema'`
+   * @example Path parameter names
+   * `resolver.param.path(node, param) // → 'deletePetPathSchema'`
    */
   param: ParamNames
   /**
    * Names for an operation's responses: per-status schemas, the request body, and the combined,
    * union, and error names.
    *
-   * @example `resolver.response.status(node, '200') // → 'listPetsStatus200Schema'`
+   * @example Response status names
+   * `resolver.response.status(node, '200') // → 'listPetsStatus200Schema'`
    */
   response: SchemaResponseNames
 }

@@ -13,7 +13,7 @@ import { describe, expect, test } from 'vitest'
 
 const dirname = path.dirname(fileURLToPath(import.meta.url))
 
-async function generate(plugins: Config['plugins'], check: (output: string) => Promise<void>): Promise<void> {
+async function generate({ plugins, check }: { plugins: Config['plugins']; check: (output: string) => Promise<void> }): Promise<void> {
   const output = await fs.mkdtemp(path.join(dirname, '.variants-'))
   try {
     const { diagnostics } = await createKubb(
@@ -57,34 +57,34 @@ async function missingImports(output: string): Promise<Array<string>> {
 describe('the variants option', () => {
   test('a variant in its own folder imports the schemas it references from where they are written', async () => {
 
-    await generate(
-      [
+    await generate({
+      plugins: [
         pluginTs({ output: { path: './types', barrel: false }, variants: [{ type: 'schemaName', pattern: '^Pet$', name: 'legacy', options: { output: { path: './legacy', barrel: false } } }] }),
         pluginZod({ output: { path: './zod', barrel: false }, variants: [{ type: 'operationId', pattern: '^addPet$', name: 'alt', options: { output: { path: './alt', barrel: false } } }] }),
       ],
-      async (output) => {
+      check: async (output) => {
         const files = await fs.readdir(output, { recursive: true })
 
         expect(files).toContain(path.join('legacy', 'Pet.ts'))
         expect(files).toContain(path.join('alt', 'addPetSchema.ts'))
         expect(await missingImports(output)).toEqual([])
       },
-    )
+    })
   })
 
   test('the msw handlers file leaves out a handler whose default variant a filter removes', async () => {
-    await generate(
-      [
+    await generate({
+      plugins: [
         pluginTs({ output: { path: './types', barrel: false } }),
         pluginFaker({ output: { path: './mocks', barrel: false } }),
         pluginMsw({ output: { path: './msw', barrel: false }, handlers: true, exclude: [{ type: 'variant', pattern: '^default$' }] }),
       ],
-      async (output) => {
+      check: async (output) => {
         const handlers = await fs.readFile(path.join(output, 'msw', 'handlers.ts'), 'utf8')
 
         expect(handlers).not.toContain('Handler(')
         expect(await missingImports(output)).toEqual([])
       },
-    )
+    })
   })
 })
