@@ -336,7 +336,10 @@ async function* readItems({
   }
 }
 
-type InterceptorRuns<TRequest, TResponse> = {
+/**
+ * Runs the interceptors of a client and of its parents. `extend` passes it to the child as `parent`.
+ */
+export type InterceptorRuns<TRequest, TResponse> = {
   request: (value: ResolvedRequest, context?: RequestConfig<unknown, TRequest, TResponse>) => Promise<ResolvedRequest>
   response: (
     value: DecodedResponse<unknown, TRequest, TResponse>,
