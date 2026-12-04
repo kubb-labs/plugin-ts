@@ -21,7 +21,7 @@ Pass these options to `pluginTs()`. Shared options link to [Shared plugin option
 | [`include`](https://kubb.dev/docs/5.x/reference/plugin-options#include)   | Keep only operations and schemas that match.                                         | None                                                                                  |
 | [`exclude`](https://kubb.dev/docs/5.x/reference/plugin-options#exclude)   | Skip operations and schemas that match.                                              | `[]`                                                                                  |
 | [`override`](https://kubb.dev/docs/5.x/reference/plugin-options#override) | Apply different options per pattern.                                                 | `[]`                                                                                  |
-| [`variants`](https://kubb.dev/docs/5.x/reference/plugin-options#variants) | Add a named variant per pattern, with its own options.                               | none                                                                                  |
+| [`variants`](https://kubb.dev/docs/5.x/reference/plugin-options#variants) | Add a named variant per pattern, with its own options.                               | None                                                                                  |
 | [`resolver`](https://kubb.dev/docs/5.x/reference/plugin-options#resolver) | Customize generated names and file paths. See [resolver members](#resolver-members). | `resolverTs`                                                                          |
 | [`macros`](https://kubb.dev/docs/5.x/reference/plugin-options#macros)     | Rewrite AST nodes before printing.                                                   | `[]`                                                                                  |
 
@@ -279,9 +279,9 @@ Replaces the handler for a schema type such as `'integer'` or `'date'`. Each han
 
 `resolver` takes one patch or an array of patches. An array merges over `resolverTs` from left to right.
 
-Members you leave out of a `resolver` patch keep `resolverTs`. Besides the shared `name`, `file`, and `imports` members of [`resolver`](https://kubb.dev/docs/5.x/reference/plugin-options#resolver), `resolverTs` has these:
+A body or response with several content types has one declaration per content type. `response.status` and `response.body` name that declaration when they get `{ variant }`, such as `UploadFileBodyFormData` for `{ variant: 'formData' }`.
 
-A body or response with several content types has one declaration per content type. `status` and `body` name it when they get `{ variant }`, such as `UploadFileBodyFormData` for `{ variant: 'formData' }`.
+Members you leave out of a `resolver` patch keep `resolverTs`. Besides the shared `name`, `file`, and `imports` members of [`resolver`](https://kubb.dev/docs/5.x/reference/plugin-options#resolver), `resolverTs` has these:
 
 ::code-collapse{name="ResolverTs patch members"}
 

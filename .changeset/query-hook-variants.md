@@ -7,6 +7,7 @@ Write the suspense and infinite hooks as variants of the query template. A `vari
 
 ```ts
 pluginReactQuery({
+  hooks: true,
   suspense: {},
   infinite: { queryParam: 'page' },
   exclude: [{ type: 'variant', pattern: '^suspenseInfiniteQuery$' }],

@@ -23,7 +23,7 @@ Pass these options to `pluginValibot()`. Shared options link to [Shared plugin o
 | [`include`](https://kubb.dev/docs/5.x/reference/plugin-options#include)   | Keep only operations and schemas that match.                                         | None                                             |
 | [`exclude`](https://kubb.dev/docs/5.x/reference/plugin-options#exclude)   | Skip operations and schemas that match.                                              | `[]`                                             |
 | [`override`](https://kubb.dev/docs/5.x/reference/plugin-options#override) | Apply different options per pattern.                                                 | `[]`                                             |
-| [`variants`](https://kubb.dev/docs/5.x/reference/plugin-options#variants) | Add a named variant per pattern, with its own options.                               | none                                             |
+| [`variants`](https://kubb.dev/docs/5.x/reference/plugin-options#variants) | Add a named variant per pattern, with its own options.                               | None                                             |
 | [`resolver`](https://kubb.dev/docs/5.x/reference/plugin-options#resolver) | Customize generated names and file paths. See [resolver members](#resolver-members). | `resolverValibot`                                |
 | [`macros`](https://kubb.dev/docs/5.x/reference/plugin-options#macros)     | Rewrite AST nodes before printing.                                                   | `[]`                                             |
 
@@ -178,7 +178,7 @@ pluginValibot({
 
 `resolver` takes one patch or an array of patches. An array merges over `resolverValibot` from left to right.
 
-A body or response with several content types has one declaration per content type. `status` and `body` name it when they get `{ variant }`, such as `uploadFileBodySchemaFormData` for `{ variant: 'formData' }`.
+A body or response with several content types has one declaration per content type. `response.status` and `response.body` name that declaration when they get `{ variant }`, such as `uploadFileBodySchemaFormData` for `{ variant: 'formData' }`.
 
 Besides the shared members of [`resolver`](https://kubb.dev/docs/5.x/reference/plugin-options#resolver), `resolverValibot` has these. Members you leave out keep the default.
 

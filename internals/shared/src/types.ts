@@ -85,7 +85,13 @@ export type SchemaNames = {
  */
 export type SchemaResponseNames = ResponseNames & {
   /**
-   * The name of the headers a response declares. The schema holds the spec's names and types, so it does not parse a fetch `Headers` object.
+   * The name of the record of all responses, keyed by status code.
+   * Generated only with `inferred: true`.
+   */
+  responses(node: ast.OperationNode): string
+  /**
+   * The name of the headers a response declares. The schema holds the spec's names and types, so it does not parse a
+   * fetch `Headers` object, whose names are lower case and whose values are strings.
    */
   headers(node: ast.OperationNode, statusCode: ast.StatusCode): string
   /**

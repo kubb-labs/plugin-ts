@@ -17,7 +17,7 @@ Pass these options to `pluginFaker()`. Shared options link to [Shared plugin opt
 | [`include`](https://kubb.dev/docs/5.x/reference/plugin-options#include)   | Keep only operations and schemas that match.                                         | None                                           |
 | [`exclude`](https://kubb.dev/docs/5.x/reference/plugin-options#exclude)   | Skip operations and schemas that match.                                              | `[]`                                           |
 | [`override`](https://kubb.dev/docs/5.x/reference/plugin-options#override) | Apply different options per pattern.                                                 | `[]`                                           |
-| [`variants`](https://kubb.dev/docs/5.x/reference/plugin-options#variants) | Add a named variant per pattern, with its own options.                               | none                                           |
+| [`variants`](https://kubb.dev/docs/5.x/reference/plugin-options#variants) | Add a named variant per pattern, with its own options.                               | None                                           |
 | [`resolver`](https://kubb.dev/docs/5.x/reference/plugin-options#resolver) | Customize generated names and file paths. See [resolver members](#resolver-members). | `resolverFaker`                                |
 | [`macros`](https://kubb.dev/docs/5.x/reference/plugin-options#macros)     | Rewrite AST nodes before printing.                                                   | `[]`                                           |
 
@@ -189,7 +189,7 @@ pluginFaker({
 
 `resolver` takes one patch or an array of patches. An array merges over `resolverFaker` from left to right.
 
-A body or response with several content types has one declaration per content type. `status` and `body` name it when they get `{ variant }`, such as `createUploadFileBodyFormData` for `{ variant: 'formData' }`.
+A body or response with several content types has one declaration per content type. `response.status` and `response.body` name that declaration when they get `{ variant }`, such as `createUploadFileBodyFormData` for `{ variant: 'formData' }`.
 
 A `resolver` patch can add a `Mock` suffix so factories do not clash with imported types. Members you leave out of the patch keep `resolverFaker`. Besides the shared `name`, `file`, and `imports` members of [`resolver`](https://kubb.dev/docs/5.x/reference/plugin-options#resolver), `resolverFaker` has these:
 

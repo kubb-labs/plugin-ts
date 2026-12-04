@@ -6,6 +6,7 @@ import path from 'node:path'
 import { promisify } from 'node:util'
 import { parserTs } from '@kubb/parser-ts'
 import { type PluginTs, resolverTs, typeSchema, typeOperation } from '@kubb/plugin-ts'
+import { Resolver } from '@kubb/kit'
 import { describe, expect, onTestFinished, test } from 'vitest'
 import { createMockedAdapter, createMockedPlugin, createMockedPluginDriver, format, matchFiles, rawSources, renderTemplate, testConfig } from '#mocks'
 import type { MockedPlugin } from '#mocks'
@@ -918,6 +919,46 @@ body.id
     })
 
     await matchFiles(driver.fileManager.files, name)
+  })
+
+  test('returns the per-content-type body types a plugin-ts resolver patch names', async () => {
+    const tsResolver = Resolver.merge(resolverTs, {
+      response: {
+        body(node: ast.OperationNode, { variant }: { variant?: string } = {}) {
+          return variant ? `${node.operationId}_${variant}_Body` : resolverTs.response.body(node)
+        },
+      },
+    })
+    const tsPlugin = createMockedPlugin<PluginTs>({ name: 'plugin-ts', options: defaultTsPlugin.options, resolver: tsResolver })
+    const options: PluginFaker['resolvedOptions'] = { ...defaultOptions, typeMode: 'schema' }
+    const plugin = createMockedPlugin<PluginFaker>({ name: 'plugin-faker', options, resolver: resolverFaker })
+    const driver = createMockedPluginDriver({ name: 'patchedBodyTypes', plugin: tsPlugin as unknown as MockedPlugin })
+    const payload = ast.factory.createSchema({
+      type: 'object',
+      properties: [ast.factory.createProperty({ name: 'name', schema: ast.factory.createSchema({ type: 'string' }) })],
+    })
+    const node = ast.factory.createOperation({
+      operationId: 'updatePet',
+      method: 'PUT',
+      path: '/pet',
+      requestBody: { content: ['application/json', 'application/xml'].map((contentType) => ast.factory.createContent({ contentType, schema: payload })) },
+      responses: [],
+    })
+
+    await renderTemplate(fakerOperation, node, {
+      config: testConfig,
+      adapter: createMockedAdapter(),
+      driver,
+      plugin,
+      options,
+      resolver: resolverFaker,
+      printer: createPrinterFaker,
+    })
+
+    const output = rawSources(driver.fileManager.files).join('\n')
+
+    expect(output).toContain('): updatePet_json_Body')
+    expect(output).toContain('): updatePet_xml_Body')
   })
 
   test('bodyless response omits unused status type import', async () => {

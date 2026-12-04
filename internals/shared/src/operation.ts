@@ -224,7 +224,7 @@ export function resolveContentTypeVariants(entries: Array<ContentVariantInput>, 
       usedVariants.add(variant)
       const variantName = name(variant)
       return {
-        // A resolver patch written before variants ignores `variant` and returns the shared name, so the variant is appended.
+        // A resolver patch that ignores `variant` returns the shared name, so the variant is appended.
         name: variantName === baseName ? getPerContentTypeName(baseName, casing.capitalize(variant)) : variantName,
         variant,
         schema: entry.schema!,

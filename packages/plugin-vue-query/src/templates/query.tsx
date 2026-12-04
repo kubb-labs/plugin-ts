@@ -32,8 +32,8 @@ export const queryOperation = defineTemplate<PluginVueQuery>({
     infiniteQuery: ({ node, options }) => resolveHookVariants(node, options).infiniteQuery,
   },
   render(node, ctx) {
-    // A kit without variants sets no `ctx.variant`. A variant the config adds under its own name writes the plain query with that variant's options.
-    const variant = QUERY_VARIANTS.get(ctx.variant ?? 'default') ?? 'query'
+    // A variant the config adds under its own name writes the plain query with that variant's options.
+    const variant = QUERY_VARIANTS.get(ctx.variant) ?? 'query'
     const resolved = resolveQueryHook(node, { variant, resolver: ctx.resolver, options: ctx.options })
     if (!resolved) return null
     const {

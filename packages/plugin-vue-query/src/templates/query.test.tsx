@@ -11,6 +11,7 @@ import { queryKeyTransformer, resolveInfiniteConfig } from '@internals/tanstack-
 import type { KeyTransformer } from '@internals/tanstack-query'
 import { resolverVueQuery } from '../resolvers/resolverVueQuery.ts'
 import type { PluginVueQuery } from '../types.ts'
+import { mutationOperation } from './mutation.tsx'
 import { queryOperation } from './query.tsx'
 
 const defaultOptions: PluginVueQuery['resolvedOptions'] = {
@@ -157,5 +158,25 @@ describe('queryGenerator queryKey', () => {
     })
 
     expect(driver.fileManager.files.map((file) => file.baseName)).toEqual(files)
+  })
+})
+
+describe('mutationGenerator variants', () => {
+  test('writes the mutation composable for a variant the config adds under the name suspenseQuery', async () => {
+    const addPetNode = ast.factory.createOperation({ operationId: 'addPet', method: 'POST', path: '/pet', tags: ['pet'], responses: [] })
+    const plugin = createMockedPlugin<PluginVueQuery>({ name: 'plugin-vue-query', options: defaultOptions, resolver: resolverVueQuery })
+    const driver = createMultiPluginDriver('suspenseQueryMutation', plugins)
+
+    await renderTemplate(mutationOperation, addPetNode, {
+      variant: 'suspenseQuery',
+      config: testConfig,
+      adapter: createMockedAdapter(),
+      driver,
+      plugin,
+      options: defaultOptions,
+      resolver: resolverVueQuery,
+    })
+
+    expect(driver.fileManager.files.map((file) => file.baseName)).toEqual(['useAddPet.ts'])
   })
 })

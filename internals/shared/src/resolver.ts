@@ -34,8 +34,7 @@ type FilterOptions = Pick<Parameters<Resolver['default']['options']>[1], 'exclud
 export function resolveImportLocation(node: ast.SchemaNode | ast.OperationNode): { output: Output; group: Group | undefined } {
   const ctx = useKubb<TemplateContext>()
   const current = ctx.options as FilterOptions
-  // A kit without variants sets no `ctx.variant`.
-  if ((ctx.variant ?? 'default') === 'default') return { output: current.output, group: current.group ?? undefined }
+  if (ctx.variant === 'default') return { output: current.output, group: current.group ?? undefined }
 
   const base = ctx.plugin.options as FilterOptions
   const { exclude, include, override } = base
@@ -72,7 +71,7 @@ export const resolverHandler = /* @__PURE__ */ defineResolver({
 
 /**
  * `resolverOperationResponse` whose `response.status` and `response.body` also name one variant, such as `{ variant: 'json' }`
- * for one content type. The variant is appended to the name without it, so the names match the ones before variants.
+ * for one content type. A per-content-type name is the shared name plus the variant, such as `AddPetJsonData`.
  */
 export const resolverVariantResponse = /* @__PURE__ */ defineResolver({
   response: {

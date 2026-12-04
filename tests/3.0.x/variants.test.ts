@@ -56,11 +56,16 @@ async function missingImports(output: string): Promise<Array<string>> {
 
 describe('the variants option', () => {
   test('a variant in its own folder imports the schemas it references from where they are written', async () => {
-
     await generate({
       plugins: [
-        pluginTs({ output: { path: './types', barrel: false }, variants: [{ type: 'schemaName', pattern: '^Pet$', name: 'legacy', options: { output: { path: './legacy', barrel: false } } }] }),
-        pluginZod({ output: { path: './zod', barrel: false }, variants: [{ type: 'operationId', pattern: '^addPet$', name: 'alt', options: { output: { path: './alt', barrel: false } } }] }),
+        pluginTs({
+          output: { path: './types', barrel: false },
+          variants: [{ type: 'schemaName', pattern: '^Pet$', name: 'legacy', options: { output: { path: './legacy', barrel: false } } }],
+        }),
+        pluginZod({
+          output: { path: './zod', barrel: false },
+          variants: [{ type: 'operationId', pattern: '^addPet$', name: 'alt', options: { output: { path: './alt', barrel: false } } }],
+        }),
       ],
       check: async (output) => {
         const files = await fs.readdir(output, { recursive: true })

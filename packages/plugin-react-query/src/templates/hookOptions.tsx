@@ -9,18 +9,26 @@ import type { PluginReactQuery } from '../types'
 
 type HookEntry = { hookName: string; optionsName: string; path: string }
 
+// Whether a `variants` entry adds `variant` for `node`. A fresh `options` object, since kit caches the result per options object and node.
+function addsVariant({ node, variant, ctx }: { node: ast.OperationNode; variant: string; ctx: TemplateContext<PluginReactQuery> }): boolean {
+  return (ctx.options.variants ?? []).some((entry) => entry.name === variant && ctx.resolver.default.options(node, { options: {}, include: [entry] }) !== null)
+}
+
 // The hooks one operation gets, each with the file its options helper lives in.
 function resolveHookEntries(node: ast.OperationNode, ctx: TemplateContext<PluginReactQuery>): Array<HookEntry> {
   const { override, include, exclude, variants, client } = ctx.options
   if (!ast.http.isOperation(node) || !resolveClientOperation({ node, pluginName: client.pluginName })) return []
   // The operation's own options: this plugin's `override`, `include` and `exclude` applied. `null` when they leave it out.
-  if (!ctx.resolver.default.options(node, { options: ctx.options, exclude, include, override, variants })) return []
+  const nodeOptions = ctx.resolver.default.options(node, { options: ctx.options, exclude, include, override })
+  if (!nodeOptions) return []
+  const nodeHooks = resolveHookVariants(node, nodeOptions)
 
   return (Object.keys(hookFileVariants) as Array<keyof typeof hookFileVariants>).flatMap((namespace) => {
     // The plain query and the mutation are the `default` output of their template. Every other hook is a variant a filter can leave out.
     const variant = namespace === 'query' || namespace === 'mutation' ? 'default' : namespace
-    // The variant's own options decide whether its hook is written and where, as in the template that writes it.
-    // The same rule skips a hook that a per-operation `query: false` or `suspense: false` turns off.
+    // Like kit's visitor, the node's options decide whether a variant renders, unless a `variants` entry adds it.
+    if (variant !== 'default' && !nodeHooks[namespace] && !addsVariant({ node, variant, ctx })) return []
+    // The variant's own options decide whether the template writes its hook, and where.
     const options = ctx.resolver.default.options(node, { options: ctx.options, exclude, include, override, variants, variant })
     if (!options || !resolveHookVariants(node, options)[namespace]) return []
     const ns = ctx.resolver[namespace]
@@ -67,9 +75,7 @@ export const hookOptionsOperations = defineTemplate<PluginReactQuery>({
           <File.Import key={path} names={[{ name: optionsName, space: 'value' }]} path={path} root={hookOptionsFile.path} />
         ))}
         <Type export name={name}>
-          {`{ ${Object.entries(Object.fromEntries(entries.map((entry) => [entry.hookName, entry.optionsName])))
-            .map(([hookName, optionsName]) => `${JSON.stringify(hookName)}: Partial<ReturnType<typeof ${optionsName}>>`)
-            .join(', ')} }`}
+          {`{ ${entries.map(({ hookName, optionsName }) => `${JSON.stringify(hookName)}: Partial<ReturnType<typeof ${optionsName}>>`).join(', ')} }`}
         </Type>
       </File>
     )

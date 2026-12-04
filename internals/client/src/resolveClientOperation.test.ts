@@ -125,6 +125,12 @@ describe('resolveClientOperation', () => {
       expect(resolveWith(conflictConfig, otherTaggedPet)).not.toBeNull()
     })
 
+    test('returns null when the client plugin excludes the default variant, since it writes no <op>', () => {
+      const options = { output: { path: '.', mode: 'directory' }, exclude: [{ type: 'variant', pattern: '^default$' }] }
+
+      expect(resolveWith(options, getPetById)).toBeNull()
+    })
+
     test('falls back to the defaults when the client plugin sets no returnType or importPath', () => {
       const res = resolveWith({ output: { path: '.', mode: 'directory' } }, getPetById)
 

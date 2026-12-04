@@ -156,10 +156,12 @@ export function resolveQueryHook(node: ast.OperationNode, { variant, resolver, o
  * Resolves what a mutation template needs to write one hook: its file with the client operation it calls, and where its
  * TanStack Query imports come from. Returns `null` when the operation does not get a mutation hook.
  */
-function resolveMutationHook(node: ast.OperationNode, { variant, options }: Pick<ResolveQueryHookOptions, 'options'> & { variant: string }) {
-  // The query template writes the built-in query variants, such as `suspenseQuery`. Any other name is a variant the config adds, which gets the mutation hook too.
-  const isQueryVariant = variant !== 'mutation' && Object.hasOwn(hookFileVariants, variant)
-  if (isQueryVariant || !options.mutation || !resolveHookVariants(node, options).mutation) return null
+function resolveMutationHook(
+  node: ast.OperationNode,
+  { variant, queryVariants, options }: Pick<ResolveQueryHookOptions, 'options'> & { variant: string; queryVariants: ReadonlySet<string> },
+) {
+  // The query template writes its own variants, such as `suspenseQuery`. Any other name is a variant the config adds, which gets the mutation hook too.
+  if (queryVariants.has(variant) || !options.mutation || !resolveHookVariants(node, options).mutation) return null
   // The registered contract client plugin owns the `<op>` the hook imports and calls.
   const contractOp = resolveClientOperation({ node, pluginName: options.client.pluginName })
   if (!contractOp) return null
@@ -172,18 +174,27 @@ function resolveMutationHook(node: ast.OperationNode, { variant, options }: Pick
   }
 }
 
+type MutationPluginType = PluginType<string, object, ResolveHookVariantsOptions & { client: { pluginName: string }; returnType?: ReturnTypeOption }, Resolver>
+
+type DefineMutationTemplateOptions<TOptions extends MutationPluginType> = {
+  /**
+   * The variants the plugin's query template writes, such as `infiniteQuery`. The mutation template writes nothing for them.
+   */
+  queryVariants: ReadonlyArray<string>
+  render: (node: ast.OperationNode, ctx: TemplateContext<TOptions>, resolved: NonNullable<ReturnType<typeof resolveMutationHook>>) => KubbReactNode
+}
+
 /**
  * Defines the mutation template of a plugin. `render` runs only for an operation that gets a mutation hook, with what
  * `resolveMutationHook` resolved for it.
  */
-export function defineMutationTemplate<
-  TOptions extends PluginType<string, object, ResolveHookVariantsOptions & { client: { pluginName: string }; returnType?: ReturnTypeOption }, Resolver>,
->(render: (node: ast.OperationNode, ctx: TemplateContext<TOptions>, resolved: NonNullable<ReturnType<typeof resolveMutationHook>>) => KubbReactNode) {
+export function defineMutationTemplate<TOptions extends MutationPluginType>({ queryVariants, render }: DefineMutationTemplateOptions<TOptions>) {
+  const queryVariantNames = new Set(queryVariants)
+
   return defineTemplate<TOptions>({
     kind: ast.node.kinds.operation,
     render(node, ctx) {
-      // A kit without variants sets no `ctx.variant`.
-      const resolved = resolveMutationHook(node, { variant: ctx.variant ?? 'default', options: ctx.options })
+      const resolved = resolveMutationHook(node, { variant: ctx.variant, queryVariants: queryVariantNames, options: ctx.options })
       return resolved ? render(node, ctx, resolved) : null
     },
   })

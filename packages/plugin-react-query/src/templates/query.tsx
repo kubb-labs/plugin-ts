@@ -47,8 +47,8 @@ export const queryOperation = defineTemplate<PluginReactQuery>({
     suspenseInfiniteQuery: ({ node, options }) => resolveHookVariants(node, options).suspenseInfiniteQuery,
   },
   render(node, ctx) {
-    // A kit without variants sets no `ctx.variant`. A variant the config adds under its own name writes the plain query with that variant's options.
-    const flavor = QUERY_FLAVORS.get(ctx.variant ?? 'default') ?? PLAIN_QUERY
+    // A variant the config adds under its own name writes the plain query with that variant's options.
+    const flavor = QUERY_FLAVORS.get(ctx.variant) ?? PLAIN_QUERY
     const resolved = resolveQueryHook(node, { variant: flavor.variant, resolver: ctx.resolver, options: ctx.options })
     if (!resolved) return null
     const { variant, suspense, hookImport, observerImports } = flavor

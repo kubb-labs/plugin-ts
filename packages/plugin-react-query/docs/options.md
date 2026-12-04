@@ -34,7 +34,7 @@ Pass these options to `pluginReactQuery()`. Shared options link to [Shared plugi
 | [`include`](https://kubb.dev/docs/5.x/reference/plugin-options#include)   | Keep only operations that match.                         | None                                                                                   |
 | [`exclude`](https://kubb.dev/docs/5.x/reference/plugin-options#exclude)   | Skip operations that match.                              | `[]`                                                                                   |
 | [`override`](https://kubb.dev/docs/5.x/reference/plugin-options#override) | Apply different options per pattern.                     | `[]`                                                                                   |
-| [`variants`](https://kubb.dev/docs/5.x/reference/plugin-options#variants) | Add a named variant per pattern, with its own options.   | none                                                                                   |
+| [`variants`](https://kubb.dev/docs/5.x/reference/plugin-options#variants) | Add a named variant per pattern, with its own options.   | None                                                                                   |
 | [`resolver`](#resolver)                                                   | Customize generated names and file paths.                | `resolverReactQuery`                                                                   |
 | [`macros`](https://kubb.dev/docs/5.x/reference/plugin-options#macros)     | Rewrite AST nodes before printing.                       | `[]`                                                                                   |
 
@@ -331,15 +331,16 @@ Pass `{}` to add `useSuspenseQuery` hooks, plus `useSuspenseInfiniteQuery` when 
 
 Each hook an operation gets belongs to a [variant](https://kubb.dev/docs/5.x/reference/plugin-options#variant-filters). `useFoo` and the mutation hook are the `default` variant. Each other variant writes its own file. Name one in a `variant` entry of `exclude`, `include`, or `override` to skip it or give it other options.
 
-| Variant                 | Hook                            | Needs                                               |
-| ----------------------- | ------------------------------- | --------------------------------------------------- |
-| `default`               | `useFoo`, and the mutation hook |                                                     |
-| `suspenseQuery`         | `useFooSuspense`                | [`suspense`](#suspense)                             |
-| `infiniteQuery`         | `useFooInfinite`                | [`infinite`](#infinite)                             |
-| `suspenseInfiniteQuery` | `useFooSuspenseInfinite`        | [`suspense`](#suspense) and [`infinite`](#infinite) |
+| Variant                 | Hook                            | Needs                                                                         |
+| ----------------------- | ------------------------------- | ----------------------------------------------------------------------------- |
+| `default`               | `useFoo`, and the mutation hook | [`hooks: true`](#hooks)                                                       |
+| `suspenseQuery`         | `useFooSuspense`                | [`hooks: true`](#hooks) and [`suspense`](#suspense)                           |
+| `infiniteQuery`         | `useFooInfinite`                | [`hooks: true`](#hooks) and [`infinite`](#infinite)                           |
+| `suspenseInfiniteQuery` | `useFooSuspenseInfinite`        | [`hooks: true`](#hooks), [`suspense`](#suspense), and [`infinite`](#infinite) |
 
 ```typescript [kubb.config.ts]
 pluginReactQuery({
+  hooks: true,
   suspense: {},
   infinite: { queryParam: 'page' },
   // Keeps `useFooSuspense`, and skips `useFooSuspenseInfinite`.

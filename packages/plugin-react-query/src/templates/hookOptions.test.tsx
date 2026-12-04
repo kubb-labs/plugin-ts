@@ -116,6 +116,15 @@ describe('hookOptionsGenerator operations', () => {
     expect(source).not.toContain('Suspense')
   })
 
+  test('skips the suspense hook when only a variant override turns it on, since the variant never renders', async () => {
+    const source = await renderHookOptionsSource(
+      createOptions({ suspense: false, override: [{ type: 'variant', pattern: '^suspenseQuery$', options: { suspense: {} } }] }),
+    )
+
+    expect(source).toContain('"useGetPetById"')
+    expect(source).not.toContain('Suspense')
+  })
+
   test('imports the suspense hook from the folder a variant override sets', async () => {
     const files = await renderHookOptionsFiles({
       options: createOptions({
