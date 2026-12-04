@@ -4,10 +4,9 @@
 */
 
 import * as z from 'zod'
-import { typeEnumSchema } from './typeEnumSchema'
 import { vehicleSchema } from './vehicleSchema'
 
 export const electricCarSchema = vehicleSchema.extend({
-  type: typeEnumSchema,
+  type: z.enum(['ElectricCar']),
   batteryCapacity: z.number().optional().describe('Battery capacity in kWh'),
 })
