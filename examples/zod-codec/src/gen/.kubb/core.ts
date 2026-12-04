@@ -379,7 +379,7 @@ class Client<TRequest = NativeRequest, TResponse = NativeResponse> {
   ): Promise<RequestResult<TResponses, ThrowOnError, TRequest, TResponse, THeaders>> {
     return this.#call(
       requestConfig,
-      async () => (await this.#send(requestConfig, false)).result as RequestResult<TResponses, ThrowOnError, TRequest, TResponse, THeaders>,
+      async () => (await this.send(requestConfig, false)).result as RequestResult<TResponses, ThrowOnError, TRequest, TResponse, THeaders>,
     )
   }
 
@@ -387,7 +387,7 @@ class Client<TRequest = NativeRequest, TResponse = NativeResponse> {
     requestConfig: RequestConfig<unknown, TRequest, TResponse> & EventStreamOptions,
   ): Promise<StreamResult<TResponses, ThrowOnError, TItem, TRequest, TResponse, THeaders>> {
     return this.#call(requestConfig, async () => {
-      const { result, items, cursor } = await this.#send(requestConfig, true)
+      const { result, items, cursor } = await this.send(requestConfig, true)
       const stream = items as AsyncGenerator<TItem>
       const streamed = {
         ...result,
@@ -440,7 +440,7 @@ class Client<TRequest = NativeRequest, TResponse = NativeResponse> {
     }
   }
 
-  async #send(requestConfig: RequestConfig<unknown, TRequest, TResponse> & EventStreamOptions, streaming: boolean) {
+  async send(requestConfig: RequestConfig<unknown, TRequest, TResponse> & EventStreamOptions, streaming: boolean) {
     const run = this.#run
     const transport = requestConfig.transport ?? this.#config.transport ?? this.#defaultTransport
     // Read before the first await, so a `setConfig` during the call does not change it.
