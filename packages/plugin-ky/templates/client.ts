@@ -98,16 +98,7 @@ client.setConfig(defaultConfig)
 
 export const createClient: ClientInstance['createClient'] = client.createClient
 
-/**
- * A client that sends through Ky and starts from the config of the spec. Unlike `createClient`, it takes nothing
- * from the shared `client`, so a `transport` or `headers` set there do not reach it.
- *
- * @example
- * ```ts
- * const api = createKy({ baseURL: 'https://petstore.swagger.io/v2' })
- * await getPetById({ path: { petId: 1 }, client: api })
- * ```
- */
+/** A client that sends through Ky from the spec's config, with nothing from the shared `client`. */
 export function createKy(config: ClientConfig = {}): ClientInstance {
   const instance = createClientCore({ defaultTransport, ...defaultConfig })
   instance.setConfig(config)

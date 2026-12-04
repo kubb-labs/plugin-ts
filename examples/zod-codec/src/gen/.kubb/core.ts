@@ -350,10 +350,7 @@ type ClientCoreOptions<TRequest, TResponse> = {
   parent?: InterceptorRuns<TRequest, TResponse>
 } & ClientConfig<TRequest, TResponse>
 
-/**
- * Holds the config and interceptors of one client and sends its requests. `createClientCore` wraps it in the callable
- * that generated operations use.
- */
+/** The state and request logic of one client. `createClientCore` wraps it in the callable that operations use. */
 class Client<TRequest = NativeRequest, TResponse = NativeResponse> {
   readonly interceptors: Interceptors<TRequest, TResponse> = {
     request: createInterceptorStack(),
