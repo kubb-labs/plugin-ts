@@ -200,6 +200,22 @@ client.setConfig(defaultConfig)
 export const createClient: ClientInstance['createClient'] = client.createClient
 
 /**
+ * A client that sends through axios and starts from the config of the spec. Unlike `createClient`, it takes nothing
+ * from the shared `client`, so a `transport` or `headers` set there do not reach it.
+ *
+ * @example
+ * ```ts
+ * const api = createAxios({ baseURL: 'https://petstore.swagger.io/v2' })
+ * await getPetById({ path: { petId: 1 }, client: api })
+ * ```
+ */
+export function createAxios(config: ClientConfig = {}): ClientInstance {
+  const instance = createClientCore({ defaultTransport, ...defaultConfig })
+  instance.setConfig(config)
+  return instance
+}
+
+/**
  * The servers from the spec by name, for `baseURL`.
  */
 export const servers = { production: 'https://petstore3.swagger.io/api/v3', staging: 'https://staging.petstore3.swagger.io/api/v3' } as const

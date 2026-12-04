@@ -49,3 +49,13 @@ describe('defaultTransport', () => {
     expect(fetch.mock.calls[0]?.[1]).toStrictEqual({ next: { revalidate: 60 } })
   })
 })
+
+test('createFetch takes its config and nothing from the shared client', async () => {
+  const { client, createFetch } = await import('./client.ts')
+  const transport = vi.fn<Transport>(async () => new Response('{}', { headers: { 'Content-Type': 'application/json' } }))
+  client.setConfig({ headers: { 'X-Shared': '1' } })
+  const api = createFetch({ baseURL: 'https://example.test', transport })
+  await api({ method: 'GET', url: '/pet' })
+  expect(transport.mock.calls[0]?.[0]?.url).toBe('https://example.test/pet')
+  expect(transport.mock.calls[0]?.[0]?.headers).not.toHaveProperty('X-Shared')
+})

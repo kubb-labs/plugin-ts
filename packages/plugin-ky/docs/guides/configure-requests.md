@@ -6,12 +6,13 @@ Set the base URL, credentials, shared headers, and interceptors on the generated
 
 Every generated function sends through the shared `client` from `.kubb/client.ts`, unless a call passes its own:
 
-| Scope             | How                         | Effect                                                                                  |
-| ----------------- | --------------------------- | --------------------------------------------------------------------------------------- |
-| Every call        | `client.setConfig({ ... })` | Merges into the shared config. `headers`, `mediaTypes`, and `serializer` merge per key. |
-| A separate client | `createClient({ ... })`     | Copies the shared config at creation, without its interceptors.                         |
-| A child client    | `client.extend({ ... })`    | Copies the shared config and runs the parent's interceptors first.                      |
-| One call          | The same key on the call    | Wins over the client for that call.                                                     |
+| Scope             | How                         | Effect                                                                                      |
+| ----------------- | --------------------------- | ------------------------------------------------------------------------------------------- |
+| Every call        | `client.setConfig({ ... })` | Merges into the shared config. `headers`, `mediaTypes`, and `serializer` merge per key.     |
+| A separate client | `createClient({ ... })`     | Copies the shared config at creation, without its interceptors.                             |
+| A clean client    | `createKy({ ... })`         | Starts from the spec's config and sends through Ky. Takes nothing from the shared `client`. |
+| A child client    | `client.extend({ ... })`    | Copies the shared config and runs the parent's interceptors first.                          |
+| One call          | The same key on the call    | Wins over the client for that call.                                                         |
 
 The client takes `baseURL`, `headers`, `auth`, `credentials`, `options`, `transport`, `serializer`, `mediaTypes`, `validate`, `onValidationError`, and `retry`. `headers` is a record, an array of pairs, or a `Headers` instance:
 

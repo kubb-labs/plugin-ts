@@ -11,6 +11,7 @@ import { serializeHeaders } from '../../plugin-client/templates/serializers/head
 import { serializeStyledPath } from '../../plugin-client/templates/serializers/pathStyles.ts'
 import { serializeStyledQuery } from '../../plugin-client/templates/serializers/queryStyles.ts'
 import { client, createAxiosTransport, createClient, createClientCore as createCore, getAxiosInstance, ResponseError } from './client.ts'
+import type { Transport } from './client.ts'
 import type { NativeRequest, NativeResponse } from './client.ts'
 
 const formMediaTypes = { 'multipart/form-data': multipartFormData, 'application/x-www-form-urlencoded': urlencoded }
@@ -515,4 +516,14 @@ describe('client', () => {
 
     expect(seen).toStrictEqual(['request a', 'response 200', 'updated', 'response 200', 'response 500', 'error 500'])
   })
+})
+
+test('createAxios takes its config and nothing from the shared client', async () => {
+  const { client, createAxios } = await import('./client.ts')
+  const transport = vi.fn<Transport>(async () => new Response('{}', { headers: { 'Content-Type': 'application/json' } }))
+  client.setConfig({ headers: { 'X-Shared': '1' } })
+  const api = createAxios({ baseURL: 'https://example.test', transport })
+  await api({ method: 'GET', url: '/pet' })
+  expect(transport.mock.calls[0]?.[0]?.url).toBe('https://example.test/pet')
+  expect(transport.mock.calls[0]?.[0]?.headers).not.toHaveProperty('X-Shared')
 })
