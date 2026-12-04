@@ -7,7 +7,6 @@ export { addPetMutationKey, addPetMutationOptions, useAddPet } from './pet/useAd
 export { deletePetMutationKey, deletePetMutationOptions, useDeletePet } from './pet/useDeletePet'
 export { findPetsByStatusQueryKey, findPetsByStatusQueryOptions, useFindPetsByStatus } from './pet/useFindPetsByStatus'
 export { findPetsByTagsQueryKey, findPetsByTagsQueryOptions, useFindPetsByTags } from './pet/useFindPetsByTags'
-export { findPetsByTagsInfiniteQueryKey, findPetsByTagsInfiniteQueryOptions, useFindPetsByTagsInfinite } from './pet/useFindPetsByTagsInfinite'
 export { getPetByIdQueryKey, getPetByIdQueryOptions, useGetPetById } from './pet/useGetPetById'
 export { updatePetMutationKey, updatePetMutationOptions, useUpdatePet } from './pet/useUpdatePet'
 export { updatePetWithFormMutationKey, updatePetWithFormMutationOptions, useUpdatePetWithForm } from './pet/useUpdatePetWithForm'
