@@ -20,7 +20,7 @@ describe('pluginTs setup', () => {
   })
 
   test('keeps the variants option in the resolved options', () => {
-    const variants: PluginTsOptions['variants'] = [{ type: 'tag', pattern: 'pet', variants: { legacy: { options: { output: { path: 'legacy' } } } } }]
+    const variants: PluginTsOptions['variants'] = [{ type: 'tag', pattern: 'pet', name: 'legacy', options: { output: { path: 'legacy' } } }]
 
     expect(setup({ variants }).run()).toMatchObject({ variants })
   })

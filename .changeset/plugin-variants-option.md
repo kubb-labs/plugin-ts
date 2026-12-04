@@ -15,10 +15,10 @@
 '@kubb/plugin-swr': minor
 ---
 
-Add the `variants` option. Each entry matches operations or schemas like `override`, and names extra variants the plugin writes for them, each with its own options.
+Add the `variants` option. Each entry matches operations or schemas like `override`, and names one extra variant the plugin writes for them, with its own options.
 
 ```ts
 pluginTs({
-  variants: [{ type: 'tag', pattern: 'admin', variants: { legacy: { options: { output: { path: 'legacy' } } } } }],
+  variants: [{ type: 'tag', pattern: 'admin', name: 'legacy', options: { output: { path: 'legacy' } } }],
 })
 ```

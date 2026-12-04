@@ -122,7 +122,8 @@ describe('hookOptionsGenerator operations', () => {
           {
             type: 'operationId',
             pattern: 'getPetById',
-            variants: { suspenseQuery: { options: { suspense: {}, output: { path: 'suspense', mode: 'directory' } } } },
+            name: 'suspenseQuery',
+            options: { suspense: {}, output: { path: 'suspense', mode: 'directory' } },
           },
         ],
       }),
