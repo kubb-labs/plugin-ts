@@ -174,9 +174,14 @@ function resolveMutationHook(
   }
 }
 
-type MutationPluginType = PluginType<string, object, ResolveHookVariantsOptions & { client: { pluginName: string }; returnType?: ReturnTypeOption }, Resolver>
+export type MutationPluginType = PluginType<
+  string,
+  object,
+  ResolveHookVariantsOptions & { client: { pluginName: string }; returnType?: ReturnTypeOption },
+  Resolver
+>
 
-type DefineMutationTemplateOptions<TOptions extends MutationPluginType> = {
+export type DefineMutationTemplateOptions<TOptions extends MutationPluginType> = {
   /**
    * The variants the plugin's query template writes, such as `infiniteQuery`. The mutation template writes nothing for them.
    */
