@@ -1,5 +1,36 @@
 # @kubb/plugin-valibot
 
+## 0.4.7
+
+### Patch Changes
+
+- [#1679](https://github.com/kubb-labs/plugins/pull/1679) [`518dfed`](https://github.com/kubb-labs/plugins/commit/518dfed3b94ad53192e7bcf0f6ee1eb037fda6bc) Thanks [@stijnvanhulle](https://github.com/stijnvanhulle)! - Use Kubb 5.30.1. The generated code is the same.
+
+- [#1672](https://github.com/kubb-labs/plugins/pull/1672) [`ac77e95`](https://github.com/kubb-labs/plugins/commit/ac77e95a912c0374279ee720d25530ab33f50e87) Thanks [@stijnvanhulle](https://github.com/stijnvanhulle)! - Depend on Kubb `^5.30.1` instead of the `0.0.0-canary-20261202080329` canary. The previous release pinned `@kubb/ast`, `@kubb/kit`, `@kubb/renderer-jsx`, and `@kubb/parser-ts` to that canary, so installing it pulled canary builds next to a stable `kubb`.
+
+## 0.4.6
+
+### Patch Changes
+
+- [#1662](https://github.com/kubb-labs/plugins/pull/1662) [`780c4cf`](https://github.com/kubb-labs/plugins/commit/780c4cf1165e5fe14e73120105f6a6d3b960a196) Thanks [@stijnvanhulle](https://github.com/stijnvanhulle)! - Print the referenced schema for an `additionalProperties` value that is a single-member `allOf`, instead of `unknown`.
+  
+  ```yaml
+  FlattenedMapSource:
+    type: object
+    additionalProperties:
+      allOf:
+        - $ref: '#/components/schemas/TargetOne'
+  ```
+  
+  now generates `{ [key: string]: TargetOne }` and `z.record(z.string(), targetOneSchema)`.
+
+- [#1666](https://github.com/kubb-labs/plugins/pull/1666) [`680712b`](https://github.com/kubb-labs/plugins/commit/680712b22df569441879ed0bd40d94bb3e323256) Thanks [@stijnvanhulle](https://github.com/stijnvanhulle)! - Close a `prefixItems` tuple when `maxItems` matches its length, so the schema infers a closed tuple like the TypeScript type. Zod rejects extra items. Valibot removes them during parsing. The fix comes from `@kubb/adapter-oas`.
+  
+  ```diff
+  - export const coordinateSchema = z.tuple([z.number(), z.number()], z.unknown())
+  + export const coordinateSchema = z.tuple([z.number(), z.number()])
+  ```
+
 ## 0.4.5
 
 ### Patch Changes
