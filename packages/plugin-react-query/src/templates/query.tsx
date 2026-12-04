@@ -10,8 +10,10 @@ import { withQueryKeyPath } from '../withQueryKey.ts'
 type QueryFlavor = { variant: QueryHookVariant; suspense: boolean; hookImport: string; observerImports: Array<string> }
 
 // What each flavor imports from TanStack Query, by the `ctx.variant` that renders it. The plain query is `default`.
+const PLAIN_QUERY: QueryFlavor = { variant: 'query', suspense: false, hookImport: 'useQuery', observerImports: ['QueryObserverOptions', 'UseQueryResult'] }
+
 const QUERY_FLAVORS = new Map<string, QueryFlavor>([
-  ['default', { variant: 'query', suspense: false, hookImport: 'useQuery', observerImports: ['QueryObserverOptions', 'UseQueryResult'] }],
+  ['default', PLAIN_QUERY],
   [
     'suspenseQuery',
     { variant: 'suspenseQuery', suspense: true, hookImport: 'useSuspenseQuery', observerImports: ['UseSuspenseQueryOptions', 'UseSuspenseQueryResult'] },
@@ -45,10 +47,10 @@ export const queryOperation = defineTemplate<PluginReactQuery>({
     suspenseInfiniteQuery: ({ node, options }) => resolveHookVariants(node, options).suspenseInfiniteQuery,
   },
   render(node, ctx) {
-    // A variant the config adds has no flavor, so it writes no hook.
-    const flavor = QUERY_FLAVORS.get(ctx.variant)
-    const resolved = resolveQueryHook(node, { variant: flavor?.variant, resolver: ctx.resolver, options: ctx.options })
-    if (!flavor || !resolved) return null
+    // A kit without variants sets no `ctx.variant`. A variant the config adds under its own name writes the plain query with that variant's options.
+    const flavor = QUERY_FLAVORS.get(ctx.variant ?? 'default') ?? PLAIN_QUERY
+    const resolved = resolveQueryHook(node, { variant: flavor.variant, resolver: ctx.resolver, options: ctx.options })
+    if (!resolved) return null
     const { variant, suspense, hookImport, observerImports } = flavor
     const {
       hook,

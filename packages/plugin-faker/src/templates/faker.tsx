@@ -1,5 +1,5 @@
 import { ast } from '@internals/ast'
-import { requirePrinter, resolveContentTypeVariants, toResponseContent } from '@internals/shared'
+import { requirePrinter, resolveContentTypeVariants, resolveImportLocation, toResponseContent } from '@internals/shared'
 import { jsDocEscape } from '@internals/utils'
 import { createImportAliases, filterUsedImports } from '../utils/imports.ts'
 import { defineTemplate } from '@kubb/kit'
@@ -43,7 +43,8 @@ function FakerImports({ options: { locale, regexGenerator, dateParser } }: { opt
 export const fakerSchema = defineTemplate<PluginFaker>({
   kind: ast.node.kinds.schema,
   render(node, ctx) {
-    const { output, group, seed, typeMode } = ctx.options
+    const { seed, typeMode } = ctx.options
+    const importLocation = resolveImportLocation(node)
     const pluginTs = ctx.requirePlugin(pluginTsName)
     const printer = requirePrinter(ctx)
 
@@ -73,7 +74,7 @@ export const fakerSchema = defineTemplate<PluginFaker>({
       filePath: meta.file.path,
     })
 
-    const imports = ctx.resolver.imports({ node, root: ctx.root, output, group: group ?? undefined, checks: true })
+    const imports = ctx.resolver.imports({ node, root: ctx.root, ...importLocation, checks: true })
     const usedImports = filterUsedImports(imports, fakerText)
 
     return (
@@ -101,7 +102,8 @@ export const fakerSchema = defineTemplate<PluginFaker>({
 export const fakerOperation = defineTemplate<PluginFaker>({
   kind: ast.node.kinds.operation,
   render(node, ctx) {
-    const { output, group, seed, typeMode } = ctx.options
+    const { seed, typeMode } = ctx.options
+    const importLocation = resolveImportLocation(node)
     ctx.requirePlugin(pluginTsName)
     const printer = requirePrinter(ctx)
 
@@ -193,9 +195,7 @@ export const fakerOperation = defineTemplate<PluginFaker>({
     } as const
 
     function resolveMockImports(schema: ast.SchemaNode) {
-      return ctx.resolver
-        .imports({ node: schema, root: ctx.root, output, group: group ?? undefined, checks: true })
-        .filter((entry) => entry.path !== meta.file.path)
+      return ctx.resolver.imports({ node: schema, root: ctx.root, ...importLocation, checks: true }).filter((entry) => entry.path !== meta.file.path)
     }
 
     function renderEntry({ schema, name, typeName, description, keysToOmit, skipImportNames = [], factories }: RenderUnit) {

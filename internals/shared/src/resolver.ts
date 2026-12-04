@@ -22,6 +22,38 @@ export function getPerContentTypeName(baseName: string, suffix: string): string 
   return baseName + suffix
 }
 
+type FilterOptions = Pick<Parameters<Resolver['default']['options']>[1], 'exclude' | 'include' | 'override' | 'variants'> & {
+  output: Output
+  group?: Group | null
+}
+
+/**
+ * The `output` and `group` a template passes to `resolver.imports`. A variant can move its own file, but the schemas it
+ * references stay where the node's options without the variant put them.
+ */
+export function resolveImportLocation(node: ast.SchemaNode | ast.OperationNode): { output: Output; group: Group | undefined } {
+  const ctx = useKubb<TemplateContext>()
+  const current = ctx.options as FilterOptions
+  // A kit without variants sets no `ctx.variant`.
+  if ((ctx.variant ?? 'default') === 'default') return { output: current.output, group: current.group ?? undefined }
+
+  const base = ctx.plugin.options as FilterOptions
+  const { exclude, include, override } = base
+  const { output, group } = ctx.resolver.default.options<FilterOptions>(node, { options: base, exclude, include, override }) ?? current
+  return { output, group: group ?? undefined }
+}
+
+/**
+ * Whether the plugin writes the `default` output of `node`. An aggregate file, such as a list of handlers, leaves out
+ * an operation whose `default` variant a `variant` filter removes.
+ */
+export function writesDefaultVariant(node: ast.OperationNode): boolean {
+  const ctx = useKubb<TemplateContext>()
+  const options = ctx.options as FilterOptions
+  const { exclude, include, override, variants } = options
+  return ctx.resolver.default.options(node, { options, exclude, include, override, variants, variant: 'default' }) !== null
+}
+
 /**
  * The naming of the handler plugins, such as `@kubb/plugin-msw`: the top-level `name` gets a `Handler` suffix, and
  * `handler.name` names the handler of one operation.

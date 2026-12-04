@@ -1,5 +1,13 @@
 import { ast } from '@internals/ast'
-import { buildOptionsSchema, buildResponses, getEnumNames, requirePrinter, resolveContentTypeVariants, toResponseContent } from '@internals/shared'
+import {
+  buildOptionsSchema,
+  buildResponses,
+  getEnumNames,
+  requirePrinter,
+  resolveContentTypeVariants,
+  resolveImportLocation,
+  toResponseContent,
+} from '@internals/shared'
 import { defineTemplate } from '@kubb/kit'
 import { File } from '@kubb/renderer-jsx'
 import { Type } from '../components/Type.tsx'
@@ -15,7 +23,8 @@ import { buildParams, buildResponseComments, enumTypeName, isInlineConstEnum, re
 export const typeSchema = defineTemplate<PluginTs>({
   kind: ast.node.kinds.schema,
   render(node, ctx) {
-    const { enum: enumOptions, output, group } = ctx.options
+    const { enum: enumOptions } = ctx.options
+    const importLocation = resolveImportLocation(node)
     const { resolver, root } = ctx
     const printer = requirePrinter(ctx)
 
@@ -28,7 +37,7 @@ export const typeSchema = defineTemplate<PluginTs>({
     const enumSchemaNames = getEnumNames()
     const importName = (schemaName: string) => enumTypeName({ resolver, name: schemaName, enumOptions, isEnum: enumSchemaNames.has(schemaName) })
 
-    const imports = resolver.imports({ node, root, output, group: group ?? undefined, name: importName })
+    const imports = resolver.imports({ node, root, ...importLocation, name: importName })
 
     const enumNode = ast.schema.narrow(node, ast.schema.types.enum)
     // An inline `const` (single-value enum the adapter did not register) renders as a literal type,
@@ -56,7 +65,8 @@ export const typeSchema = defineTemplate<PluginTs>({
 export const typeOperation = defineTemplate<PluginTs>({
   kind: ast.node.kinds.operation,
   render(node, ctx) {
-    const { enum: enumOptions, group, output, operations } = ctx.options
+    const { enum: enumOptions, output, operations } = ctx.options
+    const importLocation = resolveImportLocation(node)
     const { resolver, root } = ctx
     const printer = requirePrinter(ctx)
     // A single output file also holds the schemas, so marking it inline would drop them. Operation types stay exported there.
@@ -86,7 +96,7 @@ export const typeOperation = defineTemplate<PluginTs>({
       if (!schema) return null
       if (!inline && enumOptions.type !== 'inlineLiteral') schema = resolveInlineEnumNames({ node: schema, owner: node.operationId, resolver, enumOptions })
 
-      const imports = resolver.imports({ node: schema, root, output, group: group ?? undefined, name: importName })
+      const imports = resolver.imports({ node: schema, root, ...importLocation, name: importName })
 
       const schemaPrinter = printer.with({ name, description: schema.description, comments, keysToOmit })
 

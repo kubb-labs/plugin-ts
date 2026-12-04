@@ -1,5 +1,5 @@
 import { ast } from '@internals/ast'
-import { getCircularNames, requirePrinter, schemaComments } from '@internals/shared'
+import { getCircularNames, requirePrinter, resolveImportLocation, schemaComments } from '@internals/shared'
 import { File } from '@kubb/renderer-jsx'
 import { defineTemplate } from '@kubb/kit'
 import { Zod } from '../components/Zod.tsx'
@@ -14,7 +14,8 @@ import type { PrinterZodOptions } from '../printers/printerZod.ts'
 export const zodSchema = defineTemplate<PluginZod>({
   kind: ast.node.kinds.schema,
   render(node, ctx) {
-    const { output, compile, mini, inferred, typeGuards, importPath, group } = ctx.options
+    const { compile, mini, inferred, typeGuards, importPath } = ctx.options
+    const importLocation = resolveImportLocation(node)
     const printer = requirePrinter(ctx)
 
     if (!node.name) {
@@ -29,7 +30,7 @@ export const zodSchema = defineTemplate<PluginZod>({
     const hasDirectionalNode = containsDirectionalNode({ node, printerOptions, mini })
 
     const directionalRefNames = new Set(hasDirectionalNode ? collectDirectionalRefNames({ node, printerOptions, mini }) : [])
-    const importOptions = { node, root: ctx.root, output, group: group ?? undefined, checks: true }
+    const importOptions = { node, root: ctx.root, ...importLocation, checks: true }
     const importEntries = ctx.resolver.imports(importOptions)
     const inputNames = new Set([...directionalRefNames].map((schemaName) => ctx.resolver.schema.inputName(schemaName)))
     const inputImportEntries = inputNames.size

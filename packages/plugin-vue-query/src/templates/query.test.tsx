@@ -136,7 +136,7 @@ describe('queryGenerator queryKey', () => {
   test.each([
     { title: 'the infinite composable as the infiniteQuery variant', variant: 'infiniteQuery', infinite: true, files: ['useFindPetsByTagsInfinite.ts'] },
     { title: 'nothing for the infiniteQuery variant without infinite', variant: 'infiniteQuery', infinite: false, files: [] },
-    { title: 'nothing for a variant the template does not know', variant: 'error', infinite: true, files: [] },
+    { title: 'the plain query for a variant the config adds', variant: 'error', infinite: true, files: ['useFindPetsByTags.ts'] },
   ])('renders $title', async ({ variant, infinite, files }) => {
     const options: PluginVueQuery['resolvedOptions'] = {
       ...defaultOptions,

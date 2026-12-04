@@ -11,20 +11,17 @@ type HookEntry = { hookName: string; optionsName: string; path: string }
 
 // The hooks one operation gets, each with the file its options helper lives in.
 function resolveHookEntries(node: ast.OperationNode, ctx: TemplateContext<PluginReactQuery>): Array<HookEntry> {
-  const { override, include, exclude, client } = ctx.options
+  const { override, include, exclude, variants, client } = ctx.options
   if (!ast.http.isOperation(node) || !resolveClientOperation({ node, pluginName: client.pluginName })) return []
-  // The options the per-operation templates get: this plugin's `override`, `include` and `exclude` applied.
-  const operationOptions = ctx.resolver.default.options(node, { options: ctx.options, exclude, include, override })
-  if (!operationOptions) return []
-  // The rule the per-operation templates use, so a per-operation `query: false` or `suspense: false` skips the same hooks here.
-  const enabled = resolveHookVariants(node, operationOptions)
+  // The operation's own options: this plugin's `override`, `include` and `exclude` applied. `null` when they leave it out.
+  if (!ctx.resolver.default.options(node, { options: ctx.options, exclude, include, override, variants })) return []
 
   return (Object.keys(hookFileVariants) as Array<keyof typeof hookFileVariants>).flatMap((namespace) => {
-    if (!enabled[namespace]) return []
     // The plain query and the mutation are the `default` output of their template. Every other hook is a variant a filter can leave out.
     const variant = namespace === 'query' || namespace === 'mutation' ? 'default' : namespace
     // The variant's own options decide whether its hook is written and where, as in the template that writes it.
-    const options = ctx.resolver.default.options(node, { options: ctx.options, exclude, include, override, variant })
+    // The same rule skips a hook that a per-operation `query: false` or `suspense: false` turns off.
+    const options = ctx.resolver.default.options(node, { options: ctx.options, exclude, include, override, variants, variant })
     if (!options || !resolveHookVariants(node, options)[namespace]) return []
     const ns = ctx.resolver[namespace]
     // Each hook's options live in that hook's own file.

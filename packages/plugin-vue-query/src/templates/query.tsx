@@ -14,7 +14,7 @@ import { Query } from '../components/Query.tsx'
 import { QueryOptions } from '../components/QueryOptions.tsx'
 import type { PluginVueQuery } from '../types'
 
-// The composable each `ctx.variant` writes. A variant the config adds has none.
+// The composable each built-in `ctx.variant` writes.
 const QUERY_VARIANTS = new Map<string, QueryHookVariant>([
   ['default', 'query'],
   ['infiniteQuery', 'infiniteQuery'],
@@ -32,7 +32,8 @@ export const queryOperation = defineTemplate<PluginVueQuery>({
     infiniteQuery: ({ node, options }) => resolveHookVariants(node, options).infiniteQuery,
   },
   render(node, ctx) {
-    const variant = QUERY_VARIANTS.get(ctx.variant)
+    // A kit without variants sets no `ctx.variant`. A variant the config adds under its own name writes the plain query with that variant's options.
+    const variant = QUERY_VARIANTS.get(ctx.variant ?? 'default') ?? 'query'
     const resolved = resolveQueryHook(node, { variant, resolver: ctx.resolver, options: ctx.options })
     if (!resolved) return null
     const {

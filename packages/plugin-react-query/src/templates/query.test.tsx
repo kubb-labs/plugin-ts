@@ -306,7 +306,7 @@ describe('queryGenerator queryKey', () => {
 
   test.each([
     { title: 'a variant its options turn off', variant: 'suspenseQuery', files: [] },
-    { title: 'a variant the template does not know', variant: 'error', files: [] },
+    { title: 'the plain query for a variant the config adds', variant: 'error', files: ['useFindPetsByTags.ts'] },
     { title: 'the default variant', variant: 'default', files: ['useFindPetsByTags.ts'] },
   ])('renders $title', async ({ variant, files }) => {
     const plugin = createMockedPlugin<PluginReactQuery>({ name: 'plugin-react-query', options: defaultOptions, resolver: resolverReactQuery })
@@ -325,7 +325,7 @@ describe('queryGenerator queryKey', () => {
     expect(driver.fileManager.files.map((file) => file.baseName)).toEqual(files)
   })
 
-  test('writes the mutation hook for the default variant only', async () => {
+  test('writes the mutation hook for the default variant and for a variant the config adds', async () => {
     const node = ast.factory.createOperation({ ...findByTagsNode, operationId: 'addPet', method: 'POST' })
     const render = async (variant: string) => {
       const plugin = createMockedPlugin<PluginReactQuery>({ name: 'plugin-react-query', options: defaultOptions, resolver: resolverReactQuery })
@@ -343,7 +343,8 @@ describe('queryGenerator queryKey', () => {
     }
 
     expect(await render('default')).toEqual(['useAddPet.ts'])
-    expect(await render('error')).toEqual([])
+    expect(await render('error')).toEqual(['useAddPet.ts'])
+    expect(await render('suspenseQuery')).toEqual([])
   })
 
   test('wraps queryKeyTransformer and customizes the key based on variant', async () => {

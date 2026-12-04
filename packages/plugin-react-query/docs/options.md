@@ -4,38 +4,39 @@ Pass these options to `pluginReactQuery()`. Shared options link to [Shared plugi
 
 ## Options overview
 
-| Option                                                                    | Purpose                                                  | Default                                                                                |
-| ------------------------------------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| [`client`](#client)                                                       | Client plugin the hooks call.                            | Auto-detected                                                                          |
-| [`returnType`](#returntype)                                               | What the hooks resolve to.                               | `'data'`                                                                               |
-| [`hooks`](#hooks)                                                         | Emit `use*` hooks on top of the factories.               | `false`                                                                                |
-| [`query`](#query)                                                         | Which methods become queries, and the TanStack import.   | `{ methods: ['GET', 'QUERY'], importPath: '@tanstack/react-query' }`                   |
-| [`query.methods`](#querymethods)                                          | Methods that become queries.                             | `['GET', 'QUERY']`                                                                     |
-| [`query.importPath`](#queryimportpath)                                    | Import path of the query helpers.                        | `'@tanstack/react-query'`                                                              |
-| [`queryKey`](#querykey)                                                   | Build the `queryKey` of each query.                      | `queryKeyTransformer`                                                                  |
-| [`mutation`](#mutation)                                                   | Which methods become mutations, and the TanStack import. | `{ methods: ['POST', 'PUT', 'PATCH', 'DELETE'], importPath: '@tanstack/react-query' }` |
-| [`mutation.methods`](#mutationmethods)                                    | Methods that become mutations.                           | `['POST', 'PUT', 'PATCH', 'DELETE']`                                                   |
-| [`mutation.importPath`](#mutationimportpath)                              | Import path of the mutation helpers.                     | `'@tanstack/react-query'`                                                              |
-| [`mutationKey`](#mutationkey)                                             | Build the `mutationKey` of each mutation.                | `mutationKeyTransformer`                                                               |
-| [`infinite`](#infinite)                                                   | Generate infinite queries for pagination.                | `false`                                                                                |
-| [`infinite.queryParam`](#infinitequeryparam)                              | Query parameter for the page cursor.                     | `'id'`                                                                                 |
-| [`infinite.initialPageParam`](#infiniteinitialpageparam)                  | First `pageParam`.                                       | `0`                                                                                    |
-| [`infinite.nextParam`](#infinitenextparam)                                | Path to the next cursor.                                 | `null`                                                                                 |
-| [`infinite.previousParam`](#infinitepreviousparam)                        | Path to the previous cursor.                             | `null`                                                                                 |
-| [`infinite.getNextPageParam`](#infinitegetnextpageparam)                  | Compute the next page param.                             | `null`                                                                                 |
-| [`infinite.getPreviousPageParam`](#infinitegetpreviouspageparam)          | Compute the previous page param.                         | `null`                                                                                 |
-| [`infinite.cursorParam`](#infinitecursorparam)                            | Deprecated cursor field.                                 | `null`                                                                                 |
-| [`suspense`](#suspense)                                                   | Generate `useSuspenseQuery` hooks.                       | `false`                                                                                |
-| [`customOptions`](#customoptions)                                         | Route every hook through your own options function.      | None                                                                                   |
-| [`customOptions.importPath`](#customoptionsimportpath)                    | Module of your function.                                 | None, required                                                                         |
-| [`customOptions.name`](#customoptionsname)                                | Name of your function.                                   | `'useCustomHookOptions'`                                                               |
-| [`output`](https://kubb.dev/docs/5.x/reference/plugin-options#output)     | Where files are written.                                 | `{ path: 'hooks', barrel: { type: 'named' } }`                                         |
-| [`group`](https://kubb.dev/docs/5.x/reference/plugin-options#group)       | Split output by tag or path.                             | None                                                                                   |
-| [`include`](https://kubb.dev/docs/5.x/reference/plugin-options#include)   | Keep only operations that match.                         | None                                                                                   |
-| [`exclude`](https://kubb.dev/docs/5.x/reference/plugin-options#exclude)   | Skip operations that match.                              | `[]`                                                                                   |
-| [`override`](https://kubb.dev/docs/5.x/reference/plugin-options#override) | Apply different options per pattern.                     | `[]`                                                                                   |
-| [`resolver`](#resolver)                                                   | Customize generated names and file paths.                | `resolverReactQuery`                                                                   |
-| [`macros`](https://kubb.dev/docs/5.x/reference/plugin-options#macros)     | Rewrite AST nodes before printing.                       | `[]`                                                                                   |
+| Option                                                                    | Purpose                                                    | Default                                                                                |
+| ------------------------------------------------------------------------- | ---------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| [`client`](#client)                                                       | Client plugin the hooks call.                              | Auto-detected                                                                          |
+| [`returnType`](#returntype)                                               | What the hooks resolve to.                                 | `'data'`                                                                               |
+| [`hooks`](#hooks)                                                         | Emit `use*` hooks on top of the factories.                 | `false`                                                                                |
+| [`query`](#query)                                                         | Which methods become queries, and the TanStack import.     | `{ methods: ['GET', 'QUERY'], importPath: '@tanstack/react-query' }`                   |
+| [`query.methods`](#querymethods)                                          | Methods that become queries.                               | `['GET', 'QUERY']`                                                                     |
+| [`query.importPath`](#queryimportpath)                                    | Import path of the query helpers.                          | `'@tanstack/react-query'`                                                              |
+| [`queryKey`](#querykey)                                                   | Build the `queryKey` of each query.                        | `queryKeyTransformer`                                                                  |
+| [`mutation`](#mutation)                                                   | Which methods become mutations, and the TanStack import.   | `{ methods: ['POST', 'PUT', 'PATCH', 'DELETE'], importPath: '@tanstack/react-query' }` |
+| [`mutation.methods`](#mutationmethods)                                    | Methods that become mutations.                             | `['POST', 'PUT', 'PATCH', 'DELETE']`                                                   |
+| [`mutation.importPath`](#mutationimportpath)                              | Import path of the mutation helpers.                       | `'@tanstack/react-query'`                                                              |
+| [`mutationKey`](#mutationkey)                                             | Build the `mutationKey` of each mutation.                  | `mutationKeyTransformer`                                                               |
+| [`infinite`](#infinite)                                                   | Generate infinite queries for pagination.                  | `false`                                                                                |
+| [`infinite.queryParam`](#infinitequeryparam)                              | Query parameter for the page cursor.                       | `'id'`                                                                                 |
+| [`infinite.initialPageParam`](#infiniteinitialpageparam)                  | First `pageParam`.                                         | `0`                                                                                    |
+| [`infinite.nextParam`](#infinitenextparam)                                | Path to the next cursor.                                   | `null`                                                                                 |
+| [`infinite.previousParam`](#infinitepreviousparam)                        | Path to the previous cursor.                               | `null`                                                                                 |
+| [`infinite.getNextPageParam`](#infinitegetnextpageparam)                  | Compute the next page param.                               | `null`                                                                                 |
+| [`infinite.getPreviousPageParam`](#infinitegetpreviouspageparam)          | Compute the previous page param.                           | `null`                                                                                 |
+| [`infinite.cursorParam`](#infinitecursorparam)                            | Deprecated cursor field.                                   | `null`                                                                                 |
+| [`suspense`](#suspense)                                                   | Generate `useSuspenseQuery` hooks.                         | `false`                                                                                |
+| [`customOptions`](#customoptions)                                         | Route every hook through your own options function.        | None                                                                                   |
+| [`customOptions.importPath`](#customoptionsimportpath)                    | Module of your function.                                   | None, required                                                                         |
+| [`customOptions.name`](#customoptionsname)                                | Name of your function.                                     | `'useCustomHookOptions'`                                                               |
+| [`output`](https://kubb.dev/docs/5.x/reference/plugin-options#output)     | Where files are written.                                   | `{ path: 'hooks', barrel: { type: 'named' } }`                                         |
+| [`group`](https://kubb.dev/docs/5.x/reference/plugin-options#group)       | Split output by tag or path.                               | None                                                                                   |
+| [`include`](https://kubb.dev/docs/5.x/reference/plugin-options#include)   | Keep only operations that match.                           | None                                                                                   |
+| [`exclude`](https://kubb.dev/docs/5.x/reference/plugin-options#exclude)   | Skip operations that match.                                | `[]`                                                                                   |
+| [`override`](https://kubb.dev/docs/5.x/reference/plugin-options#override) | Apply different options per pattern.                       | `[]`                                                                                   |
+| [`variants`](https://kubb.dev/docs/5.x/reference/plugin-options#variants) | Add named variants per pattern, each with its own options. | none                                                                                   |
+| [`resolver`](#resolver)                                                   | Customize generated names and file paths.                  | `resolverReactQuery`                                                                   |
+| [`macros`](https://kubb.dev/docs/5.x/reference/plugin-options#macros)     | Rewrite AST nodes before printing.                         | `[]`                                                                                   |
 
 ## Option details
 
@@ -328,7 +329,7 @@ Pass `{}` to add `useSuspenseQuery` hooks, plus `useSuspenseInfiniteQuery` when 
 
 ### Variants
 
-Each hook an operation gets besides `useQuery` is a [variant](https://kubb.dev/docs/5.x/reference/plugin-options#variants) with its own file. Name one in a `variant` entry of `exclude`, `include`, or `override` to skip it or give it other options.
+Each hook an operation gets besides `useQuery` is a [variant](https://kubb.dev/docs/5.x/reference/plugin-options#variant-filters) with its own file. Name one in a `variant` entry of `exclude`, `include`, or `override` to skip it or give it other options.
 
 | Variant                 | Hook                            | Needs                                               |
 | ----------------------- | ------------------------------- | --------------------------------------------------- |
@@ -345,6 +346,8 @@ pluginReactQuery({
   exclude: [{ type: 'variant', pattern: '^suspenseInfiniteQuery$' }],
 })
 ```
+
+A [`variants`](https://kubb.dev/docs/5.x/reference/plugin-options#variants) entry under one of these names adds that variant for the operations it matches. Under any other name, it writes the `default` hooks again with the variant's options, so give it its own `output.path`.
 
 ### customOptions
 

@@ -115,6 +115,25 @@ describe('hookOptionsGenerator operations', () => {
     expect(importPaths.filter((path) => !path.includes('Suspense'))).not.toContainEqual(expect.stringContaining('/suspense/'))
   })
 
+  test('lists a hook that the variants option adds for one operation', async () => {
+    const files = await renderHookOptionsFiles(
+      createOptions({
+        variants: [
+          {
+            type: 'operationId',
+            pattern: 'getPetById',
+            variants: { suspenseQuery: { options: { suspense: {}, output: { path: 'suspense', mode: 'directory' } } } },
+          },
+        ],
+      }),
+    )
+    const source = files.flatMap((file) => file.sources.flatMap((item) => ast.node.getText(item.nodes ?? []))).join('\n')
+    const importPaths = files.flatMap((file) => file.imports.map((item) => item.path))
+
+    expect(source).toContain('"useGetPetByIdSuspense": Partial<ReturnType<typeof getPetByIdSuspenseQueryOptions>>')
+    expect(importPaths).toContainEqual(expect.stringContaining('/suspense/useGetPetByIdSuspense'))
+  })
+
   test('skips an operation the client plugin excludes', async () => {
     const source = await renderHookOptionsSource(createOptions(), { exclude: [{ type: 'operationId', pattern: 'getPetById' }] })
 

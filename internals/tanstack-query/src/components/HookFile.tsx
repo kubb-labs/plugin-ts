@@ -90,8 +90,8 @@ export function resolveHookFile(node: ast.OperationNode, options: ResolveHookFil
 export type QueryHookVariant = Exclude<KeyVariant, 'mutation'>
 
 export type ResolveQueryHookOptions = {
-  /** The hook to write. Without one, such as for a variant the config adds, nothing is resolved. */
-  variant: QueryHookVariant | undefined
+  /** The hook to write. */
+  variant: QueryHookVariant
   resolver: Partial<Record<QueryHookVariant, Record<'name' | 'optionsName' | 'keyName' | 'keyTypeName', (node: ast.OperationNode) => string>>>
   options: ResolveHookVariantsOptions & { client: { pluginName: string }; returnType?: ReturnTypeOption }
 }
@@ -109,7 +109,6 @@ function resolveInfinite(node: ast.OperationNode, variant: QueryHookVariant, inf
  * infinite options of an infinite hook. Returns `null` when the operation does not get this hook.
  */
 export function resolveQueryHook(node: ast.OperationNode, { variant, resolver, options }: ResolveQueryHookOptions) {
-  if (!variant) return null
   const names = resolver[variant]
   if (!names || !options.query || !resolveHookVariants(node, options)[variant]) return null
   // The registered contract client plugin owns the `<op>` the hook imports and calls.
@@ -153,7 +152,9 @@ export function resolveQueryHook(node: ast.OperationNode, { variant, resolver, o
  * TanStack Query imports come from. Returns `null` when the operation does not get a mutation hook.
  */
 function resolveMutationHook(node: ast.OperationNode, { variant, options }: Pick<ResolveQueryHookOptions, 'options'> & { variant: string }) {
-  if (variant !== 'default' || !options.mutation || !resolveHookVariants(node, options).mutation) return null
+  // The query template writes the built-in query variants, such as `suspenseQuery`. Any other name is a variant the config adds, which gets the mutation hook too.
+  const isQueryVariant = variant !== 'mutation' && Object.hasOwn(hookFileVariants, variant)
+  if (isQueryVariant || !options.mutation || !resolveHookVariants(node, options).mutation) return null
   // The registered contract client plugin owns the `<op>` the hook imports and calls.
   const contractOp = resolveClientOperation({ node, pluginName: options.client.pluginName })
   if (!contractOp) return null
@@ -176,7 +177,8 @@ export function defineMutationTemplate<
   return defineTemplate<TOptions>({
     kind: ast.node.kinds.operation,
     render(node, ctx) {
-      const resolved = resolveMutationHook(node, { variant: ctx.variant, options: ctx.options })
+      // A kit without variants sets no `ctx.variant`.
+      const resolved = resolveMutationHook(node, { variant: ctx.variant ?? 'default', options: ctx.options })
       return resolved ? render(node, ctx, resolved) : null
     },
   })

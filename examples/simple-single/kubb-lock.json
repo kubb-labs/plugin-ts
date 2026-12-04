@@ -119,9 +119,13 @@
       "source": "122688591cb0eb518c1398c6d90d30e91ba472107c9c74e6813e7cafc82dcc7e",
       "output": "24cc7089c00ac1d7be9df3264712b56d6012b9c8f514acb3788bad1a70387641"
     },
+    "src/gen/hooks.ts": {
+      "source": "f8fef6cee94349980dbca4a6d84f530c64612eb5fa278d5b7debf31367a7f85c",
+      "output": "1d3c9c1bc6af7fd58d78f5ce232ba470807db4aa294ba93d5d2fa2825e44288a"
+    },
     "src/gen/index.ts": {
-      "source": "b25f6f6f3f2d75922e97750ea5cab8481f12efe5e7a7bf5268965757cce38f5f",
-      "output": "4e3584e7923ac0c7189e57139b06a765d4d3fdb8c981cb167271b93d6fd4cd48"
+      "source": "170d6a9236ad3805220e7710dc13d2db1a7ed2db3934775b2dea8f4663e71bcb",
+      "output": "7833d4f54228ab12c11dbe85a7acb003fbf77def2b05543d68dcdd509e5f030e"
     },
     "src/gen/models.ts": {
       "source": "3d59127edf84d2d0feebb990eb510ddce565ef1dfbdc47319cc147233cca08bf",

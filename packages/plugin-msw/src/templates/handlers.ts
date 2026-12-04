@@ -1,5 +1,5 @@
 import { ast } from '@internals/ast'
-import { namedFile } from '@internals/shared'
+import { namedFile, writesDefaultVariant } from '@internals/shared'
 import { casing, code, defineTemplate } from '@kubb/kit'
 import type { PluginMsw } from '../types'
 
@@ -17,7 +17,8 @@ export const handlersOperations = defineTemplate<PluginMsw>({
     const file = namedFile({ name: handlersName })
 
     const own = ctx.from().resolver
-    const handlerRefs = nodes.map((node) => own.handler.name(node))
+    // `mswOperation` writes no handler for an operation whose `default` variant a filter removes.
+    const handlerRefs = nodes.filter(writesDefaultVariant).map((node) => own.handler.name(node))
     const imports = code.join(handlerRefs).imports.map((imp) => ({ ...imp, root: file.path }))
     const handlers = handlerRefs.map((ref) => `${ref}(undefined, options)`)
 
