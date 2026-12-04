@@ -101,5 +101,6 @@
   "tests/3.0.x/pluginVueQuery.test.ts": "Golden path: mutation off, filters, group; only plugin-vue-query option coverage.",
   "tests/3.0.x/pluginZod.test.ts": "Golden path: coercion, filters, group, directional printer node; only plugin-zod option coverage.",
   "tests/3.0.x/reservedOperationNames.test.ts": "Regression: reserved-word operationIds compile through clients and hooks; unique spec.",
+  "tests/3.0.x/variants.test.ts": "Only end-to-end check of the `variants` option: a moved variant imports schemas from where they are written, and the msw handlers file follows a `variant` filter.",
   "tests/performance/main.bench.ts": "Only benchmark; CI reports generation time in the job log so a slowdown is visible."
 }
