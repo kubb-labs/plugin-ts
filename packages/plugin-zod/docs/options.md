@@ -40,7 +40,7 @@ Module the generated files import `z` from, such as your own module that re-expo
 
 ### inferred
 
-Exports a type next to each schema, so you do not need `@kubb/plugin-ts`.
+Exports a type next to each schema, so you can skip `@kubb/plugin-ts`.
 
 |          |                                     |
 | -------- | ----------------------------------- |
@@ -120,7 +120,7 @@ Validator for `format: uuid`.
 ::field-group
 
 :::field{name="'uuid'"}
-Writes `z.uuid()`, for a standard RFC 4122 UUID.
+Writes `z.uuid()`, for an RFC 4122 UUID.
 :::
 
 :::field{name="'guid'"}
@@ -199,7 +199,7 @@ Circular schemas and coerced fields, `int64` included, stay on the interpreter. 
 
 ### mini
 
-Generates [Zod Mini](https://zod.dev/packages/mini) schemas, which use functions instead of method chains so bundlers can drop unused validators. It sets the `importPath` default to `'zod/mini'`. In beta.
+Beta. Generates [Zod Mini](https://zod.dev/packages/mini) schemas, which use functions instead of method chains so bundlers can drop unused validators. Sets the `importPath` default to `'zod/mini'`.
 
 |          |           |
 | -------- | --------- |
@@ -221,7 +221,7 @@ status: z.optional(z.string()),
 
 ### typeGuards
 
-Generates `is*` type guards and `assert*` assertions with Zod's `validate` API. Needs Zod 4.6 or later. Both narrow to `z.input`, the value the schema accepts before defaults and transforms run. Call `parse` to get the output type.
+Generates `is*` type guards and `assert*` assertions with Zod's `validate` API. Needs Zod 4.6 or later. Both narrow to `z.input`, the value before defaults and transforms run. Call `parse` for the output type.
 
 |          |                                                 |
 | -------- | ----------------------------------------------- |
@@ -282,9 +282,7 @@ To convert requests and responses differently, branch on `this.options.direction
 
 ## Resolver members
 
-`resolver` takes one patch or an array of patches. An array merges over `resolverZod` from left to right.
-
-Besides the shared members of [`resolver`](https://kubb.dev/docs/5.x/reference/plugin-options#resolver), `resolverZod` has these. Members you leave out keep the default.
+`resolver` takes one patch or an array of patches, merged over `resolverZod` from left to right. Members you leave out keep the default. Besides the shared members of [`resolver`](https://kubb.dev/docs/5.x/reference/plugin-options#resolver), `resolverZod` has these:
 
 ::code-collapse{name="ResolverZod patch members"}
 
@@ -321,4 +319,4 @@ type ResolverZodPatch = {
 
 ## Format and type mappings
 
-Kubb maps each OpenAPI format to its Zod v4 call, such as `format: email` to `z.email()`. See [Zod validators for OpenAPI formats](https://kubb.dev/extensions/kubb-labs/plugin-zod/guides/format-mappings).
+Each OpenAPI format maps to a Zod v4 call, such as `format: email` to `z.email()`. See [Zod validators for OpenAPI formats](https://kubb.dev/extensions/kubb-labs/plugin-zod/guides/format-mappings).

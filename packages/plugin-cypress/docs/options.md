@@ -1,6 +1,6 @@
 # Options
 
-Pass these options to `pluginCypress()`. Shared options link to [Shared plugin options](https://kubb.dev/docs/5.x/reference/plugin-options), and this page gives only their default here.
+Pass these options to `pluginCypress()`. Shared options list only their default here and link to [Shared plugin options](https://kubb.dev/docs/5.x/reference/plugin-options).
 
 ## Options overview
 
@@ -19,7 +19,7 @@ Pass these options to `pluginCypress()`. Shared options link to [Shared plugin o
 
 ### baseURL
 
-Base URL that Kubb writes into each helper's request URL, so no runtime setup is needed. The adapter's server URL is not used.
+Base URL that Kubb writes into each helper's request URL, so it needs no runtime setup. The adapter's server URL is not used.
 
 |          |          |
 | -------- | -------- |

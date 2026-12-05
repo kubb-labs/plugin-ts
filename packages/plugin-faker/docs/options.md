@@ -1,6 +1,6 @@
 # Options
 
-Pass these options to `pluginFaker()`. Shared options link to [Shared plugin options](https://kubb.dev/docs/5.x/reference/plugin-options), and this page gives only their default here.
+Pass these options to `pluginFaker()`. Shared options list only their default here and link to [Shared plugin options](https://kubb.dev/docs/5.x/reference/plugin-options).
 
 ## Options overview
 
@@ -35,7 +35,7 @@ Sets the input and return types of object and intersection factories. Both modes
 ::field-group
 
 :::field{name="'inferred'"}
-Takes any `Partial<Model>` and keeps its literal types. Returns the generated value types merged with the override types, so optional and nullable fields keep their concrete value types.
+Takes any `Partial<Model>` and keeps its literal types. Returns the generated value types merged with the override types, so optional and nullable fields keep concrete types.
 :::
 
 :::field{name="'schema'"}
@@ -66,7 +66,7 @@ createOrder({ quantity: 2, foo: '' })
 
 ::
 
-To pick a mode for some schemas only, use [`override`](https://kubb.dev/docs/5.x/reference/plugin-options#override). A string `pattern` is a regular expression, so `'Order'` also matches `OrderItem`. This sets `typeMode` for `Order` alone:
+To set a mode for some schemas only, use [`override`](https://kubb.dev/docs/5.x/reference/plugin-options#override). A string `pattern` is a regular expression, so `'Order'` also matches `OrderItem`. This sets `typeMode` for `Order` alone:
 
 ```typescript [kubb.config.ts]
 import { defineConfig } from 'kubb/config'
@@ -87,7 +87,7 @@ export default defineConfig({
 
 ### dateParser
 
-Library that formats `date`, `time`, and `date-time` fields typed as strings. Install the library you pick in the app.
+Library that formats `date`, `time`, and `date-time` fields typed as strings. Install it in the app.
 
 |          |                                            |
 | -------- | ------------------------------------------ |
@@ -111,7 +111,7 @@ Renders a `date` field as `moment(faker.date.anytime()).format("YYYY-MM-DD")`.
 
 ::
 
-Any other module name works when its default export has the dayjs API. Kubb imports it under its camelCased name, so `'my-date-lib'` becomes `myDateLib`.
+Any other module works when its default export has the dayjs API. Kubb imports it under its camelCased name, so `'my-date-lib'` becomes `myDateLib`.
 
 > [!WARNING]
 > A value other than `'faker'` fails generation when the adapter types dates as `Date`, such as with `dateType: 'date'`.
@@ -129,11 +129,11 @@ Library that generates strings matching a regex `pattern` in the spec.
 ::field-group
 
 :::field{name="'faker'"}
-Writes `faker.helpers.fromRegExp(/pattern/)` and needs no extra dependency. Faker does not support groups, alternation (`a|b`), or `\s`.
+Writes `faker.helpers.fromRegExp(/pattern/)`, with no extra dependency. Faker does not support groups, alternation (`a|b`), or `\s`.
 :::
 
 :::field{name="'randexp'"}
-Writes `new RandExp(pattern).gen()`, which supports a wider regex grammar. Install `randexp` in the app.
+Writes `new RandExp(pattern).gen()`, which supports more regex syntax. Install `randexp` in the app.
 :::
 
 ::
@@ -154,7 +154,7 @@ import { fakerDE_AT as faker } from '@faker-js/faker'
 
 ### seed
 
-Kubb calls `faker.seed(...)` with this value at the top of each generated file, so every run returns the same data. Use it for snapshot tests. A second call to the same factory returns the next values in the sequence.
+Kubb calls `faker.seed(...)` with this value at the top of each generated file, so every run returns the same data, as snapshot tests need. A second call to the same factory returns the next values in the sequence.
 
 |          |                      |
 | -------- | -------------------- |
@@ -163,7 +163,7 @@ Kubb calls `faker.seed(...)` with this value at the top of each generated file, 
 
 ### printer
 
-Replaces the Faker handler for a schema type, such as `'integer'` or `'date'`. Each handler returns the Faker expression as a string. Inside a handler, `this.transform` recurses into nested nodes and `this.options` holds the printer options. See the [printer guide](https://kubb.dev/docs/5.x/how-to/customize#printers).
+Replaces the Faker handler for a schema type, such as `'integer'` or `'date'`. Each handler returns the Faker expression as a string. `this.transform` recurses into nested nodes, and `this.options` holds the printer options. See the [printer guide](https://kubb.dev/docs/5.x/how-to/customize#printers).
 
 |          |                                 |
 | -------- | ------------------------------- |
@@ -186,9 +186,7 @@ pluginFaker({
 
 ## Resolver members
 
-`resolver` takes one patch or an array of patches. An array merges over `resolverFaker` from left to right.
-
-A `resolver` patch can add a `Mock` suffix so factories do not clash with imported types. Members you leave out of the patch keep `resolverFaker`. Besides the shared `name`, `file`, and `imports` members of [`resolver`](https://kubb.dev/docs/5.x/reference/plugin-options#resolver), `resolverFaker` has these:
+`resolver` takes one patch or an array of patches, merged over `resolverFaker` from left to right. A patch can add a `Mock` suffix so factories do not clash with imported types. Members you leave out keep the default. Besides the shared `name`, `file`, and `imports` members of [`resolver`](https://kubb.dev/docs/5.x/reference/plugin-options#resolver), `resolverFaker` has these:
 
 ::code-collapse{name="ResolverFaker patch members"}
 

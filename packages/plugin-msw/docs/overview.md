@@ -18,7 +18,7 @@ The MSW plugin generates a typed MSW request handler for each operation in your 
 
 ## Example
 
-This config generates one handler per operation and a `handlers.ts` that exports them all. For `GET /pets/{petId}`, the plugin writes `showPetByIdHandler.ts`:
+For `GET /pets/{petId}`, this config writes `src/gen/handlers/showPetByIdHandler.ts`, plus a `handlers.ts` that exports every handler:
 
 ::code-group
 

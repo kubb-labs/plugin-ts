@@ -71,12 +71,10 @@ To change `int64` fields for every plugin, set the adapter's [`integerType`](htt
 
 ## Remove descriptions
 
-A schema's `description` prints twice: as a `.describe()` call, and as the JSDoc comment above the schema const, so an editor shows it on hover.
-
-Pass the [description-removal macro](https://kubb.dev/extensions/kubb-labs/plugin-ts/guides/customization#remove-descriptions) to `pluginZod({ macros: [dropDescriptions] })`. Schemas then omit their own `.describe()` calls.
+A schema's `description` prints as a `.describe()` call and as the JSDoc comment above the schema const, which editors show on hover. Pass the [description-removal macro](https://kubb.dev/extensions/kubb-labs/plugin-ts/guides/customization#remove-descriptions) to `pluginZod({ macros: [dropDescriptions] })` to drop a schema's own `.describe()` calls.
 
 > [!NOTE]
-> A `$ref` to a described component keeps its `.describe()` call, such as `owner: ownerSchema.describe('An owner')`, because a macro does not visit the schema a `$ref` points to.
+> A `$ref` to a described component keeps its `.describe()` call, such as `owner: ownerSchema.describe('An owner')`, because a macro does not visit a `$ref` target.
 
 ## Encode custom types
 
@@ -110,7 +108,7 @@ Type the handlers as `PrinterZodNodes`, because the inline `printer.nodes` type 
 
 ### Check the generated schemas
 
-Kubb writes a response schema and an input schema, also for schemas reached through a `$ref`:
+Kubb writes a response schema and an input schema, `$ref` targets included:
 
 ```typescript [src/gen/zod/slotSchema.ts]
 export const slotSchema = z.object({
@@ -169,6 +167,6 @@ export const petSchema = z.object({
 
 ::
 
-Leave `root` unset on the import to keep the package specifier. With `root` set, Kubb rewrites it as a relative file path.
+Leave `root` unset to keep the package specifier. With `root` set, Kubb rewrites it as a relative file path.
 
 For the handler context and how overrides compose with macros, see the [printer guide](https://kubb.dev/docs/5.x/how-to/customize#printers).

@@ -2,12 +2,12 @@
 
 The Zod plugin generates a Zod v4 schema for every schema in your OpenAPI spec, plus the parameter, request, and response schemas of each operation.
 
-`@kubb/plugin-fetch`, `@kubb/plugin-axios`, and `@kubb/plugin-client` validate with these schemas when you set their `validator` option.
+`@kubb/plugin-fetch`, `@kubb/plugin-axios`, `@kubb/plugin-ky`, and `@kubb/plugin-client` validate with these schemas through their `validator` option.
 
 ## Setup
 
 - No other plugins are needed.
-- Install `zod` v4 in the app that uses the generated code. Some options need a newer minor:
+- Install `zod` v4 in the app that uses the generated code. Some options need a later minor:
 
 | Option             | Needs            |
 | ------------------ | ---------------- |
@@ -28,7 +28,7 @@ The Zod plugin generates a Zod v4 schema for every schema in your OpenAPI spec, 
 
 ## Example
 
-This config generates the schemas with a `z.infer` type next to each one. For a `Pet` schema, the plugin writes `petSchema.ts`:
+For a `Pet` schema, this config writes `src/gen/zod/petSchema.ts` with a `z.infer` type:
 
 ::code-group
 

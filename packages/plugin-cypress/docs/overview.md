@@ -20,7 +20,7 @@ The other options are the [shared plugin options](https://kubb.dev/docs/5.x/refe
 
 ## Example
 
-This config writes the helpers to `src/gen/cypress`. `contentType` keeps the JSON response of the Petstore spec, which also declares XML, so bodies are not typed as `Pet | string`. `integerType: 'number'` types the `int64` `petId` as `number`.
+This config writes the helpers to `src/gen/cypress`. `contentType` drops the XML responses the Petstore spec also declares, so bodies are not typed as `Pet | string`. `integerType: 'number'` types the `int64` `petId` as `number`.
 
 ::code-group
 
