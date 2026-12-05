@@ -133,7 +133,7 @@ A plugin's docs ship inside its package, in `packages/<name>/docs/`. The registr
 - "Option details" follows the table and covers only the plugin's own options. Keep existing heading anchors. Under each heading, a table lists the type, whether the option is required, and the default when there is one. Keep long types out of the overview table, escape `|` in table cells, and keep usage examples and generated output below the table.
 - `docs/guides/<id>.md` holds one how-to guide per file, listed in file name order.
 - Each file starts with a `# Title` and a one-paragraph description, with no frontmatter. Links are absolute (`https://kubb.dev/...`) and there is no raw HTML.
-- Registry metadata (display name, category, icon, maintainers, dependencies, compatibility) lives in `kubb-extension.json`.
+- Registry metadata (display name, category, icon, maintainers, dependencies, runtime dependencies, compatibility) lives in `kubb-extension.json`. List a library under `runtimeDependencies` when the generated code imports it, with a range inside the plugin's optional peer range. Leave out test-only libraries such as `msw`.
 - When a change here adds, removes, or alters an option, update `docs/options.md` in the same PR.
 - A documented option must exist in the plugin's `Plugin<Name>Options` type in `src/types.ts` and be honored in `src/plugin.ts`. Keep documented defaults in step with the destructuring defaults in `plugin.ts`.
 
