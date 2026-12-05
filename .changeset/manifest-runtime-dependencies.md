@@ -11,12 +11,10 @@
 
 `kubb add` can install the library the generated code imports, such as `zod` for `@kubb/plugin-zod`, when the project lacks it.
 
-- Each manifest lists that library under `runtimeDependencies`, with a range inside its peer dependency range.
 - Needs a `kubb` release that reads `runtimeDependencies`. Older releases ignore the field.
 
 ```diff
-  {
-    "name": "plugin-zod",
-+   "runtimeDependencies": { "zod": "^4.0.0" }
+  "dependencies": {
++   "zod": "^4.0.0"
   }
 ```
