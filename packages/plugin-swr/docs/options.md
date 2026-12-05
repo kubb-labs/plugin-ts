@@ -139,6 +139,17 @@ import { queryKeyTransformer } from '@kubb/plugin-swr'
 queryKey: (props) => [JSON.stringify('v2'), ...queryKeyTransformer(props)]
 ```
 
+For an operation with header parameters, the key helper also takes optional `headers`. To add them to the key, reference the `headers` binding:
+
+```typescript
+queryKey: (props) => [
+  ...queryKeyTransformer(props),
+  ...(props.node.parameters?.some((param) => param.in === 'header') ? ['...(headers ? [headers] : [])'] : []),
+]
+```
+
+Include only headers that change the response and are safe to keep in caches and devtools.
+
 ### mutation
 
 Which operations become `useSWRMutation` hooks and where `useSWRMutation` is imported from. `false` skips mutation output.

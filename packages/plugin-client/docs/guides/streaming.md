@@ -90,7 +90,7 @@ Declare these on `RequestConfig`, next to the [usual fields](https://kubb.dev/ex
 
 A JSON Lines call, such as `application/jsonl` or `application/x-ndjson`, passes the media type in `contentType.response` and expects one parsed item per line.
 
-The shared runtime's `sse.ts` exports `parseEventStream`, which reads events and applies `rawData`, and `parseJsonLines`.
+The shared runtime's `sse.ts` exports two parsers: `parseEventStream`, which reads events and applies `rawData`, and `parseJsonLines`.
 
 ## Streams with full or data return types
 
@@ -101,6 +101,6 @@ With [`returnType`](https://kubb.dev/extensions/kubb-labs/plugin-client/options#
 | `'full'`     | `withUnwrap`, `resolveThrowOnError`, `Unwrappable`       | `StreamOptions`, `StreamResult`          |
 | `'data'`     | `unwrapResult`, `resolveThrowOnError`, `UnwrappedResult` | `StreamOptions`, `UnwrappedStreamResult` |
 
-These need a `StreamResult` with `data` and `error`, which the minimal type in [Add a stream method](#add-a-stream-method) lacks. `@kubb/plugin-client/templates/core.ts` exports all of them.
+The `'full'` and `'data'` helpers need a `StreamResult` with `data` and `error`, which the minimal type in [Add a stream method](#add-a-stream-method) lacks. `@kubb/plugin-client/templates/core.ts` exports all of them.
 
 Next, build the client [on the shared runtime](https://kubb.dev/extensions/kubb-labs/plugin-client/guides/write-your-client#write-the-client), which ships `client.stream`.

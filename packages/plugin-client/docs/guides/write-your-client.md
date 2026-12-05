@@ -61,7 +61,7 @@ export function getPetById<ThrowOnError extends boolean = true>(
 
 ## Write the client
 
-Write the module from scratch, or on the runtime of `@kubb/plugin-fetch` and `@kubb/plugin-axios`.
+Write the module from scratch, or on the runtime of `@kubb/plugin-fetch`, `@kubb/plugin-axios`, and `@kubb/plugin-ky`.
 
 :::tabs
 
@@ -160,9 +160,9 @@ The [example project](https://github.com/kubb-labs/plugins/tree/main/examples/cl
 
 ::::tabs-item{label="On the shared runtime"}
 
-Reuse the fetch and axios request pipeline and write only the transport:
+Reuse the fetch, axios, and ky request pipeline and write only the transport:
 
-1. Copy `core.ts`, `mediaTypes.ts`, `serializers.ts`, `standardSchema.ts`, `sse.ts`, and the `mediaTypes/` and `serializers/` files your spec needs from `@kubb/plugin-client/templates` next to your `client.ts`.
+1. Copy `core.ts`, `auth.ts`, `mediaTypes.ts`, `retry.ts`, `serializers.ts`, `standardSchema.ts`, `sse.ts`, `types.ts`, and the `mediaTypes/` and `serializers/` files your spec needs from `@kubb/plugin-client/templates` next to your `client.ts`.
 2. In `client.ts`, export the `NativeRequest`, `NativeResponse`, and `NativeOptions` types the core imports. On fetch they are `Request`, `Response`, and `RequestInit`.
 3. Write a `Transport` function that sends a `ResolvedRequest` and returns a web `Response`. Wrap other results in `new Response(bytes, { status, headers })`, with a `null` body for a 204, 205, or 304 status, or the constructor throws.
 4. Export `createLazyClient((config) => createClientCore({ defaultTransport, ...config }))` as `client`, and add `export * from './core.ts'` and `export * from './sse.ts'`.
@@ -261,7 +261,7 @@ export default defineConfig({
 })
 ```
 
-Run `npx kubb generate`, then `npx tsc --noEmit`. A missing export or `RequestConfig` field fails to compile in the generated files. The query plugins resolve a relative `importPath` from the same generated file, so one path serves both.
+Run `npx kubb generate`, then `npx tsc --noEmit`. `tsc` reports a missing export or `RequestConfig` field as an error in the generated files. The query plugins resolve a relative `importPath` from the same generated file, so one path serves both.
 
 ::
 

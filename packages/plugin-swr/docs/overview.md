@@ -10,7 +10,7 @@ The SWR plugin generates a `useSWR` hook for each query and a `useSWRMutation` h
 - Add `@kubb/plugin-ts`, or `pluginZod({ inferred: 'codec' })` with `zod` v4 in the app.
 - Add one client plugin: `@kubb/plugin-fetch`, `@kubb/plugin-axios`, `@kubb/plugin-ky`, or `@kubb/plugin-client`. Leave `sdk` unset on it.
 - Install `swr` 2.2 or a later v2 release in the app.
-- Set the base URL, auth, and validation on the client plugin, or in your client module with `@kubb/plugin-client`.
+- Set the base URL, auth, and `validator` on the client plugin. With `@kubb/plugin-client`, the base URL lives in your client module.
 
 ## Options worth knowing
 

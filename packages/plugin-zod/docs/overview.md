@@ -2,7 +2,7 @@
 
 The Zod plugin generates a Zod v4 schema for every schema in your OpenAPI spec, plus the parameter, request, and response schemas of each operation.
 
-`@kubb/plugin-fetch`, `@kubb/plugin-axios`, `@kubb/plugin-ky`, and `@kubb/plugin-client` validate with these schemas through their `validator` option.
+`@kubb/plugin-fetch`, `@kubb/plugin-axios`, `@kubb/plugin-ky`, and `@kubb/plugin-client` validate with these schemas when you set their `validator` option to `'zod'`.
 
 ## Setup
 

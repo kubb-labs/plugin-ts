@@ -25,7 +25,7 @@ Update your client module for `@kubb/plugin-client` 6, which calls your client w
 
 2. Update your client module per the sections below.
 3. Regenerate with `npx kubb generate`.
-4. Run `npx tsc --noEmit`. A missing export or field fails to compile in the generated files.
+4. Run `npx tsc --noEmit`. `tsc` reports a missing export or field as an error in the generated files.
 
 ## A generic client call
 
@@ -129,4 +129,4 @@ These compile, so check them by hand:
 
 ## Return type
 
-`returnType` is new and defaults to `'plain'`, so existing code keeps working. `'full'` adds `.unwrap()`, and `'data'` resolves to the body when `throwOnError` is `true`. Both import extra helpers from your module. See [returnType](https://kubb.dev/extensions/kubb-labs/plugin-client/options#returntype).
+`returnType` is new and defaults to `'plain'`, so existing code keeps working. `'full'` adds `.unwrap()`, and `'data'` resolves to the body when `throwOnError` is `true`. `'full'` and `'data'` both import extra helpers from your module. See [returnType](https://kubb.dev/extensions/kubb-labs/plugin-client/options#returntype).

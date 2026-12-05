@@ -167,6 +167,6 @@ export const petSchema = z.object({
 
 ::
 
-Leave `root` unset to keep the package specifier. With `root` set, Kubb rewrites it as a relative file path.
+Leave `root` unset on `createImport` to keep the package specifier. With `root` set, Kubb rewrites it as a relative file path.
 
 For the handler context and how overrides compose with macros, see the [printer guide](https://kubb.dev/docs/5.x/how-to/customize#printers).

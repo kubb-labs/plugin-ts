@@ -175,7 +175,7 @@ A streaming call uses the same `retry`. See [Stop, abort, and resume](https://ku
 
 ### Which server a call picks
 
-When an operation or path has its own `servers`, the [`server.index`](https://kubb.dev/extensions/kubb-labs/adapter-oas/options#server) of `adapterOas` picks the entry, or the first one. Kubb skips a relative URL such as `/v2`, or one with `{variable}` placeholders, so the call uses the next source in [Set the base URL](#set-the-base-url).
+When an operation or path has its own `servers`, the [`server.index`](https://kubb.dev/extensions/kubb-labs/adapter-oas/options#server) of `adapterOas` picks the entry. Without `server.index`, Kubb uses the first one. Kubb skips a relative URL such as `/v2`, or one with `{variable}` placeholders, so the call uses the next source in [Set the base URL](#set-the-base-url).
 
 The plugin's [`baseURL`](https://kubb.dev/extensions/kubb-labs/plugin-fetch/options#baseurl) option is written into `.kubb/config.ts`, which `.kubb/client.ts` passes to `setConfig`.
 

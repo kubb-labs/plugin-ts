@@ -31,7 +31,7 @@ await mutate(getPetByIdQueryKey({ path: { petId: 1 } }))
 - `url` is the spec path with `:name` placeholders, such as `'/pet/:petId'`.
 - `params` holds the path parameters, when the path has any.
 - `query` and `body` follow when the operation has them and the call passes them.
-- Headers and cookies stay out of the key.
+- Headers and cookies stay out of the default key. A custom `queryKey` can add the `headers` binding.
 - `shouldFetch: false` passes `null` instead of the key, so SWR skips the request.
 
 ## Mutation keys
