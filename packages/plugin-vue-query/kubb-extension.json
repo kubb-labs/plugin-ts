@@ -18,6 +18,10 @@
     }
   ],
   "optionalDependencies": ["plugin-ts", "plugin-zod"],
+  "runtimeDependencies": {
+    "@tanstack/vue-query": "^5.41.0",
+    "vue": "^3.3.0"
+  },
   "compatibility": {
     "kubb": ">=5.19.0",
     "node": ">=22.22"

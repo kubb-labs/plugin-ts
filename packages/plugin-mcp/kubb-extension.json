@@ -20,6 +20,10 @@
   ],
   "dependencies": ["plugin-zod"],
   "optionalDependencies": ["plugin-ts"],
+  "runtimeDependencies": {
+    "@modelcontextprotocol/server": "^2.0.0",
+    "zod": "^4.2.0"
+  },
   "compatibility": {
     "kubb": ">=5.19.0",
     "node": ">=22.22"

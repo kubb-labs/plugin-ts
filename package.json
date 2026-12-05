@@ -49,6 +49,7 @@
     "taze": "^21.3.0",
     "tsdown": "catalog:",
     "turbo": "2.11.13",
+    "verkit": "^0.5.0",
     "typescript": "catalog:",
     "vitest": "catalog:"
   },

@@ -18,6 +18,9 @@
     }
   ],
   "optionalDependencies": ["plugin-ts", "plugin-zod", "plugin-valibot"],
+  "runtimeDependencies": {
+    "axios": "^1.20.0"
+  },
   "compatibility": {
     "kubb": ">=5.19.0",
     "node": ">=22.22"

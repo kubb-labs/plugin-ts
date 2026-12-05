@@ -101,5 +101,6 @@
   "tests/3.0.x/pluginVueQuery.test.ts": "Golden path: mutation off, filters, group; only plugin-vue-query option coverage.",
   "tests/3.0.x/pluginZod.test.ts": "Golden path: coercion, filters, group, directional printer node; only plugin-zod option coverage.",
   "tests/3.0.x/reservedOperationNames.test.ts": "Regression: reserved-word operationIds compile through clients and hooks; unique spec.",
+  "tests/manifests.test.ts": "Keeps each runtimeDependencies range in kubb-extension.json inside the plugin's optional peer range, so kubb add never installs a version the generated code does not support.",
   "tests/performance/main.bench.ts": "Only benchmark; CI reports generation time in the job log so a slowdown is visible."
 }
