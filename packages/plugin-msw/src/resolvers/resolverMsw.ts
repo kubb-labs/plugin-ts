@@ -1,3 +1,4 @@
+import { memoName } from '@internals/shared'
 import { casing, createResolver, operationKey } from '@kubb/kit'
 import type { PluginMsw } from '../types.ts'
 
@@ -26,7 +27,7 @@ export const resolverMsw = createResolver<PluginMsw>({
     },
   },
   name(name) {
-    return this.memo(`name:${name}`, () => casing.camel(name, { suffix: 'handler' }))
+    return memoName({ resolver: this, slot: 'shared:names', name, compute: () => casing.camel(name, { suffix: 'handler' }) })
   },
   handler: {
     name(node) {

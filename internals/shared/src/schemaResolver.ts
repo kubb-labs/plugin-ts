@@ -2,6 +2,7 @@ import type { ast } from '@internals/ast'
 import { ensureValidVarName } from '@internals/utils'
 import { casing, createResolver, operationKey, resolverCasedFile, resolverOperationParams, resolverOperationResponse } from '@kubb/kit'
 import type { PluginType, Resolver } from '@kubb/kit'
+import { memoName } from './resolver.ts'
 
 type SchemaResolver = Resolver & {
   schema: Record<'typeName' | 'type' | 'inputName' | 'inputTypeName' | 'isName' | 'assertName', (name: string) => string>
@@ -13,21 +14,18 @@ type SchemaResolver = Resolver & {
  * suffix, and inferred types are PascalCase with a `SchemaType` suffix, so a value and its type never share a name.
  */
 export function createSchemaResolver<TPlugin extends PluginType>(pluginName: TPlugin['name']): TPlugin['resolver'] {
-  // The type names get their own memo keys, apart from the schema names of the same input.
-  const key = (kind: string, name: string): string => `${pluginName}:${kind}:${name}`
-
   return createResolver<PluginType<string, object, object, SchemaResolver>>({
     pluginName,
     name(name) {
-      return this.memo(`name:${name}`, () => ensureValidVarName(casing.camel(name, { suffix: 'schema' })))
+      return memoName({ resolver: this, slot: 'shared:names', name, compute: () => ensureValidVarName(casing.camel(name, { suffix: 'schema' })) })
     },
     ...resolverCasedFile((part) => casing.camel(part, { suffix: 'schema' })),
     schema: {
       typeName(name) {
-        return this.memo(key('typeName', name), () => ensureValidVarName(casing.pascal(name, { suffix: 'schema type' })))
+        return memoName({ resolver: this, slot: 'shared:typeNames', name, compute: () => ensureValidVarName(casing.pascal(name, { suffix: 'schema type' })) })
       },
       type(name) {
-        return this.memo(key('type', name), () => ensureValidVarName(casing.pascal(name, { suffix: 'type' })))
+        return memoName({ resolver: this, slot: 'shared:types', name, compute: () => ensureValidVarName(casing.pascal(name, { suffix: 'type' })) })
       },
       inputName(name) {
         return this.name(`${name} input`)

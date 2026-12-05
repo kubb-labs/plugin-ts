@@ -322,9 +322,5 @@ declare global {
     interface PluginRegistry {
       'plugin-zod': PluginZod
     }
-    interface MemoRegistry {
-      'plugin-zod:typeName': string
-      'plugin-zod:type': string
-    }
   }
 }

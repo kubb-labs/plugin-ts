@@ -188,9 +188,5 @@ declare global {
     interface PluginRegistry {
       'plugin-valibot': PluginValibot
     }
-    interface MemoRegistry {
-      'plugin-valibot:typeName': string
-      'plugin-valibot:type': string
-    }
   }
 }

@@ -3,11 +3,25 @@ import { ensureValidVarName } from '@internals/utils'
 import { casing, memo, useKubb } from '@kubb/kit'
 import type { FileTarget, TemplateContext, Group, Output, PrinterContext, Resolver, ResolverFileParams } from '@kubb/kit'
 
+type NameSlot = 'shared:names' | 'shared:typeNames' | 'shared:types' | 'shared:operationNames'
+
+/**
+ * Returns the name `compute` built the first time `resolver` saw `name` in `slot`. Give each resolver method its
+ * own slot, since methods that share a slot get each other's names.
+ */
+export function memoName({ resolver, slot, name, compute }: { resolver: Resolver; slot: NameSlot; name: string; compute: () => string }): string {
+  return memo(
+    resolver.memo(slot, () => new Map<string, string>()),
+    name,
+    compute,
+  )
+}
+
 /**
  * The shared top-level `name` of the operation plugins, computed once per operation name and build.
  */
 export function resolveOperationName(this: Resolver, name: string): string {
-  return this.memo(`operation:${name}`, () => ensureValidVarName(casing.camel(name)))
+  return memoName({ resolver: this, slot: 'shared:operationNames', name, compute: () => ensureValidVarName(casing.camel(name)) })
 }
 
 /** `ctx.file(node)` for a file that no single node owns, such as `handlers.ts`: path, banner and footer from the current plugin. */
@@ -48,8 +62,11 @@ export function getEnumNames(): ReadonlySet<string> {
 declare global {
   namespace Kubb {
     interface MemoRegistry {
-      operation: string
       operationTypeNames: Array<string>
+      'shared:names': Map<string, string>
+      'shared:typeNames': Map<string, string>
+      'shared:types': Map<string, string>
+      'shared:operationNames': Map<string, string>
     }
   }
 }
