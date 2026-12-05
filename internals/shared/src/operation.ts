@@ -517,7 +517,7 @@ export function resolveOperationTypeNames(
   options: ResolveOperationTypeNamesOptions = {},
 ): Array<string> {
   const key = `${node.operationId}\0${options.order ?? ''}\0${options.responseStatusNames ?? ''}\0${options.includeParams === false ? 'noparams' : ''}\0${(options.exclude ?? []).join(',')}`
-  return resolver.memo(`operationTypeNames:${key}`, () => {
+  return resolver.memo(`shared:operationTypeNames:${key}`, () => {
     const { path, query, header, cookie } = ast.http.groupParameters(node)
     const responseStatusNames =
       options.responseStatusNames === 'error'

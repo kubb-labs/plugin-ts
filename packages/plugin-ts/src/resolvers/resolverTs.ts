@@ -1,3 +1,4 @@
+import { memoName } from '@internals/shared'
 import { ensureValidVarName } from '@internals/utils'
 import { casing, createResolver, operationKey, resolverCasedFile, resolverOperationParams, resolverOperationResponse } from '@kubb/kit'
 import type { PluginTs } from '../types.ts'
@@ -23,7 +24,7 @@ import type { PluginTs } from '../types.ts'
 export const resolverTs = createResolver<PluginTs>({
   pluginName: 'plugin-ts',
   name(name) {
-    return this.memo(`name:${name}`, () => ensureValidVarName(casing.pascal(name)))
+    return memoName({ resolver: this, slot: 'shared:names', name, compute: () => ensureValidVarName(casing.pascal(name)) })
   },
   ...resolverCasedFile(casing.pascal),
   ...resolverOperationParams,
