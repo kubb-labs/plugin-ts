@@ -8,13 +8,12 @@ type PackageJSON = {
 }
 type Manifest = { name: string; runtimeDependencies?: Record<string, string> }
 
-const packagesDir = new URL('../packages/', import.meta.url)
+const packagesDir = new URL('../../packages/', import.meta.url)
 
 function readJSON<T>(url: URL): T {
   return JSON.parse(readFileSync(url, 'utf8')) as T
 }
 
-// One row per runtimeDependencies entry of every plugin manifest, with the plugin's peer range for it.
 const rows = readdirSync(packagesDir, { withFileTypes: true })
   .filter((entry) => entry.isDirectory() && existsSync(new URL(`${entry.name}/kubb-extension.json`, packagesDir)))
   .flatMap(({ name: dir }) => {
@@ -35,7 +34,7 @@ describe('runtimeDependencies in kubb-extension.json', () => {
     expect(rows.length).toBeGreaterThan(0)
   })
 
-  test.each(rows)('$plugin lists $name $range inside its optional peer range', ({ range, peer, optional }) => {
+  test.each(rows)('$plugin lists $name $range inside its optional peer range $peer', ({ range, peer, optional }) => {
     expect(optional).toBe(true)
     expect(peer && isRangeSubset(range, peer)).toBe(true)
   })

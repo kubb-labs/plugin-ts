@@ -50,7 +50,6 @@
     "tsdown": "catalog:",
     "turbo": "2.11.13",
     "typescript": "catalog:",
-    "verkit": "^0.5.0",
     "vitest": "catalog:"
   },
   "engines": {
