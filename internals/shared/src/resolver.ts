@@ -3,7 +3,7 @@ import { ensureValidVarName } from '@internals/utils'
 import { casing, memo, useKubb } from '@kubb/kit'
 import type { FileTarget, TemplateContext, Group, Output, PrinterContext, Resolver, ResolverFileParams } from '@kubb/kit'
 
-type NameSlot = 'shared:names' | 'shared:typeNames' | 'shared:types' | 'shared:operationNames'
+export type NameSlot = 'shared:names' | 'shared:typeNames' | 'shared:types' | 'shared:operationNames'
 
 /**
  * Returns the name `compute` built the first time `resolver` saw `name` in `slot`. Give each resolver method its
