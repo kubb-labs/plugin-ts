@@ -66,8 +66,9 @@ export * from './gen/.kubb/client.ts'
 
 The module must export everything `.kubb/client.ts` exports, so start from `export *`. This module configures the client once, narrows `throwOnError` to `true`, and uses its own error type:
 
-```typescript
-// src/client.ts
+::code-collapse{name="Custom client module with its own error type"}
+
+```typescript [src/client.ts]
 import { createClient as createKubbClient } from './gen/.kubb/client.ts'
 import type { DataShape, NativeRequest, NativeResponse, Options as KubbOptions } from './gen/.kubb/client.ts'
 
@@ -92,6 +93,8 @@ export type Options<TData extends DataShape, ThrowOnError extends boolean = true
 
 export type ResponseErrorConfig<TError = unknown> = MyHttpError<TError>
 ```
+
+::
 
 - Keep the type parameters of `Options`, and write the narrowed field as `ThrowOnError & true`. A plain `throwOnError?: true` does not compile in the generated functions.
 - `ResponseErrorConfig` and `RequestConfig` reach the query hooks only. The generated functions take their result type from the runtime. The error interceptor converts an error only when the call throws.
