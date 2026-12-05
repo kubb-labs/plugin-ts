@@ -45,7 +45,7 @@ export function namedFile(entry: Pick<ResolverFileParams, 'name' | 'tag'> & { ex
  * in a generator or a printer factory.
  */
 export function getCircularNames(): ReadonlySet<string> {
-  return memo('circularNames:set', () => ast.graph.getCircularNames(useKubb<PrinterContext>().schemas))
+  return memo('shared:circularNames', () => ast.graph.getCircularNames(useKubb<PrinterContext>().schemas))
 }
 
 /**
@@ -54,7 +54,7 @@ export function getCircularNames(): ReadonlySet<string> {
  */
 export function getEnumNames(): ReadonlySet<string> {
   return memo(
-    'enumNames:set',
+    'shared:enumNames',
     () => new Set(useKubb<PrinterContext>().schemas.flatMap((schema) => (schema.type === 'enum' && schema.name ? [schema.name] : []))),
   )
 }
@@ -62,7 +62,7 @@ export function getEnumNames(): ReadonlySet<string> {
 declare global {
   namespace Kubb {
     interface MemoRegistry {
-      operationTypeNames: Array<string>
+      'shared:operationTypeNames': Array<string>
       'shared:names': Map<string, string>
       'shared:typeNames': Map<string, string>
       'shared:types': Map<string, string>
