@@ -18,7 +18,7 @@
       "github": "stijnvanhulle"
     }
   ],
-  "optionalDependencies": ["plugin-ts", "plugin-zod"],
+  "optionalDependencies": ["plugin-ts", "plugin-zod", "plugin-valibot"],
   "compatibility": {
     "kubb": ">=5.19.0",
     "node": ">=22.22"
@@ -97,7 +97,7 @@
       "key": "validator",
       "path": ["validator"],
       "label": "Validator",
-      "description": "Validate request and response bodies with schemas from @kubb/plugin-zod",
+      "description": "Validate request and response bodies with schemas from @kubb/plugin-zod or @kubb/plugin-valibot",
       "type": "select",
       "default": false,
       "choices": [
@@ -108,6 +108,10 @@
         {
           "label": "zod",
           "value": "zod"
+        },
+        {
+          "label": "valibot",
+          "value": "valibot"
         }
       ]
     },
