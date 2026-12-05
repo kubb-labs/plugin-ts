@@ -1,5 +1,14 @@
 # @kubb/plugin-mcp
 
+## 5.9.7
+
+### Patch Changes
+
+- [#1684](https://github.com/kubb-labs/plugins/pull/1684) [`fdabd1c`](https://github.com/kubb-labs/plugins/commit/fdabd1c323323ae1e82bb3e42b6835e90b9f627b) Thanks [@stijnvanhulle](https://github.com/stijnvanhulle)! - Use Kubb 5.32.0. The generated code is the same.
+- Updated dependencies [[`fdabd1c`](https://github.com/kubb-labs/plugins/commit/fdabd1c323323ae1e82bb3e42b6835e90b9f627b)]:
+  - @kubb/plugin-ts@6.0.8
+  - @kubb/plugin-zod@5.13.8
+
 ## 5.9.6
 
 ### Patch Changes
