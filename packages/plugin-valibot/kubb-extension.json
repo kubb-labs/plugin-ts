@@ -18,6 +18,9 @@
       "github": "stijnvanhulle"
     }
   ],
+  "runtimeDependencies": {
+    "valibot": "^1.2.0"
+  },
   "compatibility": {
     "kubb": ">=5.19.0",
     "node": ">=22.22"

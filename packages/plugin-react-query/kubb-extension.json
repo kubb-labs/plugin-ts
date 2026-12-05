@@ -18,6 +18,9 @@
     }
   ],
   "optionalDependencies": ["plugin-ts", "plugin-zod"],
+  "runtimeDependencies": {
+    "@tanstack/react-query": "^5.82.0"
+  },
   "compatibility": {
     "kubb": ">=5.19.0",
     "node": ">=22.22"
