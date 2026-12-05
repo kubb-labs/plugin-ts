@@ -14,20 +14,25 @@ function readJSON<T>(url: URL): T {
   return JSON.parse(readFileSync(url, 'utf8')) as T
 }
 
-const rows = readdirSync(packagesDir, { withFileTypes: true })
+const plugins = readdirSync(packagesDir, { withFileTypes: true })
   .filter((entry) => entry.isDirectory() && existsSync(new URL(`${entry.name}/kubb-extension.json`, packagesDir)))
-  .flatMap(({ name: dir }) => {
-    const manifest = readJSON<Manifest>(new URL(`${dir}/kubb-extension.json`, packagesDir))
-    const pkg = readJSON<PackageJSON>(new URL(`${dir}/package.json`, packagesDir))
+  .map(({ name: dir }) => ({
+    manifest: readJSON<Manifest>(new URL(`${dir}/kubb-extension.json`, packagesDir)),
+    pkg: readJSON<PackageJSON>(new URL(`${dir}/package.json`, packagesDir)),
+  }))
 
-    return Object.entries(manifest.runtimeDependencies ?? {}).map(([name, range]) => ({
-      plugin: manifest.name,
-      name,
-      range,
-      peer: pkg.peerDependencies?.[name],
-      optional: pkg.peerDependenciesMeta?.[name]?.optional,
-    }))
-  })
+const rows = plugins.flatMap(({ manifest, pkg }) =>
+  Object.entries(manifest.runtimeDependencies ?? {}).map(([name, range]) => ({
+    plugin: manifest.name,
+    name,
+    range,
+    peer: pkg.peerDependencies?.[name],
+    optional: pkg.peerDependenciesMeta?.[name]?.optional,
+  })),
+)
+
+// Optional peers a project keeps in `devDependencies`, or that the generated code never imports
+const notRuntime = new Set(['@faker-js/faker', 'cypress', 'msw', 'typescript', '@typescript/typescript6'])
 
 describe('runtimeDependencies in kubb-extension.json', () => {
   test('finds runtime dependencies in the plugin manifests', () => {
@@ -38,4 +43,13 @@ describe('runtimeDependencies in kubb-extension.json', () => {
     expect(optional).toBe(true)
     expect(peer && isRangeSubset(range, peer)).toBe(true)
   })
+
+  test.each(plugins.map(({ manifest, pkg }) => ({ plugin: manifest.name, manifest, pkg })))(
+    '$plugin lists every optional peer its generated code imports',
+    ({ manifest, pkg }) => {
+      const imported = Object.keys(pkg.peerDependencies ?? {}).filter((peer) => !peer.startsWith('@kubb/') && !notRuntime.has(peer))
+
+      expect(Object.keys(manifest.runtimeDependencies ?? {}).sort()).toStrictEqual(imported.sort())
+    },
+  )
 })
