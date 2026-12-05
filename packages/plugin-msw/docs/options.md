@@ -113,8 +113,9 @@ Members you leave out of a `resolver` patch keep `resolverMsw`. Besides the shar
 ```typescript [Partial override]
 type ResolverMswPatch = {
   handler?: {
-    name?(node: OperationNode): string  // → 'getPetHandler'
-    listName?(): string                 // → 'handlers'
+    name?(node: OperationNode): string                                // → 'getPetHandler'
+    responseName?(node: OperationNode, statusCode: StatusCode): string // → 'getPetHandlerResponse200'
+    listName?(): string                                               // → 'handlers'
   }
 }
 ```

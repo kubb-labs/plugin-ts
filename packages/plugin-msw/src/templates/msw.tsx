@@ -57,7 +57,7 @@ export const mswOperation = defineTemplate<PluginMsw>({
       primaryResponse &&
       hasResponseSchema(primaryResponse) &&
       types.some(([response, type]) => response.statusCode === primaryResponse.statusCode && type.name === mockResponseName)
-        ? `${mock.name}Response${primaryResponse.statusCode}`
+        ? ctx.resolver.handler.responseName(node, primaryResponse.statusCode)
         : undefined
 
     const request = ast.http.requestBody.getSchema(node) ? typeRefs.response.body(node) : null
@@ -82,7 +82,7 @@ export const mswOperation = defineTemplate<PluginMsw>({
         {fakerImport && <File.Import names={ast.file.getNames(fakerImport)} root={mock.file.path} path={fakerImport.path} />}
 
         {types.map(([response, type]) => (
-          <Response key={response.statusCode} typeName={type.name} response={response} name={mock.name} />
+          <Response key={response.statusCode} typeName={type.name} response={response} name={ctx.resolver.handler.responseName(node, response.statusCode)} />
         ))}
 
         <Mock

@@ -15,6 +15,13 @@ export type ResolverMsw = Resolver & {
      */
     name(node: ast.OperationNode): string
     /**
+     * Resolves the name of the helper that builds the response of one status code.
+     *
+     * @example
+     * `resolver.handler.responseName(node, 200) // 'addPetHandlerResponse200'`
+     */
+    responseName(node: ast.OperationNode, statusCode: ast.StatusCode): string
+    /**
      * Resolves the exported handlers collection name.
      */
     listName(): string
