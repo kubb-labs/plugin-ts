@@ -31,7 +31,7 @@ const rows = readdirSync(packagesDir, { withFileTypes: true })
   })
 
 describe('runtimeDependencies in kubb-extension.json', () => {
-  test('the plugins list runtime dependencies', () => {
+  test('finds runtime dependencies in the plugin manifests', () => {
     expect(rows.length).toBeGreaterThan(0)
   })
 
