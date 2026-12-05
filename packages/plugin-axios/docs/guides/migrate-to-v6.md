@@ -70,7 +70,7 @@ Find its row in [What to change](#what-to-change). Then check the [behavior chan
 | `new pet(config)` with `sdk` and `group: { type: 'tag' }`                        | `new PetClient(config)`. Files and root class fields, such as `pet`, stay the same.                                                               |
 | `clientGenerator` from `@kubb/plugin-axios`                                      | Removed. Build on `setupClient` and `clientDependencies` from `@kubb/plugin-client`.                                                              |
 
-Runtime values such as `client` still come from the generated `.kubb/client.ts`. The common rewrites:
+Runtime values such as `client` still come from the generated `.kubb/client.ts`. Common rewrites:
 
 ::code-group
 
@@ -119,7 +119,7 @@ client.interceptors.error.use((error) => {
 
 ## Interceptors
 
-`client.interceptors` handlers now get the core objects: `ResolvedRequest`, `DecodedResponse`, and the error. The quickest fix moves each handler, unchanged, to `getAxiosInstance()`, the instance v5 called `defaultTransport`:
+`client.interceptors` handlers now get the core objects: `ResolvedRequest`, `DecodedResponse`, and the error. The quickest fix moves each handler, unchanged, to `getAxiosInstance()`, which v5 called `defaultTransport`:
 
 ::code-group
 
@@ -207,7 +207,7 @@ If you upgrade from 5.12 or earlier, also check [these changes](#from-512-or-ear
 
 ## Query plugins
 
-`@kubb/plugin-react-query`, `@kubb/plugin-vue-query`, `@kubb/plugin-swr`, and `@kubb/plugin-mcp` work with v5 and v6, so you can upgrade them separately. They skip hooks for JSON Lines and event stream operations.
+`@kubb/plugin-react-query`, `@kubb/plugin-vue-query`, `@kubb/plugin-swr`, and `@kubb/plugin-mcp` work with v5 and v6, so you can upgrade them separately. They skip JSON Lines and event stream operations.
 
 ## Less common cases
 

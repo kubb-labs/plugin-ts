@@ -2,25 +2,25 @@
 
 Generates one typed async function per OpenAPI operation that sends the request with axios and returns a result keyed by status code.
 
-Each function takes grouped `path`, `query`, `headers`, `cookies`, and `body` options. The query plugins and `@kubb/plugin-mcp` call these functions. The runtime is copied into `.kubb/`, so the generated code imports only `axios`.
+Each function takes grouped `path`, `query`, `headers`, `cookies`, and `body` options. The query plugins and `@kubb/plugin-mcp` call these functions. Kubb copies the runtime into `.kubb/`, so the generated code imports no Kubb package.
 
 ## Setup
 
 - Add `@kubb/plugin-ts` for the operation types, or `@kubb/plugin-zod` with `inferred: true`.
-- Add `@kubb/plugin-zod` and install `zod` v4 when you set `validator`. Generation fails without the plugin.
-- Install `axios` 1.20 or a later 1.x release in the app that runs the generated code.
+- When you set `validator`, add `@kubb/plugin-zod` with `zod` v4, or `@kubb/plugin-valibot`. Generation fails without it.
+- Install `axios` 1.20 or a later 1.x release in your app.
 
 ## Options worth knowing
 
-| Option                | Set it to                                                                                  |
-| --------------------- | ------------------------------------------------------------------------------------------ |
-| `baseURL`             | The starting host. The spec's top-level `servers` URL is not used.                         |
-| `validator`           | `'zod'` to check response bodies, or `{ request, params, response }` per part.             |
-| `throwOnErrorDefault` | `false` to return non-2xx responses as values.                                             |
-| `returnType`          | `'data'` to resolve to the success body instead of the full result.                        |
-| `sdk`                 | Classes instead of functions. Leave it unset for the query plugins and `@kubb/plugin-mcp`. |
+| Option                | Set it to                                                                                     |
+| --------------------- | --------------------------------------------------------------------------------------------- |
+| `baseURL`             | The starting host. The spec's top-level `servers` URL is not used.                            |
+| `validator`           | `'zod'` or `'valibot'` to check response bodies, or `{ request, params, response }` per part. |
+| `throwOnErrorDefault` | `false` to return non-2xx responses as values.                                                |
+| `returnType`          | `'data'` to resolve to the success body instead of the full result.                           |
+| `sdk`                 | Classes instead of functions. Leave it unset for the query plugins and `@kubb/plugin-mcp`.    |
 
-Next, [call operations](https://kubb.dev/extensions/kubb-labs/plugin-axios/guides/calling-operations), or see every option and its default in [Options](https://kubb.dev/extensions/kubb-labs/plugin-axios/options).
+See [Options](https://kubb.dev/extensions/kubb-labs/plugin-axios/options) for every option. Next, [call operations](https://kubb.dev/extensions/kubb-labs/plugin-axios/guides/calling-operations).
 
 ## Example
 

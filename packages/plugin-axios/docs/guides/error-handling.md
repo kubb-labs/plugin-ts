@@ -51,7 +51,7 @@ The `message` leaves out the query string: `GET https://api.example.com/pets/1 f
 
 ## Narrow a thrown error by status
 
-`isResponseError<Responses>(error)` narrows a caught error to one operation's `ResponseError`. A check on `status` then narrows `data`. For range keys such as `4xx`, see [Status ranges](#status-ranges):
+`isResponseError<Responses>(error)` narrows a caught error to one operation's `ResponseError`, and a check on `status` then narrows `data`. For range keys such as `4xx`, see [Status ranges](#status-ranges):
 
 ```typescript
 import { isResponseError } from './gen/.kubb/client'
@@ -82,7 +82,7 @@ if (result.error !== undefined) console.error(result.status, result.error)
 else console.info(result.data)
 ```
 
-See [Empty error bodies and default responses](#empty-error-bodies-and-default-responses).
+See also [Empty error bodies and default responses](#empty-error-bodies-and-default-responses).
 
 ## Set the generated default
 
@@ -97,7 +97,7 @@ const pet = await getPetById({ path: { petId: 1 }, throwOnError: true }) // thro
 
 ## Validation failures
 
-With [`validator`](https://kubb.dev/extensions/kubb-labs/plugin-axios/options#validator) on, a body that does not match its Zod schema throws a `ValidationError` with the schema's `issues`:
+With [`validator`](https://kubb.dev/extensions/kubb-labs/plugin-axios/options#validator) on, a body that does not match its schema throws a `ValidationError` with the schema's `issues`:
 
 ```typescript
 import { ValidationError } from './gen/.kubb/standardSchema'
@@ -109,9 +109,9 @@ try {
 }
 ```
 
-`ValidationError` was called `ParseError`. The old name is still exported and deprecated, so `instanceof ParseError` keeps working. `error.name` is now `'ValidationError'`.
+`ValidationError` replaces `ParseError`, which is still exported as a deprecated alias, so `instanceof ParseError` keeps working. `error.name` is now `'ValidationError'`.
 
-A `ValidationError` from a response body also carries `status`, `method`, `direction` (`'response'` or `'error'`), and `source`. So when a non-2xx body does not match its error schema, the status is still there:
+A `ValidationError` from a response body also carries `status`, `method`, `direction` (`'response'` or `'error'`), and `source`. So a non-2xx body that fails its error schema keeps its status:
 
 ```typescript
 if (error instanceof ValidationError && error.status === 404) return null
@@ -128,13 +128,13 @@ client.setConfig({
 })
 ```
 
-Invalid JSON does not reach the handler. When the handler returns `{ value }` for an error body, the call throws the `ResponseError` as usual, with that value as `data`. With `throwOnError: false`, the call resolves with that value as `error` instead. A `null`, `undefined`, or `''` value resolves as `{ status, statusText }`, like an [empty error body](#empty-error-bodies-and-default-responses).
+Invalid JSON does not reach the handler. For an error body, the returned value becomes `data` on the `ResponseError`, or `error` with `throwOnError: false`. A `null`, `undefined`, or `''` value resolves as `{ status, statusText }`, like an [empty error body](#empty-error-bodies-and-default-responses).
 
 For which schema checks an error body, see [Error body validation](https://kubb.dev/extensions/kubb-labs/plugin-axios/guides/serialization#error-body-validation).
 
 ## Turn validation off at runtime
 
-`validator` decides at generation time which schemas a call carries. `validate` skips them at runtime, for example in production or in tests with partial fixtures:
+`validator` decides at generation time which schemas a call carries. `validate` skips them at runtime, such as in production or in tests with partial fixtures:
 
 ```typescript
 client.setConfig({ validate: import.meta.env.DEV })
@@ -157,10 +157,8 @@ When the operation declares a `default` response, a check on `status` does not n
 
 ### Where the `throwOnError` default comes from
 
-When you set `client.setConfig({ throwOnError })`, generated calls ignore it, because each generated function passes its own value: the call's `throwOnError`, or else [`throwOnErrorDefault`](https://kubb.dev/extensions/kubb-labs/plugin-axios/options#throwonerrordefault). That value is also the default of the function's `ThrowOnError` type parameter.
+Generated calls ignore `client.setConfig({ throwOnError })`, because each generated function passes its own value: the call's `throwOnError`, or else [`throwOnErrorDefault`](https://kubb.dev/extensions/kubb-labs/plugin-axios/options#throwonerrordefault). That value is also the default of the function's `ThrowOnError` type parameter.
 
 ### Read headers with `returnType: 'data'`
 
 When the plugin sets [`returnType: 'data'`](https://kubb.dev/extensions/kubb-labs/plugin-axios/options#returntype), a call resolves to the success body alone. To read a header such as `ETag`, pass `throwOnError: false` and call `result.headers.get('etag')`. For a stream call, see [Event IDs when you resume](https://kubb.dev/extensions/kubb-labs/plugin-axios/guides/server-sent-events#event-ids-when-you-resume).
-
-The query plugins and `@kubb/plugin-mcp` read `returnType` too, including a per-operation value from [`override`](https://kubb.dev/docs/5.x/reference/plugin-options#override).

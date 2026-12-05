@@ -39,7 +39,7 @@ type RequestResult = {
 }
 ```
 
-With the default `throwOnError: true`, a resolved call is always a success. Narrow on `status` when an operation has several success statuses:
+With the default `throwOnError: true`, a resolved call is always a success. When an operation has several success statuses, narrow on `status`:
 
 ```typescript
 const result = await getPetById({ path: { petId: 1 } })
@@ -66,7 +66,7 @@ To get the body from every call, set [`returnType: 'data'`](https://kubb.dev/ext
 
 ## Set the content type
 
-When an operation accepts or returns several content types, set `contentType` on the call. A string sets `Content-Type`, and `response` sets `Accept`:
+When an operation accepts or returns several content types, set `contentType` on the call. A string or `request` sets `Content-Type`, and `response` sets `Accept`:
 
 ::code-group
 
@@ -88,9 +88,9 @@ Pass `options` for [Ky options](https://github.com/sindresorhus/ky#options) such
 await getPetById({ path: { petId: 1 }, options: { timeout: 5000, retry: { limit: 3 } } })
 ```
 
-`client.setConfig({ options })` sets shared defaults, and per-call options win. Kubb sets the method, headers, body, and signal over them, and sets `throwHttpErrors: false` to keep control of status handling. `options` does not take `json`, `prefix`, or `searchParams`, because Kubb builds the body and the URL: pass `body`, `baseURL`, and `query` on the call.
+`client.setConfig({ options })` sets shared defaults, and per-call options win. Kubb sets the method, headers, body, and signal over them, and sets `throwHttpErrors: false` to handle the status itself. Kubb builds the body and the URL, so `options` does not take `json`, `prefix`, or `searchParams`. Pass `body`, `baseURL`, and `query` on the call instead.
 
-The client sets Ky's `retry` to `0`, so a call is sent once, where Ky's own default is 2. To retry, set the client's [`retry`](https://kubb.dev/extensions/kubb-labs/plugin-ky/guides/configure-requests#retry-a-failed-call), or [Ky's own option](#retry-with-the-ky-option). Ky's `timeout` default stays: 10 seconds to get the response headers, or `false` to wait without a limit.
+The client sets Ky's `retry` to `0` instead of Ky's default of 2, so each call is sent once. To retry, set the client's [`retry`](https://kubb.dev/extensions/kubb-labs/plugin-ky/guides/configure-requests#retry-a-failed-call) or [Ky's own option](#retry-with-the-ky-option). Ky's `timeout` keeps its default: 10 seconds to get the response headers. Set it to `false` to wait without a limit.
 
 ## Build a URL without sending
 
@@ -109,7 +109,7 @@ Next, [handle errors](https://kubb.dev/extensions/kubb-labs/plugin-ky/guides/err
 
 ### Path parameter casing
 
-When you set [`pathParamsCasing: 'camelcase'`](https://kubb.dev/extensions/kubb-labs/adapter-oas/options#pathparamscasing), the HTTP request stays the same, because path parameter names never reach the wire. The exception is the `matrix` style, which sends the name (`;group-id=42`), so an operation with a matrix path parameter keeps its spec names.
+[`pathParamsCasing`](https://kubb.dev/extensions/kubb-labs/adapter-oas/options#pathparamscasing) leaves the HTTP request unchanged, except that an operation with a `matrix` path parameter keeps its spec names.
 
 ### Retry with the Ky option
 
@@ -123,7 +123,7 @@ import { client } from './gen/.kubb/client'
 client.setConfig({ options: { retry: { limit: 2 } } })
 ```
 
-`retry` alone does not retry an error status such as `503`, because Kubb reads the error response itself, and Ky only retries a status it throws on. To retry a status, return `ky.retry()` from an `afterResponse` hook, and stop at the limit so the call gets the last response:
+Ky's `retry` alone does not retry an error status such as `503`. Ky only retries a status it throws on, and Kubb reads the error response itself. To retry a status, return `ky.retry()` from an `afterResponse` hook, and stop at the limit so the call gets the last response:
 
 ```typescript
 import ky from 'ky'
@@ -144,4 +144,4 @@ client.setConfig({
 
 ### TRACE operations
 
-When the spec has a `trace` operation, Kubb generates a call for it, but Ky rejects the `TRACE` method. Use `@kubb/plugin-axios` or a [custom transport](https://kubb.dev/extensions/kubb-labs/plugin-ky/guides/transport) for it.
+Kubb generates a call for a `trace` operation, but Ky rejects the `TRACE` method. Use `@kubb/plugin-axios` or a [custom transport](https://kubb.dev/extensions/kubb-labs/plugin-ky/guides/transport) for it.

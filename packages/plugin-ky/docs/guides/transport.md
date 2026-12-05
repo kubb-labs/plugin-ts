@@ -2,7 +2,7 @@
 
 Send the generated client through your own Ky instance, or replace the network send with your own function.
 
-The client still builds the URL, serializes parameters, resolves auth, runs interceptors, and decodes the result. `client.interceptors` handlers keep running, whatever the transport.
+The client still builds the URL, serializes parameters, resolves auth, runs the `client.interceptors` handlers, and decodes the result.
 
 ## Write a transport function
 
@@ -20,6 +20,7 @@ type ResolvedRequest = {
   credentials?: RequestCredentials
   options?: NativeOptions // Ky options
   stream?: boolean // the call streams the response, so do not buffer the body
+  retry?: boolean // the client retries this call, so turn off the library's own retry
 }
 
 type TransportResult = { webResponse: Response; request: Request; response: Response }
@@ -41,7 +42,7 @@ client.setConfig({ transport: createKyTransport(instance) })
 ```
 
 > [!NOTE]
-> Leave `prefix`, `baseUrl`, `json`, and `searchParams` off the instance, and set the base URL with [`baseURL`](https://kubb.dev/extensions/kubb-labs/plugin-ky/guides/configure-requests#set-the-base-url). The transport sets `throwHttpErrors: false`. Your instance keeps Ky's own `retry` default of 2, so pass `retry: 0` to `ky.create` to send each call once, as the default client does.
+> Leave `prefix`, `baseUrl`, `json`, and `searchParams` off the instance, and set the base URL with [`baseURL`](https://kubb.dev/extensions/kubb-labs/plugin-ky/guides/configure-requests#set-the-base-url). The transport sets `throwHttpErrors: false`. Your instance keeps Ky's `retry` default of 2, so pass `retry: 0` to `ky.create` to send each call once, as the default client does.
 
 ## Wrap the default transport
 
@@ -85,7 +86,7 @@ A client from `createClient()` copies the shared `transport` at creation, so a l
 
 The default transport and `createKyTransport` return a plain `Response`, so `request` on a result or an error lacks the headers that instance defaults or Ky hooks add.
 
-When a transport returns a plain `Response`, results and errors carry it as `response`. Their `request` is a `Request` built from the resolved request without its body, or the resolved request itself when `Request` cannot parse the URL, such as a relative URL in Node.js. Return a `TransportResult` to set both, as [Write a transport function](#write-a-transport-function) shows.
+When a transport returns a plain `Response`, results and errors carry it as `response`. Their `request` is a `Request` built from the resolved request without its body. When `Request` cannot parse the URL, such as a relative URL in Node.js, `request` is the resolved request itself. Return a `TransportResult` to set both.
 
 ### What Ky's timeout covers
 

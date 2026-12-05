@@ -39,7 +39,7 @@ type RequestResult = {
 }
 ```
 
-With the default `throwOnError: true`, a resolved call is always a success. Narrow on `status` when an operation has several success statuses:
+With the default `throwOnError: true`, a resolved call is always a success. When an operation has several success statuses, narrow on `status`:
 
 ```typescript
 const result = await getPetById({ path: { petId: 1 } })
@@ -66,7 +66,7 @@ To get the body from every call, set [`returnType: 'data'`](https://kubb.dev/ext
 
 ## Set the content type
 
-When an operation accepts or returns several content types, set `contentType` on the call. A string sets `Content-Type`, and `response` sets `Accept`:
+When an operation accepts or returns several content types, set `contentType` on the call. A string or `request` sets `Content-Type`, and `response` sets `Accept`:
 
 ::code-group
 
@@ -88,7 +88,7 @@ Pass `options` for `fetch` settings such as `cache`, `mode`, `redirect`, `keepal
 await getPetById({ path: { petId: 1 }, options: { cache: 'no-store' } })
 ```
 
-`client.setConfig({ options })` sets shared defaults, and per-call options win. Kubb sets the method, headers, body, and signal over them, and keeps control of status handling. `fetch` rejects the `TRACE` method, so see [TRACE operations](#trace-operations) for a `trace` operation.
+`client.setConfig({ options })` sets shared defaults, and per-call options win. Kubb sets the method, headers, body, and signal over them, and handles the status itself. For a `trace` operation, see [TRACE operations](#trace-operations).
 
 ## Build a URL without sending
 
@@ -107,8 +107,8 @@ Next, [handle errors](https://kubb.dev/extensions/kubb-labs/plugin-fetch/guides/
 
 ### Path parameter casing
 
-When you set [`pathParamsCasing: 'camelcase'`](https://kubb.dev/extensions/kubb-labs/adapter-oas/options#pathparamscasing), the HTTP request stays the same, because path parameter names never reach the wire. The exception is the `matrix` style, which sends the name (`;group-id=42`), so an operation with a matrix path parameter keeps its spec names.
+[`pathParamsCasing`](https://kubb.dev/extensions/kubb-labs/adapter-oas/options#pathparamscasing) leaves the HTTP request unchanged, except that an operation with a `matrix` path parameter keeps its spec names.
 
 ### TRACE operations
 
-When the spec has a `trace` operation, Kubb generates a call for it, but `fetch` rejects the `TRACE` method. Use `@kubb/plugin-axios` or a [custom transport](https://kubb.dev/extensions/kubb-labs/plugin-fetch/guides/transport) for it.
+Kubb generates a call for a `trace` operation, but `fetch` rejects the `TRACE` method. Use `@kubb/plugin-axios` or a [custom transport](https://kubb.dev/extensions/kubb-labs/plugin-fetch/guides/transport) for it.
