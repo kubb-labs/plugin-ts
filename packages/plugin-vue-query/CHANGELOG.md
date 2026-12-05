@@ -1,5 +1,15 @@
 # @kubb/plugin-vue-query
 
+## 5.14.7
+
+### Patch Changes
+
+- [#1685](https://github.com/kubb-labs/plugins/pull/1685) [`038203b`](https://github.com/kubb-labs/plugins/commit/038203bff70e587e77df55c45017eab18c8eb84a) Thanks [@stijnvanhulle](https://github.com/stijnvanhulle)! - Shorter docs pages, with corrected option types for queries, mutations, and infinite queries.
+  
+  - Name `QueryConfig`, `MutationConfig`, and `InfiniteConfig` as the types of `query`, `mutation`, and `infinite`.
+- Updated dependencies [[`038203b`](https://github.com/kubb-labs/plugins/commit/038203bff70e587e77df55c45017eab18c8eb84a)]:
+  - @kubb/plugin-ts@6.0.9
+
 ## 5.14.6
 
 ### Patch Changes

@@ -1,5 +1,14 @@
 # @kubb/plugin-zod
 
+## 5.13.9
+
+### Patch Changes
+
+- [#1685](https://github.com/kubb-labs/plugins/pull/1685) [`038203b`](https://github.com/kubb-labs/plugins/commit/038203bff70e587e77df55c45017eab18c8eb84a) Thanks [@stijnvanhulle](https://github.com/stijnvanhulle)! - Shorter docs pages, with corrected format mappings and coercion notes.
+  
+  - Map `format: byte` to `z.base64()` in the format table. Only `binary` maps to `z.instanceof(Blob)`.
+  - Say that only `format: int64` fields typed as `bigint` always coerce.
+
 ## 5.13.8
 
 ### Patch Changes

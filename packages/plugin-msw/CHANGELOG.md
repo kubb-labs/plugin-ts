@@ -1,5 +1,14 @@
 # @kubb/plugin-msw
 
+## 6.4.1
+
+### Patch Changes
+
+- [#1685](https://github.com/kubb-labs/plugins/pull/1685) [`038203b`](https://github.com/kubb-labs/plugins/commit/038203bff70e587e77df55c45017eab18c8eb84a) Thanks [@stijnvanhulle](https://github.com/stijnvanhulle)! - Shorter docs pages.
+- Updated dependencies [[`038203b`](https://github.com/kubb-labs/plugins/commit/038203bff70e587e77df55c45017eab18c8eb84a)]:
+  - @kubb/plugin-ts@6.0.9
+  - @kubb/plugin-faker@5.6.10
+
 ## 6.4.0
 
 ### Minor Changes

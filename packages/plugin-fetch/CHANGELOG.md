@@ -1,5 +1,19 @@
 # @kubb/plugin-fetch
 
+## 6.8.1
+
+### Patch Changes
+
+- [#1688](https://github.com/kubb-labs/plugins/pull/1688) [`8ad4aed`](https://github.com/kubb-labs/plugins/commit/8ad4aed26d4af150e912bacf924d0c1d4f95b7e8) Thanks [@stijnvanhulle](https://github.com/stijnvanhulle)! - Kubb Studio and `kubb add` now offer `valibot` for the `validator` option. The manifest lists `@kubb/plugin-valibot` as an optional dependency next to `@kubb/plugin-zod`.
+
+- [#1685](https://github.com/kubb-labs/plugins/pull/1685) [`038203b`](https://github.com/kubb-labs/plugins/commit/038203bff70e587e77df55c45017eab18c8eb84a) Thanks [@stijnvanhulle](https://github.com/stijnvanhulle)! - Shorter docs pages, with corrected notes on validators, stream errors, and request content types.
+  
+  - Name `@kubb/plugin-valibot` as the dependency for `validator: 'valibot'`.
+  - Say that a `retry` reopen that gets an error status or a non-stream body runs `client.interceptors.error`, and that the stream types live in `.kubb/types.ts`.
+  - Say that an operation with several request content types sends the first one unless `contentType` overrides it.
+- Updated dependencies [[`8ad4aed`](https://github.com/kubb-labs/plugins/commit/8ad4aed26d4af150e912bacf924d0c1d4f95b7e8), [`038203b`](https://github.com/kubb-labs/plugins/commit/038203bff70e587e77df55c45017eab18c8eb84a)]:
+  - @kubb/plugin-client@6.7.8
+
 ## 6.8.0
 
 ### Minor Changes

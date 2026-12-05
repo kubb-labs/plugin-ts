@@ -1,5 +1,17 @@
 # @kubb/plugin-client
 
+## 6.7.8
+
+### Patch Changes
+
+- [#1688](https://github.com/kubb-labs/plugins/pull/1688) [`8ad4aed`](https://github.com/kubb-labs/plugins/commit/8ad4aed26d4af150e912bacf924d0c1d4f95b7e8) Thanks [@stijnvanhulle](https://github.com/stijnvanhulle)! - Kubb Studio and `kubb add` now offer `valibot` for the `validator` option. The manifest lists `@kubb/plugin-valibot` as an optional dependency next to `@kubb/plugin-zod`.
+
+- [#1685](https://github.com/kubb-labs/plugins/pull/1685) [`038203b`](https://github.com/kubb-labs/plugins/commit/038203bff70e587e77df55c45017eab18c8eb84a) Thanks [@stijnvanhulle](https://github.com/stijnvanhulle)! - Shorter docs pages, with a corrected validator dependency.
+  
+  - Name `@kubb/plugin-valibot` as the dependency for `validator: 'valibot'`.
+- Updated dependencies [[`038203b`](https://github.com/kubb-labs/plugins/commit/038203bff70e587e77df55c45017eab18c8eb84a)]:
+  - @kubb/plugin-ts@6.0.9
+
 ## 6.7.7
 
 ### Patch Changes
