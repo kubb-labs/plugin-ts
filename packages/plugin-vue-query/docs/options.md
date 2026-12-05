@@ -110,13 +110,13 @@ Which operations become queries and where TanStack Query is imported from. `fals
 
 |          |                                                                    |
 | -------- | ------------------------------------------------------------------ |
-| Type     | `Partial<Query> \| false`                                          |
+| Type     | `Partial<QueryConfig> \| false`                                    |
 | Required | `false`                                                            |
 | Default  | `{ methods: ['GET', 'QUERY'], importPath: '@tanstack/vue-query' }` |
 
 #### query.methods
 
-HTTP methods treated as queries. A method in neither list gets no helper, so keep `'QUERY'` when you replace it.
+HTTP methods treated as queries. A method in neither this list nor `mutation.methods` gets no helper, so keep `'QUERY'` when you replace it.
 
 |          |                    |
 | -------- | ------------------ |
@@ -155,7 +155,7 @@ import { queryKeyTransformer } from '@kubb/plugin-vue-query'
 queryKey: (props) => [JSON.stringify('v2'), ...queryKeyTransformer(props)]
 ```
 
-The generated helper also accepts optional `headers` for operations with header parameters. To include them in the cache key, reference the `headers` binding:
+For an operation with header parameters, the key helper also takes optional `headers`. To add them to the key, reference the `headers` binding:
 
 ```typescript
 queryKey: (props) => [
@@ -164,7 +164,7 @@ queryKey: (props) => [
 ]
 ```
 
-Headers stay out of the default key. Include only response-varying values that are safe to store in caches and devtools.
+Include only headers that change the response and are safe to keep in caches and devtools.
 
 ### mutation
 
@@ -172,7 +172,7 @@ Which operations become mutations and where TanStack Query is imported from. `fa
 
 |          |                                                                                      |
 | -------- | ------------------------------------------------------------------------------------ |
-| Type     | `Partial<Mutation> \| false`                                                         |
+| Type     | `Partial<MutationConfig> \| false`                                                   |
 | Required | `false`                                                                              |
 | Default  | `{ methods: ['POST', 'PUT', 'PATCH', 'DELETE'], importPath: '@tanstack/vue-query' }` |
 
@@ -216,11 +216,11 @@ mutationKey: (props) => [JSON.stringify('v2'), ...mutationKeyTransformer(props)]
 
 Adds `infiniteQueryOptions` and `useInfiniteQuery` to each query operation that takes the [`infinite.queryParam`](#infinitequeryparam) parameter. Needs [`hooks: true`](#hooks).
 
-|          |                              |
-| -------- | ---------------------------- |
-| Type     | `Partial<Infinite> \| false` |
-| Required | `false`                      |
-| Default  | `false`                      |
+|          |                                    |
+| -------- | ---------------------------------- |
+| Type     | `Partial<InfiniteConfig> \| false` |
+| Required | `false`                            |
+| Default  | `false`                            |
 
 > [!WARNING]
 > Set `nextParam` or `getNextPageParam`. Otherwise `hasNextPage` never turns false for a non-array response. See [Infinite queries](https://kubb.dev/extensions/kubb-labs/plugin-vue-query/guides/infinite-queries#hasnextpage-never-turns-false).
@@ -237,7 +237,7 @@ Query parameter that carries the page cursor.
 
 #### infinite.initialPageParam
 
-`pageParam` of the first fetch. Give it the type of the query parameter.
+`pageParam` of the first fetch, with the type of the query parameter.
 
 |          |           |
 | -------- | --------- |
@@ -314,7 +314,7 @@ Deprecated. Use `nextParam` and `previousParam`. A top-level response field, not
 
 ### resolver
 
-Overrides generated names. Members you leave out keep `resolverVueQuery`. See [`resolver`](https://kubb.dev/docs/5.x/reference/plugin-options#resolver) for the shared members. Pass an array to merge several patches over `resolverVueQuery`, left to right.
+Overrides generated names. Members you leave out keep `resolverVueQuery`, and an array merges its patches over it from left to right. See [`resolver`](https://kubb.dev/docs/5.x/reference/plugin-options#resolver) for the shared members.
 
 |          |                                   |
 | -------- | --------------------------------- |

@@ -54,11 +54,11 @@ await trigger({ body: { name: 'Fluffy' } })
 
 ::
 
-Pass a `queryKey` helper to SWR's `mutate` to update or revalidate that entry. [SWR keys](https://kubb.dev/extensions/kubb-labs/plugin-swr/guides/query-keys) shows the default keys. To change them, set [`queryKey`](https://kubb.dev/extensions/kubb-labs/plugin-swr/options#querykey) and [`mutationKey`](https://kubb.dev/extensions/kubb-labs/plugin-swr/options#mutationkey).
+Pass a `queryKey` helper to SWR's `mutate` to update or revalidate that entry. [SWR keys](https://kubb.dev/extensions/kubb-labs/plugin-swr/guides/query-keys) shows the default keys, which [`queryKey`](https://kubb.dev/extensions/kubb-labs/plugin-swr/options#querykey) and [`mutationKey`](https://kubb.dev/extensions/kubb-labs/plugin-swr/options#mutationkey) change.
 
 ## Skip requests until ready
 
-`shouldFetch: false` gives SWR a `null` key, so the request waits until you pass `true`. On a mutation hook, `shouldFetch: false` makes `trigger` throw a missing-key error.
+`shouldFetch: false` gives SWR a `null` key, so the request waits until you pass `true`. On a mutation hook, it makes `trigger` throw a missing-key error.
 
 ```typescript
 import { useGetPetById } from './gen/hooks/useGetPetById'

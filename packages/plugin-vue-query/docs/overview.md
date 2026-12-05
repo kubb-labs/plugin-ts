@@ -3,14 +3,14 @@
 The Vue Query plugin generates TanStack Query `queryOptions` factories, query and mutation keys, and optional composables from your OpenAPI spec.
 
 - `hooks: true` adds `useQuery` and `useMutation` composables that take reactive parameters, with infinite variants on request.
-- The plugin ships no HTTP client. Each helper calls a function from your client plugin.
+- The plugin ships no HTTP client. Each helper calls a function of your client plugin.
 
 ## Setup
 
 - Add `@kubb/plugin-ts`, or `pluginZod({ inferred: 'codec' })` with `zod` v4 in the app.
 - Add one client plugin: `@kubb/plugin-fetch`, `@kubb/plugin-axios`, `@kubb/plugin-ky`, or `@kubb/plugin-client`. Leave `sdk` unset on it.
 - Install `@tanstack/vue-query` 5.41 or a later v5 release and `vue` 3.3 or later in the app.
-- Set the base URL, auth, and validation on the client plugin. With `@kubb/plugin-client`, your client module owns them.
+- Set the base URL, auth, and validation on the client plugin, or in your client module with `@kubb/plugin-client`.
 
 ## Options worth knowing
 

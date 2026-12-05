@@ -4,7 +4,7 @@ Generate `useInfiniteQuery` composables for paginated endpoints, read the next c
 
 ## Generate infinite composables
 
-When an endpoint pages through results with a query parameter, set [`infinite`](https://kubb.dev/extensions/kubb-labs/plugin-vue-query/options#infinite) next to `hooks: true`. Only operations that declare `infinite.queryParam` get an infinite composable, and the composable sends each page param as that parameter:
+Set [`infinite`](https://kubb.dev/extensions/kubb-labs/plugin-vue-query/options#infinite) next to `hooks: true`. Only operations that declare `infinite.queryParam` get an infinite composable, which sends each page param as that parameter:
 
 ::code-group
 
@@ -81,8 +81,8 @@ Generation prints this warning for the operation:
 findPetsByTags: the default infinite page params expect an array response and never end for this one. Set `infinite.getNextPageParam` (or `nextParam`) to read the next page from the response.
 ```
 
-Without `getNextPageParam`, `nextParam`, or `cursorParam`, the composable counts pages up from `initialPageParam` until a page is an empty array. That works only for array responses, so generation warns for any other response. It skips the warning when `previousParam` or `getPreviousPageParam` is set, though the count still never ends.
+Without `getNextPageParam`, `nextParam`, or `cursorParam`, the composable counts pages until a page is an empty array, so generation warns for any non-array response. It skips the warning when `previousParam` or `getPreviousPageParam` is set, though the count still never ends.
 
-To fix it, set `nextParam` to the cursor path, or `getNextPageParam` when you must compute the next page.
+To fix it, set `nextParam` to the cursor path, or `getNextPageParam` to compute the next page.
 
 Next, see every [`infinite` option](https://kubb.dev/extensions/kubb-labs/plugin-vue-query/options#infinite), including `definePageParam` for a typed `getNextPageParam`.

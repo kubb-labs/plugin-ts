@@ -54,7 +54,7 @@ mutate({ path: { petId: 1 }, query: { name: 'Fluffy' } })
 
 :::tabs-item{label="Infinite"}
 
-Only operations that declare `infinite.queryParam` get an infinite composable. Point `nextParam` at the cursor in the response, and give `initialPageParam` the type of the query parameter. See [Infinite queries](https://kubb.dev/extensions/kubb-labs/plugin-vue-query/guides/infinite-queries).
+Only operations that declare `infinite.queryParam` get an infinite composable. [Infinite queries](https://kubb.dev/extensions/kubb-labs/plugin-vue-query/guides/infinite-queries) covers `nextParam` and `initialPageParam`.
 
 ```typescript [kubb.config.ts]
 pluginVueQuery({
@@ -99,7 +99,7 @@ await queryClient.prefetchQuery(findPetsByTagsQueryOptions({ query: { tags: ['do
 queryClient.invalidateQueries({ queryKey: findPetsByTagsQueryKey({ query: { tags: ['dog'] } }) })
 ```
 
-[TanStack Query keys](https://kubb.dev/extensions/kubb-labs/plugin-vue-query/guides/query-keys) shows the default keys. To change them, set [`queryKey`](https://kubb.dev/extensions/kubb-labs/plugin-vue-query/options#querykey) and [`mutationKey`](https://kubb.dev/extensions/kubb-labs/plugin-vue-query/options#mutationkey).
+[TanStack Query keys](https://kubb.dev/extensions/kubb-labs/plugin-vue-query/guides/query-keys) shows the default keys, which [`queryKey`](https://kubb.dev/extensions/kubb-labs/plugin-vue-query/options#querykey) and [`mutationKey`](https://kubb.dev/extensions/kubb-labs/plugin-vue-query/options#mutationkey) change.
 
 ## Handle errors
 

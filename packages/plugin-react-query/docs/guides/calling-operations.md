@@ -55,7 +55,7 @@ mutate({ path: { petId: 1 } })
 
 :::tabs-item{label="Infinite"}
 
-Only operations that declare `infinite.queryParam` get an infinite hook. Point `nextParam` at the cursor in the response, and give `initialPageParam` the type of the query parameter. See [Infinite queries](https://kubb.dev/extensions/kubb-labs/plugin-react-query/guides/infinite-queries).
+Only operations that declare `infinite.queryParam` get an infinite hook. [Infinite queries](https://kubb.dev/extensions/kubb-labs/plugin-react-query/guides/infinite-queries) covers `nextParam` and `initialPageParam`.
 
 ```typescript [kubb.config.ts]
 pluginReactQuery({
@@ -74,7 +74,7 @@ const { data, fetchNextPage, hasNextPage } = useFindPetsByTagsInfinite({ query: 
 
 :::tabs-item{label="Suspense"}
 
-Set `suspense: {}` next to `hooks: true`. A suspense hook takes the same arguments as the query hook.
+Set `suspense: {}` next to `hooks: true`. A suspense hook takes the query hook's arguments.
 
 ```typescript
 import { useGetPetByIdSuspense } from './gen/hooks/useGetPetByIdSuspense'
@@ -98,7 +98,7 @@ await queryClient.prefetchQuery(getPetByIdQueryOptions({ path: { petId: 1 } }))
 queryClient.invalidateQueries({ queryKey: getPetByIdQueryKey({ path: { petId: 1 } }) })
 ```
 
-[TanStack Query keys](https://kubb.dev/extensions/kubb-labs/plugin-react-query/guides/query-keys) shows the default keys. To change them, set [`queryKey`](https://kubb.dev/extensions/kubb-labs/plugin-react-query/options#querykey) and [`mutationKey`](https://kubb.dev/extensions/kubb-labs/plugin-react-query/options#mutationkey). To share options across hooks, set [`customOptions`](https://kubb.dev/extensions/kubb-labs/plugin-react-query/options#customoptions).
+[TanStack Query keys](https://kubb.dev/extensions/kubb-labs/plugin-react-query/guides/query-keys) shows the default keys, which [`queryKey`](https://kubb.dev/extensions/kubb-labs/plugin-react-query/options#querykey) and [`mutationKey`](https://kubb.dev/extensions/kubb-labs/plugin-react-query/options#mutationkey) change. To share options across hooks, set [`customOptions`](https://kubb.dev/extensions/kubb-labs/plugin-react-query/options#customoptions).
 
 ## Handle errors
 

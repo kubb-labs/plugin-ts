@@ -4,7 +4,7 @@ Add `client.stream` and its types to your client module, so streamed operations 
 
 ## Add a stream method
 
-When the spec has a Server-Sent Events or JSON Lines operation, its generated function calls `client.stream` instead of `client`:
+A Server-Sent Events or JSON Lines operation calls `client.stream` instead of `client`:
 
 ::code-group
 
@@ -60,11 +60,11 @@ client.stream = async <TResponses, ThrowOnError extends boolean = true, TEvent =
 
 Your module needs these on top of the [contract](https://kubb.dev/extensions/kubb-labs/plugin-client/guides/write-your-client#check-the-contract):
 
-| Export                          | Kind         | Needed when                                                                                                                                                                                                                                          |
-| ------------------------------- | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `client.stream`, `StreamResult` | method, type | The spec has Server-Sent Events or JSON Lines operations.                                                                                                                                                                                            |
-| `StreamResultWithHeaders`       | type         | A stream declares response headers. It replaces `StreamResult`. With `returnType: 'data'`, `UnwrappedStreamResultWithHeaders` replaces `UnwrappedStreamResult`. A stream that types only the payload also imports `SuccessOf` and `ServerSentEvent`. |
-| `SuccessOf`, `TypedEvent`       | type         | A stream names each event (both) or streams JSON Lines (`SuccessOf`).                                                                                                                                                                                |
+| Export                          | Kind         | Needed when                                                                                                                                                                                                                                             |
+| ------------------------------- | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `client.stream`, `StreamResult` | method, type | The spec has Server-Sent Events or JSON Lines operations.                                                                                                                                                                                               |
+| `StreamResultWithHeaders`       | type         | A stream declares response headers. It replaces `StreamResult`, and `UnwrappedStreamResultWithHeaders` replaces `UnwrappedStreamResult` with `returnType: 'data'`. A stream that types only the payload also imports `SuccessOf` and `ServerSentEvent`. |
+| `SuccessOf`, `TypedEvent`       | type         | A stream names each event (both) or streams JSON Lines (`SuccessOf`).                                                                                                                                                                                   |
 
 ## Type each item
 
@@ -78,7 +78,7 @@ The third type argument, `TItem`, follows the document:
 
 ## Read the stream fields
 
-Declare these fields on `RequestConfig`. The call passes them next to the [usual fields](https://kubb.dev/extensions/kubb-labs/plugin-client/guides/write-your-client#check-the-contract):
+Declare these on `RequestConfig`, next to the [usual fields](https://kubb.dev/extensions/kubb-labs/plugin-client/guides/write-your-client#check-the-contract):
 
 | Field         | Passed when                                                      | Value                                                                          |
 | ------------- | ---------------------------------------------------------------- | ------------------------------------------------------------------------------ |
@@ -90,17 +90,17 @@ Declare these fields on `RequestConfig`. The call passes them next to the [usual
 
 A JSON Lines call, such as `application/jsonl` or `application/x-ndjson`, passes the media type in `contentType.response` and expects one parsed item per line.
 
-The shared runtime's `sse.ts` exports both parsers: `parseEventStream` reads events and applies `rawData`, and `parseJsonLines` reads one item per line.
+The shared runtime's `sse.ts` exports `parseEventStream`, which reads events and applies `rawData`, and `parseJsonLines`.
 
 ## Streams with full or data return types
 
-With [`returnType`](https://kubb.dev/extensions/kubb-labs/plugin-client/options#returntype) `'full'` or `'data'`, every operation imports helpers from your module, and streams import more types:
+With [`returnType`](https://kubb.dev/extensions/kubb-labs/plugin-client/options#returntype) `'full'` or `'data'`, every operation imports helpers, and streams import more types:
 
 | `returnType` | Extra exports                                            | Stream operations also import            |
 | ------------ | -------------------------------------------------------- | ---------------------------------------- |
 | `'full'`     | `withUnwrap`, `resolveThrowOnError`, `Unwrappable`       | `StreamOptions`, `StreamResult`          |
 | `'data'`     | `unwrapResult`, `resolveThrowOnError`, `UnwrappedResult` | `StreamOptions`, `UnwrappedStreamResult` |
 
-`'full'` and `'data'` need a `StreamResult` with `data` and `error`, so the minimal type in [Add a stream method](#add-a-stream-method) is not enough. `@kubb/plugin-client/templates/core.ts` exports all of these.
+These need a `StreamResult` with `data` and `error`, which the minimal type in [Add a stream method](#add-a-stream-method) lacks. `@kubb/plugin-client/templates/core.ts` exports all of them.
 
 Next, build the client [on the shared runtime](https://kubb.dev/extensions/kubb-labs/plugin-client/guides/write-your-client#write-the-client), which ships `client.stream`.

@@ -4,7 +4,7 @@ See the key each generated `useSWR` and `useSWRMutation` hook passes, revalidate
 
 ## The default key
 
-When you call SWR's `mutate`, take the key from the `<operation>QueryKey` helper in each hook file. It builds `[{ url, params }, query, body]`, and the hook passes it to `useSWR`:
+For SWR's `mutate`, take the key from the `<operation>QueryKey` helper in each hook file. It builds `[{ url, params }, query, body]`, and the hook passes it to `useSWR`:
 
 ::code-group
 
@@ -44,7 +44,7 @@ export const updatePetMutationKey = () => [{ url: '/pet' }] as const
 
 ## Extend the default key
 
-When you need your own entry, such as an API version, set [`queryKey`](https://kubb.dev/extensions/kubb-labs/plugin-swr/options#querykey) and spread `queryKeyTransformer`. Do not read single entries of its result: they can change between releases.
+To add your own entry, such as an API version, set [`queryKey`](https://kubb.dev/extensions/kubb-labs/plugin-swr/options#querykey) and spread `queryKeyTransformer`. Do not read single entries of its result, because they can change between releases.
 
 > [!WARNING]
 > Returned strings are copied into the generated code as written. Wrap a string literal in `JSON.stringify(...)`.

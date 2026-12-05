@@ -1,6 +1,6 @@
 # Validate requests and responses
 
-Pass Zod schemas from `@kubb/plugin-zod` to your client and run them there. For Valibot, add `pluginValibot()` from `@kubb/plugin-valibot` and write `'valibot'` wherever this guide writes `'zod'`.
+Pass Zod schemas from `@kubb/plugin-zod` to your client and run them there. For Valibot, add `pluginValibot()` from `@kubb/plugin-valibot` and write `'valibot'` where this guide writes `'zod'`.
 
 ::steps{level="2"}
 
@@ -43,11 +43,11 @@ apiClient<AddPetResponses, ThrowOnError>({
 })
 ```
 
-A `validator` passed on one call merges per key: `{ request }` adds a request schema and keeps the generated response schema. A per-call `error` replaces the whole error map.
+A per-call `validator` merges per key: `{ request }` adds a request schema and keeps the generated response schema. A per-call `error` replaces the whole error map.
 
 ## Run them in your client
 
-Add a `validator` field to your `RequestConfig` and run each schema with `~standard.validate`, the [Standard Schema](https://standardschema.dev) method that Zod implements:
+Add `validator` to your `RequestConfig` and run each schema with `~standard.validate`, the [Standard Schema](https://standardschema.dev) method Zod implements:
 
 ```typescript [src/client.ts]
 type Result = { value: unknown; issues?: undefined } | { issues: ReadonlyArray<unknown> }
@@ -64,9 +64,9 @@ if (result && 'issues' in result && result.issues) throw new Error('Response val
 const validatedBody = result && 'value' in result ? result.value : body
 ```
 
-Return `validatedBody` as `data`, so a schema that transforms the value takes effect.
+Return `validatedBody` as `data`, so a transforming schema takes effect.
 
-`error` is keyed by status, such as `{ 404: schema, '5xx': schema, default: schema }`. Try the exact status, then its range, then `default`. If none matches, skip validation.
+`error` is keyed by status, such as `{ 404: schema, '5xx': schema, default: schema }`. Try the exact status, then its range, then `default`, and skip validation when none matches.
 
 ## Validate params
 
@@ -81,12 +81,12 @@ validator: {
 }
 ```
 
-1. Add `path`, `query`, `headers`, and `cookies` to the `validator` field of your `RequestConfig`.
+1. Add `path`, `query`, `headers`, and `cookies` to the `validator` field of `RequestConfig`.
 2. Run each on `config.path`, `config.query`, `config.headers`, or `config.cookies` before you build the URL and headers.
 3. Send the values they return. The path and query schemas strip keys the spec does not declare.
 4. Export `toHeadersStandardSchema` from your `importPath` module. Copy it from `@kubb/plugin-client/templates/standardSchema.ts`.
 
 > [!WARNING]
-> If your `toHeadersStandardSchema` returns the schema unchanged, it strips undeclared headers, such as an `Authorization` header your client adds. The template keeps them and matches declared headers in any casing.
+> A `toHeadersStandardSchema` that returns the schema unchanged strips undeclared headers, such as an `Authorization` header your client adds. The template keeps them and matches declared headers in any casing.
 
 ::

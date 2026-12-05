@@ -20,9 +20,9 @@ Export the names the generated files import:
 A generated function calls `client<TResponses, ThrowOnError>(config)`, which must return `Promise<RequestResult<TResponses, ThrowOnError>>`.
 
 > [!NOTE]
-> The query plugins and `@kubb/plugin-mcp` call with `throwOnError: true` and read `data` off the result, so `RequestResult` needs a `data` field.
+> The query plugins and `@kubb/plugin-mcp` call with `throwOnError: true` and read `data` off the result, so `RequestResult` needs `data`.
 
-Declare each `config` field your spec produces on `RequestConfig`, or the generated files fail to compile:
+Declare on `RequestConfig` each `config` field your spec produces, or the generated files fail to compile:
 
 | Field                                         | Passed when                                                            | Value                                                                                                                              |
 | --------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
@@ -35,9 +35,9 @@ Declare each `config` field your spec produces on `RequestConfig`, or the genera
 | `parseAs`                                     | Every success content type is binary                                   | `'blob'`                                                                                                                           |
 | `validator`                                   | The `validator` option is set                                          | See [Validate requests and responses](https://kubb.dev/extensions/kubb-labs/plugin-client/guides/validate-requests-and-responses). |
 
-A spec with Server-Sent Events or JSON Lines operations needs `client.stream` and more exports and fields. See [Stream Server-Sent Events and JSON Lines](https://kubb.dev/extensions/kubb-labs/plugin-client/guides/streaming).
+Server-Sent Events and JSON Lines operations need `client.stream` and more exports. See [Stream Server-Sent Events and JSON Lines](https://kubb.dev/extensions/kubb-labs/plugin-client/guides/streaming).
 
-Other keys the caller passes, such as `signal`, arrive through `...config`. A generated function looks like this:
+Other keys the caller passes, such as `signal`, arrive through `...config`:
 
 ```typescript [src/gen/clients/pet/getPetById.ts]
 import type { Options, RequestResult } from '../../../client'
@@ -61,7 +61,7 @@ export function getPetById<ThrowOnError extends boolean = true>(
 
 ## Write the client
 
-Write the module from scratch, or build it on the runtime that `@kubb/plugin-fetch` and `@kubb/plugin-axios` use.
+Write the module from scratch, or on the runtime of `@kubb/plugin-fetch` and `@kubb/plugin-axios`.
 
 :::tabs
 
@@ -117,7 +117,7 @@ export const settings = { baseURL: 'https://petstore3.swagger.io/api/v3' }
 async function send(config: RequestConfig) {
   const path: Record<string, unknown> = { ...config.path }
   const url = new URL((config.baseURL ?? settings.baseURL) + config.url.replace(/\{(\w+)\}/g, (_, key) => encodeURIComponent(String(path[key]))))
-  // The default `form` style repeats the key for each array item and sends each object property as its own parameter. Other styles: see Serialize parameters.
+  // Default `form` style: repeat the key per array item, one parameter per object property. Other styles: see Serialize parameters.
   for (const [key, value] of Object.entries(config.query ?? {})) {
     const isObject = typeof value === 'object' && value !== null && !Array.isArray(value) && !(value instanceof Date)
     for (const [name, entry] of isObject ? Object.entries(value) : [[key, value]]) {
@@ -160,13 +160,13 @@ The [example project](https://github.com/kubb-labs/plugins/tree/main/examples/cl
 
 ::::tabs-item{label="On the shared runtime"}
 
-Reuse the request pipeline of the fetch and axios clients and write only the transport:
+Reuse the fetch and axios request pipeline and write only the transport:
 
 1. Copy `core.ts`, `mediaTypes.ts`, `serializers.ts`, `standardSchema.ts`, `sse.ts`, and the `mediaTypes/` and `serializers/` files your spec needs from `@kubb/plugin-client/templates` next to your `client.ts`.
 2. In `client.ts`, export the `NativeRequest`, `NativeResponse`, and `NativeOptions` types the core imports. On fetch they are `Request`, `Response`, and `RequestInit`.
-3. Write a `Transport` function that sends a `ResolvedRequest` and returns a web `Response`. Wrap other results in `new Response(bytes, { status, headers })`. For a 204, 205, or 304 status, pass `null` as the body, or the constructor throws.
+3. Write a `Transport` function that sends a `ResolvedRequest` and returns a web `Response`. Wrap other results in `new Response(bytes, { status, headers })`, with a `null` body for a 204, 205, or 304 status, or the constructor throws.
 4. Export `createLazyClient((config) => createClientCore({ defaultTransport, ...config }))` as `client`, and add `export * from './core.ts'` and `export * from './sse.ts'`.
-5. Register what the core does not ship: `client.setConfig({ mediaTypes: { 'multipart/form-data': multipartFormData, ...streamMediaTypes }, serializer: { query: serializeQuery, path: serializePath } })`. Add `header` and `cookie` serializers when the spec has such parameters.
+5. Register what the core does not ship: `client.setConfig({ mediaTypes: { 'multipart/form-data': multipartFormData, ...streamMediaTypes }, serializer: { query: serializeQuery, path: serializePath } })`, plus `header` and `cookie` serializers when the spec has those parameters.
 
 [`@kubb/plugin-fetch/templates/client.ts`](https://github.com/kubb-labs/plugins/blob/main/packages/plugin-fetch/templates/client.ts) is a complete example.
 
@@ -182,16 +182,16 @@ The plugin sends no credentials. Each call passes the operation's security requi
 security: [{ type: 'apiKey', name: 'api_key', in: 'header' }, { type: 'oauth2' }]
 ```
 
-| Shape                                        | Meaning                                                                                                  |
-| -------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| No `security` field                          | The operation is public. Skip auth.                                                                      |
-| One entry per requirement                    | Meeting one requirement is enough.                                                                       |
-| An array inside the list                     | One requirement needs these schemes together, such as an API key and a session cookie. Send all of them. |
-| `type: 'http'` with `scheme`                 | `'bearer'` or `'basic'`. Other HTTP schemes arrive as `'bearer'`.                                        |
-| `type: 'oauth2'` with `flows`, `metadataUrl` | The flow URLs to get a token.                                                                            |
-| `type: 'openIdConnect'` with `url`           | The discovery URL.                                                                                       |
+| Shape                                        | Meaning                                                                                             |
+| -------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| No `security` field                          | The operation is public. Skip auth.                                                                 |
+| One entry per requirement                    | Meeting one requirement is enough.                                                                  |
+| An array inside the list                     | One requirement needs all these schemes, such as an API key and a session cookie. Send all of them. |
+| `type: 'http'` with `scheme`                 | `'bearer'` or `'basic'`. Other HTTP schemes arrive as `'bearer'`.                                   |
+| `type: 'oauth2'` with `flows`, `metadataUrl` | The flow URLs to get a token.                                                                       |
+| `type: 'openIdConnect'` with `url`           | The discovery URL.                                                                                  |
 
-Await a token before the request, so it can come from a secrets store or a refresh call:
+Await the token before the request, so it can come from a secrets store or a refresh call:
 
 :::code-group
 
@@ -226,7 +226,7 @@ await getPetById({ path: { petId: 1 }, client: createSignedClient() })
 
 ## Serialize parameters
 
-When the spec sets `style`, `explode`, `allowReserved`, or `contentType` on a parameter, the call passes `styles`, grouped by location and keyed by parameter name:
+When a parameter sets `style`, `explode`, `allowReserved`, or `contentType`, the call passes `styles`, grouped by location and keyed by parameter name:
 
 ```typescript
 styles: {
@@ -237,7 +237,7 @@ styles: {
 
 - A parameter without an entry uses its location's default: `form` for query and cookie, `simple` for path and header.
 - The shared runtime's `serializers.ts` applies every style.
-- A client written from scratch applies them itself, or ignores `styles` when the spec only uses the defaults.
+- A client from scratch applies them itself, or ignores `styles` when the spec uses only the defaults.
 - See [Cookie parameters with the cookie style](#cookie-parameters-with-the-cookie-style) for the OpenAPI 3.2 `cookie` style.
 
 The [plugin-fetch serialization guide](https://kubb.dev/extensions/kubb-labs/plugin-fetch/guides/serialization) shows the output of each style.
@@ -261,7 +261,7 @@ export default defineConfig({
 })
 ```
 
-Run `npx kubb generate`, then `npx tsc --noEmit`. A missing export or `RequestConfig` field shows up as a compile error in the generated files. With a relative `importPath`, the query plugins resolve it from the same generated file, so one path serves both.
+Run `npx kubb generate`, then `npx tsc --noEmit`. A missing export or `RequestConfig` field fails to compile in the generated files. The query plugins resolve a relative `importPath` from the same generated file, so one path serves both.
 
 ::
 

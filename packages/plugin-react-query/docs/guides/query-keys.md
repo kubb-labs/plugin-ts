@@ -4,7 +4,7 @@ See the query key each generated React Query hook uses, invalidate or read the c
 
 ## The default query key
 
-When you call `invalidateQueries`, `getQueryData`, or `setQueryData`, take the key from the `<operation>QueryKey` helper in each hook file. It builds `[{ url, params }, query, body]`:
+For `invalidateQueries`, `getQueryData`, or `setQueryData`, take the key from the `<operation>QueryKey` helper in each hook file. It builds `[{ url, params }, query, body]`:
 
 ::code-group
 
@@ -33,13 +33,13 @@ const pet = queryClient.getQueryData(getPetByIdQueryKey({ path: { petId: 1 } }))
 - `url` is the spec path with `:name` placeholders, such as `'/pet/:petId'`.
 - `params` holds the path parameters, when the path has any.
 - `query` and `body` follow when the operation has them and the call passes them.
-- Headers and cookies stay out of the default key. A custom `queryKey` transformer can include the generated `headers` binding.
+- Headers and cookies stay out of the default key. A custom `queryKey` can add the `headers` binding.
 - Infinite variants add `infinite: true` to the first entry, so they never share a cache entry with the plain query.
 - Each hook returns the key it used as `queryKey` on its result.
 
 ## Invalidate every call of an operation
 
-TanStack Query matches a key by its prefix, and an object entry by the fields you pass. A key built without `query` matches every cached call of that operation with the same path parameters, infinite ones included:
+TanStack Query matches a key by prefix, and an object entry by the fields you pass. A key without `query` matches every cached call of that operation with the same path parameters, infinite ones included:
 
 ```typescript
 queryClient.invalidateQueries({ queryKey: findPetsByTagsQueryKey() })
@@ -67,7 +67,7 @@ const saving = useIsMutating({ mutationKey: updatePetMutationKey() })
 
 ## Extend the default key
 
-When you need your own entry, such as an API version, set [`queryKey`](https://kubb.dev/extensions/kubb-labs/plugin-react-query/options#querykey) and spread `queryKeyTransformer`. Do not read single entries of its result: they can change between releases.
+To add your own entry, such as an API version, set [`queryKey`](https://kubb.dev/extensions/kubb-labs/plugin-react-query/options#querykey) and spread `queryKeyTransformer`. Do not read single entries of its result, because they can change between releases.
 
 > [!WARNING]
 > Returned strings are copied into the generated code as written. Wrap a string literal in `JSON.stringify(...)`.

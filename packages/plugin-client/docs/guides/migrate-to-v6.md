@@ -23,9 +23,9 @@ Update your client module for `@kubb/plugin-client` 6, which calls your client w
    npm install --save-dev kubb@latest @kubb/plugin-client@6
    ```
 
-2. Update your client module with the sections below.
+2. Update your client module per the sections below.
 3. Regenerate with `npx kubb generate`.
-4. Run `npx tsc --noEmit`. A missing export or field shows up as a compile error in the generated files.
+4. Run `npx tsc --noEmit`. A missing export or field fails to compile in the generated files.
 
 ## A generic client call
 
@@ -57,11 +57,11 @@ client.stream = async <TResponses, ThrowOnError extends boolean = true, TEvent =
 }
 ```
 
-See [Stream Server-Sent Events and JSON Lines](https://kubb.dev/extensions/kubb-labs/plugin-client/guides/streaming) for every stream field and for JSON Lines.
+[Stream Server-Sent Events and JSON Lines](https://kubb.dev/extensions/kubb-labs/plugin-client/guides/streaming) lists every stream field.
 
 ## New fields on the request config
 
-Add these fields to your `RequestConfig`, or the generated functions fail to compile:
+Add these fields to `RequestConfig`, or the generated functions fail to compile:
 
 ```typescript
 export type RequestConfig = {
@@ -80,7 +80,7 @@ export type RequestConfig = {
 ```
 
 > [!NOTE]
-> Browsers ignore a `Cookie` header set by script and send their own cookies. See [Cookie parameters with the cookie style](https://kubb.dev/extensions/kubb-labs/plugin-client/guides/write-your-client#cookie-parameters-with-the-cookie-style) for the OpenAPI 3.2 `cookie` style.
+> Browsers ignore a script-set `Cookie` header and send their own cookies. See [Cookie parameters with the cookie style](https://kubb.dev/extensions/kubb-labs/plugin-client/guides/write-your-client#cookie-parameters-with-the-cookie-style) for the OpenAPI 3.2 `cookie` style.
 
 ## Security requirements
 
@@ -101,7 +101,7 @@ export type Auth = {
 
 ## Status ranges
 
-Generated names and keys write status ranges in lower case. Rename the imports and any range keys you wrote by hand in a responses record or `validator.error` map. An upper-case key such as `'2XX'` is no longer read:
+Generated names and keys write status ranges in lower case, and an upper-case key such as `'2XX'` is no longer read. Rename the imports and any range keys you wrote in a responses record or `validator.error` map:
 
 ```diff
 - import type { ListPetsStatus4XX } from './gen/types/ListPets'
@@ -110,7 +110,7 @@ Generated names and keys write status ranges in lower case. Rename the imports a
 
 ## Tag folders
 
-With `group: { type: 'tag' }`, a tag whose OpenAPI 3.2 `parent` is `store` now writes to `store/payment/`, not `payment/`. One relative `importPath` cannot serve both folder depths. Pass `group.name` to keep one folder per tag, or set `importPath` to a package name or alias:
+With `group: { type: 'tag' }`, a tag whose OpenAPI 3.2 `parent` is `store` now writes to `store/payment/`, not `payment/`. One relative `importPath` cannot serve both depths, so pass `group.name` to keep one folder per tag, or set `importPath` to a package name or alias:
 
 ```typescript
 pluginClient({ importPath: '../../../client', group: { type: 'tag', name: ({ group }) => group } })
@@ -118,7 +118,7 @@ pluginClient({ importPath: '../../../client', group: { type: 'tag', name: ({ gro
 
 ## Behavior changes
 
-These compile without errors, so check them by hand:
+These compile, so check them by hand:
 
 | Change                                                                                                                          | What your client must do                                                                               |
 | ------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
@@ -129,4 +129,4 @@ These compile without errors, so check them by hand:
 
 ## Return type
 
-`returnType` is new and defaults to `'plain'`, so existing code keeps working. `'full'` adds `.unwrap()`, and `'data'` resolves to the body when `throwOnError` is `true`. Both `'full'` and `'data'` import extra helpers from your module. See [returnType](https://kubb.dev/extensions/kubb-labs/plugin-client/options#returntype).
+`returnType` is new and defaults to `'plain'`, so existing code keeps working. `'full'` adds `.unwrap()`, and `'data'` resolves to the body when `throwOnError` is `true`. Both import extra helpers from your module. See [returnType](https://kubb.dev/extensions/kubb-labs/plugin-client/options#returntype).

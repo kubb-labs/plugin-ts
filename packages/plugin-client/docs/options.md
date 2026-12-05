@@ -24,7 +24,7 @@ Pass these options to `pluginClient()`. Shared options link to [Shared plugin op
 
 ### importPath
 
-Import specifier of your client module, written into every generated import as given. It must resolve from the generated file: use a relative path, a package name, or an alias.
+Import specifier of your client module, written into every generated import as given. Use a relative path, a package name, or an alias that resolves from the generated file.
 
 |          |          |
 | -------- | -------- |
@@ -74,7 +74,7 @@ pluginClient({ importPath: '../../client', returnType: 'full' })
 
 ### throwOnErrorDefault
 
-The `throwOnError` value every generated function passes to your client, unless the call sets its own. Your client decides what the flag does.
+The `throwOnError` value each generated function passes to your client when the call sets none. Your client decides what the flag does.
 
 |          |           |
 | -------- | --------- |
@@ -84,7 +84,7 @@ The `throwOnError` value every generated function passes to your client, unless 
 
 ### validator
 
-Passes Zod schemas from `@kubb/plugin-zod`, or Valibot schemas from `@kubb/plugin-valibot`, to your client on `config.validator`. Your client runs them. See [Validate requests and responses](https://kubb.dev/extensions/kubb-labs/plugin-client/guides/validate-requests-and-responses).
+Passes Zod schemas from `@kubb/plugin-zod` or Valibot schemas from `@kubb/plugin-valibot` to your client on `config.validator`, where your client runs them. See [Validate requests and responses](https://kubb.dev/extensions/kubb-labs/plugin-client/guides/validate-requests-and-responses).
 
 |          |                                                                   |
 | -------- | ----------------------------------------------------------------- |
@@ -107,17 +107,17 @@ Passes the response and error schemas of `@kubb/plugin-valibot`.
 :::
 
 :::field{name="{ request?, params?, response? }"}
-Opts in per slot, with `'zod'` or `'valibot'` as the value. Use one library for every slot. `request` for the body, `params` for the path, query, header, and cookie schemas, and `response` for the response and error schemas. `params` also imports `toHeadersStandardSchema` from your module.
+Opts in per slot, with one library, `'zod'` or `'valibot'`, for every slot. `request` passes the body schema, `params` the path, query, header, and cookie schemas, and `response` the response and error schemas. `params` also imports `toHeadersStandardSchema` from your module.
 :::
 
 ::
 
 > [!IMPORTANT]
-> Add the plugin of the library to `plugins` when `validator` is set: `pluginZod()` for `'zod'`, `pluginValibot()` for `'valibot'`. Without it, generation stops with an error.
+> With `validator` set, add `pluginZod()` for `'zod'` or `pluginValibot()` for `'valibot'` to `plugins`. Without it, generation stops with an error.
 
 ### auth
 
-Sets how generated functions take the `auth` option.
+How generated functions take the `auth` option.
 
 |          |                                       |
 | -------- | ------------------------------------- |
@@ -127,16 +127,16 @@ Sets how generated functions take the `auth` option.
 ::field-group
 
 :::field{name="mode: 'optional'"}
-Default value. Every generated function takes `auth` as an optional option. Use it with the query-hook plugins, which pass a partial config to the function.
+Default. Every generated function takes `auth` as an optional option. Use it with the query-hook plugins, which pass a partial config.
 :::
 
 :::field{name="mode: 'required'"}
-A generated function whose operation needs a security scheme takes `auth` as a required option, so a missing token fails at compile time. An operation without `security`, or one that allows `{}` (anonymous access), keeps `auth` optional.
+A function whose operation needs a security scheme takes `auth` as a required option, so a missing token fails at compile time. An operation without `security`, or one that allows `{}` (anonymous access), keeps it optional.
 :::
 
 ::
 
-With `mode: 'required'`, the required type is read from the `auth` key of your module's `Options`, so that type must have one.
+With `mode: 'required'`, your module's `Options` type must have an `auth` key, which sets the required type.
 
 ```ts
 // with pluginClient({ importPath: '../client', auth: { mode: 'required' } })
