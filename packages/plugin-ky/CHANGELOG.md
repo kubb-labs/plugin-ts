@@ -1,5 +1,27 @@
 # @kubb/plugin-ky
 
+## 0.7.0
+
+### Minor Changes
+
+- [#1681](https://github.com/kubb-labs/plugins/pull/1681) [`1963059`](https://github.com/kubb-labs/plugins/commit/1963059f682ab2eeab39c1156dd1ce36d656ecb5) Thanks [@stijnvanhulle](https://github.com/stijnvanhulle)! - Add `createFetch`, `createAxios`, and `createKy` to the generated `.kubb/client.ts`. Each returns a client that starts from `.kubb/config.ts` and takes nothing from the shared `client`. `createClient` copies the shared config instead.
+  
+  ```ts
+  import { createFetch } from './gen/.kubb/client'
+  import { getPetById } from './gen/clients/getPetById'
+  
+  const api = createFetch({ baseURL: 'https://petstore.swagger.io/v2' })
+  await getPetById({ path: { petId: 1 }, client: api })
+  ```
+  
+  `.kubb/core.ts` changes on the next generate. `createClient` and `createClientCore` return the same callable client as before, so generated operations and custom clients need no change.
+
+### Patch Changes
+
+- [#1684](https://github.com/kubb-labs/plugins/pull/1684) [`fdabd1c`](https://github.com/kubb-labs/plugins/commit/fdabd1c323323ae1e82bb3e42b6835e90b9f627b) Thanks [@stijnvanhulle](https://github.com/stijnvanhulle)! - Use Kubb 5.32.0. The generated code is the same.
+- Updated dependencies [[`1963059`](https://github.com/kubb-labs/plugins/commit/1963059f682ab2eeab39c1156dd1ce36d656ecb5), [`fdabd1c`](https://github.com/kubb-labs/plugins/commit/fdabd1c323323ae1e82bb3e42b6835e90b9f627b)]:
+  - @kubb/plugin-client@6.7.7
+
 ## 0.6.6
 
 ### Patch Changes

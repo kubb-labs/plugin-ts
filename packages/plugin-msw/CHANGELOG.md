@@ -1,5 +1,30 @@
 # @kubb/plugin-msw
 
+## 6.4.0
+
+### Minor Changes
+
+- [#1668](https://github.com/kubb-labs/plugins/pull/1668) [`3b2c838`](https://github.com/kubb-labs/plugins/commit/3b2c8381bafa992efa70a3c29ac7067dd00ebd86) Thanks [@stijnvanhulle](https://github.com/stijnvanhulle)! - Add `handler.responseName(node, statusCode)` to `resolverMsw`. It names the helper that builds the response of one status code, such as `getPetHandlerResponse200`, so a `resolver` patch can rename it. The default names stay the same.
+  
+  ```ts
+  pluginMsw({
+    resolver: {
+      handler: {
+        responseName(node, statusCode) {
+          return `${node.operationId}Reply${statusCode}`
+        },
+      },
+    },
+  })
+  ```
+
+### Patch Changes
+
+- [#1684](https://github.com/kubb-labs/plugins/pull/1684) [`fdabd1c`](https://github.com/kubb-labs/plugins/commit/fdabd1c323323ae1e82bb3e42b6835e90b9f627b) Thanks [@stijnvanhulle](https://github.com/stijnvanhulle)! - Use Kubb 5.32.0. The generated code is the same.
+- Updated dependencies [[`fdabd1c`](https://github.com/kubb-labs/plugins/commit/fdabd1c323323ae1e82bb3e42b6835e90b9f627b)]:
+  - @kubb/plugin-faker@5.6.9
+  - @kubb/plugin-ts@6.0.8
+
 ## 6.3.10
 
 ### Patch Changes

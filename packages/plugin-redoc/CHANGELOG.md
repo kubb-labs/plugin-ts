@@ -1,5 +1,11 @@
 # @kubb/plugin-redoc
 
+## 5.2.15
+
+### Patch Changes
+
+- [#1684](https://github.com/kubb-labs/plugins/pull/1684) [`fdabd1c`](https://github.com/kubb-labs/plugins/commit/fdabd1c323323ae1e82bb3e42b6835e90b9f627b) Thanks [@stijnvanhulle](https://github.com/stijnvanhulle)! - Use Kubb 5.32.0. The generated code is the same.
+
 ## 5.2.14
 
 ### Patch Changes
