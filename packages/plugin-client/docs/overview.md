@@ -22,7 +22,7 @@ The Client plugin turns each OpenAPI operation into a typed function that calls 
 | `validator`           | Passes Zod or Valibot schemas to your client.                                                           |
 | `throwOnErrorDefault` | The `throwOnError` value each call passes. Defaults to `true`.                                          |
 
-See [Options](https://kubb.dev/extensions/kubb-labs/plugin-client/options) for every option. Next, [write your client](https://kubb.dev/extensions/kubb-labs/plugin-client/guides/write-your-client).
+[Options](https://kubb.dev/extensions/kubb-labs/plugin-client/options) lists every option. Next, [write your client](https://kubb.dev/extensions/kubb-labs/plugin-client/guides/write-your-client).
 
 ## Example
 

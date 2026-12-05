@@ -42,4 +42,4 @@ export default defineConfig({
 })
 ```
 
-See [Options](https://kubb.dev/extensions/kubb-labs/plugin-swr/options) for every option. Next, [call operations](https://kubb.dev/extensions/kubb-labs/plugin-swr/guides/calling-operations).
+[Options](https://kubb.dev/extensions/kubb-labs/plugin-swr/options) lists every option. Next, [call operations](https://kubb.dev/extensions/kubb-labs/plugin-swr/guides/calling-operations).

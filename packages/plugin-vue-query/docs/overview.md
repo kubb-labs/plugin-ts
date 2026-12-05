@@ -44,4 +44,4 @@ export default defineConfig({
 })
 ```
 
-See [Options](https://kubb.dev/extensions/kubb-labs/plugin-vue-query/options) for every option. Next, [call operations](https://kubb.dev/extensions/kubb-labs/plugin-vue-query/guides/calling-operations).
+[Options](https://kubb.dev/extensions/kubb-labs/plugin-vue-query/options) lists every option. Next, [call operations](https://kubb.dev/extensions/kubb-labs/plugin-vue-query/guides/calling-operations).

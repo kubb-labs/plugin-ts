@@ -46,4 +46,4 @@ export default defineConfig({
 })
 ```
 
-See [Options](https://kubb.dev/extensions/kubb-labs/plugin-react-query/options) for every option. Next, [call operations](https://kubb.dev/extensions/kubb-labs/plugin-react-query/guides/calling-operations).
+[Options](https://kubb.dev/extensions/kubb-labs/plugin-react-query/options) lists every option. Next, [call operations](https://kubb.dev/extensions/kubb-labs/plugin-react-query/guides/calling-operations).
