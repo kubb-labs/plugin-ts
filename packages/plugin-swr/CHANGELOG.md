@@ -1,5 +1,15 @@
 # @kubb/plugin-swr
 
+## 5.12.7
+
+### Patch Changes
+
+- [#1685](https://github.com/kubb-labs/plugins/pull/1685) [`038203b`](https://github.com/kubb-labs/plugins/commit/038203bff70e587e77df55c45017eab18c8eb84a) Thanks [@stijnvanhulle](https://github.com/stijnvanhulle)! - Shorter docs pages, with corrected option types for queries and mutations.
+  
+  - Name `QueryConfig` and `MutationConfig` as the types of `query` and `mutation`.
+- Updated dependencies [[`038203b`](https://github.com/kubb-labs/plugins/commit/038203bff70e587e77df55c45017eab18c8eb84a)]:
+  - @kubb/plugin-ts@6.0.9
+
 ## 5.12.6
 
 ### Patch Changes

@@ -1,5 +1,13 @@
 # @kubb/plugin-valibot
 
+## 0.4.9
+
+### Patch Changes
+
+- [#1685](https://github.com/kubb-labs/plugins/pull/1685) [`038203b`](https://github.com/kubb-labs/plugins/commit/038203bff70e587e77df55c45017eab18c8eb84a) Thanks [@stijnvanhulle](https://github.com/stijnvanhulle)! - Shorter docs pages, with corrected schema metadata.
+  
+  - Say that the plugin writes `v.title()`, `v.description()`, and `v.metadata({ examples })`.
+
 ## 0.4.8
 
 ### Patch Changes
