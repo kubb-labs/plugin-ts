@@ -22,7 +22,7 @@ Use the factories in tests, Storybook, and local development without a running b
 
 ## Example
 
-This config generates the factories with a fixed seed. For a `Pet` schema, the plugin writes `createPet.ts`:
+For a `Pet` schema, this config writes `src/gen/mocks/createPet.ts` with a fixed seed:
 
 ::code-group
 
@@ -62,4 +62,4 @@ export function createPet<TData extends Partial<Pet> = object>(data?: TData) {
 
 ::
 
-Call `createPet({ name: 'Rex' })` to override one field and keep the generated rest. To serve these mocks from MSW handlers, see [`@kubb/plugin-msw`](https://kubb.dev/extensions/kubb-labs/plugin-msw).
+`createPet({ name: 'Rex' })` overrides one field and keeps the generated rest. To serve these mocks from MSW handlers, see [`@kubb/plugin-msw`](https://kubb.dev/extensions/kubb-labs/plugin-msw).

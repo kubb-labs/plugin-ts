@@ -1,6 +1,6 @@
 # Options
 
-Pass these options to `pluginMsw()`. Shared options link to [Shared plugin options](https://kubb.dev/docs/5.x/reference/plugin-options), and this page gives only their default here.
+Pass these options to `pluginMsw()`. Shared options list only their default here and link to [Shared plugin options](https://kubb.dev/docs/5.x/reference/plugin-options).
 
 ## Options overview
 
@@ -21,7 +21,7 @@ Pass these options to `pluginMsw()`. Shared options link to [Shared plugin optio
 
 ### baseURL
 
-Base URL prepended to the path each handler matches. Without it, a handler matches the operation's relative path. Leave off the trailing slash, because operation paths start with `/`.
+Base URL prepended to the path each handler matches. Leave off the trailing slash, because operation paths start with `/`.
 
 |          |          |
 | -------- | -------- |
@@ -34,7 +34,7 @@ Base URL prepended to the path each handler matches. Without it, a handler match
 | `'https://petstore.dev'`   | `https://petstore.dev/pets/:petId`                 |
 | `'${process.env.API_URL}'` | The value of `API_URL` when the handler is created |
 
-To set the base URL at runtime, pass `{ baseURL }` as a handler's second argument or to [`createHandlers`](#handlers).
+To set it at runtime, pass `{ baseURL }` as a handler's second argument or to [`createHandlers`](#handlers).
 
 ### handlers
 
@@ -75,7 +75,7 @@ Source of the response body each handler returns.
 ::field-group
 
 :::field{name="'data'"}
-Returns the data you pass, typed with the `@kubb/plugin-ts` types. Without `data`, the handler sends the first example of the success response, when the spec has one. Pass `null` to send a `null` body.
+Returns the data you pass, typed with the `@kubb/plugin-ts` types. Without `data`, the handler sends the success response's first example, if the spec has one. Pass `null` to send a `null` body.
 :::
 
 :::field{name="'faker'"}
@@ -98,7 +98,7 @@ return getPetHandlerResponse200(data ?? createGetPetResponse())
 
 ::
 
-Each handler file also exports one response helper per status code, such as `getPetHandlerResponse404(data)`. Return a helper from the callback to mock that status:
+Each handler file also exports a response helper per documented status code except `default` and `1xx`, such as `getPetHandlerResponse404(data)`. Return one from the callback to mock that status:
 
 ```typescript [test-server.ts]
 getPetHandler(() => getPetHandlerResponse404())
@@ -106,9 +106,7 @@ getPetHandler(() => getPetHandlerResponse404())
 
 ## Resolver members
 
-`resolver` takes one patch or an array of patches. An array merges over `resolverMsw` from left to right.
-
-Members you leave out of a `resolver` patch keep `resolverMsw`. Besides the shared `name`, `file`, and `imports` members of [`resolver`](https://kubb.dev/docs/5.x/reference/plugin-options#resolver), `resolverMsw` has these:
+`resolver` takes one patch or an array of patches, merged over `resolverMsw` from left to right. Members you leave out keep the default. Besides the shared `name`, `file`, and `imports` members of [`resolver`](https://kubb.dev/docs/5.x/reference/plugin-options#resolver), `resolverMsw` has these:
 
 ```typescript [Partial override]
 type ResolverMswPatch = {

@@ -47,7 +47,7 @@ See [Which server a call picks](#which-server-a-call-picks) and [Named servers](
 
 ## Authenticate requests
 
-Set `auth` to a token, or to a sync or async function that gets each [security scheme](https://spec.openapis.org/oas/v3.1.0#security-scheme-object) of the call. It returns the token, or `undefined` to skip the scheme:
+Set `auth` to a token, or to a sync or async function that gets each [security scheme](https://spec.openapis.org/oas/v3.1.0#security-scheme-object) of the call and returns its token. Return `undefined` to skip the scheme:
 
 ```typescript
 client.setConfig({
@@ -55,7 +55,7 @@ client.setConfig({
 })
 ```
 
-By default, `auth` adds no credentials. The scheme decides where the token goes:
+Without `auth`, the client adds no token. The scheme decides where the token goes:
 
 | Scheme in the spec | `auth` gets                              | The token goes to               |
 | ------------------ | ---------------------------------------- | ------------------------------- |
@@ -122,11 +122,11 @@ client.interceptors.request.eject(id)
 ```
 
 > [!NOTE]
-> With `throwOnError: false`, a non-2xx response resolves, so no error handler runs for it. An error thrown while a stream is read, in the `for await` loop, does not reach the error handlers either.
+> With `throwOnError: false`, a non-2xx response resolves, so no error handler runs for it. An error thrown while the `for await` loop reads a stream also skips the error handlers, except a failed `retry` reopen that gets an error status or a body that is not a stream.
 
 ### Native Ky hooks
 
-For the native `Request` and `Response`, pass [Ky hooks](https://github.com/sindresorhus/ky#hooks) in `options`. An `afterResponse` hook sees the response before Kubb decodes it:
+For the native `Request` and `Response`, pass [Ky hooks](https://github.com/sindresorhus/ky#hooks) in `options`:
 
 ```typescript
 import { client } from './gen/.kubb/client'
@@ -138,7 +138,7 @@ client.setConfig({
 })
 ```
 
-For the order hooks and core handlers run in, see [Hook order](#hook-order).
+[Hook order](#hook-order) lists when hooks run and what they see.
 
 Next, [use a custom transport](https://kubb.dev/extensions/kubb-labs/plugin-ky/guides/transport).
 
@@ -177,7 +177,7 @@ client.setConfig({
 })
 ```
 
-The client retries a status in `statusCodes` and any error the transport throws, including its `timeout`. These rules always apply, also when `shouldRetry` returns `true`:
+The client retries a status in `statusCodes` and any error the transport throws, including its `timeout`. These rules apply even when `shouldRetry` returns `true`:
 
 - `POST` and `PATCH` are retried only when `methods` names them.
 - A stream body is never retried, because it cannot be read twice.
@@ -185,13 +185,13 @@ The client retries a status in `statusCodes` and any error the transport throws,
 - An aborted `signal` stops the wait and the retries.
 - The request interceptors and the `auth` resolver run once, so every retry sends the same headers.
 
-A streaming call uses the same `retry`, see [Stop, abort, and resume](https://kubb.dev/extensions/kubb-labs/plugin-ky/guides/server-sent-events#stop-abort-and-resume).
+A streaming call uses the same `retry`. See [Stop, abort, and resume](https://kubb.dev/extensions/kubb-labs/plugin-ky/guides/server-sent-events#stop-abort-and-resume).
 
 ## Less common cases
 
 ### Which server a call picks
 
-When an operation or path has its own `servers`, the [`server.index`](https://kubb.dev/extensions/kubb-labs/adapter-oas/options#server) of `adapterOas` picks the entry, falling back to the first. A relative URL such as `/v2`, or one with `{variable}` placeholders, is skipped, so the call uses the next source in [Set the base URL](#set-the-base-url).
+When an operation or path has its own `servers`, the [`server.index`](https://kubb.dev/extensions/kubb-labs/adapter-oas/options#server) of `adapterOas` picks the entry. Without `server.index`, Kubb uses the first one. Kubb skips a relative URL such as `/v2`, or one with `{variable}` placeholders, so the call uses the next source in [Set the base URL](#set-the-base-url).
 
 The plugin's [`baseURL`](https://kubb.dev/extensions/kubb-labs/plugin-ky/options#baseurl) option is written into `.kubb/config.ts`, which `.kubb/client.ts` passes to `setConfig`.
 
@@ -229,9 +229,7 @@ security: [{ ...securitySchemes.petstore_auth, scopes: ['write:pets'] }]
 
 ### Mutual TLS
 
-When the spec has a `mutualTLS` scheme, `securitySchemes` leaves it out, because its credential is a client certificate on the connection, not on the request. In Node.js, send through an undici `Agent` that holds the certificate, with a [custom transport](https://kubb.dev/extensions/kubb-labs/plugin-ky/guides/transport).
-
-In the browser, the browser picks the client certificate itself.
+`securitySchemes` leaves out a `mutualTLS` scheme, because its credential is a client certificate on the connection, not on the request. In Node.js, send through an undici `Agent` that holds the certificate, with a [custom transport](https://kubb.dev/extensions/kubb-labs/plugin-ky/guides/transport). In the browser, the browser picks the client certificate itself.
 
 ### Hook order
 

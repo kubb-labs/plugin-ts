@@ -6,7 +6,7 @@ Generate an MCP server from your OpenAPI spec, start it, and connect Claude Code
 
 ## Generate the server
 
-Register `pluginTs`, `pluginZod`, and one client plugin next to `pluginMcp`, then run `kubb generate`. When only one client plugin is registered, Kubb detects it.
+Register `pluginTs`, `pluginZod`, and one client plugin next to `pluginMcp`, then run `kubb generate`. Kubb detects a lone client plugin.
 
 ```typescript [kubb.config.ts]
 import { defineConfig } from 'kubb/config'
@@ -46,11 +46,11 @@ Run the generated entry from the project root:
 npx tsx src/gen/mcp/start.ts
 ```
 
-The server reads MCP messages from stdin, prints nothing on startup, and logs transport errors to stderr. Press `Ctrl+C` to stop it. You do not need to keep it running, because an MCP client starts it.
+The server reads MCP messages from stdin, prints nothing on startup, and logs transport errors to stderr. Press `Ctrl+C` to stop it. An MCP client starts the server itself, so you need not keep it running.
 
 ## Connect Claude Code
 
-Claude Code reads `.mcp.json` from the project root. Copy the `mcpServers` entry from the generated file into it.
+Claude Code reads `.mcp.json` from the project root. Copy the generated `mcpServers` entry into it.
 
 ```json [src/gen/mcp/.mcp.json]
 {
@@ -80,15 +80,13 @@ The server name comes from `info.title` in your spec. The `args` path is relativ
 | Input       | The Zod schemas of the parameters and the request body                                                                            |
 | Output      | The success body, as `{ data: body }` structured content and as the JSON text of `body`. A success with no body gives empty text. |
 
-MCP clients reject other tool names, so `pets.list/v2` becomes `pets_list_v2`. When two operations end up with the same name, the later one gets a `_2` suffix, then `_3`.
+MCP clients reject other tool names, so `pets.list/v2` becomes `pets_list_v2`. When two operations get the same name, the later one gets a `_2` suffix, then `_3`.
 
-Each handler forwards the MCP cancellation signal to the client and throws for a non-2xx response, which the assistant sees as a tool error. Operations that stream their response get no tool.
-
-See [Tool calls and results](#tool-calls-and-results).
+A non-2xx response throws, and the assistant sees a tool error. See [Tool calls and results](https://kubb.dev/extensions/kubb-labs/plugin-mcp/guides/server#tool-calls-and-results) and [Streaming operations](https://kubb.dev/extensions/kubb-labs/plugin-mcp/guides/server#streaming-operations), which get no tool.
 
 ## Claude Desktop
 
-Claude Desktop does not start servers from your project folder, so its entry needs an absolute path to `start.ts`. First generate the server and install the runtime, as in the steps above.
+Claude Desktop does not start servers from your project folder, so its entry needs an absolute path to `start.ts`. First generate the server and install the runtime as above.
 
 ::steps{level="3"}
 
@@ -96,7 +94,7 @@ Claude Desktop does not start servers from your project folder, so its entry nee
 
 Open Claude Desktop's `Settings → Developer → Edit Config`. This opens `claude_desktop_config.json`, on macOS under `~/Library/Application Support/Claude/` and on Windows under `%APPDATA%\Claude\`.
 
-Copy the entry from `src/gen/mcp/.mcp.json` into its `mcpServers` object, next to any existing servers. Change the `args` path to the absolute path of `start.ts`:
+Copy the entry from `src/gen/mcp/.mcp.json` into its `mcpServers` object, next to any existing servers, and make the `args` path absolute:
 
 :::code-group
 
@@ -130,13 +128,13 @@ In Windows JSON paths, escape each backslash as `\\`.
 
 ### Use the generated tools
 
-Quit Claude Desktop completely and reopen it. Open `Manage connectors`, select your server, and check that the tools match your operations. Ask Claude to run one operation, and review its request before you approve the API call.
+Quit Claude Desktop completely and reopen it. Open `Manage connectors`, select your server, and check that the tools match your operations. Ask Claude to run one, and review its request before you approve the API call.
 
 ::
 
 ## Use your own entry file
 
-To run setup code first, such as loading environment variables, import `startServer` from `server.ts` in your own entry file. Point `args` at that file instead of `start.ts`.
+To run setup code first, such as loading environment variables, import `startServer` from `server.ts` in your own entry file, and point `args` at it instead of `start.ts`.
 
 ```typescript [mcp.ts]
 import { startServer } from './src/gen/mcp/server'
@@ -146,7 +144,7 @@ startServer()
 
 ## Select a client
 
-When several client plugins are registered, set [`client`](https://kubb.dev/extensions/kubb-labs/plugin-mcp/options#client). Give each client plugin its own output folder, so their files do not overwrite each other.
+With several client plugins, set [`client`](https://kubb.dev/extensions/kubb-labs/plugin-mcp/options#client), and give each client plugin its own output folder so their files do not overwrite each other.
 
 ```typescript [kubb.config.ts]
 import { pluginAxios } from '@kubb/plugin-axios'
@@ -166,13 +164,13 @@ Add these entries next to `pluginTs` and `pluginZod` in `plugins`. The handlers 
 
 ### Tool calls and results
 
-Configure transport settings such as `baseURL` on the client plugin. With `client: 'client'`, set them in your own client module, because `pluginClient` takes no `baseURL`.
+Set transport options such as `baseURL` on the client plugin. With `client: 'client'`, set them in your own client module, because `pluginClient` takes no `baseURL`.
 
 Each handler calls the client function with:
 
-- The grouped `path`, `query`, `headers`, `body`, and `cookies` options that the operation has.
+- The grouped `path`, `query`, `headers`, `body`, and `cookies` options the operation has.
 - The MCP cancellation signal.
-- `throwOnError: true`, so a non-2xx response throws and surfaces as a tool error, whatever the client's `throwOnErrorDefault`.
+- `throwOnError: true`, so a non-2xx response throws as a tool error, whatever the client's `throwOnErrorDefault`.
 
 The tool response body depends on the client's `returnType`:
 

@@ -2,7 +2,7 @@
 
 Look up the Valibot call Kubb writes for each OpenAPI type and format, such as `v.uuid()` for `format: uuid`, and the keywords that add a `v.check`.
 
-`@kubb/plugin-valibot` reads the `type` and `format` of each schema and prints the matching Valibot call. Constraints such as `minLength` and `maximum` go into the same `v.pipe(...)`.
+Constraints such as `minLength` and `maximum` go into the same `v.pipe(...)` as the format check.
 
 ## Numbers
 
@@ -37,13 +37,15 @@ Any other string format prints `v.string()`.
 
 ## Dates and times
 
+With the adapter's default `dateType: 'string'`:
+
 | OpenAPI type and format       | Valibot                                | Notes                                                          |
 | :---------------------------- | :------------------------------------- | :------------------------------------------------------------- |
-| `string`, `format: date`      | `v.pipe(v.string(), v.isoDate())`      | ISO 8601 date                                                  |
+| `string`, `format: date`      | `v.pipe(v.string(), v.isoDate())`      |                                                                |
 | `string`, `format: date-time` | `v.pipe(v.string(), v.isoTimestamp())` | Needs a `Z` or an offset                                       |
 | `string`, `format: time`      | `v.string()`                           | Not checked. Valibot's time actions reject fractional seconds. |
 
-These rows apply to the adapter's default `dateType: 'string'`. With `dateType: 'stringLocal'`, a date-time prints `v.string()`, because Valibot has no check for a date-time without an offset.
+With `dateType: 'stringLocal'`, a date-time prints `v.string()`, because Valibot has no check for a date-time without an offset.
 
 ### Date fields
 
@@ -91,8 +93,8 @@ These keywords print a `v.check`:
 
 A request body that is a circular schema prints inline without its `readOnly` keys. In a circular `allOf`, a `$ref` member that declares such a key prints inline too.
 
-A schema with a check on the input is a `v.pipe`, so it is no member of a `v.variant` and does not merge into an `allOf` object. A request body that drops `readOnly` keys from such a schema leaves the input checks out.
+A schema with an input check is a `v.pipe`, so it cannot be a `v.variant` member and does not merge into an `allOf` object. A request body that drops `readOnly` keys from such a schema leaves the input checks out.
 
-The plugin does not write `description` or `examples` into the schemas.
+A `title`, `description`, or `examples` prints as `v.title()`, `v.description()`, or `v.metadata({ examples })` in its own `v.pipe`.
 
 To change the call for one type, replace its handler with [`printer`](https://kubb.dev/extensions/kubb-labs/plugin-valibot/options#printer).

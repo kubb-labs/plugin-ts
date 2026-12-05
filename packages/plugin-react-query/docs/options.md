@@ -114,13 +114,13 @@ Which operations become queries and where TanStack Query is imported from. `fals
 
 |          |                                                                      |
 | -------- | -------------------------------------------------------------------- |
-| Type     | `Partial<Query> \| false`                                            |
+| Type     | `Partial<QueryConfig> \| false`                                      |
 | Required | `false`                                                              |
 | Default  | `{ methods: ['GET', 'QUERY'], importPath: '@tanstack/react-query' }` |
 
 #### query.methods
 
-HTTP methods treated as queries. A method in neither list gets no helper, so keep `'QUERY'` when you replace it.
+HTTP methods treated as queries. A method in neither this list nor `mutation.methods` gets no helper, so keep `'QUERY'` when you replace it.
 
 |          |                    |
 | -------- | ------------------ |
@@ -159,7 +159,7 @@ import { queryKeyTransformer } from '@kubb/plugin-react-query'
 queryKey: (props) => [JSON.stringify('v2'), ...queryKeyTransformer(props)]
 ```
 
-The generated helper also accepts optional `headers` for operations with header parameters. To include them in the cache key, reference the `headers` binding:
+For an operation with header parameters, the key helper also takes optional `headers`. To add them to the key, reference the `headers` binding:
 
 ```typescript
 queryKey: (props) => [
@@ -168,7 +168,7 @@ queryKey: (props) => [
 ]
 ```
 
-Headers stay out of the default key. Include only response-varying values that are safe to store in caches and devtools.
+Include only headers that change the response and are safe to keep in caches and devtools.
 
 ### mutation
 
@@ -176,7 +176,7 @@ Which operations become mutations and where TanStack Query is imported from. `fa
 
 |          |                                                                                        |
 | -------- | -------------------------------------------------------------------------------------- |
-| Type     | `Partial<Mutation> \| false`                                                           |
+| Type     | `Partial<MutationConfig> \| false`                                                     |
 | Required | `false`                                                                                |
 | Default  | `{ methods: ['POST', 'PUT', 'PATCH', 'DELETE'], importPath: '@tanstack/react-query' }` |
 
@@ -220,11 +220,11 @@ mutationKey: (props) => [JSON.stringify('v2'), ...mutationKeyTransformer(props)]
 
 Adds `infiniteQueryOptions` and `useInfiniteQuery` to each query operation that takes the [`infinite.queryParam`](#infinitequeryparam) parameter. Needs [`hooks: true`](#hooks).
 
-|          |                              |
-| -------- | ---------------------------- |
-| Type     | `Partial<Infinite> \| false` |
-| Required | `false`                      |
-| Default  | `false`                      |
+|          |                                    |
+| -------- | ---------------------------------- |
+| Type     | `Partial<InfiniteConfig> \| false` |
+| Required | `false`                            |
+| Default  | `false`                            |
 
 > [!WARNING]
 > Set `nextParam` or `getNextPageParam`. Otherwise `hasNextPage` never turns false for a non-array response. See [Infinite queries](https://kubb.dev/extensions/kubb-labs/plugin-react-query/guides/infinite-queries#hasnextpage-never-turns-false).
@@ -241,7 +241,7 @@ Query parameter that carries the page cursor.
 
 #### infinite.initialPageParam
 
-`pageParam` of the first fetch. Give it the type of the query parameter.
+`pageParam` of the first fetch. Set it to a value of the query parameter's type.
 
 |          |           |
 | -------- | --------- |
@@ -328,7 +328,7 @@ Pass `{}` to add `useSuspenseQuery` hooks, plus `useSuspenseInfiniteQuery` when 
 
 ### customOptions
 
-Calls one function of yours from every hook to share options such as `staleTime`. Kubb also writes a `HookOptions` type, keyed by hook name. Needs [`hooks: true`](#hooks).
+Every hook calls your function to share options such as `staleTime`. Kubb also writes a `HookOptions` type, keyed by hook name. Needs [`hooks: true`](#hooks).
 
 |          |                                         |
 | -------- | --------------------------------------- |
@@ -350,7 +350,7 @@ export function useCustomHookOptions({ hookName }: { hookName: keyof HookOptions
 
 #### customOptions.importPath
 
-Module of the function, resolved from the generated hooks folder. If the path is inside the plugin's output folder and the file is missing, Kubb writes a starter file.
+Module of the function, resolved from the generated hooks folder. When the path is inside the plugin's output folder and the file is missing, Kubb writes a starter file.
 
 |          |                                    |
 | -------- | ---------------------------------- |
@@ -369,7 +369,7 @@ Exported name of the function.
 
 ### resolver
 
-Overrides generated names. Members you leave out keep `resolverReactQuery`. See [`resolver`](https://kubb.dev/docs/5.x/reference/plugin-options#resolver) for the shared members. Pass an array to merge several patches over `resolverReactQuery`, left to right.
+Overrides generated names. Members you leave out keep `resolverReactQuery`, and an array merges its patches over it from left to right. See [`resolver`](https://kubb.dev/docs/5.x/reference/plugin-options#resolver) for the shared members.
 
 |          |                                     |
 | -------- | ----------------------------------- |

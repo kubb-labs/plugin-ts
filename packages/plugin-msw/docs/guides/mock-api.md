@@ -33,7 +33,7 @@ export default defineConfig({
 
 ::::tabs-item{label="Faker mock data"}
 
-Add `pluginFaker` and set [`parser`](https://kubb.dev/extensions/kubb-labs/plugin-msw/options#parser) to `'faker'`. A handler called without data then returns generated values when the success response has a schema.
+Add `pluginFaker` and set [`parser`](https://kubb.dev/extensions/kubb-labs/plugin-msw/options#parser) to `'faker'`. A handler called without data then returns generated values if the success response has a schema.
 
 ```typescript [kubb.config.ts]
 import { defineConfig } from 'kubb/config'
@@ -105,7 +105,7 @@ export const server = setupServer(
 
 ## Set the base URL at runtime
 
-Kubb sets the `baseURL` option at generation time. When you know the host only at runtime, pass it to `createHandlers`:
+Kubb writes the `baseURL` option into the handlers at generation time. To pass the host at runtime, use `createHandlers`:
 
 ```typescript [test-server.ts]
 import { setupServer } from 'msw/node'
@@ -114,7 +114,7 @@ import { createHandlers } from './src/gen/handlers/handlers'
 export const server = setupServer(...createHandlers({ baseURL: getBaseURL() }))
 ```
 
-Each handler also takes `{ baseURL }` as its second argument. Pass `undefined` as the first argument to keep the default response, for example to mock two services that share a path:
+Each handler also takes `{ baseURL }` as its second argument. Pass `undefined` first to keep the default response, such as to mock two services that share a path:
 
 ```typescript [test-server.ts]
 export const server = setupServer(
@@ -123,16 +123,16 @@ export const server = setupServer(
 )
 ```
 
-For every handler option, see the [MSW options](https://kubb.dev/extensions/kubb-labs/plugin-msw/options).
+For every option, see the [MSW options](https://kubb.dev/extensions/kubb-labs/plugin-msw/options).
 
 ## Less common cases
 
 ### Examples from the spec
 
-With `parser: 'data'`, a handler called without `data` sends the first example of the success response, when the spec has one.
+With `parser: 'data'`, a handler called without `data` sends the success response's first example, if the spec has one.
 
 - Kubb reads the example's `value`, else its `serializedValue`.
 - A `serializedValue` is parsed for a JSON response and sent as is for a text response.
 - Pass `null` to send a `null` body instead of the example.
 
-When you pass `data`, the handler returns it through `new HttpResponse(JSON.stringify(data), ...)`, typed with the `@kubb/plugin-ts` types.
+The handler returns passed `data` through `new HttpResponse(JSON.stringify(data), ...)`, typed with the `@kubb/plugin-ts` types.

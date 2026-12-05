@@ -1,6 +1,6 @@
 # Options
 
-Pass these options to `pluginTs()`. Shared options link to [Shared plugin options](https://kubb.dev/docs/5.x/reference/plugin-options), and this page gives only their default here.
+Pass these options to `pluginTs()`. Shared options list only their default here and link to [Shared plugin options](https://kubb.dev/docs/5.x/reference/plugin-options).
 
 ## Options overview
 
@@ -28,7 +28,7 @@ Pass these options to `pluginTs()`. Shared options link to [Shared plugin option
 
 ### enum
 
-How enums are generated and how their names are cased.
+How enums are generated and named.
 
 |          |                                                                                       |
 | -------- | ------------------------------------------------------------------------------------- |
@@ -55,11 +55,11 @@ Writes an `as const` object and a union type of its values. Bundlers drop the ob
 :::
 
 :::field{name="'enum'"}
-Writes a TypeScript `enum`, which emits JavaScript runtime code.
+Writes a TypeScript `enum`, which emits runtime code.
 :::
 
 :::field{name="'constEnum'"}
-Writes a `const enum`, inlined at compile time. With `--isolatedModules`, code cannot use it through a `.d.ts` file, such as the types of a published package.
+Writes a `const enum`, inlined at compile time. With `--isolatedModules`, code cannot use it through a `.d.ts` file, such as a published package's types.
 :::
 
 :::field{name="'literal'"}
@@ -122,7 +122,7 @@ Names the const `PetStatus`, the same as the schema.
 
 #### enum.typeSuffix
 
-Suffix of the companion type when `type` is `'asConst'`. The const name never changes. Set `''` with `constCasing: 'pascalCase'` to give the const and the type one name, `PetStatus`.
+Suffix of the companion type when `type` is `'asConst'`. The const name never changes. Set `''` with `constCasing: 'pascalCase'` to name both `PetStatus`.
 
 |          |          |
 | -------- | -------- |
@@ -144,7 +144,7 @@ Casing of enum key names.
 | Required | `false`                                                                        |
 | Default  | `'none'`                                                                       |
 
-For the enum value `enum value`, each casing writes this key:
+Keys each casing writes for the enum value `enum value`:
 
 ::field-group
 
@@ -187,7 +187,7 @@ Writes `export type Pet = { name: string }`.
 :::
 
 :::field{name="'interface'"}
-Writes `export interface Pet { name: string }`. Use it when consumers need [declaration merging](https://www.totaltypescript.com/type-vs-interface-which-should-you-use).
+Writes `export interface Pet { name: string }`, for consumers that need [declaration merging](https://www.totaltypescript.com/type-vs-interface-which-should-you-use).
 :::
 
 ::
@@ -242,7 +242,7 @@ Writes `tags: Array<string>`, which reads better for complex elements.
 
 ### operations
 
-Whether each operation gets its own types file, with types such as `AddPetOptions`, `AddPetResponses`, and `AddPetStatus200`.
+Whether each operation gets a types file with types such as `AddPetOptions`, `AddPetResponses`, and `AddPetStatus200`.
 
 |          |                        |
 | -------- | ---------------------- |
@@ -257,14 +257,14 @@ Writes one file per operation with its aliases and aggregates, such as `export t
 :::
 
 :::field{name="'inline'"}
-Writes only the schema types. Plugins that use them, such as clients and MSW handlers, print the operation types inline, such as `Options<{ body: Order; path?: never; query?: never; headers?: never }>`. An enum declared inside an operation becomes a literal union. With a single output file (`output: { path: 'types.ts' }`), operation types stay exported, because that file also holds the schemas.
+Writes only the schema types. Consumers such as clients and MSW handlers print operation types inline, such as `Options<{ body: Order; path?: never; query?: never; headers?: never }>`. An enum declared inside an operation becomes a literal union. A single output file (`output: { path: 'types.ts' }`) still exports operation types, because it also holds the schemas.
 :::
 
 ::
 
 ### printer
 
-Replaces the handler for a schema type such as `'integer'` or `'date'`. Each handler returns the TypeScript type as a string. Inside a handler, `this.transform(node)` prints a nested node, and `this.options` holds the printer options. See the [printer guide](https://kubb.dev/docs/5.x/how-to/customize#printers).
+Replaces the handler for a schema type such as `'integer'` or `'date'`. Each handler returns the TypeScript type as a string. `this.transform(node)` prints a nested node, and `this.options` holds the printer options. See the [printer guide](https://kubb.dev/docs/5.x/how-to/customize#printers).
 
 |          |                              |
 | -------- | ---------------------------- |
@@ -272,13 +272,11 @@ Replaces the handler for a schema type such as `'integer'` or `'date'`. Each han
 | Required | `false`                      |
 
 > [!WARNING]
-> Returning a TypeScript compiler node is deprecated. See [Map schema types](https://kubb.dev/extensions/kubb-labs/plugin-ts/guides/customization#map-schema-types) for an example of a string handler.
+> Returning a TypeScript compiler node is deprecated. [Map schema types](https://kubb.dev/extensions/kubb-labs/plugin-ts/guides/customization#map-schema-types) shows a string handler.
 
 ## Resolver members
 
-`resolver` takes one patch or an array of patches. An array merges over `resolverTs` from left to right.
-
-Members you leave out of a `resolver` patch keep `resolverTs`. Besides the shared `name`, `file`, and `imports` members of [`resolver`](https://kubb.dev/docs/5.x/reference/plugin-options#resolver), `resolverTs` has these:
+`resolver` takes one patch or an array of patches, merged over `resolverTs` from left to right. Members you leave out keep the default. Besides the shared `name`, `file`, and `imports` members of [`resolver`](https://kubb.dev/docs/5.x/reference/plugin-options#resolver), `resolverTs` has these:
 
 ::code-collapse{name="ResolverTs patch members"}
 

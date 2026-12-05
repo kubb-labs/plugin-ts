@@ -3,11 +3,11 @@
 The Redoc plugin generates one Redoc HTML page with your OpenAPI spec embedded. Publish it to any static host without a build step.
 
 > [!NOTE]
-> Viewing the page needs network access. It loads a pinned Redoc bundle from jsDelivr, checked with a Subresource Integrity hash, and its fonts from Google Fonts.
+> Viewing the page needs network access. It loads a pinned Redoc bundle from jsDelivr, checked with a Subresource Integrity hash, and fonts from Google Fonts.
 
 ## Setup
 
-No other plugins or packages are needed. The plugin needs an adapter that produces an OpenAPI 3 or Swagger 2 document, such as the default `adapterOas`. Without one it fails with `KUBB_ADAPTER_REQUIRED`.
+No other plugins or packages are needed. The adapter must produce a document with a string `openapi` or `swagger` field, as the default `adapterOas` does. Otherwise the build fails with `KUBB_ADAPTER_REQUIRED`.
 
 ## Options worth knowing
 

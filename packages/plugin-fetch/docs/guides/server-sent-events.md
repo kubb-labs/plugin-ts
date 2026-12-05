@@ -2,7 +2,7 @@
 
 Consume typed server-sent events and JSON Lines with the generated Fetch client. Stop, resume, and handle streaming errors.
 
-Kubb types the items from the OpenAPI document, and `.kubb/sse.ts` parses events as the WHATWG event stream specification does.
+Kubb types each item from the OpenAPI document. `.kubb/sse.ts` parses events as the WHATWG event stream specification does.
 
 ## How Kubb detects a stream
 
@@ -16,7 +16,7 @@ Kubb generates a stream call when the success response declares only a stream co
 
 With `text/event-stream` next to another content type, Kubb generates a normal call instead. See [JSON or an event stream](#json-or-an-event-stream).
 
-The item schema is `itemSchema` in OpenAPI 3.2. In OpenAPI 3.0 and 3.1, `schema` describes one event or one line:
+OpenAPI 3.2 puts the schema of one event or one line on `itemSchema`:
 
 ::code-group
 
@@ -93,7 +93,7 @@ Pass these stream options next to the request params:
 | Option         | What it does                                                                                   |
 | -------------- | ---------------------------------------------------------------------------------------------- |
 | `terminator`   | Ends the stream when an event's `data`, or a JSON line, equals this value, such as `[DONE]`.   |
-| `transform`    | Maps each Server-Sent Event before validation, for example to camelCase its keys.              |
+| `transform`    | Maps each server-sent event before validation, such as to camelCase its keys.                  |
 | `maxEventSize` | The most characters in one event or line. Default `16 * 1024 * 1024`. `Infinity` turns it off. |
 | `signal`       | An `AbortSignal` that ends the request and the loop.                                           |
 
@@ -139,9 +139,9 @@ for await (const { data } of events) console.info(data.type)
 
 ::
 
-An event the document does not declare reaches the `default` of your `switch`, so declare heartbeat and `error` events too. For event names, IDs, and JSON Lines limits, see [Event names, IDs, and JSON Lines](#event-names-ids-and-json-lines).
+An event the document does not declare reaches the `default` of your `switch`, so declare heartbeat and `error` events too. See also [Event names, IDs, and JSON Lines](#event-names-ids-and-json-lines).
 
-With `validator: 'zod'`, the validator checks each item: the whole event for typed events, `data` for a payload, and each line for JSON Lines. To keep going past a failing item, return `{ value }` from `onValidationError`:
+With `validator: 'zod'`, each item is validated: the whole event for typed events, `data` for a payload, and each line for JSON Lines. To keep going past a failing item, return `{ value }` from `onValidationError`:
 
 ```typescript
 const { stream } = await streamChat({ body, onValidationError: (error, { value }) => ({ value }) })
@@ -153,7 +153,7 @@ const { stream } = await streamChat({ body, onValidationError: (error, { value }
 - Pass `signal` to stop from outside. The call or the loop rejects with the signal's reason.
 - A dropped connection ends the loop with the transport's error, unless [`retry`](https://kubb.dev/extensions/kubb-labs/plugin-fetch/guides/configure-requests#retry-a-failed-call) is set.
 
-With `retry`, the runtime retries a failed connect and reopens a dropped `text/event-stream` with a `Last-Event-ID` header. The limit counts failures in a row and starts over once the stream delivers an event. A reopen that fails throws from the loop, also with `throwOnError: false`. A stream that ends and a JSON Lines stream are not reopened.
+With `retry`, the runtime retries a failed connect and reopens a dropped `text/event-stream` with a `Last-Event-ID` header. The limit counts failures in a row, and starts over once the stream delivers an event. A failed reopen throws from the loop, also with `throwOnError: false`. The runtime does not reopen a stream that ends, or a JSON Lines stream.
 
 `streamChat` is a `POST`, so `retry.methods` has to name it:
 
@@ -187,9 +187,9 @@ async function* resumeChat(attempts = 3) {
 for await (const event of resumeChat()) render(event)
 ```
 
-The loop retries a failed connect and a dropped connection. It rethrows the last failure, so a cut stream never looks complete. It also rethrows a `ResponseError` and a `ValidationError` at once, because a retry cannot fix them and would skip the failing event. Rethrow your abort reason the same way when you pass `signal`. An error from `render` is thrown outside the generator, so it is never retried.
+The loop rethrows the last failure, so a cut stream never looks complete. It rethrows a `ResponseError` or a `ValidationError` at once, because a retry cannot fix them and would skip the failing event. Rethrow your abort reason the same way when you pass `signal`. An error from `render` is thrown outside the generator, so it is never retried.
 
-For cleared IDs and resuming with `returnType: 'data'`, see [Event IDs when you resume](#event-ids-when-you-resume).
+See also [Event IDs when you resume](#event-ids-when-you-resume).
 
 ## Handle errors
 
@@ -211,11 +211,11 @@ if (!result.data) console.error('stream rejected', result.status, result.error)
 else for await (const event of result.data) render(event)
 ```
 
-An error thrown from the loop skips `client.interceptors.error`. `.unwrap()` resolves to the items, as on a regular call.
+An error thrown from the loop skips `client.interceptors.error`, except a failed `retry` reopen that gets an error status or a body that is not a stream. `.unwrap()` resolves to the items, as on a regular call.
 
 ## JSON or an event stream
 
-When the success response declares `text/event-stream` next to another type, such as `application/json`, Kubb generates a normal call that sends `Accept: text/event-stream`. Pass `contentType: { response: 'application/json' }` to ask for JSON. When the server streams, `data` is the raw `ReadableStream<Uint8Array>`, so read it with `parseEventStream`, or `parseJsonLines({ stream })` for JSON Lines:
+When the success response declares `text/event-stream` next to another type, such as `application/json`, Kubb generates a normal call that sends `Accept: text/event-stream`. Pass `contentType: { response: 'application/json' }` to ask for JSON. When the server streams, `data` is the raw `ReadableStream<Uint8Array>`. Read it with `parseEventStream`, or with `parseJsonLines({ stream })` for JSON Lines:
 
 ```typescript
 import { parseEventStream } from './gen/.kubb/client'
@@ -244,9 +244,7 @@ const result = await client.stream<StreamLogsResponses, true, SuccessOf<StreamLo
 })
 ```
 
-Without `contentType.response` or an `Accept` header, `client.stream` sends `Accept: text/event-stream`.
-
-The item type defaults to `ServerSentEvent` around the success body. To stream another format, register a `stream` handler, as [Add a media type](https://kubb.dev/extensions/kubb-labs/plugin-fetch/guides/serialization#add-a-media-type) shows.
+Without `contentType.response` or an `Accept` header, `client.stream` sends `Accept: text/event-stream`. The item type defaults to `ServerSentEvent` around the success body. To stream another format, register a `stream` handler, as [Add a media type](https://kubb.dev/extensions/kubb-labs/plugin-fetch/guides/serialization#add-a-media-type) shows.
 
 Import the stream helpers and types from `.kubb/client`, and do not edit the `.kubb/` files: Kubb rewrites them on each run.
 
@@ -254,11 +252,11 @@ Import the stream helpers and types from `.kubb/client`, and do not edit the `.k
 
 ### JSON in a `data` string
 
-When an event's `data` is a string with `contentMediaType: application/json` and a `contentSchema`, Kubb types and parses it as that schema. See [How Kubb detects a stream](#how-kubb-detects-a-stream) for the item schemas.
+When an event's `data` is a string with `contentMediaType: application/json` and a `contentSchema`, Kubb types and parses it as that schema.
 
 ### Stream result types
 
-When you type a variable that holds a stream result, the type depends on the response and on `returnType`:
+The type of a stream result depends on the response and on `returnType`:
 
 | Setting                                                 | The call returns                                                                              |
 | ------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
@@ -267,7 +265,7 @@ When you type a variable that holds a stream result, the type depends on the res
 | `returnType: 'data'`                                    | `Promise<UnwrappedStreamResult<…>>`: the items, or the full result with `throwOnError: false` |
 | `returnType: 'data'`, and the response declares headers | `Promise<UnwrappedStreamResultWithHeaders<…>>`                                                |
 
-In v5, a stream response that declared headers returned a plain `StreamResult`. [The generated function](#the-generated-function) shows the default signature.
+In v5, a stream response that declared headers returned a plain `StreamResult`.
 
 ### Stream options Kubb sets
 
@@ -282,7 +280,7 @@ When you call [`client.stream`](#stream-with-the-client) yourself, pass the opti
 
 When the server leaves a field out of an event, or sends JSON Lines:
 
-- An event takes `message` as its name when the server sends none.
+- An event without a name takes `message`.
 - The `id` carries over to later events, and `retry` holds the server's reconnect hint.
 - A JSON Lines stream has no event IDs, and `transform` does not apply to it.
 - An `application/json-seq` record must fit on one line.
@@ -291,18 +289,17 @@ When the server leaves a field out of an event, or sends JSON Lines:
 
 When you [resume a stream](#stop-abort-and-resume):
 
-- The runtime reconnects only when `retry` is set, because many streams end on purpose.
 - `lastEventId` is empty until the server sends an `id`, and an empty `id:` clears it.
 - The resume loop copies `lastEventId` after each event, so after a clear it sends no `Last-Event-ID`. A connection that drops before its first event keeps the ID from the connection before.
-- With `returnType: 'data'`, the items alone carry no `lastEventId`, so pass `throwOnError: false` to get the full result.
+- With `returnType: 'data'`, the items carry no `lastEventId`, so pass `throwOnError: false` to get the full result.
 
 ### Interceptors on a stream call
 
-When a response interceptor runs on a stream call, `data` in its `DecodedResponse` is the raw body stream. See [Add interceptors](https://kubb.dev/extensions/kubb-labs/plugin-fetch/guides/configure-requests#add-interceptors).
+In a response interceptor on a stream call, `data` in the `DecodedResponse` is the raw body stream. See [Add interceptors](https://kubb.dev/extensions/kubb-labs/plugin-fetch/guides/configure-requests#add-interceptors).
 
 ### Stream runtime files
 
-When you look for a stream helper or type, import it from `.kubb/client`:
+`.kubb/client.ts` re-exports every stream helper and type:
 
-- `.kubb/sse.ts` holds `parseEventStream`, `parseJsonLines`, and the stream media types, and `.kubb/client.ts` re-exports it.
-- The stream types, such as `ServerSentEvent`, `TypedEvent`, `StreamOptions`, and `StreamResult`, live in `.kubb/core.ts`.
+- `.kubb/sse.ts` holds `parseEventStream`, `parseJsonLines`, and the stream media types.
+- `.kubb/types.ts` holds the stream types, such as `ServerSentEvent`, `TypedEvent`, `StreamOptions`, and `StreamResult`.

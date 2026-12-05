@@ -46,7 +46,7 @@ pluginFetch({ baseURL: '${process.env.API_URL}' })
 
 ### importPath
 
-Module the generated operations import the client from, written exactly as given. Kubb still writes the full `.kubb/` runtime, including the `config.ts` your spec needs. Your module re-exports it and replaces only what you need, such as a pre-configured `client`.
+The module the generated operations import the client from, used verbatim. Kubb still writes the `.kubb/` runtime, including `config.ts`. Your module re-exports it and replaces only what you need, such as a configured `client`.
 
 |          |          |
 | -------- | -------- |
@@ -64,10 +64,11 @@ pluginFetch({ importPath: '../../client' }) // from src/gen/clients/ to src/clie
 export * from './gen/.kubb/client.ts'
 ```
 
-The module must export everything `.kubb/client.ts` exports, so start from `export *` and override from there. This binding sets up the client once, narrows `throwOnError` to `true`, and uses its own error type:
+The module must export everything `.kubb/client.ts` exports, so start from `export *`. This module configures the client once, narrows `throwOnError` to `true`, and uses its own error type:
 
-```typescript
-// src/client.ts
+::code-collapse{name="Custom client module with its own error type"}
+
+```typescript [src/client.ts]
 import { createClient as createKubbClient } from './gen/.kubb/client.ts'
 import type { DataShape, NativeRequest, NativeResponse, Options as KubbOptions } from './gen/.kubb/client.ts'
 
@@ -93,14 +94,16 @@ export type Options<TData extends DataShape, ThrowOnError extends boolean = true
 export type ResponseErrorConfig<TError = unknown> = MyHttpError<TError>
 ```
 
-- Keep the type parameters of `Options`. Write the narrowed field as `ThrowOnError & true`: a plain `throwOnError?: true` does not compile in the generated functions.
-- `ResponseErrorConfig` and `RequestConfig` reach the query hooks only. The generated functions take their result type from the runtime, and the error interceptor converts an error only when the call throws.
+::
+
+- Keep the type parameters of `Options`, and write the narrowed field as `ThrowOnError & true`. A plain `throwOnError?: true` does not compile in the generated functions.
+- `ResponseErrorConfig` and `RequestConfig` reach the query hooks only. The generated functions take their result type from the runtime. The error interceptor converts an error only when the call throws.
 
 To write the whole client yourself, with no `.kubb/` runtime, use [`@kubb/plugin-client`](https://kubb.dev/extensions/kubb-labs/plugin-client).
 
 ### throwOnErrorDefault
 
-The `throwOnError` a generated function or SDK method uses when the call leaves it out. Neither `override` nor `client.setConfig({ throwOnError })` changes it. Query hooks always pass `throwOnError: true`.
+The `throwOnError` a generated function or SDK method uses when the call leaves it out. `override` and `client.setConfig({ throwOnError })` do not change it. Query hooks always pass `throwOnError: true`.
 
 |          |           |
 | -------- | --------- |
@@ -171,11 +174,11 @@ Sets how generated functions take the `auth` option.
 ::field-group
 
 :::field{name="mode: 'optional'"}
-Default value. Every generated function takes `auth` as an optional option. Use it when `client.setConfig({ auth })` supplies the token, and with the query plugins, which pass a partial config to the function.
+Default value. Every generated function takes `auth` as an optional option. Use it when `client.setConfig({ auth })` supplies the token, and with the query plugins, which pass a partial config.
 :::
 
 :::field{name="mode: 'required'"}
-A generated function whose operation needs a security scheme takes `auth` as a required option, so a missing token fails at compile time. An operation without `security`, or one that allows `{}` (anonymous access), keeps `auth` optional.
+A function whose operation needs a security scheme takes `auth` as a required option, so leaving it out fails at compile time. An operation without `security`, or one that allows `{}` (anonymous access), keeps it optional.
 :::
 
 ::

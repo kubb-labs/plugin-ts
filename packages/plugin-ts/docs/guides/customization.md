@@ -6,7 +6,7 @@ Add each change to `pluginTs()` in the [TypeScript plugin configuration](https:/
 
 ## Prefix type names
 
-Override `resolver.name` and call `resolverTs.name` first, so the plugin's PascalCase rule still applies.
+Override `resolver.name` and call `resolverTs.name` first to keep the plugin's PascalCase rule.
 
 ::code-group
 
@@ -32,7 +32,7 @@ export type ApiPet = { name: string }
 
 ::
 
-File names stay the same unless you also override `resolver.file`. See every [resolver member](https://kubb.dev/extensions/kubb-labs/plugin-ts/options#resolver-members).
+File names change only when you also override `resolver.file`. See every [resolver member](https://kubb.dev/extensions/kubb-labs/plugin-ts/options#resolver-members).
 
 ## Map schema types
 
@@ -83,7 +83,7 @@ Each schema has its own handler:
 | `integer`, `format: int64`              | `bigint`, already `bigint` by default |
 
 > [!WARNING]
-> A handler that returns a TypeScript compiler node is deprecated and is removed in the next major. Until then, it needs `@kubb/parser-ts`, plus `typescript` 5 or 6, or `@typescript/typescript6` next to TypeScript 7. Without `@kubb/parser-ts`, the build stops with an error that tells you to install it.
+> A handler that returns a TypeScript compiler node is deprecated and is removed in the next major. Until then, it needs `@kubb/parser-ts` and `typescript` 5 or 6, or `@typescript/typescript6` next to TypeScript 7. Without `@kubb/parser-ts`, the build stops and tells you to install it.
 
 ## Remove descriptions
 
@@ -125,4 +125,4 @@ export type Pet = {
 
 ::
 
-The OpenAPI document stays unchanged. The same macro works with `pluginZod`, with [one exception](https://kubb.dev/extensions/kubb-labs/plugin-zod/guides/customization#remove-descriptions).
+The OpenAPI document stays unchanged. The macro also works with `pluginZod`, with [one exception](https://kubb.dev/extensions/kubb-labs/plugin-zod/guides/customization#remove-descriptions).

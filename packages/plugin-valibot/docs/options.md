@@ -42,7 +42,7 @@ The module is imported as `import * as v`, so it must export every Valibot funct
 
 ### inferred
 
-Exports a type next to each schema, so you do not need `@kubb/plugin-ts`.
+Exports a type next to each schema, so you can skip `@kubb/plugin-ts`.
 
 |          |           |
 | -------- | --------- |
@@ -54,9 +54,9 @@ Exports a type next to each schema, so you do not need `@kubb/plugin-ts`.
 export type PetSchemaType = v.InferOutput<typeof petSchema>
 ```
 
-A request schema, such as a request body or a query schema, gets `v.InferInput`, which is the value the caller passes. Every other schema gets `v.InferOutput`. The two differ for a schema that converts, such as a `Date` field or a default.
+A request schema, such as a body or query schema, gets `v.InferInput`, the value the caller passes. Every other schema gets `v.InferOutput`. They differ for a schema that converts, such as a `Date` field or a default.
 
-A schema that is part of a circular reference is annotated as `v.GenericSchema`, so its inferred type is `unknown`. Add `@kubb/plugin-ts` when you need the types of those schemas.
+A schema in a circular reference is annotated as `v.GenericSchema`, so its inferred type is `unknown`. Add `@kubb/plugin-ts` for the types of those schemas.
 
 ### coercion
 
@@ -79,7 +79,7 @@ Writes `v.pipe(v.unknown(), v.toNumber())` for a `number` and an `integer`.
 :::
 
 :::field{name="dates"}
-Writes `v.pipe(v.unknown(), v.toDate())` for a response field that is a `Date`. This needs `dateType: 'date'` on the adapter.
+Writes `v.pipe(v.unknown(), v.toDate())` for a response field typed as `Date`, which needs `dateType: 'date'` on the adapter.
 :::
 
 ::
@@ -104,7 +104,7 @@ export function assertPet(data: unknown): asserts data is v.InferInput<typeof pe
 }
 ```
 
-Both narrow to `v.InferInput`, the value the schema accepts before it converts anything.
+Both narrow to `v.InferInput`, the value before the schema converts anything.
 
 ### regexType
 
@@ -175,9 +175,7 @@ pluginValibot({
 
 ## Resolver members
 
-`resolver` takes one patch or an array of patches. An array merges over `resolverValibot` from left to right.
-
-Besides the shared members of [`resolver`](https://kubb.dev/docs/5.x/reference/plugin-options#resolver), `resolverValibot` has these. Members you leave out keep the default.
+`resolver` takes one patch or an array of patches, merged over `resolverValibot` from left to right. Members you leave out keep the default. Besides the shared members of [`resolver`](https://kubb.dev/docs/5.x/reference/plugin-options#resolver), `resolverValibot` has these:
 
 ::code-collapse{name="ResolverValibot patch members"}
 
@@ -214,4 +212,4 @@ type ResolverValibotPatch = {
 
 ## Format and type mappings
 
-Kubb maps each OpenAPI format to its Valibot call, such as `format: email` to `v.pipe(v.string(), v.email())`. See [Valibot schemas for OpenAPI formats](https://kubb.dev/extensions/kubb-labs/plugin-valibot/guides/format-mappings).
+Each OpenAPI format maps to a Valibot call, such as `format: email` to `v.pipe(v.string(), v.email())`. See [Valibot schemas for OpenAPI formats](https://kubb.dev/extensions/kubb-labs/plugin-valibot/guides/format-mappings).

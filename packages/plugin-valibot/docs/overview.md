@@ -4,7 +4,7 @@ The Valibot plugin generates a Valibot v1 schema for every schema in your OpenAP
 
 Every generated schema is a [Standard Schema](https://standardschema.dev), so any library that takes one can validate with it.
 
-`@kubb/plugin-fetch`, `@kubb/plugin-axios`, and `@kubb/plugin-client` validate with these schemas when you set their `validator` option to `'valibot'`.
+`@kubb/plugin-fetch`, `@kubb/plugin-axios`, `@kubb/plugin-ky`, and `@kubb/plugin-client` validate with these schemas when you set their `validator` option to `'valibot'`.
 
 ## Setup
 
@@ -20,9 +20,19 @@ Every generated schema is a [Standard Schema](https://standardschema.dev), so an
 | [`typeGuards`](https://kubb.dev/extensions/kubb-labs/plugin-valibot/options#typeguards) | `false` | Adds `is*` type guards and `assert*` assertions.                    |
 | [`printer`](https://kubb.dev/extensions/kubb-labs/plugin-valibot/options#printer)       | None    | Replaces the Valibot call for a schema type.                        |
 
+### Differences from the Zod plugin
+
+The two plugins share option names, generated names, and file layout. These Zod options have no Valibot counterpart:
+
+| Zod option           | In this plugin                                                                          |
+| -------------------- | --------------------------------------------------------------------------------------- |
+| `guidType`           | Not needed. `v.uuid()` checks the shape only, so it already accepts any GUID.           |
+| `inferred: 'codec'`  | Always on. A request schema gets `v.InferInput` and every other schema `v.InferOutput`. |
+| `compile` and `mini` | Zod features. Valibot is modular by default.                                            |
+
 ## Example
 
-This config generates the schemas with a `v.InferOutput` type next to each one. For a `Pet` schema, the plugin writes `petSchema.ts`:
+For a `Pet` schema, this config writes `src/gen/valibot/petSchema.ts` with a `v.InferOutput` type:
 
 ::code-group
 
@@ -58,13 +68,3 @@ export type PetSchemaType = v.InferOutput<typeof petSchema>
 - [Infer TypeScript types from Valibot schemas](https://kubb.dev/extensions/kubb-labs/plugin-valibot/guides/inferred-types)
 - [Coerce input with Valibot](https://kubb.dev/extensions/kubb-labs/plugin-valibot/guides/coercion)
 - [Customize generated schemas](https://kubb.dev/extensions/kubb-labs/plugin-valibot/guides/customization)
-
-## Differences from the Zod plugin
-
-The two plugins share option names, generated names, and file layout. These Zod options have no Valibot counterpart:
-
-| Zod option           | In this plugin                                                                          |
-| -------------------- | --------------------------------------------------------------------------------------- |
-| `guidType`           | Not needed. `v.uuid()` checks the shape only, so it already accepts any GUID.           |
-| `inferred: 'codec'`  | Always on. A request schema gets `v.InferInput` and every other schema `v.InferOutput`. |
-| `compile` and `mini` | Zod features. Valibot is modular by default.                                            |

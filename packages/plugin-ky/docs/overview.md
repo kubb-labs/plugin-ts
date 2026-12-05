@@ -2,25 +2,25 @@
 
 Generates one typed async function per OpenAPI operation that sends the request with [Ky](https://github.com/sindresorhus/ky) and returns a result keyed by status code.
 
-Each function takes grouped `path`, `query`, `headers`, `cookies`, and `body` options, plus Ky options such as `retry`, `timeout`, and `hooks`. The query plugins and `@kubb/plugin-mcp` call these functions. The runtime is copied into `.kubb/`, so the generated code imports only `ky`.
+Each function takes grouped `path`, `query`, `headers`, `cookies`, and `body` options, plus Ky options such as `retry`, `timeout`, and `hooks`. The query plugins and `@kubb/plugin-mcp` call these functions. Kubb copies the runtime into `.kubb/`, so the generated code imports no Kubb package.
 
 ## Setup
 
 - Add `@kubb/plugin-ts` for the operation types, or `@kubb/plugin-zod` with `inferred: true`.
-- Add `@kubb/plugin-zod` and install `zod` v4 when you set `validator`. Generation fails without the plugin.
-- Install `ky` 2.0 or a later 2.x release in the app that runs the generated code.
+- When you set `validator`, add `@kubb/plugin-zod` with `zod` v4, or `@kubb/plugin-valibot` with `valibot` 1.2 or later. Generation fails without the plugin.
+- Install `ky` 2.x in your app.
 
 ## Options worth knowing
 
-| Option                | Set it to                                                                                  |
-| --------------------- | ------------------------------------------------------------------------------------------ |
-| `baseURL`             | The starting host. The spec's top-level `servers` URL is not used.                         |
-| `validator`           | `'zod'` to check response bodies, or `{ request, params, response }` per part.             |
-| `throwOnErrorDefault` | `false` to return non-2xx responses as values.                                             |
-| `returnType`          | `'data'` to resolve to the success body instead of the full result.                        |
-| `sdk`                 | Classes instead of functions. Leave it unset for the query plugins and `@kubb/plugin-mcp`. |
+| Option                | Set it to                                                                                     |
+| --------------------- | --------------------------------------------------------------------------------------------- |
+| `baseURL`             | The starting host. The spec's top-level `servers` URL is not used.                            |
+| `validator`           | `'zod'` or `'valibot'` to check response bodies, or `{ request, params, response }` per part. |
+| `throwOnErrorDefault` | `false` to return non-2xx responses as values.                                                |
+| `returnType`          | `'data'` to resolve to the success body instead of the full result.                           |
+| `sdk`                 | Classes instead of functions. Leave it unset for the query plugins and `@kubb/plugin-mcp`.    |
 
-Next, [call operations](https://kubb.dev/extensions/kubb-labs/plugin-ky/guides/calling-operations), or see every option and its default in [Options](https://kubb.dev/extensions/kubb-labs/plugin-ky/options).
+See [Options](https://kubb.dev/extensions/kubb-labs/plugin-ky/options) for every option. Next, [call operations](https://kubb.dev/extensions/kubb-labs/plugin-ky/guides/calling-operations).
 
 ## Example
 

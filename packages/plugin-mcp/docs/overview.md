@@ -26,9 +26,7 @@ Next to the handlers, the plugin writes three files at the root of its `output.p
 | [`exclude`](https://kubb.dev/docs/5.x/reference/plugin-options#exclude)     | `[]`     | Skips operations, such as one with a binary request body. An MCP client sends JSON and cannot send a file. |
 | [`output.path`](https://kubb.dev/docs/5.x/reference/plugin-options#output)  | `'mcp'`  | Must name a folder for `server.ts`, `start.ts`, and `.mcp.json`.                                           |
 
-Operations that stream their response get no tool.
-
-See [Streaming operations](https://kubb.dev/extensions/kubb-labs/plugin-mcp/guides/server#streaming-operations).
+Operations that stream their response get no tool. See [Streaming operations](https://kubb.dev/extensions/kubb-labs/plugin-mcp/guides/server#streaming-operations).
 
 ## Example
 

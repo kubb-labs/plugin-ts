@@ -76,10 +76,10 @@ To change the TypeScript type as well, set [`integerType: 'number'`](https://kub
 
 ## Remove descriptions
 
-A schema with a `title`, `description`, or `examples` in the spec carries them as `v.title()`, `v.description()`, and `v.metadata({ examples })`. The description is also the JSDoc comment above the schema const, so an editor shows it on hover. Pass the [description-removal macro](https://kubb.dev/extensions/kubb-labs/plugin-ts/guides/customization#remove-descriptions) to `pluginValibot({ macros: [dropDescriptions] })` to leave out the `v.description()` calls.
+A schema's `title`, `description`, and `examples` print as `v.title()`, `v.description()`, and `v.metadata({ examples })`. The description is also the JSDoc comment above the schema const, which editors show on hover. Pass the [description-removal macro](https://kubb.dev/extensions/kubb-labs/plugin-ts/guides/customization#remove-descriptions) to `pluginValibot({ macros: [dropDescriptions] })` to drop the `v.description()` calls.
 
 > [!NOTE]
-> A `$ref` to a described component keeps its `v.description()` call, because a macro does not visit the schema a `$ref` points to.
+> A `$ref` to a described component keeps its `v.description()` call, because a macro does not visit a `$ref` target.
 
 ## Encode custom types
 
@@ -112,7 +112,7 @@ The formats `time`, `date`, and `date-time` use the `time`, `date`, and `datetim
 
 ### Check the generated schemas
 
-Kubb writes a response schema and an input schema, also for schemas reached through a `$ref`:
+Kubb writes a response schema and an input schema, `$ref` targets included:
 
 ```typescript [src/gen/valibot/slotSchema.ts]
 export const slotSchema = v.object({
@@ -126,6 +126,6 @@ export const slotInputSchema = v.object({
 
 ### Provide Temporal
 
-The generated files use `Temporal` as a global. Load a polyfill, such as `temporal-polyfill/global`, before the schemas run where the runtime has none.
+The generated files use the global `Temporal`. Where the runtime has none, load a polyfill, such as `temporal-polyfill/global`, before the schemas run.
 
 ::
