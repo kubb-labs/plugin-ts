@@ -63,7 +63,7 @@ Each plugin ships its docs in `packages/<name>/docs/`. The registry reads the fo
 - `docs/options.md`: every option.
 - `docs/guides/<id>.md`: one how-to guide per file, in file name order.
 - Every file starts with a `# Title` line and a one-paragraph description. Use no frontmatter or raw HTML, and write links as absolute `https://kubb.dev/...` URLs.
-- Registry metadata (display name, category, icon, maintainers, dependencies, runtime dependencies, compatibility) lives in `kubb-extension.json`. List a library under `runtimeDependencies` when the generated code imports it, with a range inside the plugin's optional peer range. Leave out test-only libraries such as `msw`.
+- Registry metadata (display name, category, icon, maintainers, dependencies, runtime dependencies, compatibility) lives in `kubb-extension.json`. If the generated code imports a library, list it under `runtimeDependencies` with a range inside the plugin's optional peer range. Leave out libraries a project keeps in `devDependencies`, such as `msw`, `cypress`, and `@faker-js/faker`.
 
 > [!IMPORTANT]
 > **Changing a plugin's options? Update `packages/<name>/docs/options.md` in the same PR.**

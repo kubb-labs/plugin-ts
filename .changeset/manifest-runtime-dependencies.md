@@ -9,9 +9,9 @@
 '@kubb/plugin-zod': patch
 ---
 
-`kubb add` can install the library the generated code imports, such as `zod` for `@kubb/plugin-zod`, when the project lacks it.
+`kubb add`, `kubb init`, and `kubb update` install the library the generated code imports, such as `zod` for `@kubb/plugin-zod`, when the project's `package.json` lacks it.
 
-- Needs a `kubb` release that reads `runtimeDependencies`. Older releases ignore the field.
+- Update `kubb` to get this. Older releases install nothing extra.
 
 ```diff
   "dependencies": {
