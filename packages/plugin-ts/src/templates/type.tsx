@@ -1,13 +1,5 @@
 import { ast } from '@internals/ast'
-import {
-  buildOptionsSchema,
-  buildResponses,
-  getEnumNames,
-  requirePrinter,
-  resolveContentTypeVariants,
-  resolveImportLocation,
-  toResponseContent,
-} from '@internals/shared'
+import { buildOptionsSchema, buildResponses, getEnumNames, requirePrinter, resolveContentTypeVariants, toResponseContent } from '@internals/shared'
 import { defineTemplate } from '@kubb/kit'
 import { File } from '@kubb/renderer-jsx'
 import { Type } from '../components/Type.tsx'
@@ -23,8 +15,7 @@ import { buildParams, buildResponseComments, enumTypeName, isInlineConstEnum, re
 export const typeSchema = defineTemplate<PluginTs>({
   kind: ast.node.kinds.schema,
   render(node, ctx) {
-    const { enum: enumOptions } = ctx.options
-    const importLocation = resolveImportLocation(node)
+    const { enum: enumOptions, output, group } = ctx.options
     const { resolver, root } = ctx
     const printer = requirePrinter(ctx)
 
@@ -37,7 +28,7 @@ export const typeSchema = defineTemplate<PluginTs>({
     const enumSchemaNames = getEnumNames()
     const importName = (schemaName: string) => enumTypeName({ resolver, name: schemaName, enumOptions, isEnum: enumSchemaNames.has(schemaName) })
 
-    const imports = resolver.imports({ node, root, ...importLocation, name: importName })
+    const imports = resolver.imports({ node, root, output, group: group ?? undefined, name: importName })
 
     const enumNode = ast.schema.narrow(node, ast.schema.types.enum)
     // An inline `const` (single-value enum the adapter did not register) renders as a literal type,
@@ -65,8 +56,7 @@ export const typeSchema = defineTemplate<PluginTs>({
 export const typeOperation = defineTemplate<PluginTs>({
   kind: ast.node.kinds.operation,
   render(node, ctx) {
-    const { enum: enumOptions, output, operations } = ctx.options
-    const importLocation = resolveImportLocation(node)
+    const { enum: enumOptions, group, output, operations } = ctx.options
     const { resolver, root } = ctx
     const printer = requirePrinter(ctx)
     // A single output file also holds the schemas, so marking it inline would drop them. Operation types stay exported there.
@@ -96,7 +86,7 @@ export const typeOperation = defineTemplate<PluginTs>({
       if (!schema) return null
       if (!inline && enumOptions.type !== 'inlineLiteral') schema = resolveInlineEnumNames({ node: schema, owner: node.operationId, resolver, enumOptions })
 
-      const imports = resolver.imports({ node: schema, root, ...importLocation, name: importName })
+      const imports = resolver.imports({ node: schema, root, output, group: group ?? undefined, name: importName })
 
       const schemaPrinter = printer.with({ name, description: schema.description, comments, keysToOmit })
 
@@ -118,11 +108,11 @@ export const typeOperation = defineTemplate<PluginTs>({
      */
     function buildContentTypeVariants(
       entries: Array<{ contentType: string; schema?: ast.SchemaNode | null; keysToOmit?: Array<string> | null }>,
-      resolveName: (variant?: string) => string,
+      baseName: string,
       pointer: string | undefined,
       { decorate, comments }: { decorate?: (schema: ast.SchemaNode) => ast.SchemaNode; comments?: Array<string> },
     ) {
-      const variants = resolveContentTypeVariants(entries, resolveName)
+      const variants = resolveContentTypeVariants(entries, baseName)
       // Inline, content types that print the same type would repeat it in the union (`Order | Order`).
       const keys = variants.map((variant) => (inlinePrinter ? `${inlinePrinter.print(variant.schema)}:${variant.keysToOmit ?? ''}` : variant.name))
       const members = variants.filter((_, index) => keys.indexOf(keys[index]!) === index)
@@ -140,7 +130,7 @@ export const typeOperation = defineTemplate<PluginTs>({
               keysToOmit: variant.keysToOmit,
             }),
           )}
-          {renderSchemaType({ schema: unionSchema, name: resolveName(), comments })}
+          {renderSchemaType({ schema: unionSchema, name: baseName, comments })}
         </>
       )
     }
@@ -178,7 +168,7 @@ export const typeOperation = defineTemplate<PluginTs>({
         })
       }
       // Multiple content types — generate individual types + union alias
-      return buildContentTypeVariants(requestBodyContent, (variant) => resolver.response.body(node, { variant }), node.requestBody!.pointer, {
+      return buildContentTypeVariants(requestBodyContent, resolver.response.body(node), node.requestBody!.pointer, {
         decorate: (schema) => ({ ...schema, description: node.requestBody!.description ?? schema.description }),
       })
     }
@@ -191,9 +181,7 @@ export const typeOperation = defineTemplate<PluginTs>({
       // Multiple content types for a single status code — generate per-variant types + a plain union.
       // The `<Name>Responses` record discriminates them by content type (see buildResponses).
       if (variants.length > 1) {
-        return buildContentTypeVariants(variants, (variant) => resolver.response.status(node, res.statusCode, { variant }), res.pointer, {
-          comments: buildResponseComments(res),
-        })
+        return buildContentTypeVariants(variants, resolver.response.status(node, res.statusCode), res.pointer, { comments: buildResponseComments(res) })
       }
       const primary = variants[0] ?? content[0]
       return renderSchemaType({

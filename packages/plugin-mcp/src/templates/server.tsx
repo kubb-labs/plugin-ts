@@ -1,7 +1,7 @@
 import { ast } from '@internals/ast'
 import path from 'node:path'
 import { resolveClientOperation } from '@internals/client'
-import { getStream, writesDefaultVariant } from '@internals/shared'
+import { getStream } from '@internals/shared'
 import { getRelativePath } from '@internals/utils'
 import { code, defineTemplate } from '@kubb/kit'
 import { pluginZodName } from '@kubb/plugin-zod'
@@ -45,10 +45,9 @@ export const serverOperations = defineTemplate<PluginMcp>({
       },
     }
 
-    // `mcpOperation` emits no handler for a stream operation, for one the client plugin leaves out, or for one whose `default` variant a filter removes, so none gets a tool.
+    // `mcpOperation` emits no handler for a stream operation, or for one the client plugin leaves out, so neither gets a tool.
     const operationsMapped = nodes
       .filter(ast.http.isOperation)
-      .filter(writesDefaultVariant)
       .filter((node) => {
         const stream = getStream(node)
         return !stream?.shape && !stream?.hasVariant && resolveClientOperation({ node, pluginName: client.pluginName }) !== null

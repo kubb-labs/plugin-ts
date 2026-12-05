@@ -46,7 +46,6 @@ export const pluginCypress = defineExtension<PluginCypress>({
       exclude = [],
       include,
       override = [],
-      variants,
       baseURL,
       resolver: userResolver,
       macros: userMacros,
@@ -63,7 +62,6 @@ export const pluginCypress = defineExtension<PluginCypress>({
       exclude,
       include,
       override,
-      variants,
       group: group ?? null,
       baseURL,
     }

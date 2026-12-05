@@ -1,21 +1,37 @@
 import { ast } from '@internals/ast'
 import { requestGroupOrder } from '@internals/shared'
-import { HookFile, MutationKey, defineMutationTemplate } from '@internals/tanstack-query'
+import { resolveClientOperation } from '@internals/client'
+import { classifyOperation, HookFile, MutationKey, resolveHookFile } from '@internals/tanstack-query'
+import { defineTemplate } from '@kubb/kit'
 import { File } from '@kubb/renderer-jsx'
 import { Mutation } from '../components/Mutation.tsx'
 import type { PluginVueQuery } from '../types'
-import { queryOperation } from './query.tsx'
 
 /**
  * Built-in template for `useMutation` composables. Emits one
  * `useFoo` composable per POST/PUT/DELETE operation (configurable
  * via `mutation.methods`) plus the matching `fooMutationKey` helper.
  */
-export const mutationOperation = defineMutationTemplate<PluginVueQuery>({
-  queryVariants: Object.keys(queryOperation.variants ?? {}),
-  render(node, ctx, { hook, importPath, hasHook }) {
+export const mutationOperation = defineTemplate<PluginVueQuery>({
+  kind: ast.node.kinds.operation,
+  render(node, ctx) {
+    if (!ast.http.isOperation(node)) return null
+    const { query, mutation, client, hooks } = ctx.options
+
+    const { isMutation } = classifyOperation(node, { query, mutation })
+
+    if (!isMutation) return null
+
+    const importPath = mutation ? mutation.importPath : '@tanstack/vue-query'
+
+    // The registered contract client plugin owns the `<op>` the composable imports and calls.
+    const contractOp = resolveClientOperation({ node, pluginName: client.pluginName })
+    if (!contractOp) return null
+
     const mutationHookName = ctx.resolver.mutation.name(node)
     const mutationKeyName = ctx.resolver.mutation.keyName(node)
+
+    const hook = resolveHookFile(node, { variant: 'mutation', contractOp, returnType: ctx.options.returnType })
 
     // The contract body unwraps each request group with `toValue()`, so it needs the runtime import.
     const groups = ast.http.getRequestGroups(node)
@@ -35,7 +51,7 @@ export const mutationOperation = defineMutationTemplate<PluginVueQuery>({
       >
         <MutationKey name={mutationKeyName} node={node} transformer={ctx.options.mutationKey} />
 
-        {hasHook && (
+        {mutation && hooks && (
           <>
             <File.Import
               names={[
@@ -47,11 +63,11 @@ export const mutationOperation = defineMutationTemplate<PluginVueQuery>({
             />
             <Mutation
               name={mutationHookName}
-              clientName={hook.contractOp.name}
+              clientName={contractOp.name}
               node={node}
               tsResolver={hook.tsResolver}
               mutationKeyName={mutationKeyName}
-              clientReturnType={hook.contractOp.returnType}
+              clientReturnType={contractOp.returnType}
               returnType={hook.returnType}
               typedHeaders={hook.contractOp.typedHeaders}
             />

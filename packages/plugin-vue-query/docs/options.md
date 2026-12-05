@@ -30,7 +30,6 @@ Pass these options to `pluginVueQuery()`. Shared options link to [Shared plugin 
 | [`include`](https://kubb.dev/docs/5.x/reference/plugin-options#include)   | Keep only operations that match.                         | None                                                                                 |
 | [`exclude`](https://kubb.dev/docs/5.x/reference/plugin-options#exclude)   | Skip operations that match.                              | `[]`                                                                                 |
 | [`override`](https://kubb.dev/docs/5.x/reference/plugin-options#override) | Apply different options per pattern.                     | `[]`                                                                                 |
-| [`variants`](https://kubb.dev/docs/5.x/reference/plugin-options#variants) | Add a named variant per pattern, with its own options.   | None                                                                                 |
 | [`resolver`](#resolver)                                                   | Customize generated names and file paths.                | `resolverVueQuery`                                                                   |
 | [`macros`](https://kubb.dev/docs/5.x/reference/plugin-options#macros)     | Rewrite AST nodes before printing.                       | `[]`                                                                                 |
 
@@ -312,20 +311,6 @@ Deprecated. Use `nextParam` and `previousParam`. A top-level response field, not
 | Type     | `string \| null` |
 | Required | `false`          |
 | Default  | `null`           |
-
-### Variants
-
-The `useFooInfinite` composable is the `infiniteQuery` [variant](https://kubb.dev/docs/5.x/reference/plugin-options#variant-filters) of an operation, with its own file. `useFoo` and the mutation composables are `default`. Each composable needs [`hooks: true`](#hooks). Name a variant in a `variant` entry of `exclude`, `include`, or `override` to skip it or give it other options.
-
-```typescript [kubb.config.ts]
-pluginVueQuery({
-  hooks: true,
-  infinite: { queryParam: 'page' },
-  override: [{ type: 'variant', pattern: '^infiniteQuery$', options: { output: { path: 'infinite' } } }],
-})
-```
-
-A [`variants`](https://kubb.dev/docs/5.x/reference/plugin-options#variants) entry under `infiniteQuery` adds that variant for the operations it matches. Under any other name, it writes the `default` composables again with the variant's options, so give it its own `output.path`.
 
 ### resolver
 

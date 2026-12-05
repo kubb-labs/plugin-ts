@@ -12,8 +12,10 @@ import { Resolver } from '@kubb/kit'
 import type { KeyTransformer } from '@internals/tanstack-query'
 import { resolverReactQuery } from '../resolvers/resolverReactQuery.ts'
 import type { PluginReactQuery } from '../types.ts'
-import { mutationOperation } from './mutation.tsx'
 import { queryOperation } from './query.tsx'
+import { infiniteQueryOperation } from './infiniteQuery.tsx'
+import { suspenseQueryOperation } from './suspenseQuery.tsx'
+import { suspenseInfiniteQueryOperation } from './suspenseInfiniteQuery.tsx'
 
 const defaultOptions: PluginReactQuery['resolvedOptions'] = {
   client: { kind: 'contract', pluginName: 'plugin-axios' },
@@ -249,11 +251,11 @@ describe('queryGenerator returnType', () => {
 
 describe('queryGenerator queryKey', () => {
   test.each([
-    ['react-query', 'default'],
-    ['react-infinite-query', 'infiniteQuery'],
-    ['react-suspense-query', 'suspenseQuery'],
-    ['react-suspense-infinite-query', 'suspenseInfiniteQuery'],
-  ])('forwards headers to a custom key with %s', async (_name, variant) => {
+    ['react-query', queryOperation],
+    ['react-infinite-query', infiniteQueryOperation],
+    ['react-suspense-query', suspenseQueryOperation],
+    ['react-suspense-infinite-query', suspenseInfiniteQueryOperation],
+  ])('forwards headers to a custom key with %s', async (_name, template) => {
     const options: PluginReactQuery['resolvedOptions'] = {
       ...defaultOptions,
       suspense: {},
@@ -270,8 +272,7 @@ describe('queryGenerator queryKey', () => {
         ast.factory.createParameter({ name: 'page', in: 'query', schema: ast.factory.createSchema({ type: 'integer' }) }),
       ],
     })
-    await renderTemplate(queryOperation, node, {
-      variant,
+    await renderTemplate(template, node, {
       config: testConfig,
       adapter: createMockedAdapter(),
       driver,
@@ -302,49 +303,6 @@ describe('queryGenerator queryKey', () => {
     })
 
     expect(queryKey.mock.calls.map(([props]) => props.variant)).toEqual(['query'])
-  })
-
-  test.each([
-    { title: 'writes no file for a variant its options turn off', variant: 'suspenseQuery', files: [] },
-    { title: 'writes the plain query for a variant the config adds', variant: 'error', files: ['useFindPetsByTags.ts'] },
-    { title: 'writes the plain query for the default variant', variant: 'default', files: ['useFindPetsByTags.ts'] },
-  ])('$title', async ({ variant, files }) => {
-    const plugin = createMockedPlugin<PluginReactQuery>({ name: 'plugin-react-query', options: defaultOptions, resolver: resolverReactQuery })
-    const driver = createMultiPluginDriver('variants', plugins)
-
-    await renderTemplate(queryOperation, findByTagsNode, {
-      variant,
-      config: testConfig,
-      adapter: createMockedAdapter(),
-      driver,
-      plugin,
-      options: defaultOptions,
-      resolver: resolverReactQuery,
-    })
-
-    expect(driver.fileManager.files.map((file) => file.baseName)).toEqual(files)
-  })
-
-  test.each([
-    { title: 'writes the mutation hook for the default variant', variant: 'default', files: ['useAddPet.ts'] },
-    { title: 'writes the mutation hook for a variant the config adds', variant: 'error', files: ['useAddPet.ts'] },
-    { title: 'writes no mutation hook for a built-in query variant', variant: 'suspenseQuery', files: [] },
-  ])('$title', async ({ variant, files }) => {
-    const node = ast.factory.createOperation({ ...findByTagsNode, operationId: 'addPet', method: 'POST' })
-    const plugin = createMockedPlugin<PluginReactQuery>({ name: 'plugin-react-query', options: defaultOptions, resolver: resolverReactQuery })
-    const driver = createMultiPluginDriver('mutationVariants', plugins)
-
-    await renderTemplate(mutationOperation, node, {
-      variant,
-      config: testConfig,
-      adapter: createMockedAdapter(),
-      driver,
-      plugin,
-      options: defaultOptions,
-      resolver: resolverReactQuery,
-    })
-
-    expect(driver.fileManager.files.map((file) => file.baseName)).toEqual(files)
   })
 
   test('wraps queryKeyTransformer and customizes the key based on variant', async () => {

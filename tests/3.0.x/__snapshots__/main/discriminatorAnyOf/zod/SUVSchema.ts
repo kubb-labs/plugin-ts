@@ -4,9 +4,10 @@
 */
 
 import * as z from 'zod'
+import { typeEnumSchema } from './typeEnumSchema'
 import { vehicleSchema } from './vehicleSchema'
 
 export const SUVSchema = vehicleSchema.extend({
-  type: z.enum(['SUV']),
+  type: typeEnumSchema,
   offroadCapability: z.boolean().optional().describe('Can handle offroad terrain'),
 })

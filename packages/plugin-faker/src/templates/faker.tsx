@@ -1,5 +1,5 @@
 import { ast } from '@internals/ast'
-import { requirePrinter, resolveContentTypeVariants, resolveImportLocation, toResponseContent } from '@internals/shared'
+import { getPerContentTypeName, requirePrinter, resolveContentTypeVariants, toResponseContent } from '@internals/shared'
 import { jsDocEscape } from '@internals/utils'
 import { createImportAliases, filterUsedImports } from '../utils/imports.ts'
 import { defineTemplate } from '@kubb/kit'
@@ -20,20 +20,6 @@ type RenderUnit = {
   factories?: Array<RenderUnit>
 }
 
-// The imports every mock file starts with: Faker in the configured locale, and the regex and date libraries the options select.
-function FakerImports({ options: { locale, regexGenerator, dateParser } }: { options: PluginFaker['resolvedOptions'] }) {
-  return (
-    <>
-      <File.Import
-        names={[locale ? { name: localeToFakerImport(locale), alias: 'faker', space: 'value' } : { name: 'faker', space: 'value' }]}
-        path="@faker-js/faker"
-      />
-      {regexGenerator === 'randexp' && <File.Import names={[{ name: 'default', alias: 'RandExp', space: 'value' }]} path={'randexp'} />}
-      {dateParser !== 'faker' && <File.Import names={[{ name: 'default', alias: dateParserName(dateParser), space: 'value' }]} path={dateParser} />}
-    </>
-  )
-}
-
 /**
  * Built-in template for `@kubb/plugin-faker`. Emits one `createX` factory
  * per schema in the spec plus per-operation request/response factories. Each
@@ -43,8 +29,7 @@ function FakerImports({ options: { locale, regexGenerator, dateParser } }: { opt
 export const fakerSchema = defineTemplate<PluginFaker>({
   kind: ast.node.kinds.schema,
   render(node, ctx) {
-    const { seed, typeMode } = ctx.options
-    const importLocation = resolveImportLocation(node)
+    const { output, group, dateParser, regexGenerator, seed, locale, typeMode } = ctx.options
     const pluginTs = ctx.requirePlugin(pluginTsName)
     const printer = requirePrinter(ctx)
 
@@ -74,12 +59,17 @@ export const fakerSchema = defineTemplate<PluginFaker>({
       filePath: meta.file.path,
     })
 
-    const imports = ctx.resolver.imports({ node, root: ctx.root, ...importLocation, checks: true })
+    const imports = ctx.resolver.imports({ node, root: ctx.root, output, group: group ?? undefined, checks: true })
     const usedImports = filterUsedImports(imports, fakerText)
 
     return (
       <File {...meta.file}>
-        <FakerImports options={ctx.options} />
+        <File.Import
+          names={[locale ? { name: localeToFakerImport(locale), alias: 'faker', space: 'value' } : { name: 'faker', space: 'value' }]}
+          path="@faker-js/faker"
+        />
+        {regexGenerator === 'randexp' && <File.Import names={[{ name: 'default', alias: 'RandExp', space: 'value' }]} path={'randexp'} />}
+        {dateParser !== 'faker' && <File.Import names={[{ name: 'default', alias: dateParserName(dateParser), space: 'value' }]} path={dateParser} />}
         {typeReference.import && <File.Import names={ast.imports.asType(typeReference.import)} root={meta.file.path} path={typeReference.import.path} />}
         {usedImports.map((imp, index) => (
           <File.Import key={index} names={ast.file.getNames(imp)} root={meta.file.path} path={imp.path} />
@@ -102,8 +92,7 @@ export const fakerSchema = defineTemplate<PluginFaker>({
 export const fakerOperation = defineTemplate<PluginFaker>({
   kind: ast.node.kinds.operation,
   render(node, ctx) {
-    const { seed, typeMode } = ctx.options
-    const importLocation = resolveImportLocation(node)
+    const { output, group, dateParser, regexGenerator, seed, locale, typeMode } = ctx.options
     ctx.requirePlugin(pluginTsName)
     const printer = requirePrinter(ctx)
 
@@ -125,11 +114,11 @@ export const fakerOperation = defineTemplate<PluginFaker>({
         typeName: group.typeName(node, group.params[0]!),
       }))
     // Expands a content array into render units: one faker per content type plus a union faker
-    // (named `resolveName()`) when more than one content type carries a schema, else a single faker.
+    // (named `baseName`) when more than one content type carries a schema, else a single faker.
     function expandContentUnits(
       entries: Array<ast.ContentNode>,
-      resolveName: (variant?: string) => string,
-      resolveTypeName: (variant?: string) => string,
+      baseName: string,
+      tsBaseName: string,
       description: string | undefined,
       decorate?: (schema: ast.SchemaNode) => ast.SchemaNode,
     ): Array<RenderUnit> {
@@ -140,42 +129,40 @@ export const fakerOperation = defineTemplate<PluginFaker>({
         return [
           {
             schema: decorate ? decorate(primary.schema) : primary.schema,
-            name: resolveName(),
-            typeName: resolveTypeName(),
+            name: baseName,
+            typeName: tsBaseName,
             description,
             keysToOmit: primary.keysToOmit,
           },
         ]
       }
-      const variants = resolveContentTypeVariants(entries, resolveName)
-      // The same call on the plugin-ts resolver gives the type each factory returns.
-      const types = resolveContentTypeVariants(entries, resolveTypeName)
+      const variants = resolveContentTypeVariants(entries, baseName)
       const unionSchema = ast.factory.createSchema({
         type: 'union',
         members: variants.map((variant) => ast.factory.createSchema({ type: 'ref', name: variant.name, schema: variant.schema })),
       })
-      const variantUnits = variants.map((variant, index) => ({
+      const variantUnits = variants.map((variant) => ({
         schema: decorate ? decorate(variant.schema) : variant.schema,
         name: variant.name,
-        typeName: types[index]!.name,
+        typeName: getPerContentTypeName(tsBaseName, variant.suffix),
         description,
         keysToOmit: variant.keysToOmit,
       }))
-      return [...variantUnits, { schema: unionSchema, name: resolveName(), typeName: resolveTypeName(), description, factories: variantUnits }]
+      return [...variantUnits, { schema: unionSchema, name: baseName, typeName: tsBaseName, description, factories: variantUnits }]
     }
 
     const responseUnits = node.responses.flatMap((response) =>
       expandContentUnits(
         (response.content ?? []).map((entry, _, content) => toResponseContent(entry, content)),
-        (variant) => ctx.resolver.response.status(node, response.statusCode, { variant }),
-        (variant) => tsResolver.response.status(node, response.statusCode, { variant }),
+        ctx.resolver.response.status(node, response.statusCode),
+        tsResolver.response.status(node, response.statusCode),
         response.description,
       ),
     )
     const dataUnits = expandContentUnits(
       node.requestBody?.content ?? [],
-      (variant) => ctx.resolver.response.body(node, { variant }),
-      (variant) => tsResolver.response.body(node, { variant }),
+      ctx.resolver.response.body(node),
+      tsResolver.response.body(node),
       node.requestBody?.description,
       (schema) => ({ ...schema, description: node.requestBody?.description ?? schema.description }),
     )
@@ -195,7 +182,9 @@ export const fakerOperation = defineTemplate<PluginFaker>({
     } as const
 
     function resolveMockImports(schema: ast.SchemaNode) {
-      return ctx.resolver.imports({ node: schema, root: ctx.root, ...importLocation, checks: true }).filter((entry) => entry.path !== meta.file.path)
+      return ctx.resolver
+        .imports({ node: schema, root: ctx.root, output, group: group ?? undefined, checks: true })
+        .filter((entry) => entry.path !== meta.file.path)
     }
 
     function renderEntry({ schema, name, typeName, description, keysToOmit, skipImportNames = [], factories }: RenderUnit) {
@@ -291,7 +280,12 @@ export const fakerOperation = defineTemplate<PluginFaker>({
 
     return (
       <File {...meta.file}>
-        <FakerImports options={ctx.options} />
+        <File.Import
+          names={[locale ? { name: localeToFakerImport(locale), alias: 'faker', space: 'value' } : { name: 'faker', space: 'value' }]}
+          path="@faker-js/faker"
+        />
+        {regexGenerator === 'randexp' && <File.Import names={[{ name: 'default', alias: 'RandExp', space: 'value' }]} path={'randexp'} />}
+        {dateParser !== 'faker' && <File.Import names={[{ name: 'default', alias: dateParserName(dateParser), space: 'value' }]} path={dateParser} />}
         {seed !== undefined ? <Raw name="faker-seed">{`faker.seed(${JSON.stringify(seed)})`}</Raw> : undefined}
         {paramGroups.map((group) => renderEntry(group))}
         {responseUnits.map((unit) => renderEntry(unit))}

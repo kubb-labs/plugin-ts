@@ -34,13 +34,7 @@ const operationNodes = [
   ast.factory.createOperation({ operationId: 'deletePet', method: 'DELETE', path: '/pet/{petId}', tags: ['pet'], responses: [] }),
 ]
 
-async function renderHookOptionsFiles({
-  options,
-  clientOptions = {},
-}: {
-  options: PluginReactQuery['resolvedOptions']
-  clientOptions?: Partial<ClientResolvedOptions>
-}) {
+async function renderHookOptionsSource(options: PluginReactQuery['resolvedOptions'], clientOptions: Partial<ClientResolvedOptions> = {}) {
   const plugin = createMockedPlugin<PluginReactQuery>({ name: 'plugin-react-query', options, resolver: resolverReactQuery })
   const axiosPlugin = createMockedPlugin({
     name: 'plugin-axios',
@@ -58,12 +52,7 @@ async function renderHookOptionsFiles({
     resolver: resolverReactQuery,
   })
 
-  return driver.fileManager.files
-}
-
-async function renderHookOptionsSource(options: PluginReactQuery['resolvedOptions'], clientOptions: Partial<ClientResolvedOptions> = {}) {
-  const files = await renderHookOptionsFiles({ options, clientOptions })
-  return files.flatMap((file) => file.sources.flatMap((source) => ast.node.getText(source.nodes ?? []))).join('\n')
+  return driver.fileManager.files.flatMap((file) => file.sources.flatMap((source) => ast.node.getText(source.nodes ?? []))).join('\n')
 }
 
 describe('hookOptionsGenerator operations', () => {
@@ -79,83 +68,6 @@ describe('hookOptionsGenerator operations', () => {
 
     expect(source).not.toContain('useGetPetById')
     expect(source).toContain('"useDeletePet"')
-  })
-
-  test('lists the suspense hook only for the operations that get one', async () => {
-    const source = await renderHookOptionsSource(
-      createOptions({ suspense: {}, override: [{ type: 'operationId', pattern: 'getPetById', options: { suspense: false } }] }),
-    )
-    const overridden = await renderHookOptionsSource(createOptions({ override: [{ type: 'operationId', pattern: 'getPetById', options: { suspense: {} } }] }))
-
-    expect(source).toContain('"useGetPetById"')
-    expect(source).not.toContain('useGetPetByIdSuspense')
-    expect(overridden).toContain('"useGetPetByIdSuspense": Partial<ReturnType<typeof getPetByIdSuspenseQueryOptions>>')
-  })
-
-  test('skips the suspense hook when a filter leaves out the suspenseQuery variant', async () => {
-    const source = await renderHookOptionsSource(createOptions({ suspense: {}, exclude: [{ type: 'variant', pattern: '^suspenseQuery$' }] }))
-
-    expect(source).toContain('"useGetPetById"')
-    expect(source).not.toContain('Suspense')
-  })
-
-  test('lists only the suspense hook when a filter leaves out the default variant', async () => {
-    const source = await renderHookOptionsSource(createOptions({ suspense: {}, exclude: [{ type: 'variant', pattern: '^default$' }] }))
-
-    expect(source).toContain('"useGetPetByIdSuspense"')
-    expect(source).not.toContain('"useGetPetById"')
-    expect(source).not.toContain('"useDeletePet"')
-  })
-
-  test('skips the suspense hook when a variant override turns it off', async () => {
-    const source = await renderHookOptionsSource(
-      createOptions({ suspense: {}, override: [{ type: 'variant', pattern: '^suspenseQuery$', options: { suspense: false } }] }),
-    )
-
-    expect(source).toContain('"useGetPetById"')
-    expect(source).not.toContain('Suspense')
-  })
-
-  test('skips the suspense hook when only a variant override turns it on, since the variant never renders', async () => {
-    const source = await renderHookOptionsSource(
-      createOptions({ suspense: false, override: [{ type: 'variant', pattern: '^suspenseQuery$', options: { suspense: {} } }] }),
-    )
-
-    expect(source).toContain('"useGetPetById"')
-    expect(source).not.toContain('Suspense')
-  })
-
-  test('imports the suspense hook from the folder a variant override sets', async () => {
-    const files = await renderHookOptionsFiles({
-      options: createOptions({
-        suspense: {},
-        override: [{ type: 'variant', pattern: '^suspenseQuery$', options: { output: { path: 'suspense', mode: 'directory' } } }],
-      }),
-    })
-    const importPaths = files.flatMap((file) => file.imports.map((item) => item.path))
-
-    expect(importPaths.filter((path) => path.includes('Suspense'))).toEqual([expect.stringContaining('/suspense/useGetPetByIdSuspense')])
-    expect(importPaths.filter((path) => !path.includes('Suspense'))).not.toContainEqual(expect.stringContaining('/suspense/'))
-  })
-
-  test('lists a hook that the variants option adds for one operation', async () => {
-    const files = await renderHookOptionsFiles({
-      options: createOptions({
-        variants: [
-          {
-            type: 'operationId',
-            pattern: 'getPetById',
-            name: 'suspenseQuery',
-            options: { suspense: {}, output: { path: 'suspense', mode: 'directory' } },
-          },
-        ],
-      }),
-    })
-    const source = files.flatMap((file) => file.sources.flatMap((item) => ast.node.getText(item.nodes ?? []))).join('\n')
-    const importPaths = files.flatMap((file) => file.imports.map((item) => item.path))
-
-    expect(source).toContain('"useGetPetByIdSuspense": Partial<ReturnType<typeof getPetByIdSuspenseQueryOptions>>')
-    expect(importPaths).toContainEqual(expect.stringContaining('/suspense/useGetPetByIdSuspense'))
   })
 
   test('skips an operation the client plugin excludes', async () => {

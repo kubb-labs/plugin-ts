@@ -3,10 +3,11 @@
 * Do not edit manually.
 */
 
+import type { TypeEnumKey } from './TypeEnum'
 import type { Vehicle } from './Vehicle'
 
 export type ElectricCar = Vehicle & {
-  type?: 'ElectricCar';
+  type?: TypeEnumKey;
   /**
    * @description Battery capacity in kWh
    *

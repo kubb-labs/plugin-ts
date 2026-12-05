@@ -32,7 +32,10 @@ export type QueryProps = {
   /**
    * Emits the infinite variant of the hook (`useInfiniteQuery`) with the page param type resolved from these.
    */
-  infinite?: Pick<InfiniteConfig, 'initialPageParam' | 'queryParam'>
+  infinite?: {
+    initialPageParam: InfiniteConfig['initialPageParam']
+    queryParam?: InfiniteConfig['queryParam']
+  }
 } & HookResultProps
 
 const declarationPrinter = functionPrinter({ mode: 'declaration' })

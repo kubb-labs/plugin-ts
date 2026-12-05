@@ -1,5 +1,5 @@
 import { ast } from '@internals/ast'
-import { buildOperationSchemaEntries, getCircularNames, requirePrinter, resolveImportLocation, schemaComments } from '@internals/shared'
+import { buildOperationSchemaEntries, getCircularNames, requirePrinter, schemaComments } from '@internals/shared'
 import { defineTemplate } from '@kubb/kit'
 import { File } from '@kubb/renderer-jsx'
 import { Valibot } from '../components/Valibot.tsx'
@@ -17,8 +17,7 @@ const inferKinds = { encode: 'InferInput', decode: 'InferOutput' } as const
 export const valibotSchema = defineTemplate<PluginValibot>({
   kind: ast.node.kinds.schema,
   render(node, ctx) {
-    const { inferred, typeGuards, importPath } = ctx.options
-    const importLocation = resolveImportLocation(node)
+    const { output, inferred, typeGuards, importPath, group } = ctx.options
     const printer = requirePrinter(ctx)
 
     if (!node.name) {
@@ -33,7 +32,7 @@ export const valibotSchema = defineTemplate<PluginValibot>({
     const inputImports = hasDirectionalNode
       ? collectDirectionalRefNames({ node, printerOptions }).flatMap((schemaName) => valibot.schema.inputName(schemaName).import ?? [])
       : []
-    const imports = [...ctx.resolver.imports({ node, root: ctx.root, ...importLocation, checks: true }), ...inputImports]
+    const imports = [...ctx.resolver.imports({ node, root: ctx.root, output, group: group ?? undefined, checks: true }), ...inputImports]
     const inputName = ctx.resolver.schema.inputName(node.name)
     const meta = {
       name: ctx.resolver.name(node.name),
@@ -81,8 +80,7 @@ export const valibotOperation = defineTemplate<PluginValibot>({
   kind: ast.node.kinds.operation,
   render(node, ctx) {
     if (!ast.http.isOperation(node)) return null
-    const { inferred, importPath } = ctx.options
-    const importLocation = resolveImportLocation(node)
+    const { output, inferred, importPath, group } = ctx.options
     const printer = requirePrinter(ctx)
 
     const meta = {
@@ -126,7 +124,8 @@ export const valibotOperation = defineTemplate<PluginValibot>({
       const imports = ctx.resolver.imports({
         node: schema,
         root: ctx.root,
-        ...importLocation,
+        output,
+        group: group ?? undefined,
         checks: true,
         name: (schemaName) => (inputRefNames?.has(schemaName) ? ctx.resolver.schema.inputName(schemaName) : ctx.resolver.name(schemaName)),
       })

@@ -76,22 +76,11 @@ describe('serverGenerator — Operations', () => {
 describe('serverGenerator — client plugin filter', () => {
   test('registers no tool for an operation the client plugin excludes', async () => {
     const operation = (operationId: string) => ast.factory.createOperation({ operationId, method: 'GET', path: `/${operationId}`, responses: [] })
-    const driver = await renderServer([operation('ping'), operation('pong')], { clientOptions: { exclude: [{ type: 'operationId', pattern: 'pong' }] } })
+    const driver = await renderServer([operation('ping'), operation('pong')], { exclude: [{ type: 'operationId', pattern: 'pong' }] })
     const source = rawSources(driver.fileManager.files).join('\n')
 
     expect(source).toContain('pingHandler')
     expect(source).not.toContain('pongHandler')
-  })
-})
-
-describe('serverGenerator — variant filter', () => {
-  test('registers no tool for an operation whose default variant a filter removes', async () => {
-    const ping = ast.factory.createOperation({ operationId: 'ping', method: 'GET', path: '/ping', responses: [] })
-    const options = { ...defaultOptions, exclude: [{ type: 'variant' as const, pattern: '^default$' }] }
-    const source = rawSources((await renderServer([ping], { options })).fileManager.files).join('\n')
-
-    expect(source).not.toContain('pingHandler')
-    expect(source).not.toContain('registerTool(')
   })
 })
 
@@ -134,11 +123,8 @@ describe('serverGenerator — tool schemas', () => {
   })
 })
 
-async function renderServer(
-  nodes: Array<ast.OperationNode>,
-  { clientOptions = {}, options = defaultOptions }: { clientOptions?: Record<string, unknown>; options?: PluginMcp['resolvedOptions'] } = {},
-) {
-  const plugin = createMockedPlugin<PluginMcp>({ name: 'plugin-mcp', options, resolver: resolverMcp })
+async function renderServer(nodes: Array<ast.OperationNode>, clientOptions: Record<string, unknown> = {}) {
+  const plugin = createMockedPlugin<PluginMcp>({ name: 'plugin-mcp', options: defaultOptions, resolver: resolverMcp })
   const driver = createMockedPluginDriver({
     name: 'showPetById',
     plugin: mockedTsPlugin as unknown as MockedPlugin,
@@ -163,7 +149,7 @@ async function renderServer(
     adapter: createMockedAdapter(),
     driver,
     plugin,
-    options,
+    options: defaultOptions,
     resolver: resolverMcp,
   })
 

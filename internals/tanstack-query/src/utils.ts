@@ -5,7 +5,7 @@ import { createFunctionParameter, createFunctionParameters, createObjectBindingP
 import type { FunctionParameterNode, FunctionParametersNode, ResolverTs } from '@kubb/plugin-ts'
 import { buildResponseHeadersType, buildResultTypeRef } from '@internals/client'
 import type { ReturnTypeOption } from '@internals/client'
-import type { InfiniteConfig, KeyVariant, MemberTypeWrapper, MutationConfig, PageParamFn, QueryConfig } from './types.ts'
+import type { InfiniteConfig, MemberTypeWrapper, MutationConfig, PageParamFn, QueryConfig } from './types.ts'
 
 export type RequestGroupKey = (typeof requestGroupOrder)[number]
 
@@ -383,31 +383,6 @@ export function matchesInfinite(node: ast.OperationNode, infinite: InfiniteConfi
   if (!infinite.queryParam) return false
   // Strip trailing '?' which OpenAPI specs sometimes append to parameter names to denote optionality
   return ast.http.groupParameters(node).query.some((param) => param.name.replace(/\?$/, '') === infinite.queryParam)
-}
-
-export type ResolveHookVariantsOptions = ClassifyOperationOptions & {
-  infinite?: InfiniteConfig | false
-  suspense?: object | false
-  hooks: boolean
-}
-
-/**
- * The hooks one operation gets, by {@link KeyVariant}, from the operation's own options after `override`.
- * Every template and aggregate file reads this one rule.
- */
-export function resolveHookVariants(node: ast.OperationNode, options: ResolveHookVariantsOptions): Record<KeyVariant, boolean> {
-  const { infinite, suspense, hooks } = options
-  const { isQuery, isMutation } = ast.http.isOperation(node) ? classifyOperation(node, options) : { isQuery: false, isMutation: false }
-  const isSuspense = isQuery && hooks && !!suspense
-  const isInfinite = isQuery && hooks && !!infinite && matchesInfinite(node, infinite)
-
-  return {
-    query: isQuery,
-    suspenseQuery: isSuspense,
-    infiniteQuery: isInfinite,
-    suspenseInfiniteQuery: isInfinite && isSuspense,
-    mutation: isMutation,
-  }
 }
 
 /**

@@ -164,8 +164,8 @@
       "output": "3e8ece831010a3d6a501fd5d0787f47dabb3443abd490776cf76fb5eeece3772"
     },
     "src/gen/clients/hooks/index.ts": {
-      "source": "d846acd283b8453fda5462bfd3f66a9a1700706babb309ed4c34536444e3e01c",
-      "output": "07c056b1e649f86172780d43255bfe1a27bef042d063604717c96051a0648be4"
+      "source": "172afb8a0ad36ba138c71ccc33456ae293e3cf348a4d16b0328c7a7e4ea1d009",
+      "output": "1334a9ed00e501c8cb667af9e290a539f6536558e1b2172f6d2f91ce14174a5e"
     },
     "src/gen/clients/hooks/payment/index.ts": {
       "source": "7c8c2f196642ec7e7c72a4d3c083b79c7a9f6717645d97825ef005e66eaeb22e",
@@ -188,8 +188,8 @@
       "output": "bd185c1766a194b25d47217e44f005187cef74f7672e8619b6fe1989a4d2fc97"
     },
     "src/gen/clients/hooks/pet/index.ts": {
-      "source": "530fbb95cfd25a5fbf89b9f2b74bfbc21561167467a8f38a717815ccca5c9b23",
-      "output": "a685036e5d793e26d74e574bf85a5628df96d3cd4793fecf8f4d0490cf96cec6"
+      "source": "4e92bd58ebaece815d19f9b2077ee16bb4f32889226df0020a195af0bc86e4df",
+      "output": "830db7d2f45bbf84255f2b5c798118acdd2a381ecd66226bcb4719cc130a29d7"
     },
     "src/gen/clients/hooks/pet/useAddFiles.ts": {
       "source": "a342624ccf6e69084bacc4ae47a597a9633e3f454fc918194058ca91308ca8f1",
@@ -210,6 +210,10 @@
     "src/gen/clients/hooks/pet/useFindPetsByTags.ts": {
       "source": "86e9dbd71bfa60c5a87c873b67925522cb798453cafe332ce1234c1587347170",
       "output": "d75184c7d4daa10fd9d59c768bc2e9671edeadbe1b77cddce334fa3f904f827f"
+    },
+    "src/gen/clients/hooks/pet/useFindPetsByTagsInfinite.ts": {
+      "source": "07264b686fde89f33a96a1fe90800fbd662adf49845261209a63ffa57fd59d16",
+      "output": "71692931070f4d9ffd11ce0febba75eb4ad69662eb6ab2ccf6a0aeecdbb8ee2f"
     },
     "src/gen/clients/hooks/pet/useGetPetById.ts": {
       "source": "320e619a3d7d9c56954b34f2dab0a5e6ee9bff671b4aa06fb0f8243030c87614",
@@ -324,8 +328,8 @@
       "output": "f9c1c65d958138734fc5e082806229ad91a3db27fc35057ee5ed25ea58a32374"
     },
     "src/gen/index.ts": {
-      "source": "cfb2cbc6a5e0ce7d42a39931f9dd1d54886adeabd4523bd5bc0780be7b4e1aef",
-      "output": "a38a6d843c2663896c2513e03767323d5296c9a0f1562d50dc36eda9ceb4d502"
+      "source": "d1b2055bff667cf01f4770adecd39941b25603dd3492a44810f10736ce751710",
+      "output": "b29f56ffa3bd6101e6e10bbc56a06a81f9702cd1f181d81ac95c9f4348b5207d"
     },
     "src/gen/mcp/.mcp.json": {
       "source": "f92633ff690e29682dd34ac50a0b30e129f6415da012b817199a74d592f8b0e3",

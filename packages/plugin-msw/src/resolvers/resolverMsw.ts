@@ -1,4 +1,3 @@
-import { resolverHandler } from '@internals/shared'
 import { casing, createResolver, operationKey } from '@kubb/kit'
 import type { PluginMsw } from '../types.ts'
 
@@ -26,9 +25,14 @@ export const resolverMsw = createResolver<PluginMsw>({
       return node.kind === 'Operation' ? casing.camel(node.operationId, { suffix: 'handler' }) : undefined
     },
   },
-  ...resolverHandler,
+  name(name) {
+    return this.memo(`name:${name}`, () => casing.camel(name, { suffix: 'handler' }))
+  },
   handler: {
-    ...resolverHandler.handler,
+    name(node) {
+      const name = this.name(node.operationId)
+      return this.resolveName({ key: operationKey(node, 'handler', 'name'), name })
+    },
     responseName(node, statusCode) {
       const name = `${this.handler.name(node)}Response${statusCode}`
       return this.resolveName({ key: operationKey(node, 'handler', 'response', statusCode), name })

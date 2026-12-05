@@ -5,6 +5,7 @@ import { responseReturn } from '../utils.ts'
 
 export type ResponseProps = {
   typeName: string
+  /** The helper's name, from `resolver.handler.responseName`. */
   name: string
   response: ast.ResponseNode
 }

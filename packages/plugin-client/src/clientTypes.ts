@@ -190,7 +190,6 @@ export type ClientResolvedOptions = {
   exclude: Array<Exclude>
   include: Array<Include> | undefined
   override: Array<Override<Omit<ClientResolvedOptions, 'throwOnErrorDefault'>>>
-  variants?: ClientOptions['variants']
   group: Group | null
   baseURL: ClientOptions['baseURL']
   /**

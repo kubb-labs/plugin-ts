@@ -1,12 +1,10 @@
 import type { ast } from '@internals/ast'
 import { ensureValidVarName } from '@internals/utils'
-import { casing, createResolver, operationKey, resolverCasedFile, resolverOperationParams } from '@kubb/kit'
-import { resolverVariantResponse } from './resolver.ts'
+import { casing, createResolver, operationKey, resolverCasedFile, resolverOperationParams, resolverOperationResponse } from '@kubb/kit'
 import type { PluginType, Resolver } from '@kubb/kit'
-import type { SchemaNames } from './types.ts'
 
 type SchemaResolver = Resolver & {
-  schema: SchemaNames
+  schema: Record<'typeName' | 'type' | 'inputName' | 'inputTypeName' | 'isName' | 'assertName', (name: string) => string>
   response: Record<'error' | 'options', (node: ast.OperationNode) => string>
 }
 
@@ -46,7 +44,7 @@ export function createSchemaResolver<TPlugin extends PluginType>(pluginName: TPl
     },
     ...resolverOperationParams,
     response: {
-      ...resolverVariantResponse.response,
+      ...resolverOperationResponse.response,
       error(node) {
         const name = this.name(`${node.operationId} Error`)
         return this.resolveName({ key: operationKey(node, 'response', 'error'), name })

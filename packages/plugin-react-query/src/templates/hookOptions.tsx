@@ -1,44 +1,12 @@
 import { ast } from '@internals/ast'
 import { resolveClientOperation } from '@internals/client'
 import { namedFile } from '@internals/shared'
-import { hookFileName, hookFileVariants, resolveHookVariants } from '@internals/tanstack-query'
-import { defineTemplate, file, withContext } from '@kubb/kit'
-import type { TemplateContext } from '@kubb/kit'
+import { hookFileName, matchesInfinite } from '@internals/tanstack-query'
+import { defineTemplate } from '@kubb/kit'
 import { File, Type } from '@kubb/renderer-jsx'
+import { hookFileVariants } from '../resolvers/resolverReactQuery.ts'
 import type { PluginReactQuery } from '../types'
-
-type HookEntry = { hookName: string; optionsName: string; path: string }
-
-// Whether a `variants` entry adds `variant` for `node`. A fresh `options` object, since kit caches the result per options object and node.
-function addsVariant({ node, variant, ctx }: { node: ast.OperationNode; variant: string; ctx: TemplateContext<PluginReactQuery> }): boolean {
-  return (ctx.options.variants ?? []).some((entry) => entry.name === variant && ctx.resolver.default.options(node, { options: {}, include: [entry] }) !== null)
-}
-
-// The hooks one operation gets, each with the file its options helper lives in.
-function resolveHookEntries(node: ast.OperationNode, ctx: TemplateContext<PluginReactQuery>): Array<HookEntry> {
-  const { override, include, exclude, variants, client } = ctx.options
-  if (!ast.http.isOperation(node) || !resolveClientOperation({ node, pluginName: client.pluginName })) return []
-  // The operation's own options: this plugin's `override`, `include` and `exclude` applied. `null` when they leave it out.
-  const nodeOptions = ctx.resolver.default.options(node, { options: ctx.options, exclude, include, override })
-  if (!nodeOptions) return []
-  const nodeHooks = resolveHookVariants(node, nodeOptions)
-
-  return (Object.keys(hookFileVariants) as Array<keyof typeof hookFileVariants>).flatMap((namespace) => {
-    // The plain query and the mutation are the `default` output of their template. Every other hook is a variant a filter can leave out.
-    const variant = namespace === 'query' || namespace === 'mutation' ? 'default' : namespace
-    // Like kit's visitor, the node's options decide whether a variant renders, unless a `variants` entry adds it.
-    if (variant !== 'default' && !nodeHooks[namespace] && !addsVariant({ node, variant, ctx })) return []
-    // The variant's own options decide whether the template writes its hook, and where.
-    const options = ctx.resolver.default.options(node, { options: ctx.options, exclude, include, override, variants, variant })
-    if (!options || !resolveHookVariants(node, options)[namespace]) return []
-    const ns = ctx.resolver[namespace]
-    // Each hook's options live in that hook's own file.
-    const name = hookFileName({ resolver: ctx.resolver, node, variant: hookFileVariants[namespace] })
-    const { path } = withContext({ ...ctx, options }, () => file(node, { name }))
-
-    return [{ hookName: ns.name(node), optionsName: ns.optionsName(node), path }]
-  })
-}
+import { classifyOperation } from '@internals/tanstack-query'
 
 /**
  * Emits the `HookOptions` type used by `customOptions`. Enabled when
@@ -49,7 +17,7 @@ function resolveHookEntries(node: ast.OperationNode, ctx: TemplateContext<Plugin
 export const hookOptionsOperations = defineTemplate<PluginReactQuery>({
   kind: ast.node.kinds.operations,
   render({ operations: nodes }, ctx) {
-    const { output, customOptions, hooks } = ctx.options
+    const { output, customOptions, suspense, override, include, exclude, hooks, client } = ctx.options
 
     if (!customOptions || !hooks) return null
 
@@ -61,7 +29,42 @@ export const hookOptionsOperations = defineTemplate<PluginReactQuery>({
       path: resolvedFile.path.replace(/[^/\\]+\.ts$/, `${name}.ts`),
     }
 
-    const entries = nodes.flatMap((node) => resolveHookEntries(node, ctx))
+    const optionsImports: Array<ast.ImportNode> = []
+    const hookOptions: Record<string, string> = {}
+
+    for (const node of nodes) {
+      if (!ast.http.isOperation(node)) continue
+      if (!resolveClientOperation({ node, pluginName: client.pluginName })) continue
+      // The options the per-operation templates get: this plugin's `override`, `include` and `exclude` applied.
+      const operationOptions = ctx.resolver.default.options(node, { options: ctx.options, exclude, include, override })
+      if (!operationOptions) continue
+      const { query: nodeQuery, mutation: nodeMutation, infinite: nodeInfinite } = operationOptions
+      const nodeInfiniteOptions = nodeInfinite && typeof nodeInfinite === 'object' ? nodeInfinite : null
+
+      // A per-operation `query: false` skips the query hooks, matching the templates that emit them.
+      const { isQuery, isMutation } = classifyOperation(node, { query: nodeQuery, mutation: nodeMutation })
+      const isSuspense = !!suspense
+      const isInfinite = isQuery && !!nodeInfiniteOptions && matchesInfinite(node, nodeInfiniteOptions)
+
+      const enabled = {
+        query: isQuery,
+        suspenseQuery: isQuery && isSuspense,
+        infiniteQuery: isInfinite,
+        suspenseInfiniteQuery: isInfinite && isSuspense,
+        mutation: isMutation,
+      }
+
+      for (const namespace of Object.keys(hookFileVariants) as Array<keyof typeof hookFileVariants>) {
+        if (!enabled[namespace]) continue
+        const ns = ctx.resolver[namespace]
+        const optionsName = ns.optionsName(node)
+        const hookName = ns.name(node)
+        // Each hook's options live in that hook's own file.
+        const { path } = ctx.file(node, { plugin: ctx.plugin.name, name: hookFileName({ resolver: ctx.resolver, node, variant: hookFileVariants[namespace] }) })
+        optionsImports.push(ast.factory.createImport({ names: [{ name: optionsName, space: 'value' }], path }))
+        hookOptions[hookName] = `Partial<ReturnType<typeof ${optionsName}>>`
+      }
+    }
 
     return (
       <File
@@ -71,11 +74,13 @@ export const hookOptionsOperations = defineTemplate<PluginReactQuery>({
         banner={ctx.resolver.default.banner(ctx.meta, { output, config: ctx.config, file: { path: hookOptionsFile.path, baseName: hookOptionsFile.baseName } })}
         footer={ctx.resolver.default.footer(ctx.meta, { output, config: ctx.config, file: { path: hookOptionsFile.path, baseName: hookOptionsFile.baseName } })}
       >
-        {entries.map(({ optionsName, path }) => (
-          <File.Import key={path} names={[{ name: optionsName, space: 'value' }]} path={path} root={hookOptionsFile.path} />
+        {optionsImports.map((imp) => (
+          <File.Import key={imp.path} {...imp} root={hookOptionsFile.path} />
         ))}
         <Type export name={name}>
-          {`{ ${entries.map(({ hookName, optionsName }) => `${JSON.stringify(hookName)}: Partial<ReturnType<typeof ${optionsName}>>`).join(', ')} }`}
+          {`{ ${Object.keys(hookOptions)
+            .map((key) => `${JSON.stringify(key)}: ${hookOptions[key]}`)
+            .join(', ')} }`}
         </Type>
       </File>
     )

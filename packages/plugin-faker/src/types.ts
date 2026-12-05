@@ -1,5 +1,5 @@
 import type { ast } from '@internals/ast'
-import type { ParamNames, PluginOptions, ResolvedPluginOptions, ResponseNames } from '@internals/shared/types'
+import type { PluginOptions, ResolvedPluginOptions } from '@internals/shared/types'
 import type { PluginType, Resolver, ResolverInput } from '@kubb/kit'
 import type { PrinterFakerFactory, PrinterFakerNodes } from './printers/printerFaker.ts'
 
@@ -12,18 +12,77 @@ import type { PrinterFakerFactory, PrinterFakerNodes } from './printers/printerF
 export type ResolverFaker = Resolver & {
   /**
    * Naming for operation parameters, keyed by their location.
-   *
-   * @example Path parameter names
-   * `resolver.param.path(node, param) // -> 'createShowPetByIdPath'`
    */
-  param: ParamNames
+  param: {
+    /**
+     * Resolves the faker function name for an individual parameter.
+     *
+     * @example Individual parameter name
+     * `resolver.param.name(node, param) // -> 'createShowPetByIdPathPetId'`
+     */
+    name(node: ast.OperationNode, param: ast.ParameterNode): string
+    /**
+     * Resolves the faker function name for an operation's grouped path parameters.
+     *
+     * @example Grouped path parameters name
+     * `resolver.param.path(node, param) // -> 'createShowPetByIdPath'`
+     */
+    path(node: ast.OperationNode, param: ast.ParameterNode): string
+    /**
+     * Resolves the faker function name for an operation's grouped query parameters.
+     *
+     * @example Grouped query parameters name
+     * `resolver.param.query(node, param) // -> 'createListPetsQuery'`
+     */
+    query(node: ast.OperationNode, param: ast.ParameterNode): string
+    /**
+     * Resolves the faker function name for an operation's grouped header parameters.
+     *
+     * @example Grouped header parameters name
+     * `resolver.param.headers(node, param) // -> 'createDeletePetHeaders'`
+     */
+    headers(node: ast.OperationNode, param: ast.ParameterNode): string
+    /**
+     * Resolves the faker function name for an operation's grouped cookie parameters.
+     *
+     * @example Grouped cookie parameters name
+     * `resolver.param.cookies(node, param) // -> 'createGetCookiesCookies'`
+     */
+    cookies(node: ast.OperationNode, param: ast.ParameterNode): string
+  }
   /**
    * Naming for operation request bodies and responses.
-   *
-   * @example Response status names
-   * `resolver.response.status(node, 200) // -> 'createListPetsStatus200'`
    */
-  response: ResponseNames
+  response: {
+    /**
+     * Resolves the faker function name for a response by status code.
+     *
+     * @example Response status name
+     * `resolver.response.status(node, 200) // -> 'createListPetsStatus200'`
+     */
+    status(node: ast.OperationNode, statusCode: ast.StatusCode): string
+    /**
+     * Resolves the faker function name for a request body.
+     *
+     * @example Request body name
+     * `resolver.response.body(node) // -> 'createCreatePetsBody'`
+     */
+    body(node: ast.OperationNode): string
+    /**
+     * Resolves the faker function name for the response union.
+     *
+     * @example Response union name
+     * `resolver.response.response(node) // -> 'createListPetsResponse'`
+     */
+    response(node: ast.OperationNode): string
+    /**
+     * Resolves the faker function name for the response collection.
+     *
+     * @example Responses collection name
+     * `resolver.response.responses(node) // -> 'createListPetsResponses'`
+     */
+    responses(node: ast.OperationNode): string
+  }
 }
 
 /**

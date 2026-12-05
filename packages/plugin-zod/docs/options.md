@@ -21,7 +21,6 @@ Pass these options to `pluginZod()`. Shared options link to [Shared plugin optio
 | [`include`](https://kubb.dev/docs/5.x/reference/plugin-options#include)   | Keep only operations and schemas that match.                                         | None                                         |
 | [`exclude`](https://kubb.dev/docs/5.x/reference/plugin-options#exclude)   | Skip operations and schemas that match.                                              | `[]`                                         |
 | [`override`](https://kubb.dev/docs/5.x/reference/plugin-options#override) | Apply different options per pattern.                                                 | `[]`                                         |
-| [`variants`](https://kubb.dev/docs/5.x/reference/plugin-options#variants) | Add a named variant per pattern, with its own options.                               | None                                         |
 | [`resolver`](https://kubb.dev/docs/5.x/reference/plugin-options#resolver) | Customize generated names and file paths. See [resolver members](#resolver-members). | `resolverZod`                                |
 | [`macros`](https://kubb.dev/docs/5.x/reference/plugin-options#macros)     | Rewrite AST nodes before printing.                                                   | `[]`                                         |
 
@@ -285,8 +284,6 @@ To convert requests and responses differently, branch on `this.options.direction
 
 `resolver` takes one patch or an array of patches. An array merges over `resolverZod` from left to right.
 
-A body or response with several content types has one declaration per content type. `response.status` and `response.body` name that declaration when they get `{ variant }`, such as `uploadFileBodySchemaFormData` for `{ variant: 'formData' }`.
-
 Besides the shared members of [`resolver`](https://kubb.dev/docs/5.x/reference/plugin-options#resolver), `resolverZod` has these. Members you leave out keep the default.
 
 ::code-collapse{name="ResolverZod patch members"}
@@ -309,9 +306,9 @@ type ResolverZodPatch = {
     cookies?(node: OperationNode, param: ParameterNode): string
   }
   response?: {
-    status?(node: OperationNode, statusCode: StatusCode, options?: { variant?: string }): string
+    status?(node: OperationNode, statusCode: StatusCode): string
     headers?(node: OperationNode, statusCode: StatusCode): string
-    body?(node: OperationNode, options?: { variant?: string }): string
+    body?(node: OperationNode): string
     responses?(node: OperationNode): string
     response?(node: OperationNode): string
     error?(node: OperationNode): string

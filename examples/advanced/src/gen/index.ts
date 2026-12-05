@@ -287,6 +287,7 @@ export { addPetMutationKey, addPetMutationOptions, useAddPet } from './clients/h
 export { deletePetMutationKey, deletePetMutationOptions, useDeletePet } from './clients/hooks/pet/useDeletePet'
 export { findPetsByStatusQueryKey, findPetsByStatusQueryOptions, useFindPetsByStatus } from './clients/hooks/pet/useFindPetsByStatus'
 export { findPetsByTagsQueryKey, findPetsByTagsQueryOptions, useFindPetsByTags } from './clients/hooks/pet/useFindPetsByTags'
+export { findPetsByTagsInfiniteQueryKey, findPetsByTagsInfiniteQueryOptions, useFindPetsByTagsInfinite } from './clients/hooks/pet/useFindPetsByTagsInfinite'
 export { getPetByIdQueryKey, getPetByIdQueryOptions, useGetPetById } from './clients/hooks/pet/useGetPetById'
 export { updatePetMutationKey, updatePetMutationOptions, useUpdatePet } from './clients/hooks/pet/useUpdatePet'
 export { updatePetWithFormMutationKey, updatePetWithFormMutationOptions, useUpdatePetWithForm } from './clients/hooks/pet/useUpdatePetWithForm'

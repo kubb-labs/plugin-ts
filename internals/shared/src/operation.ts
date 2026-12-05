@@ -1,8 +1,7 @@
 import { ast } from '@internals/ast'
 import { jsDocEscape } from '@internals/utils'
 import { casing, type Resolver } from '@kubb/kit'
-import type { Direction, ParamNames, VariantNameOptions } from './types.ts'
-import { getPerContentTypeName } from './resolver.ts'
+import type { Direction } from './types.ts'
 
 export type ContentTypeInfo = {
   contentTypes: Array<string>
@@ -14,13 +13,13 @@ export type ContentTypeInfo = {
 
 export type RequestConfigResolver = {
   response: {
-    body(node: ast.OperationNode, options?: VariantNameOptions): string
+    body(node: ast.OperationNode): string
   }
 }
 
 export type ResponseStatusNameResolver = {
   response: {
-    status(node: ast.OperationNode, statusCode: ast.StatusCode, options?: VariantNameOptions): string
+    status(node: ast.OperationNode, statusCode: ast.StatusCode): string
   }
 }
 
@@ -32,7 +31,12 @@ export type ResponseNameResolver = ResponseStatusNameResolver & {
 
 export type OperationTypeNameResolver = RequestConfigResolver &
   ResponseNameResolver & {
-    param: Omit<ParamNames, 'name'>
+    param: {
+      path(node: ast.OperationNode, param: ast.ParameterNode): string
+      query(node: ast.OperationNode, param: ast.ParameterNode): string
+      headers(node: ast.OperationNode, param: ast.ParameterNode): string
+      cookies(node: ast.OperationNode, param: ast.ParameterNode): string
+    }
   }
 
 export type BuildOperationCommentsOptions = {
@@ -163,14 +167,19 @@ function getContentTypeSuffix(contentType: string): string {
   return parts.map(casing.capitalize).join('')
 }
 
-export type ContentVariantInput = { contentType: string; schema?: ast.SchemaNode | null; keysToOmit?: Array<string> | null }
-export type ContentVariant = { name: string; variant: string; schema: ast.SchemaNode; keysToOmit?: Array<string> | null; contentType: string }
-
 /**
- * Names a body or response: without `variant` the declaration all content types share, and with one the declaration
- * of that content type. Callers pass the resolver member, such as `(variant) => resolver.response.body(node, { variant })`.
+ * Appends a content-type suffix to a base name, keeping a trailing `Data` segment last
+ * (e.g. `AddPetData` + `Json` → `AddPetJsonData`, `AddPetStatus200` + `Xml` → `AddPetStatus200Xml`).
  */
-export type ContentVariantName = (variant?: string) => string
+export function getPerContentTypeName(baseName: string, suffix: string): string {
+  if (baseName.endsWith('Data')) {
+    return suffix.endsWith('Data') ? baseName.slice(0, -4) + suffix : `${baseName.slice(0, -4)}${suffix}Data`
+  }
+  return baseName + suffix
+}
+
+export type ContentVariantInput = { contentType: string; schema?: ast.SchemaNode | null; keysToOmit?: Array<string> | null }
+export type ContentVariant = { name: string; suffix: string; schema: ast.SchemaNode; keysToOmit?: Array<string> | null; contentType: string }
 
 /**
  * Returns the entry with the schema of the value the client returns: `string` for a body read as text, such as `Pet` on
@@ -206,31 +215,26 @@ export function toResponseContent<T extends ContentVariantInput & ResponseConten
 }
 
 /**
- * Resolves one variant per content entry: `json`, `formData`, and a numbered key such as `json2` when two content types
- * share one. Entries without a schema are skipped. Each name comes from `name`, so the plugin's resolver decides it and
- * another plugin gets the same declaration by asking that resolver for the same `variant`.
+ * Resolves per-content-type variant names for a set of content entries, deduplicating suffix
+ * collisions with a numeric counter. Entries without a schema are skipped. The returned `suffix` is
+ * the final (possibly counter-augmented) value, so callers can derive parallel names in another
+ * namespace (e.g. plugin-faker deriving the matching plugin-ts type name).
  */
-export function resolveContentTypeVariants(entries: Array<ContentVariantInput>, name: ContentVariantName): Array<ContentVariant> {
-  const usedVariants = new Set<string>()
-  const baseName = name()
+export function resolveContentTypeVariants(entries: Array<ContentVariantInput>, baseName: string): Array<ContentVariant> {
+  const usedNames = new Set<string>()
   return entries
     .filter((entry) => entry.schema)
     .map((entry) => {
-      const suffix = getContentTypeSuffix(entry.contentType)
-      const key = `${suffix.charAt(0).toLowerCase()}${suffix.slice(1)}`
-      let variant = key
+      const baseSuffix = getContentTypeSuffix(entry.contentType)
+      let suffix = baseSuffix
+      let name = getPerContentTypeName(baseName, suffix)
       let counter = 2
-      while (usedVariants.has(variant)) variant = `${key}${counter++}`
-      usedVariants.add(variant)
-      const variantName = name(variant)
-      return {
-        // A resolver patch that ignores `variant` returns the shared name, so the variant is appended.
-        name: variantName === baseName ? getPerContentTypeName(baseName, casing.capitalize(variant)) : variantName,
-        variant,
-        schema: entry.schema!,
-        keysToOmit: entry.keysToOmit,
-        contentType: entry.contentType,
+      while (usedNames.has(name)) {
+        suffix = `${baseSuffix}${counter++}`
+        name = getPerContentTypeName(baseName, suffix)
       }
+      usedNames.add(name)
+      return { name, suffix, schema: entry.schema!, keysToOmit: entry.keysToOmit, contentType: entry.contentType }
     })
 }
 
@@ -382,7 +386,7 @@ export function buildOptionsSchema(node: ast.OperationNode, resolver: OperationT
 
   const variants =
     pairContentTypes && ast.http.getRequestGroups(node).hasContentTypeChoice
-      ? resolveContentTypeVariants(node.requestBody?.content ?? [], (variant) => resolver.response.body(node, { variant }))
+      ? resolveContentTypeVariants(node.requestBody?.content ?? [], resolver.response.body(node))
       : []
   if (variants.length < 2) {
     return createOptions(hasBody ? ast.factory.createSchema({ type: 'ref', name: resolver.response.body(node) }) : createNever())
@@ -437,7 +441,7 @@ function buildResponseRecordEntry(
 
   return ast.factory.createSchema({
     type: 'union',
-    members: resolveContentTypeVariants(variants, (variant) => resolver.response.status(node, res.statusCode, { variant })).map((variant) =>
+    members: resolveContentTypeVariants(variants, statusName).map((variant) =>
       ast.factory.createSchema({
         type: 'object',
         primitive: 'object',
@@ -583,14 +587,14 @@ export type SchemaEntry = { schema: ast.SchemaNode; name: string; keysToOmit?: A
 
 /**
  * The schemas a name with several content types needs: one per content type, then the union of
- * them under the name without a variant.
+ * them under `baseName`.
  */
 export function buildContentTypeEntries(
   entries: Array<ContentVariantInput>,
-  name: ContentVariantName,
+  baseName: string,
   decorate: (schema: ast.SchemaNode) => ast.SchemaNode = (schema) => schema,
 ): Array<SchemaEntry> {
-  const variants = resolveContentTypeVariants(entries, name)
+  const variants = resolveContentTypeVariants(entries, baseName)
   const union = ast.factory.createSchema({
     type: 'union',
     members: variants.map((variant) => ast.factory.createSchema({ type: 'ref', name: variant.name })),
@@ -598,7 +602,7 @@ export function buildContentTypeEntries(
 
   return [
     ...variants.map((variant) => ({ schema: decorate(variant.schema), name: variant.name, keysToOmit: variant.keysToOmit })),
-    { schema: union, name: name() },
+    { schema: union, name: baseName },
   ]
 }
 
@@ -670,7 +674,7 @@ export function buildOperationSchemaEntries({ node, resolver, inferred }: BuildO
     const variants = content.filter((entry) => entry.schema)
     const name = resolver.response.status(node, res.statusCode)
     // Several content types for one name: one schema per content type, then the union of them.
-    if (variants.length > 1) return buildContentTypeEntries(content, (variant) => resolver.response.status(node, res.statusCode, { variant }))
+    if (variants.length > 1) return buildContentTypeEntries(content, name)
     const primary = variants[0] ?? content[0]
     return [{ schema: primary?.schema ?? null, name, keysToOmit: primary?.keysToOmit }]
   })
@@ -693,7 +697,7 @@ export function buildOperationSchemaEntries({ node, resolver, inferred }: BuildO
   const [onlyBody] = bodyContent
   const body =
     bodyContent.length > 1
-      ? buildContentTypeEntries(bodyContent, (variant) => resolver.response.body(node, { variant }), describe)
+      ? buildContentTypeEntries(bodyContent, resolver.response.body(node), describe)
       : onlyBody?.schema
         ? [{ schema: describe(onlyBody.schema), name: resolver.response.body(node), keysToOmit: onlyBody.keysToOmit }]
         : []

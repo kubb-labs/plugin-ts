@@ -18,10 +18,4 @@ describe('pluginTs setup', () => {
     expect(run()).toMatchObject({ output: { path: 'types' }, enum: { type: 'asConst' }, syntaxType: 'type', arrayType: 'array', optionalType: 'questionToken' })
     expect(registeredTemplates(ctx)).toHaveLength(2)
   })
-
-  test('keeps the variants option in the resolved options', () => {
-    const variants: PluginTsOptions['variants'] = [{ type: 'tag', pattern: 'pet', name: 'legacy', options: { output: { path: 'legacy' } } }]
-
-    expect(setup({ variants }).run()).toMatchObject({ variants })
-  })
 })

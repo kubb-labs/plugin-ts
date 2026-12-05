@@ -1,7 +1,7 @@
 import type { ast } from '@internals/ast'
 import path from 'node:path'
 import { operationKey, useKubb } from '@kubb/kit'
-import type { Exclude, TemplateContext, Include, Override, Variants } from '@kubb/kit'
+import type { Exclude, TemplateContext, Include, Override } from '@kubb/kit'
 import { pluginClientName } from './resolveClient.ts'
 
 /**
@@ -47,7 +47,6 @@ type ClientPluginOptions = {
   exclude?: Array<Exclude>
   include?: Array<Include>
   override?: Array<Override<Omit<ClientPluginOptions, 'override'>>>
-  variants?: Array<Variants<Omit<ClientPluginOptions, 'variants'>>>
 }
 
 // Names the hook and MCP handler bodies bind around the client call, which would shadow an operation of the same name.
@@ -99,8 +98,8 @@ export function resolveClientOperation({ node, pluginName }: ResolveClientOperat
   return ctx.memo(`${pluginName}:clientOperation:${node.operationId}`, () => {
     const resolver = ctx.getResolver(pluginName)
     const pluginOptions = (ctx.requirePlugin(pluginName).options ?? {}) as ClientPluginOptions
-    const { exclude, include, override, variants } = pluginOptions
-    const operationOptions = resolver.default.options(node, { options: pluginOptions, exclude, include, override, variants, variant: 'default' })
+    const { exclude, include, override } = pluginOptions
+    const operationOptions = resolver.default.options(node, { options: pluginOptions, exclude, include, override })
     if (!operationOptions) return null
 
     const importName = resolver.resolveName({ key: operationKey(node), name: resolver.name(node.operationId) })

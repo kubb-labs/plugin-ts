@@ -46,7 +46,6 @@ export const pluginSwr = defineExtension<PluginSwr>({
       exclude = [],
       include,
       override = [],
-      variants,
       mutation = {},
       query = {},
       mutationKey = mutationKeyTransformer,
@@ -77,7 +76,6 @@ export const pluginSwr = defineExtension<PluginSwr>({
       exclude,
       include,
       override,
-      variants,
       resolver,
     }
   },

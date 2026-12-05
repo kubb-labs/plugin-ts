@@ -3,13 +3,8 @@
 * Do not edit manually.
 */
 
+import type { TypeEnumKey } from './TypeEnum'
 import type { Vehicle } from './Vehicle'
-
-export const typeEnum = {
-  SUV: 'SUV',
-} as const;
-
-export type TypeEnumKey = (typeof typeEnum)[keyof typeof typeEnum]
 
 export type SUV = Vehicle & {
   type?: TypeEnumKey;

@@ -1,5 +1,5 @@
 import type { ast } from '@internals/ast'
-import type { ParamNames, PluginOptions, ResolvedPluginOptions, SchemaNames, SchemaResponseNames } from '@internals/shared/types'
+import type { PluginOptions, ResolvedPluginOptions } from '@internals/shared/types'
 import type { PluginType, Resolver, ResolverInput } from '@kubb/kit'
 import type { PrinterZodFactory, PrinterZodNodes } from './printers/printerZod.ts'
 import type { PrinterZodMiniFactory, PrinterZodMiniNodes } from './printers/printerZodMini.ts'
@@ -16,27 +16,154 @@ export type ResolverZod = Resolver & {
   /**
    * Names derived from a component schema: its inferred types and the request (input) direction
    * variant, where a date-bearing component encodes `Date` back to a wire `string`.
-   *
-   * @example Input schema names
-   * `resolver.schema.inputName('order') // → 'orderInputSchema'`
    */
-  schema: SchemaNames
+  schema: {
+    /**
+     * Resolves the schema type name (inferred type from schema).
+     *
+     * @example Schema type names
+     * `resolver.schema.typeName('pet') // → 'PetSchemaType'`
+     */
+    typeName(name: string): string
+    /**
+     * Resolves the generated type name from the schema.
+     *
+     * @example Type names
+     * `resolver.schema.type('petSchema') // → 'PetSchemaType'`
+     */
+    type(name: string): string
+    /**
+     * Resolves the schema function name for the request (input) direction of a
+     * date-bearing component, where `Date` is encoded back to a wire `string`.
+     *
+     * @example Input schema names
+     * `resolver.schema.inputName('order') // → 'orderInputSchema'`
+     */
+    inputName(name: string): string
+    /**
+     * Resolves the inferred type name for the request (input) direction variant.
+     *
+     * @example Input schema type names
+     * `resolver.schema.inputTypeName('order') // → 'OrderInputSchemaType'`
+     */
+    inputTypeName(name: string): string
+    /**
+     * Resolves the type guard function name for a schema.
+     *
+     * @example Type guard names
+     * `resolver.schema.isName('pet') // → 'isPet'`
+     */
+    isName(name: string): string
+    /**
+     * Resolves the assertion function name for a schema.
+     *
+     * @example Assertion names
+     * `resolver.schema.assertName('pet') // → 'assertPet'`
+     */
+    assertName(name: string): string
+  }
   /**
    * Names for an operation's parameters: an individual parameter and the grouped path, query, and
    * header schemas.
-   *
-   * @example Path parameter names
-   * `resolver.param.path(node, param) // → 'deletePetPathSchema'`
    */
-  param: ParamNames
+  param: {
+    /**
+     * Resolves the schema name for an individual parameter.
+     *
+     * @example Individual parameter name
+     * `resolver.param.name(node, param) // → 'deletePetPathPetIdSchema'`
+     */
+    name(node: ast.OperationNode, param: ast.ParameterNode): string
+    /**
+     * Resolves the name for an operation's grouped path parameters schema.
+     *
+     * @example Path parameters names
+     * `resolver.param.path(node, param) // → 'deletePetPathSchema'`
+     */
+    path(node: ast.OperationNode, param: ast.ParameterNode): string
+    /**
+     * Resolves the name for an operation's grouped query parameters schema.
+     *
+     * @example Query parameters names
+     * `resolver.param.query(node, param) // → 'findPetsByStatusQuerySchema'`
+     */
+    query(node: ast.OperationNode, param: ast.ParameterNode): string
+    /**
+     * Resolves the name for an operation's grouped header parameters schema.
+     *
+     * @example Header parameters names
+     * `resolver.param.headers(node, param) // → 'deletePetHeadersSchema'`
+     */
+    headers(node: ast.OperationNode, param: ast.ParameterNode): string
+    /**
+     * Resolves the name for an operation's grouped cookie parameters schema.
+     *
+     * @example Cookie parameters names
+     * `resolver.param.cookies(node, param) // → 'getCookiesCookiesSchema'`
+     */
+    cookies(node: ast.OperationNode, param: ast.ParameterNode): string
+  }
   /**
    * Names for an operation's responses: per-status schemas, the request body, and the combined,
    * union, and error names.
-   *
-   * @example Response status names
-   * `resolver.response.status(node, '200') // → 'listPetsStatus200Schema'`
    */
-  response: SchemaResponseNames
+  response: {
+    /**
+     * Resolves the name for an operation response by status code.
+     *
+     * @example Response status names
+     * `resolver.response.status(node, '200') // → 'listPetsStatus200Schema'`
+     */
+    status(node: ast.OperationNode, statusCode: ast.StatusCode): string
+    /**
+     * Resolves the name for the headers a response declares. The schema holds the spec's header names and types,
+     * so it does not parse a fetch `Headers` object, whose names are lower case and whose values are strings.
+     *
+     * @example Response headers names
+     * `resolver.response.headers(node, '200') // → 'listPetsStatus200HeadersSchema'`
+     */
+    headers(node: ast.OperationNode, statusCode: ast.StatusCode): string
+    /**
+     * Resolves the request body schema name.
+     *
+     * @example Request body names
+     * `resolver.response.body(node) // → 'createPetBodySchema'`
+     */
+    body(node: ast.OperationNode): string
+    /**
+     * Resolves the name for the per-status record of all operation responses. Only meaningful when
+     * `inferred: true`, since the schema and type this name points to are generated only in that
+     * case. Generated clients key their `RequestResult` on the inferred type.
+     *
+     * @example Responses collection names
+     * `resolver.response.responses(node) // → 'listPetsResponsesSchema'`
+     */
+    responses(node: ast.OperationNode): string
+    /**
+     * Resolves the name for the union of all operation responses.
+     *
+     * @example Response union names
+     * `resolver.response.response(node) // → 'listPetsResponseSchema'`
+     */
+    response(node: ast.OperationNode): string
+    /**
+     * Resolves the name for the union of an operation's error (non-2xx) responses. Generated clients
+     * validate the error body against this on the non-throw path.
+     *
+     * @example Error union names
+     * `resolver.response.error(node) // → 'listPetsErrorSchema'`
+     */
+    error(node: ast.OperationNode): string
+    /**
+     * Resolves the inferred type name for an operation's combined `{ body, path, query, headers }`
+     * options object. Only meaningful when `inferred: true`, since the schema and type this name
+     * points to are generated only in that case.
+     *
+     * @example Options type names
+     * `resolver.response.options(node) // → 'ListPetsOptionsSchemaType'`
+     */
+    options(node: ast.OperationNode): string
+  }
 }
 
 export type CompileOptions = {

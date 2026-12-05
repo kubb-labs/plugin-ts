@@ -1,5 +1,4 @@
-import { resolverHandler } from '@internals/shared'
-import { createResolver, operationKey } from '@kubb/kit'
+import { casing, createResolver, operationKey } from '@kubb/kit'
 import type { PluginMcp } from '../types.ts'
 
 const toolNameLimit = 64
@@ -18,7 +17,15 @@ const toolNameLimit = 64
  */
 export const resolverMcp = createResolver<PluginMcp>({
   pluginName: 'plugin-mcp',
-  ...resolverHandler,
+  name(name) {
+    return this.memo(`name:${name}`, () => casing.camel(name, { suffix: 'handler' }))
+  },
+  handler: {
+    name(node) {
+      const name = this.name(node.operationId)
+      return this.resolveName({ key: operationKey(node, 'handler', 'name'), name })
+    },
+  },
   tool: {
     name(node) {
       const names = this.memo('plugin-mcp:toolNames', () => new Map<string, string>())

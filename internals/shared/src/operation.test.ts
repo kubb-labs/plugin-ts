@@ -406,35 +406,11 @@ describe('schema builders for an operation', () => {
         { contentType: 'application/json', schema: string },
         { contentType: 'application/xml', schema: string },
       ],
-      (variant) => (variant ? `body_${variant}` : 'body'),
+      'body',
     )
 
-    expect(entries.map((entry) => entry.name)).toStrictEqual(['body_json', 'body_xml', 'body'])
-    expect(entries.at(-1)?.schema).toMatchObject({ type: 'union', members: [{ name: 'body_json' }, { name: 'body_xml' }] })
-  })
-
-  test('buildContentTypeEntries numbers a taken name when a resolver patch ignores the variant', () => {
-    const entries = buildContentTypeEntries(
-      [
-        { contentType: 'application/json', schema: string },
-        { contentType: 'application/json; charset=utf-8', schema: string },
-      ],
-      () => 'body',
-    )
-
-    expect(entries.map((entry) => entry.name)).toStrictEqual(['bodyJson', 'bodyJson2', 'body'])
-  })
-
-  test('buildContentTypeEntries keeps a trailing `Data` last when a resolver patch ignores the variant', () => {
-    const entries = buildContentTypeEntries(
-      [
-        { contentType: 'application/json', schema: string },
-        { contentType: 'multipart/form-data', schema: string },
-      ],
-      () => 'AddPetData',
-    )
-
-    expect(entries.map((entry) => entry.name)).toStrictEqual(['AddPetJsonData', 'AddPetFormData', 'AddPetData'])
+    expect(entries.map((entry) => entry.name)).toStrictEqual(['bodyJson', 'bodyXml', 'body'])
+    expect(entries.at(-1)?.schema).toMatchObject({ type: 'union', members: [{ name: 'bodyJson' }, { name: 'bodyXml' }] })
   })
 
   test('buildResponseUnionSchema returns one ref, a union, an unknown fallback, or nothing', () => {

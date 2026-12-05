@@ -1,5 +1,5 @@
 import { ast } from '@internals/ast'
-import { buildOperationSchemaEntries, requirePrinter, resolveImportLocation, schemaComments } from '@internals/shared'
+import { buildOperationSchemaEntries, requirePrinter, schemaComments } from '@internals/shared'
 import { File } from '@kubb/renderer-jsx'
 import { defineTemplate } from '@kubb/kit'
 import { Zod } from '../components/Zod.tsx'
@@ -16,8 +16,7 @@ export const zodOperation = defineTemplate<PluginZod>({
   kind: ast.node.kinds.operation,
   render(node, ctx) {
     if (!ast.http.isOperation(node)) return null
-    const { compile, mini, inferred, importPath } = ctx.options
-    const importLocation = resolveImportLocation(node)
+    const { output, compile, mini, inferred, importPath, group } = ctx.options
     const printer = requirePrinter(ctx)
 
     const isZodImport = importPath === 'zod' || importPath === 'zod/mini'
@@ -49,7 +48,8 @@ export const zodOperation = defineTemplate<PluginZod>({
       const imports = ctx.resolver.imports({
         node: schema,
         root: ctx.root,
-        ...importLocation,
+        output,
+        group: group ?? undefined,
         checks: true,
         name: (schemaName) => (directionalRefNames?.has(schemaName) ? ctx.resolver.schema.inputName(schemaName) : ctx.resolver.name(schemaName)),
       })

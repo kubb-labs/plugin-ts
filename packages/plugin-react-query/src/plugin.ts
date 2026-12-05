@@ -4,7 +4,15 @@ import { version } from '../package.json'
 import { resolveContractClient } from '@internals/client'
 import { pluginTsName } from '@kubb/plugin-ts'
 import { mutationKeyTransformer, queryKeyTransformer, resolveInfiniteConfig, resolveMutationConfig, resolveQueryConfig } from '@internals/tanstack-query'
-import { customHookOptionsFileOperations, hookOptionsOperations, mutationOperation, queryOperation } from './templates'
+import {
+  customHookOptionsFileOperations,
+  hookOptionsOperations,
+  infiniteQueryOperation,
+  mutationOperation,
+  queryOperation,
+  suspenseInfiniteQueryOperation,
+  suspenseQueryOperation,
+} from './templates'
 import { resolverReactQuery } from './resolvers/resolverReactQuery.ts'
 import type { PluginReactQuery, ResolverReactQuery } from './types.ts'
 import { withQueryKeyPath, withQueryKeyTemplate } from './withQueryKey.ts'
@@ -51,7 +59,6 @@ export const pluginReactQuery = defineExtension<PluginReactQuery>({
       exclude = [],
       include,
       override = [],
-      variants,
       suspense = false,
       infinite = false,
       mutation = {},
@@ -72,6 +79,9 @@ export const pluginReactQuery = defineExtension<PluginReactQuery>({
     addMacro(...(userMacros ?? []))
 
     addTemplate(queryOperation)
+    addTemplate(suspenseQueryOperation)
+    addTemplate(infiniteQueryOperation)
+    addTemplate(suspenseInfiniteQueryOperation)
     addTemplate(mutationOperation)
     addTemplate(hookOptionsOperations)
     addTemplate(customHookOptionsFileOperations)
@@ -95,7 +105,6 @@ export const pluginReactQuery = defineExtension<PluginReactQuery>({
       exclude,
       include,
       override,
-      variants,
       resolver,
     }
   },

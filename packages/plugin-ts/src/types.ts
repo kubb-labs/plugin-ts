@@ -1,5 +1,5 @@
 import type { ast } from '@internals/ast'
-import type { ParamNames, PluginOptions, ResolvedPluginOptions, ResponseNames } from '@internals/shared/types'
+import type { PluginOptions, ResolvedPluginOptions } from '@internals/shared/types'
 import type { PluginType, Resolver, ResolverInput } from '@kubb/kit'
 import type { PrinterTsFactory, PrinterTsNodes } from './printers/printerTs.ts'
 /**
@@ -11,18 +11,56 @@ import type { PrinterTsFactory, PrinterTsNodes } from './printers/printerTs.ts'
 export type ResolverTs = Resolver & {
   /**
    * Naming for an operation's parameters, grouped by location.
-   *
-   * @example Path parameter names
-   * `resolver.param.path(node, param) // → 'GetPetByIdPath'`
    */
-  param: ParamNames
+  param: {
+    /**
+     * Resolves the type name for an individual parameter.
+     *
+     * @example Individual parameter name
+     * `resolver.param.name(node, param) // → 'DeletePetPathPetId'`
+     */
+    name(node: ast.OperationNode, param: ast.ParameterNode): string
+    /**
+     * Resolves the name for an operation's grouped path parameters type.
+     *
+     * @example Path parameters names
+     * `resolver.param.path(node, param) // → 'GetPetByIdPath'`
+     */
+    path(node: ast.OperationNode, param: ast.ParameterNode): string
+    /**
+     * Resolves the name for an operation's grouped query parameters type.
+     *
+     * @example Query parameters names
+     * `resolver.param.query(node, param) // → 'FindPetsByStatusQuery'`
+     */
+    query(node: ast.OperationNode, param: ast.ParameterNode): string
+    /**
+     * Resolves the name for an operation's grouped header parameters type.
+     *
+     * @example Header parameters names
+     * `resolver.param.headers(node, param) // → 'DeletePetHeaders'`
+     */
+    headers(node: ast.OperationNode, param: ast.ParameterNode): string
+    /**
+     * Resolves the name for an operation's grouped cookie parameters type.
+     *
+     * @example Cookie parameters names
+     * `resolver.param.cookies(node, param) // → 'GetCookiesCookies'`
+     */
+    cookies(node: ast.OperationNode, param: ast.ParameterNode): string
+  }
   /**
    * Naming for an operation's request and response types.
-   *
-   * @example Response status names
-   * `resolver.response.status(node, '200') // → 'ListPetsStatus200'`
    */
-  response: ResponseNames & {
+  response: {
+    /**
+     * Resolves the name for an operation response by status code.
+     * Encapsulates the `<operationId> Status <statusCode>` template with PascalCase applied to the result.
+     *
+     * @example Response status names
+     * `resolver.response.status(node, '200') // → 'ListPetsStatus200'`
+     */
+    status(node: ast.OperationNode, statusCode: ast.StatusCode): string
     /**
      * Resolves the name for the headers a response declares.
      *
@@ -38,6 +76,27 @@ export type ResolverTs = Resolver & {
      * `resolver.response.options(node) // → 'ListPetsOptions'`
      */
     options(node: ast.OperationNode): string
+    /**
+     * Resolves the name for the collection of all operation responses (`Responses`).
+     *
+     * @example Responses collection names
+     * `resolver.response.responses(node) // → 'ListPetsResponses'`
+     */
+    responses(node: ast.OperationNode): string
+    /**
+     * Resolves the name for the union of all operation responses (`Response`).
+     *
+     * @example Response union names
+     * `resolver.response.response(node) // → 'ListPetsResponse'`
+     */
+    response(node: ast.OperationNode): string
+    /**
+     * Resolves the request body type name.
+     *
+     * @example Request body type name
+     * `resolver.response.body(node) // → 'CreatePetBody'`
+     */
+    body(node: ast.OperationNode): string
   }
   /**
    * Naming for enum schemas.

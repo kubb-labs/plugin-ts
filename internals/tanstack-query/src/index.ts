@@ -1,11 +1,10 @@
-export { defineMutationTemplate, HookFile, type QueryHookVariant, resolveHookFile, resolveQueryHook } from './components/HookFile.tsx'
+export { HookFile, resolveHookFile } from './components/HookFile.tsx'
 export { InfiniteQueryOptions } from './components/InfiniteQueryOptions.tsx'
 export { MutationKey, mutationKeyTransformer } from './components/MutationKey.tsx'
 export {
   createMutationResolver,
   createQueryResolver,
   hookFileName,
-  hookFileVariants,
   type HookFileVariant,
   type MutationResolver,
   type QueryResolver,
@@ -43,7 +42,6 @@ export {
   maybeRefOrGetter,
   maybeValueOrGetter,
   queryKeyGroupOrder,
-  resolveHookVariants,
   resolveInfiniteConfig,
   resolveMutationConfig,
   resolvePageParamType,

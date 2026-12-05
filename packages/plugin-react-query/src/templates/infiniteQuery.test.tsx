@@ -8,7 +8,7 @@ import { mutationKeyTransformer, queryKeyTransformer } from '@internals/tanstack
 import type { KeyTransformer } from '@internals/tanstack-query'
 import { resolverReactQuery } from '../resolvers/resolverReactQuery.ts'
 import type { PluginReactQuery } from '../types.ts'
-import { queryOperation } from './query.tsx'
+import { infiniteQueryOperation } from './infiniteQuery.tsx'
 
 const defaultOptions: PluginReactQuery['resolvedOptions'] = {
   client: { kind: 'contract', pluginName: 'plugin-axios' },
@@ -125,8 +125,7 @@ describe('infiniteQueryGenerator operation', () => {
     const plugin = createMockedPlugin<PluginReactQuery>({ name: 'plugin-react-query', options, resolver: resolverReactQuery })
     const driver = createMultiPluginDriver(props.name, plugins)
 
-    await renderTemplate(queryOperation, props.node, {
-      variant: 'infiniteQuery',
+    await renderTemplate(infiniteQueryOperation, props.node, {
       config: testConfig,
       adapter: createMockedAdapter(),
       driver,
@@ -149,8 +148,7 @@ describe('infiniteQueryGenerator operation with hooks disabled', () => {
     const plugin = createMockedPlugin<PluginReactQuery>({ name: 'plugin-react-query', options, resolver: resolverReactQuery })
     const driver = createMultiPluginDriver('hooksDisabled', plugins)
 
-    await renderTemplate(queryOperation, findByTagsNode, {
-      variant: 'infiniteQuery',
+    await renderTemplate(infiniteQueryOperation, findByTagsNode, {
       config: testConfig,
       adapter: createMockedAdapter(),
       driver,
@@ -170,8 +168,7 @@ describe('infiniteQueryGenerator queryKey', () => {
     const plugin = createMockedPlugin<PluginReactQuery>({ name: 'plugin-react-query', options, resolver: resolverReactQuery })
     const driver = createMultiPluginDriver('customQueryKey', plugins)
 
-    await renderTemplate(queryOperation, findByTagsNode, {
-      variant: 'infiniteQuery',
+    await renderTemplate(infiniteQueryOperation, findByTagsNode, {
       config: testConfig,
       adapter: createMockedAdapter(),
       driver,

@@ -8,7 +8,6 @@ import {
   getDefaultPageParamsWarning,
   hasQueryKeyParams,
   matchesInfinite,
-  resolveHookVariants,
   resolveInfiniteConfig,
   resolveMutationConfig,
   resolveQueryConfig,
@@ -244,47 +243,6 @@ describe('matchesInfinite', () => {
 
   test('skips an operation without the queryParam', () => {
     expect(matchesInfinite(listPetsNode(pageSchema, 'cursor'), infinite())).toBe(false)
-  })
-})
-
-describe('resolveHookVariants', () => {
-  const query = { methods: ['GET'], importPath: '@tanstack/react-query' }
-  const mutation = { methods: ['POST'], importPath: '@tanstack/react-query' }
-  const none = { query: false, suspenseQuery: false, infiniteQuery: false, suspenseInfiniteQuery: false, mutation: false }
-
-  test('gives a query every hook its options turn on', () => {
-    const node = listPetsNode(pageSchema)
-
-    expect(resolveHookVariants(node, { query, mutation, hooks: true })).toStrictEqual({ ...none, query: true })
-    expect(resolveHookVariants(node, { query, mutation, hooks: true, suspense: {}, infinite: infinite() })).toStrictEqual({
-      query: true,
-      suspenseQuery: true,
-      infiniteQuery: true,
-      suspenseInfiniteQuery: true,
-      mutation: false,
-    })
-  })
-
-  test('keeps only the plain query without hooks', () => {
-    expect(resolveHookVariants(listPetsNode(pageSchema), { query, mutation, hooks: false, suspense: {}, infinite: infinite() })).toStrictEqual({
-      ...none,
-      query: true,
-    })
-  })
-
-  test('skips the infinite hooks for an operation without the queryParam', () => {
-    expect(resolveHookVariants(listPetsNode(pageSchema, 'cursor'), { query, mutation, hooks: true, suspense: {}, infinite: infinite() })).toStrictEqual({
-      ...none,
-      query: true,
-      suspenseQuery: true,
-    })
-  })
-
-  test('gives a mutation only the mutation hook', () => {
-    const node = { ...listPetsNode(pageSchema), method: 'POST' as const }
-
-    expect(resolveHookVariants(node, { query, mutation, hooks: true, suspense: {}, infinite: infinite() })).toStrictEqual({ ...none, mutation: true })
-    expect(resolveHookVariants(node, { query, mutation: false, hooks: true })).toStrictEqual(none)
   })
 })
 
