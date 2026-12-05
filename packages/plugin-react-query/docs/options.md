@@ -241,7 +241,7 @@ Query parameter that carries the page cursor.
 
 #### infinite.initialPageParam
 
-`pageParam` of the first fetch, with the type of the query parameter.
+`pageParam` of the first fetch. Set it to a value of the query parameter's type.
 
 |          |           |
 | -------- | --------- |

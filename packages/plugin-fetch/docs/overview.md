@@ -7,7 +7,7 @@ Each function takes grouped `path`, `query`, `headers`, `cookies`, and `body` op
 ## Setup
 
 - Add `@kubb/plugin-ts` for the operation types, or `@kubb/plugin-zod` with `inferred: true`.
-- When you set `validator`, add `@kubb/plugin-zod` with `zod` v4, or `@kubb/plugin-valibot`. Generation fails without it.
+- When you set `validator`, add `@kubb/plugin-zod` with `zod` v4, or `@kubb/plugin-valibot` with `valibot` 1.2 or later. Generation fails without the plugin.
 - No HTTP client package is needed. The code calls the global `fetch`.
 
 ## Options worth knowing

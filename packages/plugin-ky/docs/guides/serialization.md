@@ -106,7 +106,7 @@ To pick a request content type, set `contentType` on the call. A body without a 
 - For a `FormData` body, the runtime removes `Content-Type`, so the transport sets it with the multipart boundary.
 - XML, YAML, and CSV have no built-in encoder, so an object under one throws a `TypeError`. Pass the encoded string, cast to the body type (`body: xml as unknown as AddPetBodyXml`), or add a media type.
 
-See also [Default content types](#default-content-types) and [`bigint` request bodies](#bigint-request-bodies).
+See also [Default content types](https://kubb.dev/extensions/kubb-labs/plugin-ky/guides/serialization#default-content-types) and [`bigint` request bodies](https://kubb.dev/extensions/kubb-labs/plugin-ky/guides/serialization#bigint-request-bodies).
 
 ## Add a media type
 
@@ -126,7 +126,7 @@ client.setConfig({
 })
 ```
 
-For how handlers combine, see [Media type merge order](#media-type-merge-order). A streaming format adds `stream`, which reads a 2xx body item by item. The runtime validates each item:
+For how handlers combine, see [Media type merge order](https://kubb.dev/extensions/kubb-labs/plugin-ky/guides/serialization#media-type-merge-order). A streaming format adds `stream`, which reads a 2xx body item by item. The runtime validates each item:
 
 ```typescript
 client.setConfig({

@@ -98,7 +98,7 @@ return getPetHandlerResponse200(data ?? createGetPetResponse())
 
 ::
 
-Each handler file also exports a response helper per status code, such as `getPetHandlerResponse404(data)`. Return one from the callback to mock that status:
+Each handler file also exports a response helper per documented status code, such as `getPetHandlerResponse404(data)`. Return one from the callback to mock that status:
 
 ```typescript [test-server.ts]
 getPetHandler(() => getPetHandlerResponse404())

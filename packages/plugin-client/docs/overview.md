@@ -11,7 +11,7 @@ The Client plugin turns each OpenAPI operation into a typed function that calls 
 
 - Set the required `importPath` to your client module.
 - Add `@kubb/plugin-ts` for the operation types, or `@kubb/plugin-zod` with `inferred: true`.
-- With `validator`, add the schema plugin it names: `@kubb/plugin-zod` with `zod` v4, or `@kubb/plugin-valibot`. Generation fails without it.
+- With `validator`, add the schema plugin it names: `@kubb/plugin-zod` with `zod` v4, or `@kubb/plugin-valibot` with `valibot` 1.2 or later. Generation fails without the plugin.
 
 ## Options worth knowing
 

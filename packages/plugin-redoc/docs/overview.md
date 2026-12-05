@@ -7,7 +7,7 @@ The Redoc plugin generates one Redoc HTML page with your OpenAPI spec embedded. 
 
 ## Setup
 
-No other plugins or packages are needed. The adapter must produce an OpenAPI 3 or Swagger 2 document, as the default `adapterOas` does. Otherwise the build fails with `KUBB_ADAPTER_REQUIRED`.
+No other plugins or packages are needed. The adapter must produce an OpenAPI or Swagger document, as the default `adapterOas` does. Otherwise the build fails with `KUBB_ADAPTER_REQUIRED`.
 
 ## Options worth knowing
 

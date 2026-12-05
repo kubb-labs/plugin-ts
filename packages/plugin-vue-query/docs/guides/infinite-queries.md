@@ -81,7 +81,7 @@ Generation prints this warning for the operation:
 findPetsByTags: the default infinite page params expect an array response and never end for this one. Set `infinite.getNextPageParam` (or `nextParam`) to read the next page from the response.
 ```
 
-Without `getNextPageParam`, `nextParam`, or `cursorParam`, the composable counts pages until a page is an empty array, so generation warns for any non-array response. It skips the warning when `previousParam` or `getPreviousPageParam` is set, though the count still never ends.
+Without `getNextPageParam`, `nextParam`, or `cursorParam`, the composable counts pages until a page is an empty array, so generation warns when the response schema is not an array. It skips the warning when `previousParam` or `getPreviousPageParam` is set, though the count still never ends.
 
 To fix it, set `nextParam` to the cursor path, or `getNextPageParam` to compute the next page.
 

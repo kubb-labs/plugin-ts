@@ -20,7 +20,7 @@ The examples set [`integerType: 'number'`](https://kubb.dev/extensions/kubb-labs
 | `client`                                      | Another client function for this call, such as a signed or per-tenant client.                                                     |
 | Any other key                                 | Passed to your client as is, such as `signal`.                                                                                    |
 
-Path keys keep their spec names. See [Path parameter names](#path-parameter-names).
+Path keys keep their spec names unless you set `pathParamsCasing`. See [Path parameter names](https://kubb.dev/extensions/kubb-labs/plugin-client/guides/calling-operations#path-parameter-names).
 
 ## Handle errors
 

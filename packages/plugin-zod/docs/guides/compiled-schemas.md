@@ -35,7 +35,7 @@ Kubb leaves these schemas without `z.compile(...)`:
 
 ## Coerced and int64 fields
 
-`format: int64` schemas typed as `bigint`, the adapter default, are always coerced, as are the schemas [`coercion`](https://kubb.dev/extensions/kubb-labs/plugin-zod/guides/coercion) covers.
+`format: int64` schemas typed as `bigint`, the adapter default, are always coerced. Other schemas are coerced only when [`coercion`](https://kubb.dev/extensions/kubb-labs/plugin-zod/guides/coercion) covers them.
 
 - An object or array with a coerced field is still compiled. Zod runs that field on its interpreter.
 - To compile an `int64` schema, set [`integerType: 'number'`](https://kubb.dev/extensions/kubb-labs/adapter-oas/options#integertype) on the adapter.

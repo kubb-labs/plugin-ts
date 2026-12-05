@@ -82,7 +82,7 @@ The server name comes from `info.title` in your spec. The `args` path is relativ
 
 MCP clients reject other tool names, so `pets.list/v2` becomes `pets_list_v2`. When two operations get the same name, the later one gets a `_2` suffix, then `_3`.
 
-A non-2xx response throws, and the assistant sees a tool error. See [Tool calls and results](#tool-calls-and-results) and [Streaming operations](#streaming-operations), which get no tool.
+A non-2xx response throws, and the assistant sees a tool error. See [Tool calls and results](https://kubb.dev/extensions/kubb-labs/plugin-mcp/guides/server#tool-calls-and-results) and [Streaming operations](https://kubb.dev/extensions/kubb-labs/plugin-mcp/guides/server#streaming-operations), which get no tool.
 
 ## Claude Desktop
 

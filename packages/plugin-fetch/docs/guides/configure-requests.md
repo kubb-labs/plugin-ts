@@ -55,7 +55,7 @@ client.setConfig({
 })
 ```
 
-Without `auth`, the client sends no credentials. The scheme decides where the token goes:
+Without `auth`, the client adds no token. The scheme decides where the token goes:
 
 | Scheme in the spec | `auth` gets                              | The token goes to               |
 | ------------------ | ---------------------------------------- | ------------------------------- |

@@ -131,7 +131,7 @@ Default. Every generated function takes `auth` as an optional option. Use it wit
 :::
 
 :::field{name="mode: 'required'"}
-A function whose operation needs a security scheme takes `auth` as a required option, so a missing token fails at compile time. An operation without `security`, or one that allows `{}` (anonymous access), keeps it optional.
+A function whose operation needs a security scheme takes `auth` as a required option, so leaving it out fails at compile time. An operation without `security`, or one that allows `{}` (anonymous access), keeps it optional.
 :::
 
 ::

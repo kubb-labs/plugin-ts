@@ -12,4 +12,4 @@ Shorter docs pages, with corrected format mappings for Zod and Valibot.
 
 - Map `format: byte` to `z.base64()` in the Zod format table. Only `binary` maps to `z.instanceof(Blob)`.
 - Say that the Valibot plugin writes `v.title()`, `v.description()`, and `v.metadata({ examples })`.
-- Say that `format: int64` coerces only when the adapter types it as `bigint`.
+- Say that only `format: int64` fields typed as `bigint` always coerce.
