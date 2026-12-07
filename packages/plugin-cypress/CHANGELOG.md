@@ -1,5 +1,13 @@
 # @kubb/plugin-cypress
 
+## 5.5.11
+
+### Patch Changes
+
+- [#1699](https://github.com/kubb-labs/plugins/pull/1699) [`6e7001f`](https://github.com/kubb-labs/plugins/commit/6e7001f4fb58bdceb28a0221b3cb023c4b04259a) Thanks [@stijnvanhulle](https://github.com/stijnvanhulle)! - Use Kubb 5.34.0. The generated code is the same.
+- Updated dependencies [[`6e7001f`](https://github.com/kubb-labs/plugins/commit/6e7001f4fb58bdceb28a0221b3cb023c4b04259a)]:
+  - @kubb/plugin-ts@6.0.11
+
 ## 5.5.10
 
 ### Patch Changes
