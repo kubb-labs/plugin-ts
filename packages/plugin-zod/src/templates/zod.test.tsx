@@ -525,11 +525,11 @@ if (fooSchema.safeParse({}).success !== ${!required}) throw new Error('Invalid r
       `)
     })
 
-    test("['jsdoc', 'schema'] prints both, 'none' prints neither", async () => {
+    test("['jsdoc', 'schema'] prints both, false prints neither", async () => {
       const both = await render({ meta: resolveMetaOptions(['jsdoc', 'schema']) })
       expect(both).toContain('/**\n * Pet\n * A pet in the store.\n * @deprecated\n * @example {"name":"Rex"}\n */')
       expect(both).toContain(`.meta({ title: 'Pet', description: 'A pet in the store.', deprecated: true, examples: [{"name":"Rex"}] })`)
-      expect(await render({ meta: resolveMetaOptions('none') })).not.toMatch(/\/\*\*|\.meta\(/)
+      expect(await render({ meta: resolveMetaOptions(false) })).not.toMatch(/\/\*\*|\.meta\(|\.describe\(/)
     })
 
     test('mini prints the runtime fields as a z.meta() check', async () => {

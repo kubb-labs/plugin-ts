@@ -78,7 +78,7 @@ pluginZod({
   // JSDoc for editors and Zod metadata at runtime.
   meta: ['jsdoc', 'schema'],
   // Or only the description at runtime: meta: { description: ['jsdoc', 'schema'] }
-  // Or drop all metadata: meta: 'none'
+  // Or drop all metadata: meta: false
 })
 ```
 

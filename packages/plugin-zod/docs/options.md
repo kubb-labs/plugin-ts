@@ -224,8 +224,8 @@ A JSDoc comment above the schema const and above each object property, which edi
 Both.
 :::
 
-:::field{name="'none'"}
-Neither. Same as `[]`.
+:::field{name="false"}
+Neither. `meta: false` leaves out all metadata.
 :::
 
 ::

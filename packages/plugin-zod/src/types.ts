@@ -186,9 +186,9 @@ export type CompileOptions = {
 export type MetaTarget = 'jsdoc' | 'schema'
 
 /**
- * Where one metadata field is printed: one target, both as `['jsdoc', 'schema']`, or `'none'` (same as `[]`).
+ * Where one metadata field is printed: one target, both as `['jsdoc', 'schema']`, or `false` to leave it out.
  */
-export type MetaPlacement = MetaTarget | 'none' | Array<MetaTarget>
+export type MetaPlacement = MetaTarget | Array<MetaTarget> | false
 
 /**
  * The OpenAPI metadata fields plugin-zod can print.

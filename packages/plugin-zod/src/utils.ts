@@ -108,7 +108,7 @@ export const defaultMetaOptions: ResolvedMetaOptions = {
 }
 
 function toTargets(placement: MetaPlacement): Array<MetaTarget> {
-  if (placement === 'none') return []
+  if (placement === false) return []
   return [...new Set(Array.isArray(placement) ? placement : [placement])]
 }
 
@@ -119,7 +119,7 @@ function toTargets(placement: MetaPlacement): Array<MetaTarget> {
 export function resolveMetaOptions(option?: MetaPlacement | MetaOptions): ResolvedMetaOptions {
   const placementOf = (field: MetaField): Array<MetaTarget> => {
     if (option === undefined) return [...defaultMetaOptions[field]]
-    if (typeof option === 'string' || Array.isArray(option)) return toTargets(option)
+    if (option === false || typeof option === 'string' || Array.isArray(option)) return toTargets(option)
     const placement = option[field]
     return placement === undefined ? [...defaultMetaOptions[field]] : toTargets(placement)
   }

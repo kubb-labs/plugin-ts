@@ -133,7 +133,7 @@ describe('resolveMetaOptions', () => {
   })
 
   test('a single placement applies to every field', () => {
-    expect(resolveMetaOptions('none')).toEqual({ title: [], description: [], deprecated: [], examples: [] })
+    expect(resolveMetaOptions(false)).toEqual({ title: [], description: [], deprecated: [], examples: [] })
     expect(resolveMetaOptions(['jsdoc', 'schema', 'jsdoc'])).toEqual({
       title: ['jsdoc', 'schema'],
       description: ['jsdoc', 'schema'],
@@ -143,7 +143,7 @@ describe('resolveMetaOptions', () => {
   })
 
   test('an object keeps the default for each field it omits', () => {
-    expect(resolveMetaOptions({ description: 'schema', examples: 'none' })).toEqual({
+    expect(resolveMetaOptions({ description: 'schema', examples: false })).toEqual({
       title: ['jsdoc'],
       description: ['schema'],
       deprecated: ['jsdoc'],
