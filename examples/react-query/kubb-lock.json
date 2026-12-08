@@ -2,7 +2,7 @@
   "lockfileVersion": 1,
   "inputs": {
     "src/gen": {
-      "hash": "a3e28f26679ef9770b0e5e43d000f56e848512b83f3389c22904a0ab0c19f018",
+      "hash": "5c048206cff60560d6fad09d8bbe058a3999f9a4da291457fd2e704a246157e2",
       "sources": ["petStore.yaml"]
     }
   },
@@ -12,16 +12,16 @@
       "output": "5c6028d46a485a3879bfb45bb16a3b9ff98b2a7f59e3fa1917542562a0425b34"
     },
     "src/gen/.kubb/client.ts": {
-      "source": "3e8d46a101662383b93ac31b33bf943d614f6d777bdb5a1521b6c50c947e15e6",
-      "output": "8d2909bdb00d540ad5a14d386380e2498d27140ae26d468909109c7bb36fdb3a"
+      "source": "401efe7b67456b855965fade2b3f38558d208b6cb16ec0445c0b5c4967edb608",
+      "output": "98a6b86609da4ce03444a6a163ad21416b918bdb8a2a7ba0e4fded276b830421"
     },
     "src/gen/.kubb/config.ts": {
       "source": "e3ce26b6b4213b81c3d90473467ab014cb2a527a37128a616bd3b8cb7755617d",
       "output": "b10b821febd6e5edd73001d43954844020586c1178aff3fbb4324f19fad04b9a"
     },
     "src/gen/.kubb/core.ts": {
-      "source": "baa877bf0d3ffb2e7646b7ce14cf82dd7c7d0b4a14d763a02da4de51c3f66b2f",
-      "output": "4fcdac2bd09c37ad69bb75e6d717cdedc4462f806f6b7a3d190348f5c318de12"
+      "source": "07bccce80bc911d9444e8640a42918c6eb6f41609854460056881b95f9f49ad7",
+      "output": "db14c67bc80009544f7fdff55cc70c28e3a7b05483b4b14ace87ba4c6b8725ec"
     },
     "src/gen/.kubb/mediaTypes.ts": {
       "source": "ed4fdd9e186fd29aec0cc3593907b3078ee272ab2e2359fa541353df5b200fb8",
@@ -60,8 +60,8 @@
       "output": "ad30140d6ca9f564ef43d83ab2a03b797e3b1b173c403b62bd31a0b180123f95"
     },
     "src/gen/.kubb/types.ts": {
-      "source": "891dfeeb58f7be2e71ba890e2fade7cb229a883f655dbede0025312bdd881ba9",
-      "output": "d9307fe692e55bedc7961c48638c99e27f97e72e74e7e40519d0d4cec261c17d"
+      "source": "7badb49dbaab69cfd61bef698262a09a3e9edf8ba5d5416923dceca8f85e592d",
+      "output": "785d09b3c9182611c8c93003001adf214a625429b5238b52be81cfcd487a200b"
     },
     "src/gen/clients/index.ts": {
       "source": "b40c8423c0f54c868a2c75cabade1806e6fa3bf63ecee6d9ce7ac5beb0031a3a",

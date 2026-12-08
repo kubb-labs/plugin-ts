@@ -53,6 +53,8 @@ export type ResponseErrorConfig<TError = unknown> = core.ResponseError<TError, N
 export type TransportResult<TRequest = NativeRequest, TResponse = NativeResponse> = core.TransportResult<TRequest, TResponse>
 export type DecodedResponse<TData = unknown, TRequest = NativeRequest, TResponse = NativeResponse> = core.DecodedResponse<TData, TRequest, TResponse>
 export type Transport<TRequest = NativeRequest, TResponse = NativeResponse> = core.Transport<TRequest, TResponse>
+export type Send<TRequest = NativeRequest, TResponse = NativeResponse> = core.Send<TRequest, TResponse>
+export type Next<TRequest = NativeRequest, TResponse = NativeResponse> = core.Next<TRequest, TResponse>
 export type Interceptors<TRequest = NativeRequest, TResponse = NativeResponse> = core.Interceptors<TRequest, TResponse>
 export type ClientInstance<TRequest = NativeRequest, TResponse = NativeResponse> = core.ClientInstance<TRequest, TResponse>
 export type StreamResult<

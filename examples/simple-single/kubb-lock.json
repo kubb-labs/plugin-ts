@@ -2,7 +2,7 @@
   "lockfileVersion": 1,
   "inputs": {
     "petStore": {
-      "hash": "2fef0b98aebd00c954e21d3de97fb4693655c883fd88ec013824830f40a1c9ec",
+      "hash": "2d625e1910393737ef4e3b24eeb22d4a7130cd6613c5f39475d1cfc16652c09c",
       "sources": ["petStore.yaml"]
     }
   },
@@ -12,16 +12,16 @@
       "output": "5c6028d46a485a3879bfb45bb16a3b9ff98b2a7f59e3fa1917542562a0425b34"
     },
     "src/gen/.kubb/client.ts": {
-      "source": "3e8d46a101662383b93ac31b33bf943d614f6d777bdb5a1521b6c50c947e15e6",
-      "output": "24071648a01a2d6ff5c5fc24098e23728c0971d4d074744213f2a86e793ca2cb"
+      "source": "401efe7b67456b855965fade2b3f38558d208b6cb16ec0445c0b5c4967edb608",
+      "output": "ff039aebbbabf3383dd353068fd50c72fece33db18adc94495b0feeede79bc66"
     },
     "src/gen/.kubb/config.ts": {
       "source": "5d615cb53394fd228dc7af51d43b00a38cb393abb794ab708c10dfbced04530c",
       "output": "7a6b5d8468d69d311d205ea791efdde20c52f9753bc4c74a3acc8c6b6cfee0b0"
     },
     "src/gen/.kubb/core.ts": {
-      "source": "baa877bf0d3ffb2e7646b7ce14cf82dd7c7d0b4a14d763a02da4de51c3f66b2f",
-      "output": "2b7e5240e79e4aa02f5b6f103fd4008e0059673b32270f7f563c70a149594b37"
+      "source": "07bccce80bc911d9444e8640a42918c6eb6f41609854460056881b95f9f49ad7",
+      "output": "9a50221e124f0b7af3e48fa09d3f83c71b9e61606b0173b0103c75a2f7845977"
     },
     "src/gen/.kubb/mediaTypes.ts": {
       "source": "ed4fdd9e186fd29aec0cc3593907b3078ee272ab2e2359fa541353df5b200fb8",
@@ -56,8 +56,8 @@
       "output": "ad30140d6ca9f564ef43d83ab2a03b797e3b1b173c403b62bd31a0b180123f95"
     },
     "src/gen/.kubb/types.ts": {
-      "source": "891dfeeb58f7be2e71ba890e2fade7cb229a883f655dbede0025312bdd881ba9",
-      "output": "452d67b7fa504e6657db01f4537d0a21c27ab7b6c5c1bcdc3739a0add699c20b"
+      "source": "7badb49dbaab69cfd61bef698262a09a3e9edf8ba5d5416923dceca8f85e592d",
+      "output": "bf56447648a4cacda92faa6c1f9c93ccb93ae20380839f7ad142599172f097a0"
     },
     "src/gen/clients/addPet.ts": {
       "source": "44d11776da017e16d50353f952c1cd4907b1a4015b6eaf8e09e76d67cfcfe818",
