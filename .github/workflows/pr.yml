@@ -30,6 +30,8 @@ jobs:
       - &checkout
         name: Check out code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Filter paths
         id: filter
@@ -55,10 +57,11 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
+          persist-credentials: false
 
       - &setup
         name: Setup Tools
-        uses: kubb-labs/config/.github/setup@529a68e58c8348c787f88461593f3d16fe60bb22 # main
+        uses: kubb-labs/config/.github/setup@b8c038fe821ddf423bb6752dc0b35a3044091aad # main
 
       - &build
         name: Build
@@ -151,6 +154,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 2
+          persist-credentials: false
 
       - *setup
       - *build
@@ -298,7 +302,7 @@ jobs:
 
       # Fails the job when the pull request adds a finding. Older findings do not fail it.
       - name: Audit changed code
-        uses: fallow-rs/fallow@4c2eede9e2335822a275bf1bbd2a9023286d25a4 # v3.49.0
+        uses: fallow-rs/fallow@8487ec685dec4d9abb3b132d1bb54e8ffb36cd6a # v3.55.0
         with:
           command: audit
           comment: true
