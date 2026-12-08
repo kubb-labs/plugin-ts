@@ -8,7 +8,13 @@ import { notificationTypeSchema } from './notificationTypeSchema'
 import { sendNotificationRequestSchema } from './sendNotificationRequestSchema'
 
 export const pingNotificationDTOSchema = z.object({
-  notificationType: notificationTypeSchema.describe('Notification type: PING — test, ORDER_CREATED — new order, ORDER_CANCELLED — order cancelled'),
+  /**
+   * Notification type: PING — test, ORDER_CREATED — new order, ORDER_CANCELLED — order cancelled
+   */
+  notificationType: notificationTypeSchema,
   message: z.string(),
-  get relatedNotification(): z.ZodOptional<typeof sendNotificationRequestSchema> { return sendNotificationRequestSchema.optional().describe('Notification payload.') },
+  /**
+   * Notification payload.
+   */
+  get relatedNotification(): z.ZodOptional<typeof sendNotificationRequestSchema> { return sendNotificationRequestSchema.optional() },
 })

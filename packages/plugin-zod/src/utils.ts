@@ -1,8 +1,8 @@
 import { ast } from '@internals/ast'
 import { type NumericBounds, defaultLiteral, formatDefault, hasInputChecks, numericLiteral } from '@internals/shared'
-import { buildObject, toRegExpString } from '@internals/utils'
+import { buildObject, jsDocEscape, toRegExpString } from '@internals/utils'
 import { text } from '@kubb/kit'
-import type { PluginZod } from './types.ts'
+import type { MetaField, MetaOptions, MetaPlacement, MetaTarget, PluginZod, ResolvedMetaOptions } from './types.ts'
 import type { Direction } from '@internals/shared/types'
 
 /**
@@ -86,8 +86,124 @@ export type ApplyModifiersOptions = {
   optional?: boolean
   nullish?: boolean
   defaultValue?: unknown
-  description?: string
-  examples?: Array<unknown>
+  meta?: SchemaMeta
+}
+
+/**
+ * The metadata fields of a schema node that the `meta` option places.
+ */
+export type SchemaMeta = Pick<ast.SchemaNode, MetaField>
+
+const metaFields: ReadonlyArray<MetaField> = ['title', 'description', 'deprecated', 'examples']
+
+/**
+ * The default `meta` option: every field as JSDoc, which editors show on hover and which adds nothing at runtime.
+ * Runtime metadata (`'schema'`) is opt-in.
+ */
+export const defaultMetaOptions: ResolvedMetaOptions = {
+  title: ['jsdoc'],
+  description: ['jsdoc'],
+  deprecated: ['jsdoc'],
+  examples: ['jsdoc'],
+}
+
+function toTargets(placement: MetaPlacement): Array<MetaTarget> {
+  if (placement === 'none') return []
+  return [...new Set(Array.isArray(placement) ? placement : [placement])]
+}
+
+/**
+ * Resolves the `meta` option to the targets of each field. A single placement applies to every field; an object
+ * keeps the default for each field it omits.
+ */
+export function resolveMetaOptions(option?: MetaPlacement | MetaOptions): ResolvedMetaOptions {
+  const placementOf = (field: MetaField): Array<MetaTarget> => {
+    if (option === undefined) return [...defaultMetaOptions[field]]
+    if (typeof option === 'string' || Array.isArray(option)) return toTargets(option)
+    const placement = option[field]
+    return placement === undefined ? [...defaultMetaOptions[field]] : toTargets(placement)
+  }
+
+  return Object.fromEntries(metaFields.map((field) => [field, placementOf(field)])) as ResolvedMetaOptions
+}
+
+/**
+ * The metadata of `schema` that `options` places in `target`. Empty values are dropped.
+ */
+export function pickMeta(schema: SchemaMeta, options: ResolvedMetaOptions, target: MetaTarget): SchemaMeta {
+  const has = (field: MetaField) => options[field].includes(target)
+
+  return {
+    title: has('title') && schema.title ? schema.title : undefined,
+    description: has('description') && schema.description ? schema.description : undefined,
+    deprecated: has('deprecated') && schema.deprecated ? true : undefined,
+    examples: has('examples') && schema.examples?.length ? schema.examples : undefined,
+  }
+}
+
+function formatExample(example: unknown): string {
+  return example === null ? 'null' : formatDefault(example)
+}
+
+/**
+ * The `{ title, description, deprecated, examples }` literal for a `.meta()` call, or `null` without metadata.
+ */
+export function metaLiteral(meta: SchemaMeta | undefined): string | null {
+  if (!meta) return null
+  const entries = [
+    meta.title && `title: ${text.quote(meta.title)}`,
+    meta.description && `description: ${text.quote(meta.description)}`,
+    meta.deprecated && 'deprecated: true',
+    meta.examples?.length && `examples: [${meta.examples.map(formatExample).join(', ')}]`,
+  ].filter(Boolean)
+
+  return entries.length ? `{ ${entries.join(', ')} }` : null
+}
+
+/**
+ * The call that adds `meta` to a schema: `.describe('…')` when the description is the only field, the shorter and
+ * usual form, otherwise one `.meta({ … })`. With `mini`, the same as a check: `.check(z.describe('…'))` or
+ * `.check(z.meta({ … }))`, which need Zod 4.1.13 or later. Both store the metadata in `z.globalRegistry` on a copy
+ * of the schema. Returns `''` without metadata.
+ */
+export function metaCall(meta: SchemaMeta | undefined, mini = false): string {
+  const literal = metaLiteral(meta)
+  if (!literal) return ''
+  const onlyDescription = meta?.description && !meta.title && !meta.deprecated && !meta.examples?.length
+  const [name, argument] = onlyDescription ? ['describe', text.quote(meta.description!)] : ['meta', literal]
+  return mini ? `.check(z.${name}(${argument}))` : `.${name}(${argument})`
+}
+
+/**
+ * The JSDoc lines for the `'jsdoc'` fields of `schema`: title, description, `@deprecated`, then one `@example` each.
+ */
+export function metaComments(schema: SchemaMeta, options: ResolvedMetaOptions = defaultMetaOptions): Array<string> {
+  const meta = pickMeta(schema, options, 'jsdoc')
+
+  return [
+    meta.title && jsDocEscape(meta.title),
+    meta.description && jsDocEscape(meta.description),
+    meta.deprecated && '@deprecated',
+    ...(meta.examples ?? []).map((example) => `@example ${formatExample(example)}`),
+  ].filter((comment): comment is string => Boolean(comment))
+}
+
+/**
+ * The JSDoc comments above a schema const. A ref prints none: the schema it points to carries them.
+ */
+export function schemaMetaComments(node: ast.SchemaNode, options: ResolvedMetaOptions = defaultMetaOptions): Array<string> {
+  if (node.type === ast.schema.types.ref) return []
+  return metaComments(node, options)
+}
+
+/**
+ * A JSDoc block, ending in a newline, to put above an object property, or `''` without comments.
+ */
+export function propertyJSDoc(comments: Array<string>): string {
+  if (!comments.length) return ''
+  // A `*/` in a comment line would close the block and turn the rest into code.
+  const lines = comments.flatMap((comment) => comment.split(/\r?\n/)).map((line) => ` * ${line.replaceAll('*/', '* /')}`.trimEnd())
+  return `/**\n${lines.join('\n')}\n */\n`
 }
 
 /**
@@ -173,22 +289,19 @@ export function inputChecks({
 }
 
 /**
- * Apply nullable / optional / nullish modifiers, an optional `.describe()` call, and an
- * optional `.meta({ examples })` call to a schema value string using the chainable Zod v4 API.
+ * Apply nullable / optional / nullish modifiers, a default, and an optional `.describe()` or `.meta({ … })` call to a
+ * schema value string using the chainable Zod v4 API.
  */
-export function applyModifiers({ value, schema, nullable, optional, nullish, defaultValue, description, examples }: ApplyModifiersOptions): string {
+export function applyModifiers({ value, schema, nullable, optional, nullish, defaultValue, meta }: ApplyModifiersOptions): string {
   const withModifier = (() => {
     if (nullish || (nullable && optional)) return `${value}.nullish()`
     if (optional) return `${value}.optional()`
     if (nullable) return `${value}.nullable()`
     return value
   })()
-  const literal = defaultValue !== undefined ? defaultLiteral(schema, defaultValue) : null
-  const withDefault = literal !== null ? `${withModifier}.default(${literal})` : withModifier
-  const withDescription = description ? `${withDefault}.describe(${text.quote(description)})` : withDefault
-  return examples?.length
-    ? `${withDescription}.meta({ examples: [${examples.map((example) => (example === null ? 'null' : formatDefault(example))).join(', ')}] })`
-    : withDescription
+  const defaultValueLiteral = defaultValue !== undefined ? defaultLiteral(schema, defaultValue) : null
+  const withDefault = defaultValueLiteral !== null ? `${withModifier}.default(${defaultValueLiteral})` : withModifier
+  return `${withDefault}${metaCall(meta)}`
 }
 
 function modifierDepth(schema: ast.SchemaNode): number {
@@ -218,16 +331,17 @@ export function omitUnwrapChain(node: ast.SchemaNode, step = '.unwrap()'): strin
 
 /**
  * Apply nullable / optional / nullish modifiers using the functional `zod/mini` API
- * (`z.nullable()`, `z.optional()`, `z.nullish()`).
+ * (`z.nullable()`, `z.optional()`, `z.nullish()`), a default, and an optional `.check(z.describe())` or `.check(z.meta({ … }))`.
  */
-export function applyMiniModifiers({ value, schema, nullable, optional, nullish, defaultValue }: Omit<ApplyModifiersOptions, 'description'>): string {
+export function applyMiniModifiers({ value, schema, nullable, optional, nullish, defaultValue, meta }: ApplyModifiersOptions): string {
   const withModifier = (() => {
     if (nullish) return `z.nullish(${value})`
     const withNullable = nullable ? `z.nullable(${value})` : value
     return optional ? `z.optional(${withNullable})` : withNullable
   })()
-  const literal = defaultValue !== undefined ? defaultLiteral(schema, defaultValue) : null
-  return literal !== null ? `z._default(${withModifier}, ${literal})` : withModifier
+  const defaultValueLiteral = defaultValue !== undefined ? defaultLiteral(schema, defaultValue) : null
+  const withDefault = defaultValueLiteral !== null ? `z._default(${withModifier}, ${defaultValueLiteral})` : withModifier
+  return `${withDefault}${metaCall(meta, true)}`
 }
 
 /**
@@ -283,7 +397,34 @@ export function getMemberConstraint({
 
 export type ObjectShapeContext = {
   transform: (node: ast.SchemaNode) => string | null
-  options: { cyclicSchemas?: ReadonlySet<string>; nodes?: Partial<Record<ast.SchemaType, unknown>> }
+  options: { cyclicSchemas?: ReadonlySet<string>; nodes?: Partial<Record<ast.SchemaType, unknown>>; meta?: ResolvedMetaOptions }
+}
+
+/**
+ * The metadata a schema adds at runtime (`'schema'`). A ref adds only the fields set on the ref itself, such as a
+ * `description` beside the `$ref`, not the ones `merged` takes from the referenced schema, which carries those already.
+ */
+export function runtimeMetaSource(schema: ast.SchemaNode, merged: SchemaMeta): SchemaMeta {
+  return schema.type === ast.schema.types.ref ? schema : merged
+}
+
+/**
+ * The metadata of an object property: the `'schema'` fields for its `.meta({ … })` and the JSDoc block for its
+ * `'jsdoc'` fields. The JSDoc of a ref property also describes the referenced schema, so it shows on hover.
+ */
+export function propertyMeta({
+  schema,
+  meta,
+  options = defaultMetaOptions,
+}: {
+  schema: ast.SchemaNode
+  meta: ReturnType<typeof ast.ref.mergeSchema>
+  options?: ResolvedMetaOptions
+}): { schemaMeta: SchemaMeta; jsDoc: string } {
+  return {
+    schemaMeta: pickMeta(runtimeMetaSource(schema, meta), options, 'schema'),
+    jsDoc: propertyJSDoc(metaComments(meta, options)),
+  }
 }
 
 /**

@@ -11,12 +11,13 @@ import type { PrinterZodMiniOptions } from './printerZodMini.ts'
  * Templates pass `direction` and `keysToOmit` per node through `printer.with(...)`.
  */
 export const createPrinterZod: PrinterFactory<PluginZod> = (ctx) => {
-  const { coercion, guidType, regexType, oneOfType, mini, printer } = ctx.options
+  const { coercion, guidType, regexType, oneOfType, meta, mini, printer } = ctx.options
   const options: PrinterZodOptions = {
     coercion,
     guidType,
     regexType,
     oneOfType,
+    meta,
     resolver: ctx.resolver,
     // A `printer.nodes` override can print differently per call, so its lookups are not cached.
     directionalCache: printer?.nodes ? undefined : new WeakMap(),

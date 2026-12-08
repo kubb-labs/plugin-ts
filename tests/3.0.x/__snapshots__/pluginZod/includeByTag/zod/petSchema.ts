@@ -9,11 +9,23 @@ import { petStatusEnumSchema } from './petStatusEnumSchema'
 import { tagSchema } from './tagSchema'
 
 export const petSchema = z.object({
-  id: z.coerce.bigint().pipe(z.int64()).optional().meta({ examples: [10] }),
-  name: z.string().meta({ examples: ['doggie'] }),
-  log: z.string().min(2).max(42).regex(/^[A-Za-z0-9()\[\]'"][-A-Za-z0-9_. \/()\[\]]{0,40}[A-Za-z0-9()\[\]'"]$/).optional().meta({ examples: ['my_log_destination'] }),
+  /**
+   * @example 10
+   */
+  id: z.coerce.bigint().pipe(z.int64()).optional(),
+  /**
+   * @example 'doggie'
+   */
+  name: z.string(),
+  /**
+   * @example 'my_log_destination'
+   */
+  log: z.string().min(2).max(42).regex(/^[A-Za-z0-9()\[\]'"][-A-Za-z0-9_. \/()\[\]]{0,40}[A-Za-z0-9()\[\]'"]$/).optional(),
   category: categorySchema.optional(),
   photoUrls: z.array(z.string()),
   tags: z.array(tagSchema).optional(),
-  status: petStatusEnumSchema.optional().describe('pet status in the store'),
+  /**
+   * pet status in the store
+   */
+  status: petStatusEnumSchema.optional(),
 })

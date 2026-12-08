@@ -2,7 +2,18 @@ import { ast } from '@internals/ast'
 import { lazyGetter, objectKey } from '@internals/utils'
 import { createPrinter } from '@kubb/kit'
 import { shouldCoerce } from '@internals/shared'
-import { applyMiniModifiers, buildObjectShape, lengthChecksMini, numberChecksMini, patternKeySchemaMini, printWithOmit } from '../utils.ts'
+import {
+  applyMiniModifiers,
+  buildObjectShape,
+  defaultMetaOptions,
+  lengthChecksMini,
+  numberChecksMini,
+  patternKeySchemaMini,
+  pickMeta,
+  runtimeMetaSource,
+  printWithOmit,
+  propertyMeta,
+} from '../utils.ts'
 import type { ObjectShapeContext } from '../utils.ts'
 import { containsDirectionalNode, type PrinterZodOptions } from './printerZod.ts'
 import { buildZodNodes, withInputChecks, type ZodDialect } from './zodNodes.ts'
@@ -45,6 +56,7 @@ export type PrinterZodMiniFactory = ast.PrinterFactoryOptions<'zod-mini', Printe
  */
 function buildZodMiniObjectShape(ctx: ObjectShapeContext, node: ast.SchemaNode): string {
   return buildObjectShape(ctx, node, ({ name, value, schema, required, meta, cyclic }) => {
+    const { schemaMeta, jsDoc } = propertyMeta({ schema, meta, options: ctx.options.meta })
     const body = applyMiniModifiers({
       value,
       schema,
@@ -52,8 +64,9 @@ function buildZodMiniObjectShape(ctx: ObjectShapeContext, node: ast.SchemaNode):
       optional: schema.optional || required === false,
       nullish: schema.nullish,
       defaultValue: meta.default,
+      meta: schemaMeta,
     })
-    return cyclic ? lazyGetter({ name, body }) : `${objectKey(name)}: ${body}`
+    return `${jsDoc}${cyclic ? lazyGetter({ name, body }) : `${objectKey(name)}: ${body}`}`
   })
 }
 
@@ -125,7 +138,15 @@ export const printerZodMini = createPrinter<PrinterZodMiniFactory>((options) => 
         this,
         node,
         (value, meta) =>
-          applyMiniModifiers({ value, schema: node, nullable: meta.nullable, optional: meta.optional, nullish: meta.nullish, defaultValue: meta.default }),
+          applyMiniModifiers({
+            value,
+            schema: node,
+            nullable: meta.nullable,
+            optional: meta.optional,
+            nullish: meta.nullish,
+            defaultValue: meta.default,
+            meta: pickMeta(runtimeMetaSource(node, meta), this.options.meta ?? defaultMetaOptions, 'schema'),
+          }),
         true,
       )
     },

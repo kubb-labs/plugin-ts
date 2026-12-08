@@ -16,6 +16,7 @@ import type { PluginZod } from '../types.ts'
 import { createPrinterZod } from '../printers/createPrinterZod.ts'
 import { zodOperation } from './zodOperation.tsx'
 import { zodSchema } from './zodSchema.tsx'
+import { resolveMetaOptions } from '../utils.ts'
 
 const temporalNodes: PrinterZodNodes = {
   time() {
@@ -41,6 +42,7 @@ const defaultOptions: PluginZod['resolvedOptions'] = {
   printer: undefined,
   typeGuards: false,
   compile: false,
+  meta: resolveMetaOptions(),
 }
 
 const stringSchema = ast.factory.createSchema({ type: ast.schema.types.string, name: 'PetName' })
@@ -442,6 +444,205 @@ if (fooSchema.safeParse({}).success !== ${!required}) throw new Error('Invalid r
     } finally {
       await fs.rm(directory, { recursive: true, force: true })
     }
+  })
+
+  describe('meta', () => {
+    const node = ast.factory.createSchema({
+      type: ast.schema.types.object,
+      name: 'Pet',
+      title: 'Pet',
+      description: 'A pet in the store.',
+      deprecated: true,
+      examples: [{ name: 'Rex' }],
+      properties: [
+        ast.factory.createProperty({
+          name: 'name',
+          required: true,
+          schema: ast.factory.createSchema({ type: ast.schema.types.string, description: 'The pet name.', deprecated: true, examples: ['Rex'] }),
+        }),
+      ],
+    })
+
+    // Runtime metadata for every field but `deprecated`, which stays JSDoc.
+    const runtimeMeta = resolveMetaOptions({ title: 'schema', description: 'schema', examples: 'schema' })
+
+    async function render(options: Partial<PluginZod['resolvedOptions']>, schema: ast.SchemaNode = node): Promise<string> {
+      const resolvedOptions = { ...defaultOptions, ...options }
+      const resolver = Resolver.merge(resolverZod)
+      const plugin = createMockedPlugin<PluginZod>({ name: 'plugin-zod', options: resolvedOptions, resolver })
+      const driver = createMockedPluginDriver({ name: 'meta' })
+      driver.input = { node: ast.factory.createInput({ schemas: [schema] }), sources: undefined }
+      await renderTemplate(zodSchema, schema, {
+        config: testConfig,
+        adapter: createMockedAdapter(),
+        driver,
+        plugin,
+        options: resolvedOptions,
+        resolver,
+        printer: createPrinterZod,
+      })
+      const source = rawSources(driver.fileManager.files).join('\n')
+      // Drop the banner and the import.
+      return source.slice(source.indexOf('\n\n', source.indexOf('import ')) + 2).trim()
+    }
+
+    test('prints every field as JSDoc by default, with no runtime metadata', async () => {
+      const source = await render({})
+      expect(source).toBe(await render({ meta: resolveMetaOptions('jsdoc') }))
+      expect(source).not.toMatch(/\.meta\(|\.describe\(/)
+    })
+
+    test('runtime fields share one .meta() call, with deprecated as JSDoc', async () => {
+      expect(await render({ meta: runtimeMeta })).toMatchInlineSnapshot(`
+        "/**
+         * @deprecated
+         */
+        export const petSchema = z.object({
+          /**
+           * @deprecated
+           */
+          name: z.string().meta({ description: 'The pet name.', examples: ['Rex'] }),
+        }).meta({ title: 'Pet', description: 'A pet in the store.', examples: [{"name":"Rex"}] })"
+      `)
+    })
+
+    test("'jsdoc' prints every field as a comment, on the schema and its properties", async () => {
+      expect(await render({ meta: resolveMetaOptions('jsdoc') })).toMatchInlineSnapshot(`
+        "/**
+         * Pet
+         * A pet in the store.
+         * @deprecated
+         * @example {"name":"Rex"}
+         */
+        export const petSchema = z.object({
+          /**
+           * The pet name.
+           * @deprecated
+           * @example 'Rex'
+           */
+          name: z.string(),
+        })"
+      `)
+    })
+
+    test("['jsdoc', 'schema'] prints both, 'none' prints neither", async () => {
+      const both = await render({ meta: resolveMetaOptions(['jsdoc', 'schema']) })
+      expect(both).toContain('/**\n * Pet\n * A pet in the store.\n * @deprecated\n * @example {"name":"Rex"}\n */')
+      expect(both).toContain(`.meta({ title: 'Pet', description: 'A pet in the store.', deprecated: true, examples: [{"name":"Rex"}] })`)
+      expect(await render({ meta: resolveMetaOptions('none') })).not.toMatch(/\/\*\*|\.meta\(/)
+    })
+
+    test('mini prints the runtime fields as a z.meta() check', async () => {
+      expect(await render({ mini: true, importPath: 'zod/mini', meta: runtimeMeta })).toMatchInlineSnapshot(`
+        "/**
+         * @deprecated
+         */
+        export const petSchema = z.object({
+          /**
+           * @deprecated
+           */
+          name: z.string().check(z.meta({ description: 'The pet name.', examples: ['Rex'] })),
+        }).check(z.meta({ title: 'Pet', description: 'A pet in the store.', examples: [{"name":"Rex"}] }))"
+      `)
+    })
+
+    describe('multiple examples', () => {
+      const tag = ast.factory.createSchema({
+        type: ast.schema.types.object,
+        name: 'Tag',
+        examples: [
+          { id: 1, label: 'dog' },
+          { id: 2, label: 'cat' },
+        ],
+        properties: [
+          ast.factory.createProperty({
+            name: 'label',
+            required: true,
+            schema: ast.factory.createSchema({ type: ast.schema.types.string, examples: ['dog', 'cat', 'bird'] }),
+          }),
+          ast.factory.createProperty({
+            name: 'weight',
+            schema: ast.factory.createSchema({ type: ast.schema.types.number, examples: [0, 1.5, null] }),
+          }),
+        ],
+      })
+
+      test("'schema' keeps every example, in order, in one .meta() call", async () => {
+        expect(await render({ meta: runtimeMeta }, tag)).toMatchInlineSnapshot(`
+          "export const tagSchema = z.object({
+            label: z.string().meta({ examples: ['dog', 'cat', 'bird'] }),
+            weight: z.number().optional().meta({ examples: [0, 1.5, null] }),
+          }).meta({ examples: [{"id":1,"label":"dog"}, {"id":2,"label":"cat"}] })"
+        `)
+      })
+
+      test("'jsdoc' prints one @example line per example", async () => {
+        expect(await render({ meta: resolveMetaOptions('jsdoc') }, tag)).toMatchInlineSnapshot(`
+          "/**
+           * @example {"id":1,"label":"dog"}
+           * @example {"id":2,"label":"cat"}
+           */
+          export const tagSchema = z.object({
+            /**
+             * @example 'dog'
+             * @example 'cat'
+             * @example 'bird'
+             */
+            label: z.string(),
+            /**
+             * @example 0
+             * @example 1.5
+             * @example null
+             */
+            weight: z.number().optional(),
+          })"
+        `)
+      })
+
+      test.each([
+        { mini: false, zod: z },
+        { mini: true, zod: zMini },
+      ])('the examples reach the Zod registry with mini=$mini', async ({ mini, zod }) => {
+        const source = await render(mini ? { mini, importPath: 'zod/mini', meta: runtimeMeta } : { meta: runtimeMeta }, tag)
+        const schema = new Function('z', `${source.replace('export const', 'const')}\nreturn tagSchema`)(zod) as z.ZodObject
+
+        expect(zod.globalRegistry.get(schema)?.examples).toEqual([
+          { id: 1, label: 'dog' },
+          { id: 2, label: 'cat' },
+        ])
+        expect(zod.globalRegistry.get(schema.shape.label)?.examples).toEqual(['dog', 'cat', 'bird'])
+        expect(zod.globalRegistry.get(schema.shape.weight)?.examples).toEqual([0, 1.5, null])
+      })
+    })
+
+    describe('description only', () => {
+      const owner = ast.factory.createSchema({
+        type: ast.schema.types.object,
+        name: 'Owner',
+        description: 'An owner.',
+        properties: [
+          ast.factory.createProperty({
+            name: 'name',
+            required: true,
+            schema: ast.factory.createSchema({ type: ast.schema.types.string, description: 'The owner name.' }),
+          }),
+        ],
+      })
+
+      test.each([
+        { mini: false, zod: z, call: (text: string) => `.describe('${text}')` },
+        { mini: true, zod: zMini, call: (text: string) => `.check(z.describe('${text}'))` },
+      ])('prints the shorter describe call and registers the description with mini=$mini', async ({ mini, zod, call }) => {
+        const source = await render(mini ? { mini, importPath: 'zod/mini', meta: runtimeMeta } : { meta: runtimeMeta }, owner)
+        expect(source).toContain(`name: z.string()${call('The owner name.')},`)
+        expect(source).toContain(`})${call('An owner.')}`)
+        expect(source).not.toContain('.meta(')
+
+        const schema = new Function('z', `${source.replace('export const', 'const')}\nreturn ownerSchema`)(zod) as z.ZodObject
+        expect(zod.globalRegistry.get(schema)).toEqual({ description: 'An owner.' })
+        expect(zod.globalRegistry.get(schema.shape.name)).toEqual({ description: 'The owner name.' })
+      })
+    })
   })
 })
 

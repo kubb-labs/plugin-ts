@@ -6,6 +6,12 @@
 import * as z from 'zod'
 
 export const vehicleSchema = z.object({
-  id: z.string().describe('Unique vehicle identifier'),
-  type: z.string().describe('Vehicle type (used for discriminator)'),
+  /**
+   * Unique vehicle identifier
+   */
+  id: z.string(),
+  /**
+   * Vehicle type (used for discriminator)
+   */
+  type: z.string(),
 })

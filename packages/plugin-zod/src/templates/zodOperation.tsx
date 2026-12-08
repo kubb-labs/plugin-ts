@@ -1,10 +1,10 @@
 import { ast } from '@internals/ast'
-import { buildOperationSchemaEntries, requirePrinter, schemaComments } from '@internals/shared'
+import { buildOperationSchemaEntries, requirePrinter } from '@internals/shared'
 import { File } from '@kubb/renderer-jsx'
 import { defineTemplate } from '@kubb/kit'
 import { Zod } from '../components/Zod.tsx'
 import type { PluginZod } from '../types.ts'
-import { aliasKind } from '../utils.ts'
+import { aliasKind, schemaMetaComments } from '../utils.ts'
 import { collectDirectionalRefNames } from '../printers/printerZod.ts'
 import type { PrinterZodOptions } from '../printers/printerZod.ts'
 import type { Direction } from '@internals/shared/types'
@@ -16,7 +16,7 @@ export const zodOperation = defineTemplate<PluginZod>({
   kind: ast.node.kinds.operation,
   render(node, ctx) {
     if (!ast.http.isOperation(node)) return null
-    const { output, compile, mini, inferred, importPath, group } = ctx.options
+    const { output, compile, mini, inferred, importPath, group, meta: metaOptions } = ctx.options
     const printer = requirePrinter(ctx)
 
     const isZodImport = importPath === 'zod' || importPath === 'zod/mini'
@@ -72,7 +72,7 @@ export const zodOperation = defineTemplate<PluginZod>({
             cyclic={false}
             compile={compile}
             siblings={siblings}
-            comments={schemaComments(schema)}
+            comments={schemaMetaComments(schema, metaOptions)}
           />
         </>
       )

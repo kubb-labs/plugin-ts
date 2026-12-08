@@ -9,12 +9,12 @@ import { apiResponseSchema } from '../apiResponseSchema'
 /**
  * ID of pet to update
  */
-export const uploadFilePathPetIdSchema = z.coerce.bigint().pipe(z.int64()).describe('ID of pet to update')
+export const uploadFilePathPetIdSchema = z.coerce.bigint().pipe(z.int64())
 
 /**
  * Additional Metadata
  */
-export const uploadFileQueryAdditionalMetadataSchema = z.string().optional().describe('Additional Metadata')
+export const uploadFileQueryAdditionalMetadataSchema = z.string().optional()
 
 export const uploadFileStatus200Schema = apiResponseSchema
 

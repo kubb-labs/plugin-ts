@@ -4,6 +4,7 @@ import { describe, expect, test } from 'vitest'
 import z from 'zod'
 import type { ResolverZod } from '../types.ts'
 import { containsDirectionalNode, printerZod } from './printerZod.ts'
+import { resolveMetaOptions } from '../utils.ts'
 
 describe('printerZod', () => {
   const printer = printerZod({})
@@ -58,7 +59,8 @@ describe('printerZod', () => {
   })
 
   test('keeps a null example', () => {
-    expect(printer.print(ast.factory.createSchema({ type: 'string', examples: ['foo', null] }))).toBe("z.string().meta({ examples: ['foo', null] })")
+    const withMeta = printerZod({ meta: resolveMetaOptions('schema') })
+    expect(withMeta.print(ast.factory.createSchema({ type: 'string', examples: ['foo', null] }))).toBe("z.string().meta({ examples: ['foo', null] })")
   })
 
   describe('string', () => {

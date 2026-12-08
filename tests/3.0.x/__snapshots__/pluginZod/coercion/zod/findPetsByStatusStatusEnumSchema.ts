@@ -8,4 +8,4 @@ import * as z from 'zod'
 /**
  * Status values that need to be considered for filter
  */
-export const findPetsByStatusStatusEnumSchema = z.enum(['available', 'pending', 'sold']).default('available').describe('Status values that need to be considered for filter')
+export const findPetsByStatusStatusEnumSchema = z.enum(['available', 'pending', 'sold']).default('available')

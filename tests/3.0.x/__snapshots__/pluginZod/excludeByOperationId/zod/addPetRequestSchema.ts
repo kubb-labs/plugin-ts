@@ -9,10 +9,19 @@ import { categorySchema } from './categorySchema'
 import { tagSchema } from './tagSchema'
 
 export const addPetRequestSchema = z.object({
-  id: z.coerce.bigint().pipe(z.int64()).optional().meta({ examples: [10] }),
-  name: z.string().meta({ examples: ['doggie'] }),
+  /**
+   * @example 10
+   */
+  id: z.coerce.bigint().pipe(z.int64()).optional(),
+  /**
+   * @example 'doggie'
+   */
+  name: z.string(),
   category: categorySchema.optional(),
   photoUrls: z.array(z.string()),
   tags: z.array(tagSchema).optional(),
-  status: addPetRequestStatusEnumSchema.optional().describe('pet status in the store'),
+  /**
+   * pet status in the store
+   */
+  status: addPetRequestStatusEnumSchema.optional(),
 })

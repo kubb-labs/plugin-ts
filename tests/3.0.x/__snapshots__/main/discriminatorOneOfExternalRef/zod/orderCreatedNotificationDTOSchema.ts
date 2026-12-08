@@ -7,6 +7,9 @@ import * as z from 'zod'
 import { notificationTypeSchema } from './notificationTypeSchema'
 
 export const orderCreatedNotificationDTOSchema = z.object({
-  notificationType: notificationTypeSchema.describe('Notification type: PING — test, ORDER_CREATED — new order, ORDER_CANCELLED — order cancelled'),
+  /**
+   * Notification type: PING — test, ORDER_CREATED — new order, ORDER_CANCELLED — order cancelled
+   */
+  notificationType: notificationTypeSchema,
   orderId: z.string(),
 })

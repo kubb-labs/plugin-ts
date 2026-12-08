@@ -9,5 +9,8 @@ import { vehicleSchema } from './vehicleSchema'
 
 export const sedanSchema = z.extend(vehicleSchema, {
   type: sedanTypeEnumSchema,
+  /**
+   * Number of seats
+   */
   seats: z.optional(z.int()),
 })
