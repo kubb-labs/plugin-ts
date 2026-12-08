@@ -58,6 +58,8 @@ export type ResponseErrorConfig<TError = unknown> = core.ResponseError<TError, N
 export type TransportResult<TRequest = NativeRequest, TResponse = NativeResponse> = core.TransportResult<TRequest, TResponse>
 export type DecodedResponse<TData = unknown, TRequest = NativeRequest, TResponse = NativeResponse> = core.DecodedResponse<TData, TRequest, TResponse>
 export type Transport<TRequest = NativeRequest, TResponse = NativeResponse> = core.Transport<TRequest, TResponse>
+export type Send<TRequest = NativeRequest, TResponse = NativeResponse> = core.Send<TRequest, TResponse>
+export type Next<TRequest = NativeRequest, TResponse = NativeResponse> = core.Next<TRequest, TResponse>
 export type Interceptors<TRequest = NativeRequest, TResponse = NativeResponse> = core.Interceptors<TRequest, TResponse>
 export type ClientInstance<TRequest = NativeRequest, TResponse = NativeResponse> = core.ClientInstance<TRequest, TResponse>
 export type StreamResult<
@@ -81,14 +83,14 @@ export const isResponseError = core.isResponseError as <TResponses = unknown, TR
 /**
  * Turns a Ky instance into a transport that keeps its defaults and hooks.
  */
-export function createKyTransport(instance: KyInstance): Transport {
+export function createKyTransport(instance: KyInstance): Send {
   // The core splits success from error and reads the body, so Ky must resolve every status with the body unread.
   // With the client's `retry` set, Ky's own retry is off, so the two do not multiply.
   return (request) => instance(request.url, { ...toRequestInit(request), throwHttpErrors: false, ...(request.retry ? { retry: 0 } : {}) })
 }
 
 // Ky retries by default. The client sends each call once unless `options.retry` asks for more.
-export const defaultTransport: Transport = createKyTransport(ky.create({ retry: 0 }))
+export const defaultTransport: Send = createKyTransport(ky.create({ retry: 0 }))
 
 /**
  * The client every generated operation uses unless a call passes its own. It is created on first use.

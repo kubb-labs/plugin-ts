@@ -16,7 +16,7 @@ import {
   resolveAuth,
   resolveMediaType,
   resolveThrowOnError,
-  type Transport,
+  type Send,
   unwrapResult,
   withUnwrap,
 } from './core.ts'
@@ -46,7 +46,7 @@ type FakeResult = { data?: unknown; status?: number; statusText?: string; conten
 /** A transport that answers every call with `data` as JSON, or as text when it is a string. */
 function fakeTransport(result: FakeResult = {}) {
   const calls: Array<ResolvedRequest> = []
-  const transport: Transport<string, string> = async (request) => {
+  const transport: Send<string, string> = async (request) => {
     calls.push(request)
     const data = result.data ?? { ok: true }
     const contentType = result.contentType ?? (typeof data === 'string' ? 'text/plain' : 'application/json')
@@ -1113,13 +1113,11 @@ describe('createClientCore', () => {
 
 describe('media types', () => {
   const answer =
-    (body: BodyInit | null, headers: Record<string, string> = {}, status = 200): Transport<string, string> =>
+    (body: BodyInit | null, headers: Record<string, string> = {}, status = 200): Send<string, string> =>
     async () =>
       new Response(body, { status, headers })
-  const call = (
-    transport: Transport<string, string>,
-    config: Omit<RequestConfig<unknown, string, string>, 'method' | 'url'> & { method?: 'GET' | 'HEAD' } = {},
-  ) => createClientCore<string, string>({ defaultTransport: transport, throwOnError: false })({ method: 'GET', url: '/pet', ...config })
+  const call = (transport: Send<string, string>, config: Omit<RequestConfig<unknown, string, string>, 'method' | 'url'> & { method?: 'GET' | 'HEAD' } = {}) =>
+    createClientCore<string, string>({ defaultTransport: transport, throwOnError: false })({ method: 'GET', url: '/pet', ...config })
 
   test('matches the exact type, then the structured suffix, then the type wildcard, then the catch-all', () => {
     const mediaTypes: MediaTypes = { 'application/xml': {}, 'application/*+xml': {}, 'text/*': {}, '*/*': {} }
@@ -1273,10 +1271,10 @@ describe('media types', () => {
 
 describe('client.stream', () => {
   const sse =
-    (body: string, status = 200): Transport<string, string> =>
+    (body: string, status = 200): Send<string, string> =>
     async () =>
       new Response(body, { status, headers: { 'content-type': 'text/event-stream' } })
-  const streamClient = (transport: Transport<string, string>) => createClientCore<string, string>({ defaultTransport: transport, mediaTypes: streamMediaTypes })
+  const streamClient = (transport: Send<string, string>) => createClientCore<string, string>({ defaultTransport: transport, mediaTypes: streamMediaTypes })
   async function collect(items: AsyncIterable<unknown>) {
     const values: Array<unknown> = []
     for await (const item of items) values.push(item)
@@ -1757,7 +1755,7 @@ describe('content type negotiation', () => {
 describe('a transport that returns a Response', () => {
   // A ky-like library: it returns a web `Response` without throwing on an error status.
   const respondWith =
-    (response: Response): Transport =>
+    (response: Response): Send =>
     async () =>
       response.clone()
 
@@ -2125,5 +2123,124 @@ describe('resolveAuth', () => {
     const query: Record<string, unknown> = { api_key: 'explicit' }
     await resolveAuth({ security: [{ type: 'apiKey', name: 'api_key', in: 'query' }], auth: () => 'secret', headers: {}, query })
     expect(query).toStrictEqual({ api_key: 'explicit' })
+  })
+})
+
+describe('transport next', () => {
+  /** A default transport that answers each call with the next status in `statuses`. */
+  function sequenceTransport(statuses: Array<number>) {
+    const calls: Array<ResolvedRequest> = []
+    const transport: Send<string, string> = async (request) => {
+      calls.push(request)
+      const status = statuses[calls.length - 1] ?? 200
+      return { webResponse: Response.json({ status }, { status }), request: 'REQ', response: 'RES' }
+    }
+    return { transport, calls }
+  }
+
+  test('lets a transport send the same request again through the default transport', async () => {
+    const { transport: defaultTransport, calls } = sequenceTransport([401, 200])
+    const client = createClientCore<string, string>({
+      defaultTransport,
+      headers: { Authorization: 'Bearer old' },
+      transport: async (request, next) => {
+        const sent = await next(request)
+        if (sent.webResponse.status !== 401) return sent
+        return next({ ...request, headers: { ...request.headers, Authorization: 'Bearer new' } })
+      },
+    })
+
+    const result = await client({ method: 'POST', url: '/cards', body: { title: 'A' } })
+
+    expect(result.status).toBe(200)
+    expect(calls.map((call) => call.headers['Authorization'])).toStrictEqual(['Bearer old', 'Bearer new'])
+    expect(calls[1]?.body).toBe(calls[0]?.body)
+  })
+
+  test('answers a TransportResult when the default transport answers a bare Response', async () => {
+    const seen: Array<unknown> = []
+    const client = createClientCore({
+      defaultTransport: async () => Response.json({ id: 1 }),
+      transport: async (request, next) => {
+        const sent = await next(request)
+        seen.push(sent.webResponse.status, sent.request)
+        return sent
+      },
+    })
+
+    await client({ method: 'GET', url: '/pet/1' })
+
+    expect(seen).toStrictEqual([200, expect.objectContaining({ url: '/pet/1', method: 'GET' })])
+  })
+})
+
+describe('interceptors in the config', () => {
+  test('run in order, before the handlers added with use()', async () => {
+    const order: Array<string> = []
+    const { transport } = fakeTransport()
+    const client = createClientCore<string, string>({
+      defaultTransport: transport,
+      interceptors: {
+        request: [() => void order.push('config 1'), () => void order.push('config 2')],
+        response: [() => void order.push('config response')],
+      },
+    })
+    client.interceptors.request.use(() => void order.push('use'))
+
+    await client({ method: 'GET', url: '/pet' })
+
+    expect(order).toStrictEqual(['config 1', 'config 2', 'use', 'config response'])
+  })
+
+  test('are added by setConfig and copied by createClient', async () => {
+    const order: Array<string> = []
+    const { transport } = fakeTransport()
+    const client = createClientCore<string, string>({ defaultTransport: transport })
+    client.setConfig({ interceptors: { request: [() => void order.push('set')] } })
+    client.interceptors.request.use(() => void order.push('use'))
+
+    await client.createClient()({ method: 'GET', url: '/pet' })
+
+    expect(order).toStrictEqual(['set'])
+  })
+
+  test('run once in an extended client, since the parent runs its own', async () => {
+    const order: Array<string> = []
+    const { transport } = fakeTransport()
+    const parent = createClientCore<string, string>({ defaultTransport: transport, interceptors: { request: [() => void order.push('parent')] } })
+    const child = parent.extend({ interceptors: { request: [() => void order.push('child')] } })
+
+    await child({ method: 'GET', url: '/pet' })
+
+    expect(order).toStrictEqual(['parent', 'child'])
+  })
+})
+
+describe('config getters', () => {
+  test('calls a header getter on every request and leaves out undefined', async () => {
+    let tenant: string | undefined = 'acme'
+    const { transport, calls } = fakeTransport()
+    const client = createClientCore<string, string>({ defaultTransport: transport })
+    client.setConfig({ headers: { 'X-Tenant': () => tenant, 'X-Version': async () => '1.2.0', 'X-Static': 'yes' } })
+
+    await client({ method: 'GET', url: '/pet' })
+    tenant = undefined
+    await client({ method: 'GET', url: '/pet' })
+
+    expect(calls[0]?.headers).toMatchObject({ 'X-Tenant': 'acme', 'X-Version': '1.2.0', 'X-Static': 'yes' })
+    expect(calls[1]?.headers).not.toHaveProperty('X-Tenant')
+  })
+
+  test('calls a baseURL getter on every request and in getUrl', async () => {
+    let cluster = 'https://eu.api.test'
+    const { transport, calls } = fakeTransport()
+    const client = createClientCore<string, string>({ defaultTransport: transport, baseURL: () => cluster })
+
+    await client({ method: 'GET', url: '/pet' })
+    cluster = 'https://us.api.test'
+    await client({ method: 'GET', url: '/pet' })
+
+    expect(calls.map((call) => call.url)).toStrictEqual(['https://eu.api.test/pet', 'https://us.api.test/pet'])
+    expect(client.getUrl({ url: '/pet' })).toBe('https://us.api.test/pet')
   })
 })

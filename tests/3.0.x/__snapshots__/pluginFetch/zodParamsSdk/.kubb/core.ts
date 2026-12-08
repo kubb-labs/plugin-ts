@@ -2,7 +2,7 @@ import type { NativeRequest, NativeResponse } from './client'
 import type { MediaTypeContext, MediaTypes } from './mediaTypes'
 import type { HeadersInit, Serializers, Styles } from './serializers'
 import type { ValidateOption } from './standardSchema'
-import type { ClientConfig, ClientInstance, DecodedResponse, EmptyErrorBody, EventStreamOptions, InterceptorFn, Interceptors, InterceptorStack, ParseAs, RequestConfig, RequestResult, ResolvedRequest, RetryContext, ServerSentEvent, StreamResult, Transport, TransportResult, UrlConfig, Validator } from './types'
+import type { ClientConfig, ClientInstance, DecodedResponse, EmptyErrorBody, EventStreamOptions, InterceptorConfig, InterceptorFn, Interceptors, InterceptorStack, Next, ParseAs, RequestConfig, RequestResult, ResolvedRequest, RetryContext, Send, ServerSentEvent, StreamResult, TransportResult, UrlConfig, Validator } from './types'
 import { appendCookie, getHeader, resolveAuth } from './auth'
 import { defaultMediaTypes, isEncodedBody, resolveMediaType } from './mediaTypes'
 import { backoff, release, resolveRetry, retryAfter, sleep } from './retry'
@@ -23,11 +23,27 @@ function serializeHeaders(headers: HeadersInit | Headers | undefined): Record<st
   const entries = headerEntries(headers)
   const result: Record<string, string> = {}
   for (const [key, value] of entries) {
-    if (value === undefined || value === null) continue
+    if (value === undefined || value === null || typeof value === 'function') continue
     // A `Date` is a unit like in the parameter serializers, not an object to send as JSON.
     result[key] = typeof value === 'object' && !(value instanceof Date) ? JSON.stringify(value) : toValue(value)
   }
   return result
+}
+
+// Keeps a function value as is, so `resolveRequest` calls it on every request.
+function serializeConfigHeaders(headers: HeadersInit | Headers | undefined): HeadersInit {
+  const getters = headers ? headerEntries(headers).filter((entry): entry is [string, () => unknown] => typeof entry[1] === 'function') : []
+  const result: HeadersInit = { ...serializeHeaders(headers), ...Object.fromEntries(getters) }
+  return result
+}
+
+async function callHeaderGetters(headers: unknown): Promise<Array<[string, unknown]>> {
+  if (!headers || typeof headers !== 'object') return []
+  return Promise.all(headerEntries(headers).map(async ([key, value]): Promise<[string, unknown]> => [key, typeof value === 'function' ? await value() : value]))
+}
+
+function resolveBaseURL(baseURL: ClientConfig['baseURL']): string | undefined {
+  return typeof baseURL === 'function' ? baseURL() : baseURL
 }
 
 function collectHeadersCaseInsensitive(...sources: Array<unknown>): Record<string, unknown> {
@@ -168,13 +184,21 @@ function isEmpty(response: Response, method: string): boolean {
   return [204, 205, 304].includes(response.status) || method === 'HEAD' || !response.body || response.headers.get('Content-Length') === '0'
 }
 
-function mergeConfig<T extends { headers?: HeadersInit | Headers; mediaTypes?: MediaTypes; serializer?: Serializers }>(config: T, next: T): T {
+function mergeConfig<TRequest, TResponse>(
+  config: ClientConfig<TRequest, TResponse>,
+  next: ClientConfig<TRequest, TResponse>,
+): ClientConfig<TRequest, TResponse> {
   return {
     ...config,
     ...next,
-    headers: { ...serializeHeaders(config.headers), ...serializeHeaders(next.headers) },
+    headers: { ...serializeConfigHeaders(config.headers), ...serializeConfigHeaders(next.headers) },
     mediaTypes: { ...config.mediaTypes, ...next.mediaTypes },
     serializer: { ...config.serializer, ...next.serializer },
+    interceptors: {
+      request: [...(config.interceptors?.request ?? []), ...(next.interceptors?.request ?? [])],
+      response: [...(config.interceptors?.response ?? []), ...(next.interceptors?.response ?? [])],
+      error: [...(config.interceptors?.error ?? []), ...(next.interceptors?.error ?? [])],
+    },
   }
 }
 
@@ -201,7 +225,7 @@ async function resolveRequest<TBody, TRequest, TResponse>({
   const paramValues = {
     path: { ...(requestConfig.path as Record<string, unknown> | undefined) },
     query: { ...((requestConfig.query ?? requestConfig.params) as Record<string, unknown> | undefined) },
-    headers: collectHeadersCaseInsensitive(config.headers, requestConfig.headers),
+    headers: collectHeadersCaseInsensitive(await callHeaderGetters(config.headers), await callHeaderGetters(requestConfig.headers)),
     cookies: requestConfig.cookies as Record<string, unknown> | undefined,
   }
   const [validatedPath, validatedQuery, validatedHeaders, validatedCookies] = await Promise.all(
@@ -263,7 +287,7 @@ async function resolveRequest<TBody, TRequest, TResponse>({
   if (body instanceof FormData) deleteHeader(headers, 'content-type')
 
   const url = serializeUrl({
-    parts: [requestConfig.baseURL ?? config.baseURL, requestConfig.url],
+    parts: [requestConfig.baseURL ?? resolveBaseURL(config.baseURL), requestConfig.url],
     pathParams: (validatedPath ?? {}) as Record<string, unknown>,
     query,
     serializers,
@@ -329,7 +353,7 @@ export type InterceptorRuns<TRequest, TResponse> = {
 }
 
 type ClientCoreOptions<TRequest, TResponse> = {
-  defaultTransport: Transport<TRequest, TResponse>
+  defaultTransport: Send<TRequest, TResponse>
   parent?: InterceptorRuns<TRequest, TResponse>
 } & ClientConfig<TRequest, TResponse>
 
@@ -341,7 +365,7 @@ class Client<TRequest = NativeRequest, TResponse = NativeResponse> {
     error: createInterceptorStack(),
   }
   #config: ClientConfig<TRequest, TResponse>
-  readonly #defaultTransport: Transport<TRequest, TResponse>
+  readonly #defaultTransport: Send<TRequest, TResponse>
   readonly #parent: InterceptorRuns<TRequest, TResponse> | undefined
   // A parent's interceptors run before this client's own.
   readonly #run: InterceptorRuns<TRequest, TResponse> = {
@@ -355,6 +379,14 @@ class Client<TRequest = NativeRequest, TResponse = NativeResponse> {
     this.#defaultTransport = defaultTransport
     this.#parent = parent
     this.#config = config
+    this.#register(config.interceptors)
+  }
+
+  // On the stacks with `use()`, so `eject` and later handlers work as they do for any other.
+  #register(interceptors: InterceptorConfig<TRequest, TResponse> | undefined): void {
+    for (const fn of interceptors?.request ?? []) this.interceptors.request.use(fn)
+    for (const fn of interceptors?.response ?? []) this.interceptors.response.use(fn)
+    for (const fn of interceptors?.error ?? []) this.interceptors.error.use(fn)
   }
 
   request<TResponses, ThrowOnError extends boolean, THeaders>(
@@ -390,6 +422,7 @@ class Client<TRequest = NativeRequest, TResponse = NativeResponse> {
   }
 
   setConfig(next: ClientConfig<TRequest, TResponse>): ClientConfig<TRequest, TResponse> {
+    this.#register(next.interceptors)
     this.#config = mergeConfig(this.#config, next)
     return this.#config
   }
@@ -397,7 +430,7 @@ class Client<TRequest = NativeRequest, TResponse = NativeResponse> {
   getUrl(requestConfig: UrlConfig): string {
     const query: Record<string, unknown> = { ...((requestConfig.query ?? requestConfig.params) as Record<string, unknown> | undefined) }
     return serializeUrl({
-      parts: [requestConfig.baseURL ?? this.#config.baseURL, requestConfig.url],
+      parts: [requestConfig.baseURL ?? resolveBaseURL(this.#config.baseURL), requestConfig.url],
       pathParams: (requestConfig.path ?? {}) as Record<string, unknown>,
       query,
       serializers: { ...this.#config.serializer, ...requestConfig.serializer },
@@ -410,7 +443,8 @@ class Client<TRequest = NativeRequest, TResponse = NativeResponse> {
   }
 
   extend(next: ClientConfig<TRequest, TResponse> = {}): ClientInstance<TRequest, TResponse> {
-    return createClientCore({ defaultTransport: this.#defaultTransport, parent: this.#run, ...mergeConfig(this.#config, next) })
+    // The parent runs its own config interceptors, so the child leaves them out.
+    return createClientCore({ defaultTransport: this.#defaultTransport, parent: this.#run, ...mergeConfig({ ...this.#config, interceptors: {} }, next) })
   }
 
   async #call<T>(requestConfig: RequestConfig<unknown, TRequest, TResponse>, work: () => Promise<T>): Promise<T> {
@@ -446,8 +480,9 @@ class Client<TRequest = NativeRequest, TResponse = NativeResponse> {
     const limit = retry.methods.includes(resolvedRequest.method.toUpperCase()) && !oneShot ? retry.limit : 0
     let retryCount = 0
     // A transport that answers with a bare `Response` gets the native request built for it.
-    const toResult = (sent: Response | TransportResult<TRequest, TResponse>): TransportResult<TRequest, TResponse> =>
-      isResponse(sent) ? { webResponse: sent, request: toNativeRequest(resolvedRequest) as TRequest, response: sent as TResponse & Response } : sent
+    const toResult = (sent: Response | TransportResult<TRequest, TResponse>, sentRequest = resolvedRequest): TransportResult<TRequest, TResponse> =>
+      isResponse(sent) ? { webResponse: sent, request: toNativeRequest(sentRequest) as TRequest, response: sent as TResponse & Response } : sent
+    const next: Next<TRequest, TResponse> = async (nextRequest) => toResult(await this.#defaultTransport(nextRequest), nextRequest)
     // Waits and resolves to true when the failed attempt may be sent again.
     const waitForRetry = async (failure: { response?: Response; error?: unknown }): Promise<boolean> => {
       const { response } = failure
@@ -480,7 +515,7 @@ class Client<TRequest = NativeRequest, TResponse = NativeResponse> {
       while (true) {
         let sent: Response | TransportResult<TRequest, TResponse>
         try {
-          sent = await transport(resolvedRequest)
+          sent = await transport(resolvedRequest, next)
         } catch (error) {
           if (await waitForRetry({ error })) continue
           throw error
@@ -640,7 +675,7 @@ class Client<TRequest = NativeRequest, TResponse = NativeResponse> {
  * Creates a client that sends through `defaultTransport`.
  */
 export function createClientCore<TRequest = NativeRequest, TResponse = NativeResponse>(
-  options: { defaultTransport: Transport<TRequest, TResponse>; parent?: InterceptorRuns<TRequest, TResponse> } & ClientConfig<TRequest, TResponse>,
+  options: ClientCoreOptions<TRequest, TResponse>,
 ): ClientInstance<TRequest, TResponse> {
   const instance = new Client(options)
   // Generated operations call the client as a function, which a class instance cannot be.

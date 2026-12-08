@@ -402,12 +402,22 @@ export type StreamOptions<TData extends DataShape, ThrowOnError extends boolean 
  * Config shared by every call of a client. A call's own config overrides it.
  */
 export type ClientConfig<TRequest = NativeRequest, TResponse = NativeResponse> = {
-  baseURL?: string
+  /**
+   * A function is called on every request, such as for a base URL that depends on the signed-in user.
+   */
+  baseURL?: string | (() => string)
+  /**
+   * A function value is called on every request. It may return a promise, and `undefined` leaves the header out.
+   */
   headers?: HeadersInit | Headers
   credentials?: RequestCredentials
   options?: NativeOptions
   throwOnError?: boolean
   transport?: Transport<TRequest, TResponse>
+  /**
+   * Registered on the client in order, before handlers added with `use()`.
+   */
+  interceptors?: InterceptorConfig<TRequest, TResponse>
   serializer?: Serializers
   /**
    * Merged per key over `defaultMediaTypes`.
@@ -453,10 +463,22 @@ export type TransportResult<TRequest = NativeRequest, TResponse = NativeResponse
 }
 
 /**
- * Sends a resolved request and returns its `Response` with the body unread. The client decodes it.
+ * Sends a resolved request and returns its `Response` with the body unread, such as `defaultTransport`.
+ */
+export type Send<TRequest = NativeRequest, TResponse = NativeResponse> = (request: ResolvedRequest) => Promise<Response | TransportResult<TRequest, TResponse>>
+
+/**
+ * Sends through the client's own transport. A `Transport` gets it as `next`.
+ */
+export type Next<TRequest = NativeRequest, TResponse = NativeResponse> = (request: ResolvedRequest) => Promise<TransportResult<TRequest, TResponse>>
+
+/**
+ * Sends a resolved request and returns its `Response` with the body unread. The client decodes it. Call `next` to send
+ * through the client's own transport, such as to send a request again with a new token.
  */
 export type Transport<TRequest = NativeRequest, TResponse = NativeResponse> = (
   request: ResolvedRequest,
+  next: Next<TRequest, TResponse>,
 ) => Promise<Response | TransportResult<TRequest, TResponse>>
 
 /**
@@ -499,6 +521,15 @@ export type Interceptors<TRequest = NativeRequest, TResponse = NativeResponse> =
    * An error thrown while a stream is read, after its response arrived, reaches the loop that reads it and not this stack.
    */
   error: InterceptorStack<ResponseError<unknown, TRequest, TResponse> | Error, RequestConfig<unknown, TRequest, TResponse>, Error | void>
+}
+
+type InterceptorFnOf<TStack> = TStack extends InterceptorStack<infer T, infer TContext, infer TResult> ? InterceptorFn<T, TContext, TResult> : never
+
+/**
+ * The handlers of each stack, in the order they run.
+ */
+export type InterceptorConfig<TRequest = NativeRequest, TResponse = NativeResponse> = {
+  [TName in keyof Interceptors<TRequest, TResponse>]?: Array<InterceptorFnOf<Interceptors<TRequest, TResponse>[TName]>>
 }
 
 export type UrlConfig = Pick<RequestConfig, 'baseURL' | 'url' | 'path' | 'query' | 'params' | 'serializer' | 'styles'>
@@ -575,7 +606,7 @@ export type ClientInstance<TRequest = NativeRequest, TResponse = NativeResponse>
   getUrl: (config: UrlConfig) => string
   interceptors: Interceptors<TRequest, TResponse>
   /**
-   * A client with this config and no interceptors.
+   * A client with this config and its `interceptors`, without the handlers added with `use()`.
    */
   createClient: (config?: ClientConfig<TRequest, TResponse>) => ClientInstance<TRequest, TResponse>
   /**

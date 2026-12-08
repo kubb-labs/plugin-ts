@@ -9,7 +9,10 @@ The client still builds the URL, serializes parameters, resolves auth, runs the 
 A transport gets the resolved request and returns a web `Response` with its body unread:
 
 ```typescript
-type Transport = (request: ResolvedRequest) => Promise<Response | TransportResult>
+type Transport = (request: ResolvedRequest, next: Next) => Promise<Response | TransportResult>
+
+// Sends through the client's own transport.
+type Next = (request: ResolvedRequest) => Promise<TransportResult>
 
 type ResolvedRequest = {
   url: string // built, with the query
@@ -55,6 +58,30 @@ client.setConfig({
   transport: (request) => withSpan(request, () => defaultTransport(request)),
 })
 ```
+
+## Send a call again with a new token
+
+A transport gets the client's own send as `next`. The body is already encoded, so a transport can send the same request twice, such as after a refresh on a 401. The client's `retry` runs around it:
+
+```typescript
+import { createKy, getHeader } from './gen/.kubb/client'
+import type { Transport } from './gen/.kubb/client'
+
+const refreshOn401: Transport = async (request, next) => {
+  const sent = await next(request)
+  const used = getHeader(request.headers, 'Authorization')
+  if (sent.webResponse.status !== 401 || !used) return sent
+
+  void sent.webResponse.body?.cancel()
+  // A call that failed at the same time may have refreshed already.
+  if (used === `Bearer ${tokens.accessToken}`) await tokens.refresh()
+  return next({ ...request, headers: { ...request.headers, Authorization: `Bearer ${tokens.accessToken}` } })
+}
+
+const api = createKy({ transport: refreshOn401 })
+```
+
+`next` always resolves to a `TransportResult`, also when the send returns a plain `Response`. A stream body cannot be sent twice.
 
 ## Mock the network in tests
 

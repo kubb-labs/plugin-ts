@@ -6,15 +6,15 @@ Set the base URL, credentials, shared headers, and interceptors on the generated
 
 Every generated function sends through the shared `client` from `.kubb/client.ts`, unless a call passes its own:
 
-| Scope               | How                         | Effect                                                                                      |
-| ------------------- | --------------------------- | ------------------------------------------------------------------------------------------- |
-| Every call          | `client.setConfig({ ... })` | Merges into the shared config. `headers`, `mediaTypes`, and `serializer` merge per key.     |
-| A separate client   | `createClient({ ... })`     | Copies the shared config at creation, without its interceptors.                             |
-| A standalone client | `createKy({ ... })`         | Starts from `.kubb/config.ts` and sends through Ky. Takes nothing from the shared `client`. |
-| A child client      | `client.extend({ ... })`    | Copies the shared config and runs the parent's interceptors first.                          |
-| One call            | The same key on the call    | Wins over the client for that call.                                                         |
+| Scope               | How                         | Effect                                                                                                 |
+| ------------------- | --------------------------- | ------------------------------------------------------------------------------------------------------ |
+| Every call          | `client.setConfig({ ... })` | Merges into the shared config. `headers`, `mediaTypes`, and `serializer` merge per key.                |
+| A separate client   | `createClient({ ... })`     | Copies the shared config at creation, with its `interceptors` but not the handlers added with `use()`. |
+| A standalone client | `createKy({ ... })`         | Starts from `.kubb/config.ts` and sends through Ky. Takes nothing from the shared `client`.            |
+| A child client      | `client.extend({ ... })`    | Copies the shared config and runs the parent's interceptors first.                                     |
+| One call            | The same key on the call    | Wins over the client for that call.                                                                    |
 
-The client takes `baseURL`, `headers`, `auth`, `credentials`, `options`, `transport`, `serializer`, `mediaTypes`, `validate`, `onValidationError`, and `retry`. `headers` is a record, an array of pairs, or a `Headers` instance:
+The client takes `baseURL`, `headers`, `auth`, `credentials`, `options`, `transport`, `interceptors`, `serializer`, `mediaTypes`, `validate`, `onValidationError`, and `retry`. `headers` is a record, an array of pairs, or a `Headers` instance:
 
 ```typescript
 import { client, createClient } from './gen/.kubb/client'
@@ -26,6 +26,15 @@ const tenant = createClient({ baseURL: 'https://tenant.example.com', auth: () =>
 await getPetById({ path: { petId: 1 }, client: tenant })
 
 await getPetById({ path: { petId: 1 }, baseURL: 'http://localhost:3000' })
+```
+
+`baseURL` and each header value can also be a function. The client calls it on every request, so the value can depend on the signed-in user. A header function may be async, and `undefined` leaves the header out:
+
+```typescript
+client.setConfig({
+  baseURL: () => session.region.apiUrl,
+  headers: { 'X-Tenant': () => session.tenant, 'X-App-Version': () => appVersion },
+})
 ```
 
 ## Set the base URL
@@ -104,7 +113,6 @@ import { client, ResponseError } from './gen/.kubb/client'
 class NotFoundError extends Error {}
 
 client.interceptors.error.use((error) => {
-  if (ResponseError.is(error) && error.status === 401) scheduleTokenRefresh()
   if (ResponseError.is(error) && error.status === 404) return new NotFoundError(error.message)
 })
 ```
@@ -120,6 +128,21 @@ const id = client.interceptors.request.use((request) => request)
 client.interceptors.request.update(id, (request) => ({ ...request, headers: { ...request.headers, 'X-Trace': 'on' } }))
 client.interceptors.request.eject(id)
 ```
+
+To declare a client in one object, pass the handlers in the config. They run in order, before the handlers added with `use()`:
+
+```typescript
+import { createKy } from './gen/.kubb/client'
+
+const api = createKy({
+  interceptors: {
+    request: [addRequestId],
+    error: [toAppError],
+  },
+})
+```
+
+To get a new token on a 401 and send the call again, wrap the transport. See [Send a call again with a new token](https://kubb.dev/extensions/kubb-labs/plugin-ky/guides/transport#send-a-call-again-with-a-new-token).
 
 > [!NOTE]
 > With `throwOnError: false`, a non-2xx response resolves, so no error handler runs for it. An error thrown while the `for await` loop reads a stream also skips the error handlers, except a failed `retry` reopen that gets an error status or a body that is not a stream.
