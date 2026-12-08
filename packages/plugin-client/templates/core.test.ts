@@ -2244,3 +2244,61 @@ describe('config getters', () => {
     expect(client.getUrl({ url: '/pet' })).toBe('https://us.api.test/pet')
   })
 })
+
+describe('transport list', () => {
+  test('runs in order, with each next the transport after it and the default transport last', async () => {
+    const order: Array<string> = []
+    const { transport: defaultTransport } = fakeTransport()
+    const client = createClientCore<string, string>({
+      defaultTransport: async (request) => (order.push('default'), defaultTransport(request)),
+      transport: [
+        async (request, next) => {
+          order.push('outer')
+          const sent = await next(request)
+          order.push('outer done')
+          return sent
+        },
+        async (request, next) => {
+          order.push('inner')
+          return next({ ...request, headers: { ...request.headers, 'X-Inner': 'yes' } })
+        },
+      ],
+    })
+
+    await client({ method: 'GET', url: '/pet' })
+
+    expect(order).toStrictEqual(['outer', 'inner', 'default', 'outer done'])
+  })
+
+  test('ends at a transport that does not call next', async () => {
+    const defaultTransport = vi.fn<Send<string, string>>()
+    const client = createClientCore<string, string>({
+      defaultTransport,
+      transport: [async (request, next) => next(request), async () => Response.json({ id: 1 })],
+    })
+
+    const result = await client({ method: 'GET', url: '/pet/1' })
+
+    expect(result.data).toStrictEqual({ id: 1 })
+    expect(defaultTransport).not.toHaveBeenCalled()
+  })
+})
+
+describe('auth context', () => {
+  test('gives the auth callback the URL template, the method, and the signal', async () => {
+    const { transport } = fakeTransport()
+    const auth = vi.fn(() => 'token')
+    const controller = new AbortController()
+    const client = createClientCore<string, string>({ defaultTransport: transport, auth })
+
+    await client({ method: 'post', url: '/pet/{petId}', path: { petId: 1 }, security: [{ type: 'http', scheme: 'bearer' }], signal: controller.signal })
+
+    expect(auth).toHaveBeenCalledWith({ type: 'http', scheme: 'bearer' }, { url: '/pet/{petId}', method: 'POST', signal: controller.signal })
+  })
+
+  test('gives an empty context to a direct resolveAuth call without one', async () => {
+    const auth = vi.fn(() => 'token')
+    await resolveAuth({ security: [{ type: 'http', scheme: 'bearer' }], auth, headers: {}, query: {} })
+    expect(auth).toHaveBeenCalledWith({ type: 'http', scheme: 'bearer' }, {})
+  })
+})

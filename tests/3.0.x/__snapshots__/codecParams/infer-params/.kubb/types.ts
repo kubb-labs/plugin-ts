@@ -234,9 +234,24 @@ export type SecurityRequirement = Auth | Array<Auth>
 export type AuthToken = string | undefined
 
 /**
+ * The call an `auth` callback resolves a token for. A direct `resolveAuth` call may leave fields out.
+ */
+export type AuthContext = {
+  /**
+   * The URL template of the operation, such as `/pet/{petId}`, without the base URL.
+   */
+  url?: string | undefined
+  method?: string | undefined
+  /**
+   * The call's abort signal, so a token refresh can stop with the call.
+   */
+  signal?: AbortSignal | undefined
+}
+
+/**
  * A static token, or a callback per scheme. The first requirement whose schemes all get a token is sent.
  */
-export type AuthResolver = AuthToken | ((auth: Auth) => AuthToken | Promise<AuthToken>)
+export type AuthResolver = AuthToken | ((auth: Auth, context: AuthContext) => AuthToken | Promise<AuthToken>)
 
 /**
  * One Server-Sent Event. `data` is parsed JSON when it parses, otherwise the raw string.
@@ -356,7 +371,10 @@ export type RequestConfig<TBody = unknown, TRequest = NativeRequest, TResponse =
   parseAs?: ParseAs
   throwOnError?: boolean
   client?: ClientInstance<TRequest, TResponse>
-  transport?: Transport<TRequest, TResponse>
+  /**
+   * A list runs in order: each transport's `next` is the one after it.
+   */
+  transport?: Transport<TRequest, TResponse> | Array<Transport<TRequest, TResponse>>
   serializer?: Serializers
   /**
    * Merged per key over the client's media types.
@@ -413,7 +431,10 @@ export type ClientConfig<TRequest = NativeRequest, TResponse = NativeResponse> =
   credentials?: RequestCredentials
   options?: NativeOptions
   throwOnError?: boolean
-  transport?: Transport<TRequest, TResponse>
+  /**
+   * A list runs in order: each transport's `next` is the one after it.
+   */
+  transport?: Transport<TRequest, TResponse> | Array<Transport<TRequest, TResponse>>
   /**
    * Registered on the client in order, before handlers added with `use()`.
    */

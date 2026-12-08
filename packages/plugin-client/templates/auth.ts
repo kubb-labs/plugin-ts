@@ -1,4 +1,4 @@
-import type { Auth, AuthResolver, SecurityRequirement } from './types.ts'
+import type { Auth, AuthContext, AuthResolver, SecurityRequirement } from './types.ts'
 
 /**
  * The value of a header, matched by name in any letter case.
@@ -35,13 +35,14 @@ export async function resolveAuth(params: {
   auth: AuthResolver | undefined
   headers: Record<string, string>
   query: Record<string, unknown>
+  context?: AuthContext
 }): Promise<void> {
-  const { security, auth, headers, query } = params
+  const { security, auth, headers, query, context = {} } = params
   if (!security?.length || auth === undefined) return
 
   for (const requirement of security) {
     const schemes = Array.isArray(requirement) ? requirement : [requirement]
-    const tokens = await Promise.all(schemes.map((scheme) => (typeof auth === 'function' ? auth(scheme) : auth)))
+    const tokens = await Promise.all(schemes.map((scheme) => (typeof auth === 'function' ? auth(scheme, context) : auth)))
     if (tokens.some((token) => token === undefined)) continue
     schemes.forEach((scheme, index) => placeToken({ scheme, token: tokens[index]!, headers, query }))
     return

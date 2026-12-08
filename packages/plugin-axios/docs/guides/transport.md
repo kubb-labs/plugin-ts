@@ -90,6 +90,16 @@ const api = createAxios({ transport: refreshOn401 })
 
 `next` always resolves to a `TransportResult`, also when the send returns a plain `Response`. A stream body cannot be sent twice.
 
+## Chain transports
+
+Pass a list to run several transports in order. Each one's `next` is the transport after it, and the last one's is the client's own send:
+
+```typescript
+const api = createAxios({ transport: [timing, refreshOn401] })
+```
+
+A transport that does not call `next` ends the list, such as a mock in a test.
+
 ## Mock the network in tests
 
 Return a fixed `Response` from a separate client, and pass it to the call or to a query plugin:

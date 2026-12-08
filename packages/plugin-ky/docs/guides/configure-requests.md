@@ -64,6 +64,14 @@ client.setConfig({
 })
 ```
 
+The callback also gets the call as its second argument: `url` is the operation's URL template, such as `/pet/{petId}`, `method` is upper case, and `signal` is the call's abort signal. Pass the signal on, so a token refresh stops when the call does:
+
+```typescript
+client.setConfig({
+  auth: async (_auth, { signal }) => (await tokens.get({ signal })).accessToken,
+})
+```
+
 Without `auth`, the client adds no token. The scheme decides where the token goes:
 
 | Scheme in the spec | `auth` gets                              | The token goes to               |

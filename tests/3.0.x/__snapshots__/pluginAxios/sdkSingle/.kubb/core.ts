@@ -254,6 +254,7 @@ async function resolveRequest<TBody, TRequest, TResponse>({
     auth: requestConfig.auth ?? config.auth,
     headers,
     query,
+    context: { url: requestConfig.url, method: (requestConfig.method ?? 'GET').toUpperCase(), signal: signalOf(requestConfig) ?? signalOf(config) },
   })
 
   const cookies = validatedCookies as Record<string, unknown> | undefined
@@ -459,7 +460,7 @@ class Client<TRequest = NativeRequest, TResponse = NativeResponse> {
 
   async send(requestConfig: RequestConfig<unknown, TRequest, TResponse> & EventStreamOptions, streaming: boolean) {
     const run = this.#run
-    const transport = requestConfig.transport ?? this.#config.transport ?? this.#defaultTransport
+    const transports = [requestConfig.transport ?? this.#config.transport ?? []].flat()
     // Read before the first await, so a `setConfig` during the call does not change it.
     const throwOnError = requestConfig.throwOnError ?? this.#config.throwOnError ?? true
     const onValidationError = requestConfig.onValidationError ?? this.#config.onValidationError
@@ -483,6 +484,11 @@ class Client<TRequest = NativeRequest, TResponse = NativeResponse> {
     const toResult = (sent: Response | TransportResult<TRequest, TResponse>, sentRequest = resolvedRequest): TransportResult<TRequest, TResponse> =>
       isResponse(sent) ? { webResponse: sent, request: toNativeRequest(sentRequest) as TRequest, response: sent as TResponse & Response } : sent
     const next: Next<TRequest, TResponse> = async (nextRequest) => toResult(await this.#defaultTransport(nextRequest), nextRequest)
+    // Each transport's `next` is the one after it. The last one's is the client's own send.
+    const send = transports.reduceRight<Next<TRequest, TResponse>>(
+      (nextSend, transport) => async (nextRequest) => toResult(await transport(nextRequest, nextSend), nextRequest),
+      next,
+    )
     // Waits and resolves to true when the failed attempt may be sent again.
     const waitForRetry = async (failure: { response?: Response; error?: unknown }): Promise<boolean> => {
       const { response } = failure
@@ -515,7 +521,7 @@ class Client<TRequest = NativeRequest, TResponse = NativeResponse> {
       while (true) {
         let sent: Response | TransportResult<TRequest, TResponse>
         try {
-          sent = await transport(resolvedRequest, next)
+          sent = await send(resolvedRequest)
         } catch (error) {
           if (await waitForRetry({ error })) continue
           throw error
