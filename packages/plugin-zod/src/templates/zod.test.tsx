@@ -471,7 +471,7 @@ if (fooSchema.safeParse({}).success !== ${!required}) throw new Error('Invalid r
       const resolver = Resolver.merge(resolverZod)
       const plugin = createMockedPlugin<PluginZod>({ name: 'plugin-zod', options: resolvedOptions, resolver })
       const driver = createMockedPluginDriver({ name: 'meta' })
-      driver.input = { node: ast.factory.createInput({ schemas: [schema] }), sources: undefined }
+      driver.input = { node: ast.factory.createInput({ schemas: [schema] }), document: undefined, sources: undefined }
       await renderTemplate(zodSchema, schema, {
         config: testConfig,
         adapter: createMockedAdapter(),
