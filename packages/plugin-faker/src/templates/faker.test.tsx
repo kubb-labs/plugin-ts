@@ -327,7 +327,7 @@ describe('fakerGenerator — schema', () => {
     const tsPlugin = createMockedPlugin<PluginTs>({ name: 'plugin-ts', options: tsOptions, resolver: resolverTs })
     const plugin = createMockedPlugin<PluginFaker>({ name: 'plugin-faker', options: defaultOptions, resolver: resolverFaker })
     const driver = createMockedPluginDriver({ name: 'allOfCycle', plugin: tsPlugin })
-    driver.input = { node: ast.factory.createInput({ schemas }), sources: undefined }
+    driver.input = { node: ast.factory.createInput({ schemas }), document: undefined, sources: undefined }
     for (const node of schemas) {
       await renderTemplate(typeSchema, node, {
         config: testConfig,
@@ -421,7 +421,7 @@ const custom: true = child.custom`,
         dogSchema,
       ],
     })
-    driver.input = { node: inputNode, sources: undefined }
+    driver.input = { node: inputNode, document: undefined, sources: undefined }
 
     await renderTemplate(fakerSchema, node, {
       config: testConfig,
@@ -904,6 +904,7 @@ body.id
 
     driver.input = {
       node: ast.factory.createInput({ schemas: [apiErrorSchema, petListSchema, categorySchema, errorSchema, petSchema, treeNodeSchema] }),
+      document: undefined,
       sources: undefined,
     }
 
