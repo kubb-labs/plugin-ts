@@ -37,15 +37,17 @@ jobs:
     steps:
       - name: Check out code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Setup Tools
-        uses: kubb-labs/config/.github/setup@529a68e58c8348c787f88461593f3d16fe60bb22 # main
+        uses: kubb-labs/config/.github/setup@b8c038fe821ddf423bb6752dc0b35a3044091aad # main
 
       - name: Build plugins
         run: pnpm build --concurrency=3
 
       - name: Generate Kubb Studio snapshot
-        uses: kubb-labs/action@f0b96947692e1f3b54666885e31e7a65a18c1666 # main
+        uses: kubb-labs/action@7618639227f32aba8aaa0e5139b4c6a8026bbc1f # main
         continue-on-error: ${{ github.event_name == 'pull_request' }}
         with:
           token: ${{ secrets.KUBB_TOKEN }}
