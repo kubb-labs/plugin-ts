@@ -1,4 +1,4 @@
-export { conditionExpression, getContainsCount, memberPresenceExpression, presenceExpression, resolveTypeGuards } from './checks.ts'
+export { conditionExpression, getContainsCount, memberPresenceExpression, NOT_OBJECT, ONE_OF_MESSAGE, presenceExpression, resolveTypeGuards } from './checks.ts'
 export type { ConditionExpressionOptions, ContainsCount, TypeGuards } from './checks.ts'
 export { createSchemaResolver } from './schemaResolver.ts'
 export { collectDirectionalRefNames, containsDirectionalNode, variesByDirection } from './direction.ts'
@@ -35,9 +35,11 @@ export {
   formatDefault,
   getChecks,
   getObjectKind,
+  getPresenceOneOf,
   hasInputChecks,
   isComposedObject,
   integerFormatPattern,
+  isKeyOnly,
   isPresenceOnly,
   numericLiteral,
   preserveRequiredProperties,

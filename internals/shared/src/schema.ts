@@ -180,12 +180,26 @@ export function strictOneOfNode(node: ast.SchemaNode): ast.SchemaNode {
  * As a `oneOf` member it checks which keys are present, not the shape of the value, so a strict member would reject every other key.
  */
 export function isPresenceOnly(node: ast.SchemaNode): node is ast.ObjectSchemaNode {
-  return (
-    node.type === 'object' &&
-    isPlainInlineObject(node) &&
-    node.properties.length > 0 &&
-    node.properties.every(({ required, schema }) => required && (schema.type === 'unknown' || schema.type === 'any'))
-  )
+  return node.type === 'object' && isPlainInlineObject(node) && node.properties.length > 0 && node.properties.every(isKeyOnly)
+}
+
+/** Whether a property only requires its key, as `required: ['id']` without a schema for `id` parses. */
+export function isKeyOnly({ required, schema }: ast.PropertyNode): boolean {
+  return Boolean(required) && (schema.type === 'unknown' || schema.type === 'any')
+}
+
+/**
+ * The members of a `oneOf` whose members all only require keys, or `null`. `guarded` members check their own keys
+ * first. A lone member without an inherited key such as `toString` stays a bare object, so an `allOf` can extend it.
+ */
+export function getPresenceOneOf(members: ReadonlyArray<ast.SchemaNode>): { members: Array<ast.ObjectSchemaNode>; guarded: boolean } | null {
+  if (members.length === 0 || !members.every(isPresenceOnly)) return null
+  const presenceMembers = members as Array<ast.ObjectSchemaNode>
+  return { members: presenceMembers, guarded: presenceMembers.length > 1 || presenceMembers.some(hasInheritedKey) }
+}
+
+function hasInheritedKey({ properties }: ast.ObjectSchemaNode): boolean {
+  return properties.some(({ name }) => name in Object.prototype)
 }
 
 /**
@@ -296,6 +310,8 @@ export function getObjectKind(node: ast.SchemaNode, { circularSchemas }: ObjectK
     }
 
     if (current.type === 'union') {
+      // A guarded member prints as a pipe, which an `allOf` cannot extend.
+      if (current.strategy === 'one' && getPresenceOneOf(current.members ?? [])?.guarded) return null
       return current.members?.length === 1 ? kindOf(current.members[0]!) : null
     }
 

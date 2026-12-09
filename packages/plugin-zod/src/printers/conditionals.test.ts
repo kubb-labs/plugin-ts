@@ -31,6 +31,7 @@ const document = {
       },
       Guarded: { $ref: '#/components/schemas/Cash', if: { required: ['amount'] }, then: { required: ['currency'] } },
       Tags: { type: 'object', properties: { id: { type: 'string' } }, propertyNames: { pattern: '^[a-z]+$' } },
+      InheritedKey: { type: 'object', properties: { id: { type: 'string' } }, if: { required: ['toString'] }, then: { required: ['id'] } },
     },
   },
 }
@@ -64,6 +65,14 @@ describe.each([
     expect(choice.safeParse({ amount: 1, currency: 'EUR' }).success).toBe(true)
     expect(choice.safeParse({ amount: 1 }).success).toBe(false)
     expect(choice.safeParse({ amount: 1, currency: 'EUR', extra: true }).success).toBe(createPrinter !== printerZod)
+  })
+
+  test.each([
+    { input: {}, valid: true },
+    { input: { toString: 1 }, valid: false },
+    { input: { toString: 1, id: 'a' }, valid: true },
+  ] as Array<{ input: Record<string, unknown>; valid: boolean }>)('checks a key-only `if` as own keys for $input', ({ input, valid }) => {
+    expect(evaluate('InheritedKey').safeParse(input).success).toBe(valid)
   })
 
   test('reads an `if` object without properties as "is an object"', () => {

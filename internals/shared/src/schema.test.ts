@@ -5,10 +5,12 @@ import {
   formatDefault,
   getChecks,
   getObjectKind,
+  getPresenceOneOf,
   schemaComments,
   shouldCoerce,
   withFormatRange,
   isComposedObject,
+  isKeyOnly,
   isPresenceOnly,
 } from './schema.ts'
 
@@ -241,7 +243,46 @@ describe('isPresenceOnly', () => {
     ['an optional key', ast.factory.createSchema({ type: 'object', properties: [property(unknown, false)] }), false],
     ['an object with additionalProperties', ast.factory.createSchema({ type: 'object', properties: [property(unknown)], additionalProperties: false }), false],
     ['an object without properties', ast.factory.createSchema({ type: 'object', properties: [] }), false],
+    ['a nullable object', ast.factory.createSchema({ type: 'object', nullable: true, properties: [property(unknown)] }), false],
   ] as const)('%s gives %s', (_, node, expected) => {
     expect(isPresenceOnly(node)).toBe(expected)
+  })
+})
+
+describe('isKeyOnly', () => {
+  const property = (type: 'unknown' | 'any' | 'string', required = true) =>
+    ast.factory.createProperty({ name: 'id', schema: ast.factory.createSchema({ type }), required })
+
+  test.each([
+    ['a required unknown key', property('unknown'), true],
+    ['a required any key', property('any'), true],
+    ['an optional unknown key', property('unknown', false), false],
+    ['a required typed key', property('string'), false],
+  ] as const)('%s gives %s', (_, node, expected) => {
+    expect(isKeyOnly(node)).toBe(expected)
+  })
+})
+
+describe('getPresenceOneOf', () => {
+  const unknown = ast.factory.createSchema({ type: 'unknown' })
+  const present = (...names: Array<string>) =>
+    ast.factory.createSchema({ type: 'object', properties: names.map((name) => ast.factory.createProperty({ name, schema: unknown, required: true })) })
+
+  test.each([
+    ['several members', true, [present('a'), present('b')]],
+    ['a single member', false, [present('a')]],
+    ['a single member with an inherited key', true, [present('toString')]],
+  ] as const)('%s gives guarded %s', (_, guarded, members) => {
+    expect(getPresenceOneOf(members)?.guarded).toBe(guarded)
+  })
+
+  test('is null when a member declares a typed property, or without members', () => {
+    expect(getPresenceOneOf([present('a'), ast.factory.createSchema({ type: 'object', properties: [] })])).toBeNull()
+    expect(getPresenceOneOf([])).toBeNull()
+  })
+
+  test('gives no object kind for a guarded single member, so an allOf intersects it', () => {
+    expect(getObjectKind(ast.factory.createSchema({ type: 'union', strategy: 'one', members: [present('a')] }))).toBe('properties')
+    expect(getObjectKind(ast.factory.createSchema({ type: 'union', strategy: 'one', members: [present('toString')] }))).toBeNull()
   })
 })

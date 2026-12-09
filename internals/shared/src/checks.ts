@@ -1,7 +1,10 @@
 import { ast } from '@internals/ast'
 import { text } from '@kubb/kit'
-import { getChecks } from './schema.ts'
+import { getChecks, isKeyOnly } from './schema.ts'
 import type { TypeGuardsOptions } from './types.ts'
+
+// Own keys only: `in` also finds inherited keys such as `toString`.
+const hasOwnKeys = (keys: string) => `${keys}.every((key) => Object.prototype.hasOwnProperty.call(value, key))`
 
 export type ConditionExpressionOptions = {
   schema: ast.SchemaNode | undefined
@@ -9,12 +12,11 @@ export type ConditionExpressionOptions = {
   matches: (schema: ast.SchemaNode) => string
 }
 
-/** The test of an `if`, `then` or `else` branch. Required `unknown` properties are checked with `in`, since an object schema accepts them as missing. */
+/** The test of an `if`, `then` or `else` branch. Key-only properties are checked as own keys, since an object schema accepts them as missing. */
 export function conditionExpression({ schema, matches }: ConditionExpressionOptions): string {
   if (!schema) return 'true'
   const object = ast.schema.narrow(schema, ast.schema.types.object)
-  const keyOnlyNames =
-    object?.properties.filter((property) => property.required && property.schema.type === ast.schema.types.unknown).map((property) => property.name) ?? []
+  const keyOnlyNames = object?.properties.filter(isKeyOnly).map((property) => property.name) ?? []
   const restSchema = object ? { ...object, properties: object.properties.filter((property) => !keyOnlyNames.includes(property.name)) } : schema
   // An object with no properties left still means "is an object", so only a key check stands alone.
   const isOnlyKeys =
@@ -27,18 +29,20 @@ export function conditionExpression({ schema, matches }: ConditionExpressionOpti
     getChecks(restSchema).length === 0
 
   return [
-    keyOnlyNames.length > 0 && `typeof value === "object" && value !== null && ${JSON.stringify(keyOnlyNames)}.every((key) => key in value)`,
+    keyOnlyNames.length > 0 && `typeof value === "object" && value !== null && ${hasOwnKeys(JSON.stringify(keyOnlyNames))}`,
     !isOnlyKeys && matches(restSchema),
   ]
     .filter(Boolean)
     .join(' && ')
 }
 
-// Own keys only, since `in` and an object schema also find inherited keys such as `toString`. A value that is not an
-// object passes, so the object schema rejects it.
-const NOT_OBJECT = 'typeof value !== "object" || value === null || Array.isArray(value)'
+/** Passes a value that is not a plain object, so the object schema after the check rejects it. */
+export const NOT_OBJECT = 'typeof value !== "object" || value === null || Array.isArray(value)'
+
+/** The error message of a `oneOf` check. */
+export const ONE_OF_MESSAGE = 'Value must match exactly one schema'
+
 const keyList = ({ properties }: ast.ObjectSchemaNode) => `[${properties.map(({ name }) => text.quote(name)).join(', ')}]`
-const hasOwnKeys = (keys: string) => `${keys}.every((key) => Object.prototype.hasOwnProperty.call(value, key))`
 
 /**
  * Tests that `value` has the keys of exactly one member, for a `oneOf` whose members only require keys (`isPresenceOnly`).
@@ -48,7 +52,7 @@ export function presenceExpression(members: ReadonlyArray<ast.ObjectSchemaNode>)
 }
 
 /**
- * Tests that `value` has the keys of one such member, so the union only picks the member whose keys are present.
+ * Tests that `value` has every key of `member` as an own key.
  */
 export function memberPresenceExpression(member: ast.ObjectSchemaNode): string {
   return `${NOT_OBJECT} || ${hasOwnKeys(keyList(member))}`

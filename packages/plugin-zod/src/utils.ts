@@ -1,5 +1,5 @@
 import { ast } from '@internals/ast'
-import { type NumericBounds, defaultLiteral, formatDefault, hasInputChecks, numericLiteral } from '@internals/shared'
+import { type NumericBounds, defaultLiteral, formatDefault, hasInputChecks, NOT_OBJECT, numericLiteral } from '@internals/shared'
 import { buildObject, jsDocEscape, toRegExpString } from '@internals/utils'
 import { text } from '@kubb/kit'
 import type { MetaField, MetaOptions, MetaPlacement, MetaTarget, PluginZod, ResolvedMetaOptions } from './types.ts'
@@ -277,13 +277,12 @@ export function inputChecks({
   keySchema?: string | null
   conditionals: Array<string>
 }): string {
-  const skip = 'typeof value !== "object" || value === null || Array.isArray(value)'
   const { min, max } = node.type === 'object' ? node : {}
   const checks = [
-    min !== undefined && `z.refine(value => ${skip} || Object.keys(value).length >= ${min}, { message: "Object must have at least ${min} properties" })`,
-    max !== undefined && `z.refine(value => ${skip} || Object.keys(value).length <= ${max}, { message: "Object must have at most ${max} properties" })`,
+    min !== undefined && `z.refine(value => ${NOT_OBJECT} || Object.keys(value).length >= ${min}, { message: "Object must have at least ${min} properties" })`,
+    max !== undefined && `z.refine(value => ${NOT_OBJECT} || Object.keys(value).length <= ${max}, { message: "Object must have at most ${max} properties" })`,
     keySchema &&
-      `z.refine(value => ${skip} || Object.keys(value).every((key) => ${keySchema}.safeParse(key).success), { message: "Object keys must match the property names schema" })`,
+      `z.refine(value => ${NOT_OBJECT} || Object.keys(value).every((key) => ${keySchema}.safeParse(key).success), { message: "Object keys must match the property names schema" })`,
     ...conditionals,
   ].filter(Boolean)
   return checks.length ? `z.pipe(z.unknown().check(${checks.join(', ')}), ${value})` : value

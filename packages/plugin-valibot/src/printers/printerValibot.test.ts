@@ -455,9 +455,22 @@ describe('printerValibot', () => {
       expect(v.is(extendsMany, { a: 1, b: 2, c: 3, d: 'x' })).toBe(false)
     })
 
+    test('a single-member oneOf checks an inherited key such as toString as an own key, also in an allOf', () => {
+      const single = createSchema({ type: 'union', strategy: 'one', members: [present('toString')] })
+      const schema = build(print(single))
+      const extended = build(print(createSchema({ type: 'intersection', members: [ref('Single', single), object({ 'd?': string() })] })), {
+        singleSchema: schema,
+      })
+
+      expect(v.parse(schema, { toString: 1, other: 2 })).toEqual({ toString: 1 })
+      expect(v.is(schema, {})).toBe(false)
+      expect(v.is(extended, { toString: 1, d: 'x' })).toBe(true)
+      expect(v.is(extended, { d: 'x' })).toBe(false)
+    })
+
     test('a not over "some field set, but not exactly one" accepts one field next to the other properties', async () => {
       const fields = ['a', 'b', 'c', 'd', 'e']
-      const present = fields.map((name) => ({ required: [name] }))
+      const requiredEach = fields.map((name) => ({ required: [name] }))
       const { node: root } = await adapterOas({ validate: false }).parse({
         type: 'data',
         data: JSON.stringify({
@@ -470,7 +483,7 @@ describe('printerValibot', () => {
                 type: 'object',
                 additionalProperties: false,
                 properties: Object.fromEntries(['id', ...fields].map((name) => [name, { type: 'string' }])),
-                not: { allOf: [{ anyOf: present }, { not: { oneOf: present } }] },
+                not: { allOf: [{ anyOf: requiredEach }, { not: { oneOf: requiredEach } }] },
               },
             },
           },
@@ -682,6 +695,15 @@ describe('printerValibot', () => {
       expect(v.is(schema, { kind: 'box', size: 1 })).toBe(true)
       expect(v.is(schema, { kind: 'box' })).toBe(false)
       expect(v.is(schema, { kind: 'bag' })).toBe(true)
+    })
+
+    test('an if that only requires keys checks them as own keys', () => {
+      const conditional = object({ 'id?': string() }, { conditionals: [{ if: present('toString'), then: present('id') }] })
+      const schema = build(print(conditional))
+
+      expect(v.is(schema, {})).toBe(true)
+      expect(v.is(schema, { toString: 1 })).toBe(false)
+      expect(v.is(schema, { toString: 1, id: 'a' })).toBe(true)
     })
 
     test('contains counts the matching items', () => {
