@@ -20,6 +20,7 @@
   ],
   "dependencies": ["plugin-zod"],
   "optionalDependencies": ["plugin-ts"],
+  "requires": ["types"],
   "runtimeDependencies": {
     "@modelcontextprotocol/server": "^2.0.0",
     "zod": "^4.2.0"

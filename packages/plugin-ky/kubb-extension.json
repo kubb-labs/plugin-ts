@@ -19,6 +19,7 @@
     }
   ],
   "optionalDependencies": ["plugin-ts", "plugin-zod", "plugin-valibot"],
+  "requires": ["types"],
   "runtimeDependencies": {
     "ky": "^2.0.0"
   },
