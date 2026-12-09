@@ -46,8 +46,8 @@ jobs:
       - name: Build plugins
         run: pnpm build --concurrency=3
 
-      - name: Generate Kubb Studio snapshot
-        uses: kubb-labs/action@7618639227f32aba8aaa0e5139b4c6a8026bbc1f # main
+      - name: Generate Kubb Studio build
+        uses: kubb-labs/action@123e3c7df54e2daca351424b1e950d6dcb49a2f4 # main
         continue-on-error: ${{ github.event_name == 'pull_request' }}
         with:
           token: ${{ secrets.KUBB_TOKEN }}
