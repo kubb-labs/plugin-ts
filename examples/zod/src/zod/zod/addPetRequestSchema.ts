@@ -8,18 +8,23 @@ import { categorySchema } from './categorySchema'
 import { tagSchema } from './tagSchema'
 
 export const addPetRequestSchema = z.object({
-  id: z.coerce
-    .bigint()
-    .pipe(z.int64())
-    .optional()
-    .meta({ examples: [10] }),
-  name: z.string().meta({ examples: ['doggie'] }),
+  /**
+   * @example 10
+   */
+  id: z.coerce.bigint().pipe(z.int64()).optional(),
+  /**
+   * @example 'doggie'
+   */
+  name: z.string(),
   get category(): z.ZodOptional<typeof categorySchema> {
     return categorySchema.optional()
   },
   photoUrls: z.array(z.string()),
   tags: z.array(tagSchema).optional(),
-  status: z.enum(['available', 'pending', 'sold']).optional().describe('pet status in the store'),
+  /**
+   * pet status in the store
+   */
+  status: z.enum(['available', 'pending', 'sold']).optional(),
 })
 
 export type AddPetRequestSchemaType = z.infer<typeof addPetRequestSchema>

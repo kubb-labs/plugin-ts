@@ -5,7 +5,10 @@ export const getPaymentByIdPathPaymentIdSchema = z.int()
 
 export type GetPaymentByIdPathPaymentIdSchemaType = z.infer<typeof getPaymentByIdPathPaymentIdSchema>
 
-export const getPaymentByIdStatus200Schema = paymentSchema.describe('A payment for a store order')
+/**
+ * A payment for a store order
+ */
+export const getPaymentByIdStatus200Schema = paymentSchema
 
 export type GetPaymentByIdStatus200SchemaType = z.infer<typeof getPaymentByIdStatus200Schema>
 

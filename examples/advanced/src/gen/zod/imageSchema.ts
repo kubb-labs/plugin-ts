@@ -1,8 +1,8 @@
 import * as z from 'zod'
 
-export const imageSchema = z
-  .string()
-  .nullable()
-  .meta({ examples: ['linode/debian10'] })
+/**
+ * @example 'linode/debian10'
+ */
+export const imageSchema = z.string().nullable()
 
 export type ImageSchemaType = z.infer<typeof imageSchema>

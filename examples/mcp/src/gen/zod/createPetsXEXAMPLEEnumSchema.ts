@@ -8,4 +8,4 @@ import * as z from 'zod'
 /**
  * Header parameters
  */
-export const createPetsXEXAMPLEEnumSchema = z.enum(['ONE', 'TWO', 'THREE']).describe('Header parameters')
+export const createPetsXEXAMPLEEnumSchema = z.enum(['ONE', 'TWO', 'THREE'])

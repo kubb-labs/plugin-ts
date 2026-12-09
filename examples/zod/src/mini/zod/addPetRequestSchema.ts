@@ -8,12 +8,21 @@ import { categorySchema } from './categorySchema'
 import { tagSchema } from './tagSchema'
 
 export const addPetRequestSchema = z.object({
+  /**
+   * @example 10
+   */
   id: z.optional(z.pipe(z.coerce.bigint(), z.int64())),
+  /**
+   * @example 'doggie'
+   */
   name: z.string(),
   get category() {
     return z.optional(categorySchema)
   },
   photoUrls: z.array(z.string()),
   tags: z.optional(z.array(tagSchema)),
+  /**
+   * pet status in the store
+   */
   status: z.optional(z.enum(['available', 'pending', 'sold'])),
 })

@@ -3,6 +3,9 @@ import { animalTypeEnumSchema } from './animalTypeEnumSchema'
 import { catSchema } from './catSchema'
 import { dogSchema } from './dogSchema'
 
+/**
+ * Animal
+ */
 export const animalSchema = z
   .discriminatedUnion('type', [
     catSchema.extend({

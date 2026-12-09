@@ -13,10 +13,10 @@ export const updatePetStatus200SchemaXml = z.string()
 export const updatePetStatus200Schema = z.union([updatePetStatus200SchemaJson, updatePetStatus200SchemaXml])
 
 export const updatePetStatus202Schema = z.object({
-  id: z
-    .int()
-    .optional()
-    .meta({ examples: [10] }),
+  /**
+   * @example 10
+   */
+  id: z.int().optional(),
 })
 
 export const updatePetStatus400Schema = z.unknown()
@@ -29,10 +29,19 @@ export const updatePetResponseSchema = z.union([updatePetStatus200Schema, update
 
 export const updatePetErrorSchema = z.union([updatePetStatus400Schema, updatePetStatus404Schema, updatePetStatus405Schema])
 
-export const updatePetBodySchemaJson = petSchema.omit({ id: true }).describe('Update an existent pet in the store')
+/**
+ * Update an existent pet in the store
+ */
+export const updatePetBodySchemaJson = petSchema.omit({ id: true })
 
-export const updatePetBodySchemaXml = petSchema.omit({ id: true }).describe('Update an existent pet in the store')
+/**
+ * Update an existent pet in the store
+ */
+export const updatePetBodySchemaXml = petSchema.omit({ id: true })
 
-export const updatePetBodySchemaFormUrlEncoded = petSchema.omit({ id: true }).describe('Update an existent pet in the store')
+/**
+ * Update an existent pet in the store
+ */
+export const updatePetBodySchemaFormUrlEncoded = petSchema.omit({ id: true })
 
 export const updatePetBodySchema = z.union([updatePetBodySchemaJson, updatePetBodySchemaXml, updatePetBodySchemaFormUrlEncoded])

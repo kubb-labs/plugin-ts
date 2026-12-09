@@ -10,19 +10,22 @@ import { petSchema } from './petSchema'
 /**
  * Tags to filter by
  */
-export const findPetsByTagsQueryTagsSchema = z.array(z.string()).optional().describe('Tags to filter by')
+export const findPetsByTagsQueryTagsSchema = z.array(z.string()).optional()
 
 /**
  * to request with required page number or pagination
  */
-export const findPetsByTagsQueryPageSchema = z.string().optional().describe('to request with required page number or pagination')
+export const findPetsByTagsQueryPageSchema = z.string().optional()
 
 /**
  * to request with required page size
  */
-export const findPetsByTagsQueryPageSizeSchema = z.string().optional().describe('to request with required page size')
+export const findPetsByTagsQueryPageSizeSchema = z.string().optional()
 
-export const findPetsByTagsHeaderXEXAMPLESchema = findPetsByTagsXEXAMPLEEnumSchema.describe('Header parameters')
+/**
+ * Header parameters
+ */
+export const findPetsByTagsHeaderXEXAMPLESchema = findPetsByTagsXEXAMPLEEnumSchema
 
 export const findPetsByTagsStatus200SchemaJson = z.array(petSchema)
 

@@ -14,10 +14,10 @@ export const updatePetStatus200Schema = z.union([updatePetStatus200SchemaJson, u
 export type UpdatePetStatus200SchemaType = z.infer<typeof updatePetStatus200Schema>
 
 export const updatePetStatus202Schema = z.object({
-  id: z
-    .int()
-    .optional()
-    .meta({ examples: [10] }),
+  /**
+   * @example 10
+   */
+  id: z.int().optional(),
 })
 
 export type UpdatePetStatus202SchemaType = z.infer<typeof updatePetStatus202Schema>
@@ -42,15 +42,24 @@ export const updatePetErrorSchema = z.union([updatePetStatus400Schema, updatePet
 
 export type UpdatePetErrorSchemaType = z.infer<typeof updatePetErrorSchema>
 
-export const updatePetBodySchemaJson = z.lazy(() => petSchema.omit({ id: true })).describe('Update an existent pet in the store')
+/**
+ * Update an existent pet in the store
+ */
+export const updatePetBodySchemaJson = z.lazy(() => petSchema.omit({ id: true }))
 
 export type UpdatePetBodySchemaJsonType = z.infer<typeof updatePetBodySchemaJson>
 
-export const updatePetBodySchemaXml = z.lazy(() => petSchema.omit({ id: true })).describe('Update an existent pet in the store')
+/**
+ * Update an existent pet in the store
+ */
+export const updatePetBodySchemaXml = z.lazy(() => petSchema.omit({ id: true }))
 
 export type UpdatePetBodySchemaXmlType = z.infer<typeof updatePetBodySchemaXml>
 
-export const updatePetBodySchemaFormUrlEncoded = z.lazy(() => petSchema.omit({ id: true })).describe('Update an existent pet in the store')
+/**
+ * Update an existent pet in the store
+ */
+export const updatePetBodySchemaFormUrlEncoded = z.lazy(() => petSchema.omit({ id: true }))
 
 export type UpdatePetBodySchemaFormUrlEncodedType = z.infer<typeof updatePetBodySchemaFormUrlEncoded>
 

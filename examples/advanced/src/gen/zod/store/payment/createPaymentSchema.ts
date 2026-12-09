@@ -1,7 +1,10 @@
 import * as z from 'zod'
 import { paymentSchema } from '../../paymentSchema'
 
-export const createPaymentStatus201Schema = paymentSchema.describe('A payment for a store order')
+/**
+ * A payment for a store order
+ */
+export const createPaymentStatus201Schema = paymentSchema
 
 export type CreatePaymentStatus201SchemaType = z.infer<typeof createPaymentStatus201Schema>
 
@@ -9,7 +12,10 @@ export const createPaymentResponseSchema = createPaymentStatus201Schema
 
 export type CreatePaymentResponseSchemaType = z.infer<typeof createPaymentResponseSchema>
 
-export const createPaymentBodySchema = paymentSchema.describe('A payment for a store order')
+/**
+ * A payment for a store order
+ */
+export const createPaymentBodySchema = paymentSchema
 
 export type CreatePaymentBodySchemaType = z.infer<typeof createPaymentBodySchema>
 

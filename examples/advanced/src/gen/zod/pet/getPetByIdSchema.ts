@@ -4,7 +4,7 @@ import { petSchema } from '../petSchema'
 /**
  * ID of pet to return
  */
-export const getPetByIdPathPetIdSchema = z.int().describe('ID of pet to return')
+export const getPetByIdPathPetIdSchema = z.int()
 
 export type GetPetByIdPathPetIdSchemaType = z.infer<typeof getPetByIdPathPetIdSchema>
 

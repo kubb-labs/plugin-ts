@@ -4,7 +4,7 @@ import { orderEventSchema } from '../orderEventSchema'
 /**
  * ID of the order to stream events for
  */
-export const streamOrderEventsPathOrderIdSchema = z.int().describe('ID of the order to stream events for')
+export const streamOrderEventsPathOrderIdSchema = z.int()
 
 export type StreamOrderEventsPathOrderIdSchemaType = z.infer<typeof streamOrderEventsPathOrderIdSchema>
 

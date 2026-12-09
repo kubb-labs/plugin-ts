@@ -3,7 +3,10 @@ import { petEventTypeEnumSchema } from './petEventTypeEnumSchema'
 import { petSchema } from './petSchema'
 
 export const petEventSchema = z.object({
-  type: petEventTypeEnumSchema.describe('The kind of change that occurred'),
+  /**
+   * The kind of change that occurred
+   */
+  type: petEventTypeEnumSchema,
   get pet(): typeof petSchema {
     return petSchema
   },

@@ -4,15 +4,21 @@ import { categorySchema } from './categorySchema'
 import { tagTagSchema } from './tag/tagSchema'
 
 export const addPetRequestSchema = z.object({
-  id: z
-    .int()
-    .optional()
-    .meta({ examples: [10] }),
-  name: z.string().meta({ examples: ['doggie'] }),
+  /**
+   * @example 10
+   */
+  id: z.int().optional(),
+  /**
+   * @example 'doggie'
+   */
+  name: z.string(),
   category: categorySchema.optional(),
   photoUrls: z.array(z.string()),
   tags: z.array(tagTagSchema).optional(),
-  status: addPetRequestStatusEnumSchema.optional().describe('pet status in the store'),
+  /**
+   * pet status in the store
+   */
+  status: addPetRequestStatusEnumSchema.optional(),
 })
 
 export type AddPetRequestSchemaType = z.infer<typeof addPetRequestSchema>

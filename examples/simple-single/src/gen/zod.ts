@@ -7,75 +7,67 @@ import * as z from 'zod'
 
 /**
  * Order Status
+ * @example 'approved'
  */
-export const orderStatusEnumSchema = z
-  .enum(['placed', 'approved', 'delivered'])
-  .describe('Order Status')
-  .meta({ examples: ['approved'] })
+export const orderStatusEnumSchema = z.enum(['placed', 'approved', 'delivered'])
 
 /**
  * HTTP Status's and item of this
+ * @example 200
  */
-export const orderHttpStatusEnumSchema = z
-  .union([z.literal(200), z.literal(400), z.literal(500)])
-  .describe("HTTP Status's and item of this")
-  .meta({ examples: [200] })
+export const orderHttpStatusEnumSchema = z.union([z.literal(200), z.literal(400), z.literal(500)])
 
 /**
  * pet status in the store
  */
-export const petStatusEnumSchema = z.enum(['available', 'pending', 'sold']).describe('pet status in the store')
+export const petStatusEnumSchema = z.enum(['available', 'pending', 'sold'])
 
 /**
  * pet status in the store
  */
-export const addPetRequestStatusEnumSchema = z.enum(['available', 'pending', 'sold']).describe('pet status in the store')
+export const addPetRequestStatusEnumSchema = z.enum(['available', 'pending', 'sold'])
 
 /**
  * Status values that need to be considered for filter
  */
-export const findPetsByStatusStatusEnumSchema = z
-  .enum(['available', 'pending', 'sold'])
-  .default('available')
-  .describe('Status values that need to be considered for filter')
+export const findPetsByStatusStatusEnumSchema = z.enum(['available', 'pending', 'sold']).default('available')
 
 export const orderSchema = z.object({
-  id: z.coerce
-    .bigint()
-    .pipe(z.int64())
-    .optional()
-    .meta({ examples: [10] }),
-  petId: z.coerce
-    .bigint()
-    .pipe(z.int64())
-    .optional()
-    .meta({ examples: [198772] }),
-  quantity: z
-    .int32()
-    .optional()
-    .meta({ examples: [7] }),
+  /**
+   * @example 10
+   */
+  id: z.coerce.bigint().pipe(z.int64()).optional(),
+  /**
+   * @example 198772
+   */
+  petId: z.coerce.bigint().pipe(z.int64()).optional(),
+  /**
+   * @example 7
+   */
+  quantity: z.int32().optional(),
   shipDate: z.iso.datetime().optional(),
-  status: orderStatusEnumSchema
-    .optional()
-    .describe('Order Status')
-    .meta({ examples: ['approved'] }),
-  http_status: orderHttpStatusEnumSchema
-    .optional()
-    .describe("HTTP Status's and item of this")
-    .meta({ examples: [200] }),
+  /**
+   * Order Status
+   * @example 'approved'
+   */
+  status: orderStatusEnumSchema.optional(),
+  /**
+   * HTTP Status's and item of this
+   * @example 200
+   */
+  http_status: orderHttpStatusEnumSchema.optional(),
   complete: z.boolean().optional(),
 })
 
 export const categorySchema = z.object({
-  id: z.coerce
-    .bigint()
-    .pipe(z.int64())
-    .optional()
-    .meta({ examples: [1] }),
-  name: z
-    .string()
-    .optional()
-    .meta({ examples: ['Dogs'] }),
+  /**
+   * @example 1
+   */
+  id: z.coerce.bigint().pipe(z.int64()).optional(),
+  /**
+   * @example 'Dogs'
+   */
+  name: z.string().optional(),
 })
 
 export const tagSchema = z.object({
@@ -88,29 +80,39 @@ export const personSchema = z.object({
 })
 
 export const petSchema = z.object({
-  id: z.coerce
-    .bigint()
-    .pipe(z.int64())
-    .optional()
-    .meta({ examples: [10] }),
-  name: z.string().meta({ examples: ['doggie'] }),
+  /**
+   * @example 10
+   */
+  id: z.coerce.bigint().pipe(z.int64()).optional(),
+  /**
+   * @example 'doggie'
+   */
+  name: z.string(),
   category: categorySchema.optional(),
   photoUrls: z.array(z.string()),
   tags: z.array(tagSchema).optional(),
-  status: petStatusEnumSchema.optional().describe('pet status in the store'),
+  /**
+   * pet status in the store
+   */
+  status: petStatusEnumSchema.optional(),
 })
 
 export const addPetRequestSchema = z.object({
-  id: z.coerce
-    .bigint()
-    .pipe(z.int64())
-    .optional()
-    .meta({ examples: [10] }),
-  name: z.string().meta({ examples: ['doggie'] }),
+  /**
+   * @example 10
+   */
+  id: z.coerce.bigint().pipe(z.int64()).optional(),
+  /**
+   * @example 'doggie'
+   */
+  name: z.string(),
   category: categorySchema.optional(),
   photoUrls: z.array(z.string()),
   tags: z.array(tagSchema).optional(),
-  status: addPetRequestStatusEnumSchema.optional().describe('pet status in the store'),
+  /**
+   * pet status in the store
+   */
+  status: addPetRequestStatusEnumSchema.optional(),
 })
 
 export const apiResponseSchema = z.object({
@@ -140,11 +142,20 @@ export const updatePetResponseSchema = updatePetStatus200Schema
 
 export const updatePetErrorSchema = z.union([updatePetStatus400Schema, updatePetStatus404Schema, updatePetStatus405Schema])
 
-export const updatePetBodySchemaJson = petSchema.describe('Update an existent pet in the store')
+/**
+ * Update an existent pet in the store
+ */
+export const updatePetBodySchemaJson = petSchema
 
-export const updatePetBodySchemaXml = petSchema.describe('Update an existent pet in the store')
+/**
+ * Update an existent pet in the store
+ */
+export const updatePetBodySchemaXml = petSchema
 
-export const updatePetBodySchemaFormUrlEncoded = petSchema.describe('Update an existent pet in the store')
+/**
+ * Update an existent pet in the store
+ */
+export const updatePetBodySchemaFormUrlEncoded = petSchema
 
 export const updatePetBodySchema = z.union([updatePetBodySchemaJson, updatePetBodySchemaXml, updatePetBodySchemaFormUrlEncoded])
 
@@ -163,18 +174,27 @@ export const addPetResponseSchema = addPetStatus200Schema
 
 export const addPetErrorSchema = addPetStatus405Schema
 
-export const addPetBodySchemaJson = addPetRequestSchema.describe('Create a new pet in the store')
+/**
+ * Create a new pet in the store
+ */
+export const addPetBodySchemaJson = addPetRequestSchema
 
-export const addPetBodySchemaXml = petSchema.describe('Create a new pet in the store')
+/**
+ * Create a new pet in the store
+ */
+export const addPetBodySchemaXml = petSchema
 
-export const addPetBodySchemaFormUrlEncoded = petSchema.describe('Create a new pet in the store')
+/**
+ * Create a new pet in the store
+ */
+export const addPetBodySchemaFormUrlEncoded = petSchema
 
 export const addPetBodySchema = z.union([addPetBodySchemaJson, addPetBodySchemaXml, addPetBodySchemaFormUrlEncoded])
 
-export const findPetsByStatusQueryStatusSchema = findPetsByStatusStatusEnumSchema
-  .optional()
-  .default('available')
-  .describe('Status values that need to be considered for filter')
+/**
+ * Status values that need to be considered for filter
+ */
+export const findPetsByStatusQueryStatusSchema = findPetsByStatusStatusEnumSchema.optional().default('available')
 
 export const findPetsByStatusStatus200SchemaJson = z.array(petSchema)
 
@@ -195,17 +215,17 @@ export const findPetsByStatusQuerySchema = z.object({
 /**
  * Tags to filter by
  */
-export const findPetsByTagsQueryTagsSchema = z.array(z.string()).optional().describe('Tags to filter by')
+export const findPetsByTagsQueryTagsSchema = z.array(z.string()).optional()
 
 /**
  * to request with required page number or pagination
  */
-export const findPetsByTagsQueryPageSchema = z.string().optional().describe('to request with required page number or pagination')
+export const findPetsByTagsQueryPageSchema = z.string().optional()
 
 /**
  * to request with required page size
  */
-export const findPetsByTagsQueryPageSizeSchema = z.string().optional().describe('to request with required page size')
+export const findPetsByTagsQueryPageSizeSchema = z.string().optional()
 
 export const findPetsByTagsStatus200SchemaJson = z.array(petSchema)
 
@@ -228,7 +248,7 @@ export const findPetsByTagsQuerySchema = z.object({
 /**
  * ID of pet to return
  */
-export const getPetByIdPathPetIdSchema = z.coerce.bigint().pipe(z.int64()).describe('ID of pet to return')
+export const getPetByIdPathPetIdSchema = z.coerce.bigint().pipe(z.int64())
 
 export const getPetByIdStatus200SchemaJson = petSchema
 
@@ -251,17 +271,17 @@ export const getPetByIdPathSchema = z.object({
 /**
  * ID of pet that needs to be updated
  */
-export const updatePetWithFormPathPetIdSchema = z.coerce.bigint().pipe(z.int64()).describe('ID of pet that needs to be updated')
+export const updatePetWithFormPathPetIdSchema = z.coerce.bigint().pipe(z.int64())
 
 /**
  * Name of pet that needs to be updated
  */
-export const updatePetWithFormQueryNameSchema = z.string().optional().describe('Name of pet that needs to be updated')
+export const updatePetWithFormQueryNameSchema = z.string().optional()
 
 /**
  * Status of pet that needs to be updated
  */
-export const updatePetWithFormQueryStatusSchema = z.string().optional().describe('Status of pet that needs to be updated')
+export const updatePetWithFormQueryStatusSchema = z.string().optional()
 
 export const updatePetWithFormStatus405Schema = z.unknown()
 
@@ -283,7 +303,7 @@ export const deletePetHeaderApiKeySchema = z.string().optional()
 /**
  * Pet id to delete
  */
-export const deletePetPathPetIdSchema = z.coerce.bigint().pipe(z.int64()).describe('Pet id to delete')
+export const deletePetPathPetIdSchema = z.coerce.bigint().pipe(z.int64())
 
 export const deletePetStatus400Schema = z.unknown()
 
@@ -302,12 +322,12 @@ export const deletePetHeadersSchema = z.object({
 /**
  * ID of pet to update
  */
-export const uploadFilePathPetIdSchema = z.coerce.bigint().pipe(z.int64()).describe('ID of pet to update')
+export const uploadFilePathPetIdSchema = z.coerce.bigint().pipe(z.int64())
 
 /**
  * Additional Metadata
  */
-export const uploadFileQueryAdditionalMetadataSchema = z.string().optional().describe('Additional Metadata')
+export const uploadFileQueryAdditionalMetadataSchema = z.string().optional()
 
 export const uploadFileStatus200Schema = apiResponseSchema
 
@@ -362,7 +382,7 @@ export const placeOrderPatchBodySchema = z.union([placeOrderPatchBodySchemaJson,
 /**
  * ID of order that needs to be fetched
  */
-export const getOrderByIdPathOrderIdSchema = z.coerce.bigint().pipe(z.int64()).describe('ID of order that needs to be fetched')
+export const getOrderByIdPathOrderIdSchema = z.coerce.bigint().pipe(z.int64())
 
 export const getOrderByIdStatus200SchemaJson = orderSchema
 
@@ -385,7 +405,7 @@ export const getOrderByIdPathSchema = z.object({
 /**
  * ID of the order that needs to be deleted
  */
-export const deleteOrderPathOrderIdSchema = z.coerce.bigint().pipe(z.int64()).describe('ID of the order that needs to be deleted')
+export const deleteOrderPathOrderIdSchema = z.coerce.bigint().pipe(z.int64())
 
 export const deleteOrderStatus400Schema = z.unknown()
 

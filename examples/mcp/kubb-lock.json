@@ -2,7 +2,7 @@
   "lockfileVersion": 1,
   "inputs": {
     "src/gen": {
-      "hash": "23659c5c0bb96daa3ff2944093dbcf0d9c87033c6cc9dbbbad2c37991f8e4a14",
+      "hash": "9b154b3edcac418677667203e153f0657b590ca4372a5c0a834bfd6b0df53423",
       "sources": ["petStore.yaml"]
     }
   },
@@ -264,100 +264,100 @@
       "output": "abb7605300a187cdeacff6d10a8c3e88d94b02e0e913df64bdee369b19d6cf65"
     },
     "src/gen/zod/addFilesSchema.ts": {
-      "source": "703badb167c2f912fe48baa654f42d0f4d985dae55bd9483570d61364e1a2191",
-      "output": "1f6fc925a985a3e42a5131bcab3aa5e6ba976292dabbcf643a9e2fd11b6075d5"
+      "source": "7fd410d2387cc2af34e9d57442fbc423ad41df9853699eca0fbd873d18528b80",
+      "output": "c00af074a8c7f204e2c9804c895506571f306ab2820cc2945ee815214c719a12"
     },
     "src/gen/zod/addPetRequestSchema.ts": {
-      "source": "d90cae6faafddc8765292c21f32808e2ec96e58bac183b6a5dbe2a5189bb8d19",
-      "output": "8b538c0be2728126b016c9b67fe3a80ff04b68d3e028a997b9d3a748e39cfd3f"
+      "source": "54fe11b711b9a2cf7f9639c1b33167747691d9a33d18e6e118e1def8cd9644ce",
+      "output": "d270e67bdc1895c69f5879819151bc3c9ba62507bbf189e3a92cd4f1125d75a1"
     },
     "src/gen/zod/addPetRequestStatusEnumSchema.ts": {
-      "source": "797b6035af53a565d9750208e3f654cdd0aa3f0f175c08ddef815073c40484d3",
-      "output": "3d2c8506c340a0538dc98f2fc4f69745a0216cbabca0b436f7aabe72926bf640"
+      "source": "82a99908f4f014b35e005fa79ab1514238f9355212bd391b35e56cd012ae90b4",
+      "output": "9883545a2dd90a246eef5ad7ed2efe209f69d27a7fa87c973bcf540f57265051"
     },
     "src/gen/zod/addPetSchema.ts": {
-      "source": "31aff2766e135b891c351b1d91d6290ef9c9c1b5206fee14876242a74bc78bd0",
-      "output": "d2b3fff6c0e91b4bb5e219925d42e498ed5cbe7bce360f329b4b313c9a629adb"
+      "source": "d9a021118bf4fb61d4c619d5ae437a00053cc72a71a0026bfea9cb52c169a4a0",
+      "output": "515171aa7b3a3866d99d4e326924d343b768690a1c89c9cfde6cdc358fadc7d3"
     },
     "src/gen/zod/apiResponseSchema.ts": {
       "source": "5a88b95467658a9e4d6c901ef8e1cbc3ccaa46c4576fe0c2d371dda490fbd654",
       "output": "460440dc5c916378603d7892413b852c47417e5fdd49830f1c2eb795861ce453"
     },
     "src/gen/zod/categorySchema.ts": {
-      "source": "13022a6186422629cee46a4c61442241bcbb90594e4ec67aa2ccdf6fd11db649",
-      "output": "c6337238dc5e0a471279c4f27181d7b0151258c8af7caebc164c7f993201dd75"
+      "source": "697d77aa8f0e6f6aed07b564bc5b46ee101d2b485305feaa367d558b570e3dd3",
+      "output": "2189acaacaa4cc47bc391d065be72bb30a1b46992cbe0f0714512b8c584af4f9"
     },
     "src/gen/zod/createPetsSchema.ts": {
-      "source": "2c4cd0ad6e1ba7a9edbafdbc24e8b83a8b4f4f82fbe6c2f8f08021f965a5960a",
-      "output": "de91ce9e2d01e330a5aca5fd340e7cea43fb34067b3cd515656bd6923b632e6e"
+      "source": "ed4864b5175cbb91ec23c3cc99f5c9fa1c00f63cff55ed1229e7472522ba8b55",
+      "output": "607f6f9a87ab17d42227e8228edd4ebf1b563172f0cab4e943db167bfadbbf32"
     },
     "src/gen/zod/createPetsXEXAMPLEEnumSchema.ts": {
-      "source": "92a5645fac28f949d8eb0c6177edf1390a3f9ec64a9f7f5b3708e2cb22238282",
-      "output": "05e4e4397b76b3a27daf9b689e4a61497c83d2a3569023c2ff919f639142218a"
+      "source": "a6f1c3326510b7989f68150f7c70b1acc55a40e9956ca03e7c58021e7146794e",
+      "output": "5510831cf90fbd180f67d6cde263befa03ccfa685d84be45909ac68cecf9db85"
     },
     "src/gen/zod/deleteOrderSchema.ts": {
-      "source": "52ce96d633ff539d1bbf0a8eee0b8ecabac0943e901f724d0eccc5a18b2bb9bd",
-      "output": "90f87d027c4be777e6dd4f4113953bdc1e6e0d6a3e1bfb2adabe43d6f6d4c999"
+      "source": "251e9aca90b6452c007cef68c5b8f346acbee976d265065538f2f90da407c1ce",
+      "output": "1a2246a086a1883e3585432d5bffd2e09ee3034de37949a5faeffa7476eb7668"
     },
     "src/gen/zod/deletePetSchema.ts": {
-      "source": "a6fe4c360aed0813503440d7bbad251e1fe2e03fabbc07e956f7f34f6b9b7aa2",
-      "output": "2d50bec690d37c8871452db092fae40ba6af823115e4dbb8766290d24133d4fd"
+      "source": "b8c12ce66e89e1552abc70b5cebe74c863e05af1887510af7f9e962b9780d1c2",
+      "output": "c35884bd42594be4b9719e9dccfd20512f104d5527300df543c33008fe4d49c8"
     },
     "src/gen/zod/findPetsByStatusSchema.ts": {
       "source": "10cb6df3190bf7bd734f8c64136736d55a0cd858fde7d97b8ef136e3579e897e",
       "output": "d1a7c91f271d1b5a15ac1e4fa2a3e0b541e024e0ee4869ea8c4b852f7f97182c"
     },
     "src/gen/zod/findPetsByTagsSchema.ts": {
-      "source": "a1689a46f1371c9edbf23e4293ad4def46a93a62ba088813bcb193a153f7c650",
-      "output": "35dc6ee117a6b54d13d38a37cfd0357e3ed92ac4341cea4fa80d0a5504a10b76"
+      "source": "246b68c00120a2bf3dcd8787a405dfbaa141bf9b53b92b7382e5f4cabc56e700",
+      "output": "cb0a474650e0394f1402b920831fe846de02432bd019f24bf65b5a453f01cb99"
     },
     "src/gen/zod/findPetsByTagsXEXAMPLEEnumSchema.ts": {
-      "source": "6f0743e98f243b9c71b66fac4a5a0a34fe0f89f4e81a41ea2db9e6243c6b9373",
-      "output": "3e1746bc92742179d6763d6d36dd576d5566b46a9d3fe48d8330cedae87e9889"
+      "source": "6f8fc770514ad6dca484d293b6cef910a5531973d1be5c3c8cc42191068b3df3",
+      "output": "1071f5591cdcc4b87189b6a97d0a1f3ff9f7797734219dd76a53fe0db8024cc2"
     },
     "src/gen/zod/getInventorySchema.ts": {
       "source": "f2c779e6e1651172054a5e5f2fbce0170a7f6a69fe28b9e9edd4bf49e18a75db",
       "output": "b49c3ebab7f693917467cd5420e83403ef0890fa016f88082776b908e82da51b"
     },
     "src/gen/zod/getOrderByIdSchema.ts": {
-      "source": "ee46903c19ef933ed9cd8775a9d0a36711fa69d3b3cf1ab9a78641b06b258762",
-      "output": "33f7e5adfd33ab8298b58e22fe0a6dba6e1ffca8300c21de5fb1b0b10e87cb23"
+      "source": "83f28a3f38794fcf1049e595d0f7a258040e6c02d4f17daf4834ffce2b33ca86",
+      "output": "c90855b90f5decc744305af74eeea1700a3e8e2b794b0846dfc63fb1a2684fa1"
     },
     "src/gen/zod/getPetByIdSchema.ts": {
-      "source": "67b078fbef73435a8949d7811f75cfcfd5383a2a399e2cb5219d1b49b46a6458",
-      "output": "dddd737708ce633762733901e5c2f1f063885bf3903edce15af32a41d3261ffb"
+      "source": "9cb52f0082fa4bb2ba191a40857e4e41b8713ab4c30c583005e4cfe81ec915ee",
+      "output": "7c060c51a7d13a1266d090148d619c480a18f313068705ad1404a0b18ebc21d8"
     },
     "src/gen/zod/index.ts": {
       "source": "7cfa7a6bebc599b65429d259b17cf1b26464c01fe0e70e54b4cd49fb6ac6e862",
       "output": "4dbeaea7b0a17d1639d0237e94f8a3d24e4b1d5fd6b4e7dac2c33fb77d7e8f1e"
     },
     "src/gen/zod/orderHttpStatusEnumSchema.ts": {
-      "source": "7830d11c0a9c2cfc0d069900720c8fdebcbaf910b38370d06c88a31f9b06f6ae",
-      "output": "1116e3ecae947a880cf92033dd29b84d4f09e94e2c5bcadf2dcd535731e8e783"
+      "source": "921bf7c25e4d7668772b4768882ebd7ac2c0d3c0d186298b569734da9e77ac39",
+      "output": "ff5df91d1985fb289d043ec9374d403463389fe78b2a91ea3aa2d7872e5da448"
     },
     "src/gen/zod/orderOrderTypeEnumSchema.ts": {
       "source": "c0c5a5d1fa845059b724431a581b20967d281dd1133a161d5be6f86efcd36308",
       "output": "315b2e5fc2dfc96b5575a14eef89521ba48225342a98173ffcde67b1d1e14300"
     },
     "src/gen/zod/orderSchema.ts": {
-      "source": "95078cf41204b26ec15261872c618101c023feccf6e7a868505cdea322346f87",
-      "output": "64746545c77d7c4567279a71ee9588dbbc1bbe5ce304f69a0307f880cd449163"
+      "source": "f3757621199ab25ee2010af2b6ecf550e971ef5ced37ea9092ec0abf23cd7a1f",
+      "output": "53aa425434f3bea4bef1d5be62f19695da89e73c4bffd817d11e760dd61d5325"
     },
     "src/gen/zod/orderStatusEnumSchema.ts": {
-      "source": "ab9d8925789fb172e3a2fc324f56e30481862a5fd1cded0db691ca18070fa9d9",
-      "output": "c9f617e3225a718e941bbf252380d07268cf85ee23b758854cdc437ccf1ea3d7"
+      "source": "f46f4661f5511631915c951284979a4fb258909ad24b04f095ce96fccfa85b70",
+      "output": "b6164c48257037f77835664c4e7c59cd0d18daeeccc8c2bd4396c4f93a88e658"
     },
     "src/gen/zod/petNotFoundSchema.ts": {
       "source": "7d82ccdd542576963b6d15087b40ad6da1e29d502cf29a5264536a47b1dc0252",
       "output": "b4f96beb5bb8052dcd598aa4a0455e291440436fddac6351d93956cd55a17725"
     },
     "src/gen/zod/petSchema.ts": {
-      "source": "cb36ca1f80d552d7e8298424f0fb8cecb15ff17b657623a9be69039603f60c4a",
-      "output": "bc81d7d9d71532031f0a3acb2aaee857790578e24214e07d80c4adccc7485184"
+      "source": "51879106f4d85fd945c0a9afbb6db7781875d21d4b6a39a0c7dc576be60497c7",
+      "output": "f100d2bea930c019c4fccdfb0b50891587435a5d1e8afce43dcc72813c080236"
     },
     "src/gen/zod/petStatusEnumSchema.ts": {
-      "source": "cd8418e501e291227ffaa549c20c0d077bdf33fd9b3740371159fe959ba3ecfa",
-      "output": "4fd3795dd9e024164a4cf238026920235dab635acf81462da2976f0d38e850f4"
+      "source": "a12dbafde48ca3c247f911980f139ffecb61fba1033311e23d088f718dd3c477",
+      "output": "ee4936bd0fe942b1d99fc820020065b29fc37610e25694c2e9511e3839e78996"
     },
     "src/gen/zod/placeOrderPatchSchema.ts": {
       "source": "6246bfba2dcc546de30c186bb9065a66f3dd776b3415da2dea7a7254d517e050",
@@ -372,16 +372,16 @@
       "output": "5ff7d6c1f057f953ee7f978a3d9aaf8c0205951a0da19d051f364d9c974d62ea"
     },
     "src/gen/zod/tag/tagSchema.ts": {
-      "source": "b683a5305eb40c2ccaff6cf7dae7987110886b4af5fc1fbeede571dc3ba759e5",
-      "output": "d0a50de70599dc23b90f30f400304656f6747e9c035450f0dc4cab6010647150"
+      "source": "b3a0a23fdc4b9f3bc9664bf3d42bcdc35aecc471c3a0d6598c472ee9188a0768",
+      "output": "27f8be0356b0c5170f0643fcd4c1557de50a859d37c97801556b628ce06a6765"
     },
     "src/gen/zod/updatePetSchema.ts": {
-      "source": "58e4f11d61bcea4ef7e7ea0b32a756c60ae08e0b169e384b11d0b8ee79628999",
-      "output": "a1229d658cf34f295ad3e9949db3b1424716b8887593daec975d301c8b2aca2a"
+      "source": "dc9f2ef699887cba5ce91d7a50dd76cb7af495d063e271663c516fd7c22e3704",
+      "output": "02b955c30f6cb97e397d311d99bbaea88d4c4a97a7b799cdeb4675ab8f27fd95"
     },
     "src/gen/zod/updatePetWithFormSchema.ts": {
-      "source": "3db679f294abb8b243afde092c34178a046852b8abfa0218ce8d780baeadcf39",
-      "output": "f56417265a77f45e2b1ba09b4fe0d3d40bdf88c2303110c740c4d24c09f0c4e5"
+      "source": "64cb1c163b21a31616203ea31d3a243b66e2f563c669812b6ba6b675d44ac703",
+      "output": "8eb73a7d9aedaeb5cb43432eb915fc3f597ddfec6c59166975c90bd948e4f069"
     }
   }
 }

@@ -38,15 +38,24 @@ export const updatePetErrorSchema = z.union([updatePetStatus400Schema, updatePet
 
 export type UpdatePetErrorSchemaType = z.infer<typeof updatePetErrorSchema>
 
-export const updatePetBodySchemaJson = z.lazy(() => petSchema).describe('Update an existent pet in the store')
+/**
+ * Update an existent pet in the store
+ */
+export const updatePetBodySchemaJson = z.lazy(() => petSchema)
 
 export type UpdatePetBodySchemaJsonType = z.infer<typeof updatePetBodySchemaJson>
 
-export const updatePetBodySchemaXml = z.lazy(() => petSchema).describe('Update an existent pet in the store')
+/**
+ * Update an existent pet in the store
+ */
+export const updatePetBodySchemaXml = z.lazy(() => petSchema)
 
 export type UpdatePetBodySchemaXmlType = z.infer<typeof updatePetBodySchemaXml>
 
-export const updatePetBodySchemaFormUrlEncoded = z.lazy(() => petSchema).describe('Update an existent pet in the store')
+/**
+ * Update an existent pet in the store
+ */
+export const updatePetBodySchemaFormUrlEncoded = z.lazy(() => petSchema)
 
 export type UpdatePetBodySchemaFormUrlEncodedType = z.infer<typeof updatePetBodySchemaFormUrlEncoded>
 

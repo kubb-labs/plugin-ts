@@ -9,21 +9,24 @@ import { createPetsXEXAMPLEEnumSchema } from './createPetsXEXAMPLEEnumSchema'
 /**
  * UUID
  */
-export const createPetsPathUuidSchema = z.string().describe('UUID')
+export const createPetsPathUuidSchema = z.string()
 
 /**
  * Offset * /
  */
-export const createPetsQueryOffsetSchema = z.int().optional().describe('Offset */')
+export const createPetsQueryOffsetSchema = z.int().optional()
 
-export const createPetsHeaderXEXAMPLESchema = createPetsXEXAMPLEEnumSchema.describe('Header parameters')
+/**
+ * Header parameters
+ */
+export const createPetsHeaderXEXAMPLESchema = createPetsXEXAMPLEEnumSchema
 
 export const createPetsStatus201Schema = z.unknown()
 
 /**
  * Pet not found
  */
-export const createPetsStatusDefaultSchema = z.unknown().describe('Pet not found')
+export const createPetsStatusDefaultSchema = z.unknown()
 
 export const createPetsResponseSchema = createPetsStatus201Schema
 

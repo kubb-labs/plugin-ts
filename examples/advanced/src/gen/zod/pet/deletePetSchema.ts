@@ -7,7 +7,7 @@ export type DeletePetHeaderApiKeySchemaType = z.infer<typeof deletePetHeaderApiK
 /**
  * Pet id to delete
  */
-export const deletePetPathPetIdSchema = z.int().describe('Pet id to delete')
+export const deletePetPathPetIdSchema = z.int()
 
 export type DeletePetPathPetIdSchemaType = z.infer<typeof deletePetPathPetIdSchema>
 

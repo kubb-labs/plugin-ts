@@ -16,7 +16,10 @@ export const addFilesErrorSchema = addFilesStatus405Schema
 
 export const addFilesBodySchemaJson = z
   .object({
-    url: z.url().describe('URL of the image to upload'),
+    /**
+     * URL of the image to upload
+     */
+    url: z.url(),
   })
   .optional()
 

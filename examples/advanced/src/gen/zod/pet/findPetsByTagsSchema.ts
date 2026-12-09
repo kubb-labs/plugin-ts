@@ -5,25 +5,28 @@ import { petSchema } from '../petSchema'
 /**
  * Tags to filter by
  */
-export const findPetsByTagsQueryTagsSchema = z.array(z.string()).optional().describe('Tags to filter by')
+export const findPetsByTagsQueryTagsSchema = z.array(z.string()).optional()
 
 export type FindPetsByTagsQueryTagsSchemaType = z.infer<typeof findPetsByTagsQueryTagsSchema>
 
 /**
  * to request with required page number or pagination
  */
-export const findPetsByTagsQueryPageSchema = z.string().optional().describe('to request with required page number or pagination')
+export const findPetsByTagsQueryPageSchema = z.string().optional()
 
 export type FindPetsByTagsQueryPageSchemaType = z.infer<typeof findPetsByTagsQueryPageSchema>
 
 /**
  * to request with required page size
  */
-export const findPetsByTagsQueryPageSizeSchema = z.number().optional().describe('to request with required page size')
+export const findPetsByTagsQueryPageSizeSchema = z.number().optional()
 
 export type FindPetsByTagsQueryPageSizeSchemaType = z.infer<typeof findPetsByTagsQueryPageSizeSchema>
 
-export const findPetsByTagsHeaderXEXAMPLESchema = findPetsByTagsXEXAMPLEEnumSchema.describe('Header parameters')
+/**
+ * Header parameters
+ */
+export const findPetsByTagsHeaderXEXAMPLESchema = findPetsByTagsXEXAMPLEEnumSchema
 
 export type FindPetsByTagsHeaderXEXAMPLESchemaType = z.infer<typeof findPetsByTagsHeaderXEXAMPLESchema>
 

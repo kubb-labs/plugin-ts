@@ -23,7 +23,10 @@ export const listPaymentsStatus4xxSchema = paymentErrorSchema
 export type ListPaymentsStatus4xxSchemaType = z.infer<typeof listPaymentsStatus4xxSchema>
 
 export const listPaymentsStatus2xxHeadersSchema = z.object({
-  'X-Rate-Limit': z.int().describe('Calls left this hour'),
+  /**
+   * Calls left this hour
+   */
+  'X-Rate-Limit': z.int(),
   'X-Next-Page': z.string().optional(),
 })
 

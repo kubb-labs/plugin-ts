@@ -4,7 +4,7 @@ import { petEventSchema } from '../petEventSchema'
 /**
  * ID of pet to stream events for
  */
-export const streamPetEventsPathPetIdSchema = z.int().describe('ID of pet to stream events for')
+export const streamPetEventsPathPetIdSchema = z.int()
 
 export type StreamPetEventsPathPetIdSchemaType = z.infer<typeof streamPetEventsPathPetIdSchema>
 
