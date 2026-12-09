@@ -427,8 +427,7 @@ export function buildZodNodes<TOptions extends ZodNodeOptions>(
       const union = `z.union(${buildList(members)})`
       if (!presence) return union
       // `abort`, because an intersection still merges the value of a side whose check failed, and the raw input would
-      // clash with the value a sibling coerced. Zod 4.6 already stops a pipe on any issue, older 4.x releases only on an
-      // aborted check. The member checks need no `abort`: a failed member only drops out of the union.
+      // clash with the value a sibling coerced.
       const presenceCheck = `(value) => ${presenceExpression(presence.members)}, { message: ${JSON.stringify(ONE_OF_MESSAGE)}, abort: true }`
       return dialect.pipe(dialect.refine('z.unknown()', presenceCheck), union)
     },

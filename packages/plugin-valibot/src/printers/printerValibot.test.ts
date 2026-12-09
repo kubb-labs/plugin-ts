@@ -455,7 +455,7 @@ describe('printerValibot', () => {
       expect(v.is(extendsMany, { a: 1, b: 2, c: 3, d: 'x' })).toBe(false)
     })
 
-    test('a oneOf with one member whose key every object inherits checks it as an own key, also as the base of an allOf', () => {
+    test('a single-member oneOf checks an inherited key such as toString as an own key, also in an allOf', () => {
       const single = createSchema({ type: 'union', strategy: 'one', members: [present('toString')] })
       const schema = build(print(single))
       const extended = build(print(createSchema({ type: 'intersection', members: [ref('Single', single), object({ 'd?': string() })] })), {
@@ -695,6 +695,15 @@ describe('printerValibot', () => {
       expect(v.is(schema, { kind: 'box', size: 1 })).toBe(true)
       expect(v.is(schema, { kind: 'box' })).toBe(false)
       expect(v.is(schema, { kind: 'bag' })).toBe(true)
+    })
+
+    test('an if that only requires keys checks them as own keys', () => {
+      const conditional = object({ 'id?': string() }, { conditionals: [{ if: present('toString'), then: present('id') }] })
+      const schema = build(print(conditional))
+
+      expect(v.is(schema, {})).toBe(true)
+      expect(v.is(schema, { toString: 1 })).toBe(false)
+      expect(v.is(schema, { toString: 1, id: 'a' })).toBe(true)
     })
 
     test('contains counts the matching items', () => {

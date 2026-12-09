@@ -101,7 +101,7 @@ describe.each([
     expect(schema.safeParse({}).success).toBe(false)
   })
 
-  test('checks a single member whose key every object inherits as an own key, also as the base of an allOf', () => {
+  test('checks an inherited key of a single member as an own key, also in an allOf', () => {
     const schema = evaluate(print('SingleInherited'))
     const extended = evaluate(print('ExtendsSingleInherited'), { SingleInherited: schema })
 

@@ -141,7 +141,7 @@ How a `oneOf` without a discriminator is validated. Use `'xor'` when values may 
 ::field-group
 
 :::field{name="'union'"}
-Writes `v.union([...])` with strict object members, so extra keys fail, even keys the spec allows. When every member only lists `required` keys, such as `oneOf: [{ required: [a] }, { required: [b] }]`, the members stay open, and a `v.check` on the raw input requires the keys of exactly one member. When the `oneOf` sits next to inline properties, in the same schema or in an `allOf`, its members stay open and nothing checks that exactly one matches.
+Writes `v.union([...])` with strict object members, so extra keys fail, even keys the spec allows. When every member only lists `required` keys, such as `oneOf: [{ required: [a] }, { required: [b] }]`, the members stay open and a `v.check` on the raw input requires the keys of exactly one. Next to inline properties, in the same schema or an `allOf`, the members stay open without that check.
 :::
 
 :::field{name="'xor'"}

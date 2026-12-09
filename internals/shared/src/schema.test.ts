@@ -10,6 +10,7 @@ import {
   shouldCoerce,
   withFormatRange,
   isComposedObject,
+  isKeyOnly,
   isPresenceOnly,
 } from './schema.ts'
 
@@ -248,6 +249,20 @@ describe('isPresenceOnly', () => {
   })
 })
 
+describe('isKeyOnly', () => {
+  const property = (type: 'unknown' | 'any' | 'string', required = true) =>
+    ast.factory.createProperty({ name: 'id', schema: ast.factory.createSchema({ type }), required })
+
+  test.each([
+    ['a required unknown key', property('unknown'), true],
+    ['a required any key', property('any'), true],
+    ['an optional unknown key', property('unknown', false), false],
+    ['a required typed key', property('string'), false],
+  ] as const)('%s gives %s', (_, node, expected) => {
+    expect(isKeyOnly(node)).toBe(expected)
+  })
+})
+
 describe('getPresenceOneOf', () => {
   const unknown = ast.factory.createSchema({ type: 'unknown' })
   const present = (...names: Array<string>) =>
@@ -266,7 +281,7 @@ describe('getPresenceOneOf', () => {
     expect(getPresenceOneOf([])).toBeNull()
   })
 
-  test('makes a single member with an inherited key no object kind, so an allOf intersects it instead of extending it', () => {
+  test('gives no object kind for a guarded single member, so an allOf intersects it', () => {
     expect(getObjectKind(ast.factory.createSchema({ type: 'union', strategy: 'one', members: [present('a')] }))).toBe('properties')
     expect(getObjectKind(ast.factory.createSchema({ type: 'union', strategy: 'one', members: [present('toString')] }))).toBeNull()
   })

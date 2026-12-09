@@ -39,6 +39,7 @@ export {
   hasInputChecks,
   isComposedObject,
   integerFormatPattern,
+  isKeyOnly,
   isPresenceOnly,
   numericLiteral,
   preserveRequiredProperties,
@@ -47,4 +48,4 @@ export {
   strictOneOfNode,
   withFormatRange,
 } from './schema.ts'
-export type { NumericBounds, NumericConstraints, ObjectKind, ObjectKindOptions, PresenceOneOf, SchemaCheck } from './schema.ts'
+export type { NumericBounds, NumericConstraints, ObjectKind, ObjectKindOptions, SchemaCheck } from './schema.ts'
