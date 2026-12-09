@@ -174,26 +174,26 @@ settings:
 catalogs:
   default:
     '@kubb/adapter-oas':
-      specifier: ^5.34.0
-      version: 5.34.0
+      specifier: ^5.39.0
+      version: 5.39.0
     '@kubb/ast':
-      specifier: ^5.34.0
-      version: 5.34.0
+      specifier: ^5.39.0
+      version: 5.39.0
     '@kubb/core':
-      specifier: ^5.34.0
-      version: 5.34.0
+      specifier: ^5.39.0
+      version: 5.39.0
     '@kubb/kit':
-      specifier: ^5.34.0
-      version: 5.34.0
+      specifier: ^5.39.0
+      version: 5.39.0
     '@kubb/parser-ts':
-      specifier: ^5.34.0
-      version: 5.34.0
+      specifier: ^5.39.0
+      version: 5.39.0
     '@kubb/plugin-barrel':
-      specifier: ^5.34.0
-      version: 5.34.0
+      specifier: ^5.39.0
+      version: 5.39.0
     '@kubb/renderer-jsx':
-      specifier: ^5.34.0
-      version: 5.34.0
+      specifier: ^5.39.0
+      version: 5.39.0
     '@types/node':
       specifier: 22.20.7
       version: 22.20.7
@@ -204,8 +204,8 @@ catalogs:
       specifier: ^5.1.2
       version: 5.1.2
     kubb:
-      specifier: ^5.34.0
-      version: 5.34.0
+      specifier: ^5.39.0
+      version: 5.39.0
     oxfmt:
       specifier: ^0.81.0
       version: 0.81.0
@@ -213,11 +213,11 @@ catalogs:
       specifier: ^1.96.0
       version: 1.96.0
     prettier:
-      specifier: ^3.10.1
-      version: 3.10.1
+      specifier: ^3.10.2
+      version: 3.10.2
     tsdown:
-      specifier: ^0.23.7
-      version: 0.23.7
+      specifier: ^0.23.8
+      version: 0.23.8
     typescript:
       specifier: ^7.0.2
       version: 7.0.2
@@ -230,29 +230,29 @@ importers:
   .:
     devDependencies:
       '@changesets/changelog-github':
-        specifier: ^2.0.0
-        version: 2.0.0
+        specifier: ^2.0.1
+        version: 2.0.1
       '@changesets/cli':
         specifier: ^3.1.0
         version: 3.1.0
       '@kubb/adapter-oas':
         specifier: 'catalog:'
-        version: 5.34.0(@scalar/openapi-types@0.9.10)
+        version: 5.39.0(@scalar/openapi-types@0.9.10)
       '@kubb/core':
         specifier: 'catalog:'
-        version: 5.34.0
+        version: 5.39.0
       '@kubb/kit':
         specifier: 'catalog:'
-        version: 5.34.0
+        version: 5.39.0
       '@kubb/parser-ts':
         specifier: 'catalog:'
-        version: 5.34.0(@kubb/ast@5.34.0)(@kubb/core@5.34.0)
+        version: 5.39.0(@kubb/ast@5.39.0)(@kubb/core@5.39.0)
       '@kubb/plugin-barrel':
         specifier: 'catalog:'
-        version: 5.34.0
+        version: 5.39.0
       '@kubb/renderer-jsx':
         specifier: 'catalog:'
-        version: 5.34.0(@kubb/ast@5.34.0)
+        version: 5.39.0(@kubb/ast@5.39.0)
       '@types/node':
         specifier: 'catalog:'
         version: 22.20.7
@@ -264,10 +264,10 @@ importers:
         version: 3.51.0
       kubb:
         specifier: 'catalog:'
-        version: 5.34.0(@scalar/openapi-types@0.9.10)(rolldown@1.3.4)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
+        version: 5.39.0(@scalar/openapi-types@0.9.10)(rolldown@1.3.4)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
       oxfmt:
         specifier: 'catalog:'
-        version: 0.81.0(svelte@5.59.2)
+        version: 0.81.0(svelte@5.60.2)
       oxlint:
         specifier: 'catalog:'
         version: 1.96.0
@@ -276,13 +276,13 @@ importers:
         version: 0.0.95
       prettier:
         specifier: 'catalog:'
-        version: 3.10.1
+        version: 3.10.2
       taze:
         specifier: ^21.3.0
         version: 21.3.0
       tsdown:
         specifier: 'catalog:'
-        version: 0.23.7(typescript@7.0.2)
+        version: 0.23.8(typescript@7.0.2)
       turbo:
         specifier: 2.11.13
         version: 2.11.13
@@ -291,7 +291,7 @@ importers:
         version: 7.0.2
       vitest:
         specifier: 'catalog:'
-        version: 5.1.2(@types/node@22.20.7)(@vitest/coverage-v8@5.1.2)(msw@3.0.8(@types/node@22.20.7)(supports-color@8.1.1)(typescript@7.0.2)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1)))(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
+        version: 5.1.2(@types/node@22.20.7)(@vitest/coverage-v8@5.1.2)(msw@3.0.9(@types/node@22.20.7)(supports-color@8.1.1)(typescript@7.0.2)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1)))(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
 
   examples/advanced:
     dependencies:
@@ -326,54 +326,54 @@ importers:
         specifier: ^2.4.0
         version: 2.4.0
       '@tanstack/query-core':
-        specifier: ^5.108.4
-        version: 5.108.4
+        specifier: ^5.108.6
+        version: 5.108.6
       '@tanstack/react-query':
-        specifier: ^5.108.4
-        version: 5.108.4(@types/react@19.3.3)(react@19.3.1)
+        specifier: ^5.108.6
+        version: 5.108.6(@types/react@19.3.3)(react@19.3.1)
       '@tanstack/vue-query':
-        specifier: ^5.108.4
-        version: 5.108.4(vue@3.5.46(typescript@7.0.2))
+        specifier: ^5.108.6
+        version: 5.108.6(vue@3.5.47(typescript@7.0.2))
       '@types/react':
         specifier: 'catalog:'
         version: 19.3.3
       axios:
-        specifier: ^1.21.1
-        version: 1.21.1(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
+        specifier: ^1.22.0
+        version: 1.22.0(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
       cypress:
         specifier: ^16.5.0
         version: 16.5.0
       msw:
-        specifier: ^3.0.8
-        version: 3.0.8(@types/node@22.20.7)(supports-color@8.1.1)(typescript@7.0.2)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
+        specifier: ^3.0.9
+        version: 3.0.9(@types/node@22.20.7)(supports-color@8.1.1)(typescript@7.0.2)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
       react:
         specifier: ^19.3.1
         version: 19.3.1
       solid-js:
-        specifier: ^2.0.4
-        version: 2.0.4
+        specifier: ^2.0.5
+        version: 2.0.5
       svelte:
-        specifier: ^5.59.2
-        version: 5.59.2
+        specifier: ^5.60.2
+        version: 5.60.2
       swr:
         specifier: ^2.5.1
         version: 2.5.1(react@19.3.1)
       vue:
-        specifier: ^3.5.46
-        version: 3.5.46(typescript@7.0.2)
+        specifier: ^3.5.47
+        version: 3.5.47(typescript@7.0.2)
       zod:
         specifier: ^4.6.7
         version: 4.6.7
     devDependencies:
       '@kubb/adapter-oas':
         specifier: 'catalog:'
-        version: 5.34.0(@scalar/openapi-types@0.9.10)
+        version: 5.39.0(@scalar/openapi-types@0.9.10)
       '@kubb/plugin-ts':
         specifier: workspace:*
         version: link:../../packages/plugin-ts
       kubb:
         specifier: 'catalog:'
-        version: 5.34.0(@scalar/openapi-types@0.9.10)(rolldown@1.3.4)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
+        version: 5.39.0(@scalar/openapi-types@0.9.10)(rolldown@1.3.4)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
       typescript:
         specifier: 'catalog:'
         version: 7.0.2
@@ -382,7 +382,7 @@ importers:
     dependencies:
       '@kubb/adapter-oas':
         specifier: 'catalog:'
-        version: 5.34.0(@scalar/openapi-types@0.9.10)
+        version: 5.39.0(@scalar/openapi-types@0.9.10)
       '@kubb/plugin-axios':
         specifier: workspace:*
         version: link:../../packages/plugin-axios
@@ -390,11 +390,11 @@ importers:
         specifier: workspace:*
         version: link:../../packages/plugin-ts
       axios:
-        specifier: ^1.21.1
-        version: 1.21.1(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
+        specifier: ^1.22.0
+        version: 1.22.0(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
       kubb:
         specifier: 'catalog:'
-        version: 5.34.0(@scalar/openapi-types@0.9.10)(rolldown@1.3.4)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
+        version: 5.39.0(@scalar/openapi-types@0.9.10)(rolldown@1.3.4)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
     devDependencies:
       typescript:
         specifier: 'catalog:'
@@ -404,7 +404,7 @@ importers:
     dependencies:
       '@kubb/adapter-oas':
         specifier: 'catalog:'
-        version: 5.34.0(@scalar/openapi-types@0.9.10)
+        version: 5.39.0(@scalar/openapi-types@0.9.10)
       '@kubb/plugin-client':
         specifier: workspace:*
         version: link:../../packages/plugin-client
@@ -413,7 +413,7 @@ importers:
         version: link:../../packages/plugin-ts
       kubb:
         specifier: 'catalog:'
-        version: 5.34.0(@scalar/openapi-types@0.9.10)(rolldown@1.3.4)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
+        version: 5.39.0(@scalar/openapi-types@0.9.10)(rolldown@1.3.4)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
     devDependencies:
       typescript:
         specifier: 'catalog:'
@@ -423,7 +423,7 @@ importers:
     dependencies:
       '@kubb/adapter-oas':
         specifier: 'catalog:'
-        version: 5.34.0(@scalar/openapi-types@0.9.10)
+        version: 5.39.0(@scalar/openapi-types@0.9.10)
       '@kubb/plugin-cypress':
         specifier: workspace:*
         version: link:../../packages/plugin-cypress
@@ -432,7 +432,7 @@ importers:
         version: link:../../packages/plugin-ts
       kubb:
         specifier: 'catalog:'
-        version: 5.34.0(@scalar/openapi-types@0.9.10)(rolldown@1.3.4)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
+        version: 5.39.0(@scalar/openapi-types@0.9.10)(rolldown@1.3.4)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
       react:
         specifier: ^19.3.1
         version: 19.3.1
@@ -451,7 +451,7 @@ importers:
         version: 10.6.0
       '@kubb/adapter-oas':
         specifier: 'catalog:'
-        version: 5.34.0(@scalar/openapi-types@0.9.10)
+        version: 5.39.0(@scalar/openapi-types@0.9.10)
       '@kubb/plugin-faker':
         specifier: workspace:*
         version: link:../../packages/plugin-faker
@@ -463,7 +463,7 @@ importers:
         version: 1.11.23
       kubb:
         specifier: 'catalog:'
-        version: 5.34.0(@scalar/openapi-types@0.9.10)(rolldown@1.3.4)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
+        version: 5.39.0(@scalar/openapi-types@0.9.10)(rolldown@1.3.4)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
       react:
         specifier: ^19.3.1
         version: 19.3.1
@@ -476,7 +476,7 @@ importers:
     dependencies:
       '@kubb/adapter-oas':
         specifier: 'catalog:'
-        version: 5.34.0(@scalar/openapi-types@0.9.10)
+        version: 5.39.0(@scalar/openapi-types@0.9.10)
       '@kubb/plugin-fetch':
         specifier: workspace:*
         version: link:../../packages/plugin-fetch
@@ -485,7 +485,7 @@ importers:
         version: link:../../packages/plugin-ts
       kubb:
         specifier: 'catalog:'
-        version: 5.34.0(@scalar/openapi-types@0.9.10)(rolldown@1.3.4)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
+        version: 5.39.0(@scalar/openapi-types@0.9.10)(rolldown@1.3.4)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
     devDependencies:
       typescript:
         specifier: 'catalog:'
@@ -495,7 +495,7 @@ importers:
     dependencies:
       '@kubb/adapter-oas':
         specifier: 'catalog:'
-        version: 5.34.0(@scalar/openapi-types@0.9.10)
+        version: 5.39.0(@scalar/openapi-types@0.9.10)
       '@kubb/plugin-ky':
         specifier: workspace:*
         version: link:../../packages/plugin-ky
@@ -504,7 +504,7 @@ importers:
         version: link:../../packages/plugin-ts
       kubb:
         specifier: 'catalog:'
-        version: 5.34.0(@scalar/openapi-types@0.9.10)(rolldown@1.3.4)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
+        version: 5.39.0(@scalar/openapi-types@0.9.10)(rolldown@1.3.4)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
       ky:
         specifier: ^2.2.0
         version: 2.2.0
@@ -517,10 +517,10 @@ importers:
     dependencies:
       '@kubb/adapter-oas':
         specifier: 'catalog:'
-        version: 5.34.0(@scalar/openapi-types@0.9.10)
+        version: 5.39.0(@scalar/openapi-types@0.9.10)
       '@kubb/parser-ts':
         specifier: 'catalog:'
-        version: 5.34.0(@kubb/ast@5.34.0)(@kubb/core@5.34.0)
+        version: 5.39.0(@kubb/ast@5.39.0)(@kubb/core@5.39.0)
       '@kubb/plugin-axios':
         specifier: workspace:*
         version: link:../../packages/plugin-axios
@@ -537,11 +537,11 @@ importers:
         specifier: ^2.4.0
         version: 2.4.0
       axios:
-        specifier: ^1.21.1
-        version: 1.21.1(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
+        specifier: ^1.22.0
+        version: 1.22.0(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
       kubb:
         specifier: 'catalog:'
-        version: 5.34.0(@scalar/openapi-types@0.9.10)(rolldown@1.3.4)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
+        version: 5.39.0(@scalar/openapi-types@0.9.10)(rolldown@1.3.4)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
       zod:
         specifier: ^4.6.7
         version: 4.6.7
@@ -557,7 +557,7 @@ importers:
         version: 10.6.0
       '@kubb/adapter-oas':
         specifier: 'catalog:'
-        version: 5.34.0(@scalar/openapi-types@0.9.10)
+        version: 5.39.0(@scalar/openapi-types@0.9.10)
       '@kubb/plugin-faker':
         specifier: workspace:*
         version: link:../../packages/plugin-faker
@@ -569,13 +569,13 @@ importers:
         version: link:../../packages/plugin-ts
       '@msw/serve':
         specifier: ^0.11.0
-        version: 0.11.0(msw@3.0.8(@types/node@22.20.7)(supports-color@8.1.1)(typescript@7.0.2)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1)))
+        version: 0.11.0(msw@3.0.9(@types/node@22.20.7)(supports-color@8.1.1)(typescript@7.0.2)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1)))
       kubb:
         specifier: 'catalog:'
-        version: 5.34.0(@scalar/openapi-types@0.9.10)(rolldown@1.3.4)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
+        version: 5.39.0(@scalar/openapi-types@0.9.10)(rolldown@1.3.4)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
       msw:
-        specifier: ^3.0.8
-        version: 3.0.8(@types/node@22.20.7)(supports-color@8.1.1)(typescript@7.0.2)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
+        specifier: ^3.0.9
+        version: 3.0.9(@types/node@22.20.7)(supports-color@8.1.1)(typescript@7.0.2)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
       react:
         specifier: ^19.3.1
         version: 19.3.1
@@ -588,7 +588,7 @@ importers:
     dependencies:
       '@kubb/adapter-oas':
         specifier: 'catalog:'
-        version: 5.34.0(@scalar/openapi-types@0.9.10)
+        version: 5.39.0(@scalar/openapi-types@0.9.10)
       '@kubb/plugin-fetch':
         specifier: workspace:*
         version: link:../../packages/plugin-fetch
@@ -599,11 +599,11 @@ importers:
         specifier: workspace:*
         version: link:../../packages/plugin-ts
       '@tanstack/react-query':
-        specifier: ^5.108.4
-        version: 5.108.4(@types/react@19.3.3)(react@19.3.1)
+        specifier: ^5.108.6
+        version: 5.108.6(@types/react@19.3.3)(react@19.3.1)
       kubb:
         specifier: 'catalog:'
-        version: 5.34.0(@scalar/openapi-types@0.9.10)(rolldown@1.3.4)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
+        version: 5.39.0(@scalar/openapi-types@0.9.10)(rolldown@1.3.4)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
       react:
         specifier: ^19.3.1
         version: 19.3.1
@@ -619,7 +619,7 @@ importers:
     dependencies:
       '@kubb/adapter-oas':
         specifier: 'catalog:'
-        version: 5.34.0(@scalar/openapi-types@0.9.10)
+        version: 5.39.0(@scalar/openapi-types@0.9.10)
       '@kubb/plugin-fetch':
         specifier: workspace:*
         version: link:../../packages/plugin-fetch
@@ -628,7 +628,7 @@ importers:
         version: link:../../packages/plugin-ts
       kubb:
         specifier: 'catalog:'
-        version: 5.34.0(@scalar/openapi-types@0.9.10)(rolldown@1.3.4)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
+        version: 5.39.0(@scalar/openapi-types@0.9.10)(rolldown@1.3.4)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
     devDependencies:
       typescript:
         specifier: 'catalog:'
@@ -638,10 +638,10 @@ importers:
     dependencies:
       '@kubb/adapter-oas':
         specifier: 'catalog:'
-        version: 5.34.0(@scalar/openapi-types@0.9.10)
+        version: 5.39.0(@scalar/openapi-types@0.9.10)
       '@kubb/parser-ts':
         specifier: 'catalog:'
-        version: 5.34.0(@kubb/ast@5.34.0)(@kubb/core@5.34.0)
+        version: 5.39.0(@kubb/ast@5.39.0)(@kubb/core@5.39.0)
       '@kubb/plugin-fetch':
         specifier: workspace:*
         version: link:../../packages/plugin-fetch
@@ -658,14 +658,14 @@ importers:
         specifier: workspace:*
         version: link:../../packages/plugin-zod
       '@tanstack/react-query':
-        specifier: ^5.108.4
-        version: 5.108.4(@types/react@19.3.3)(react@19.3.1)
+        specifier: ^5.108.6
+        version: 5.108.6(@types/react@19.3.3)(react@19.3.1)
       axios:
-        specifier: ^1.21.1
-        version: 1.21.1(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
+        specifier: ^1.22.0
+        version: 1.22.0(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
       kubb:
         specifier: 'catalog:'
-        version: 5.34.0(@scalar/openapi-types@0.9.10)(rolldown@1.3.4)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
+        version: 5.39.0(@scalar/openapi-types@0.9.10)(rolldown@1.3.4)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
       react:
         specifier: ^19.3.1
         version: 19.3.1
@@ -680,7 +680,7 @@ importers:
     dependencies:
       '@kubb/adapter-oas':
         specifier: 'catalog:'
-        version: 5.34.0(@scalar/openapi-types@0.9.10)
+        version: 5.39.0(@scalar/openapi-types@0.9.10)
       '@kubb/plugin-fetch':
         specifier: workspace:*
         version: link:../../packages/plugin-fetch
@@ -692,7 +692,7 @@ importers:
         version: link:../../packages/plugin-ts
       kubb:
         specifier: 'catalog:'
-        version: 5.34.0(@scalar/openapi-types@0.9.10)(rolldown@1.3.4)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
+        version: 5.39.0(@scalar/openapi-types@0.9.10)(rolldown@1.3.4)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
       react:
         specifier: ^19.3.1
         version: 19.3.1
@@ -711,16 +711,16 @@ importers:
     dependencies:
       '@kubb/adapter-oas':
         specifier: 'catalog:'
-        version: 5.34.0(@scalar/openapi-types@0.9.10)
+        version: 5.39.0(@scalar/openapi-types@0.9.10)
       '@kubb/plugin-ts':
         specifier: workspace:*
         version: link:../../packages/plugin-ts
       axios:
-        specifier: ^1.21.1
-        version: 1.21.1(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
+        specifier: ^1.22.0
+        version: 1.22.0(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
       kubb:
         specifier: 'catalog:'
-        version: 5.34.0(@scalar/openapi-types@0.9.10)(rolldown@1.3.4)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
+        version: 5.39.0(@scalar/openapi-types@0.9.10)(rolldown@1.3.4)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
     devDependencies:
       typescript:
         specifier: 'catalog:'
@@ -730,25 +730,25 @@ importers:
     dependencies:
       '@kubb/adapter-oas':
         specifier: 'catalog:'
-        version: 5.34.0(@scalar/openapi-types@0.9.10)
+        version: 5.39.0(@scalar/openapi-types@0.9.10)
       '@kubb/plugin-valibot':
         specifier: workspace:*
         version: link:../../packages/plugin-valibot
       kubb:
         specifier: 'catalog:'
-        version: 5.34.0(@scalar/openapi-types@0.9.10)(rolldown@1.3.4)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
+        version: 5.39.0(@scalar/openapi-types@0.9.10)(rolldown@1.3.4)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
       typescript:
         specifier: 'catalog:'
         version: 7.0.2
       valibot:
-        specifier: ^1.5.0
-        version: 1.5.0(typescript@7.0.2)
+        specifier: ^1.6.0
+        version: 1.6.0(typescript@7.0.2)
 
   examples/vue-query:
     dependencies:
       '@kubb/adapter-oas':
         specifier: 'catalog:'
-        version: 5.34.0(@scalar/openapi-types@0.9.10)
+        version: 5.39.0(@scalar/openapi-types@0.9.10)
       '@kubb/plugin-fetch':
         specifier: workspace:*
         version: link:../../packages/plugin-fetch
@@ -759,14 +759,14 @@ importers:
         specifier: workspace:*
         version: link:../../packages/plugin-vue-query
       '@tanstack/vue-query':
-        specifier: ^5.108.4
-        version: 5.108.4(vue@3.5.46(typescript@7.0.2))
+        specifier: ^5.108.6
+        version: 5.108.6(vue@3.5.47(typescript@7.0.2))
       kubb:
         specifier: 'catalog:'
-        version: 5.34.0(@scalar/openapi-types@0.9.10)(rolldown@1.3.4)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
+        version: 5.39.0(@scalar/openapi-types@0.9.10)(rolldown@1.3.4)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
       vue:
-        specifier: ^3.5.46
-        version: 3.5.46(typescript@7.0.2)
+        specifier: ^3.5.47
+        version: 3.5.47(typescript@7.0.2)
     devDependencies:
       typescript:
         specifier: 'catalog:'
@@ -776,7 +776,7 @@ importers:
     dependencies:
       '@kubb/adapter-oas':
         specifier: 'catalog:'
-        version: 5.34.0(@scalar/openapi-types@0.9.10)
+        version: 5.39.0(@scalar/openapi-types@0.9.10)
       '@kubb/plugin-ts':
         specifier: workspace:*
         version: link:../../packages/plugin-ts
@@ -784,11 +784,11 @@ importers:
         specifier: workspace:*
         version: link:../../packages/plugin-zod
       axios:
-        specifier: ^1.21.1
-        version: 1.21.1(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
+        specifier: ^1.22.0
+        version: 1.22.0(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
       kubb:
         specifier: 'catalog:'
-        version: 5.34.0(@scalar/openapi-types@0.9.10)(rolldown@1.3.4)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
+        version: 5.39.0(@scalar/openapi-types@0.9.10)(rolldown@1.3.4)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
       react:
         specifier: ^19.3.1
         version: 19.3.1
@@ -803,10 +803,10 @@ importers:
     dependencies:
       '@kubb/adapter-oas':
         specifier: 'catalog:'
-        version: 5.34.0(@scalar/openapi-types@0.9.10)
+        version: 5.39.0(@scalar/openapi-types@0.9.10)
       '@kubb/parser-ts':
         specifier: 'catalog:'
-        version: 5.34.0(@kubb/ast@5.34.0)(@kubb/core@5.34.0)
+        version: 5.39.0(@kubb/ast@5.39.0)(@kubb/core@5.39.0)
       '@kubb/plugin-fetch':
         specifier: workspace:*
         version: link:../../packages/plugin-fetch
@@ -815,7 +815,7 @@ importers:
         version: link:../../packages/plugin-zod
       kubb:
         specifier: 'catalog:'
-        version: 5.34.0(@scalar/openapi-types@0.9.10)(rolldown@1.3.4)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
+        version: 5.39.0(@scalar/openapi-types@0.9.10)(rolldown@1.3.4)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
       zod:
         specifier: ^4.6.7
         version: 4.6.7
@@ -831,10 +831,10 @@ importers:
     dependencies:
       '@kubb/ast':
         specifier: 'catalog:'
-        version: 5.34.0
+        version: 5.39.0
       '@kubb/kit':
         specifier: 'catalog:'
-        version: 5.34.0
+        version: 5.39.0
     devDependencies:
       '@types/node':
         specifier: 'catalog:'
@@ -847,7 +847,7 @@ importers:
         version: link:../ast
       '@kubb/kit':
         specifier: 'catalog:'
-        version: 5.34.0
+        version: 5.39.0
       '@kubb/plugin-ts':
         specifier: workspace:*
         version: link:../../packages/plugin-ts
@@ -869,7 +869,7 @@ importers:
         version: link:../utils
       '@kubb/kit':
         specifier: 'catalog:'
-        version: 5.34.0
+        version: 5.39.0
     devDependencies:
       '@types/node':
         specifier: 'catalog:'
@@ -891,13 +891,13 @@ importers:
         version: link:../utils
       '@kubb/kit':
         specifier: 'catalog:'
-        version: 5.34.0
+        version: 5.39.0
       '@kubb/plugin-ts':
         specifier: workspace:*
         version: link:../../packages/plugin-ts
       '@kubb/renderer-jsx':
         specifier: 'catalog:'
-        version: 5.34.0(@kubb/ast@5.34.0)
+        version: 5.39.0(@kubb/ast@5.39.0)
     devDependencies:
       '@types/node':
         specifier: 'catalog:'
@@ -907,7 +907,7 @@ importers:
     dependencies:
       '@kubb/kit':
         specifier: 'catalog:'
-        version: 5.34.0
+        version: 5.39.0
     devDependencies:
       '@types/node':
         specifier: 'catalog:'
@@ -917,14 +917,14 @@ importers:
     dependencies:
       '@kubb/kit':
         specifier: 'catalog:'
-        version: 5.34.0
+        version: 5.39.0
       '@kubb/plugin-client':
         specifier: workspace:^
         version: link:../plugin-client
     devDependencies:
       axios:
-        specifier: ^1.21.1
-        version: 1.21.1(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
+        specifier: ^1.22.0
+        version: 1.22.0(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
       typescript:
         specifier: 'catalog:'
         version: 7.0.2
@@ -933,16 +933,16 @@ importers:
     dependencies:
       '@kubb/ast':
         specifier: 'catalog:'
-        version: 5.34.0
+        version: 5.39.0
       '@kubb/kit':
         specifier: 'catalog:'
-        version: 5.34.0
+        version: 5.39.0
       '@kubb/plugin-ts':
         specifier: workspace:^
         version: link:../plugin-ts
       '@kubb/renderer-jsx':
         specifier: 'catalog:'
-        version: 5.34.0(@kubb/ast@5.34.0)
+        version: 5.39.0(@kubb/ast@5.39.0)
     devDependencies:
       '@internals/ast':
         specifier: workspace:*
@@ -970,16 +970,16 @@ importers:
     dependencies:
       '@kubb/ast':
         specifier: 'catalog:'
-        version: 5.34.0
+        version: 5.39.0
       '@kubb/kit':
         specifier: 'catalog:'
-        version: 5.34.0
+        version: 5.39.0
       '@kubb/plugin-ts':
         specifier: workspace:^
         version: link:../plugin-ts
       '@kubb/renderer-jsx':
         specifier: 'catalog:'
-        version: 5.34.0(@kubb/ast@5.34.0)
+        version: 5.39.0(@kubb/ast@5.39.0)
     devDependencies:
       '@internals/ast':
         specifier: workspace:*
@@ -998,16 +998,16 @@ importers:
     dependencies:
       '@kubb/ast':
         specifier: 'catalog:'
-        version: 5.34.0
+        version: 5.39.0
       '@kubb/kit':
         specifier: 'catalog:'
-        version: 5.34.0
+        version: 5.39.0
       '@kubb/plugin-ts':
         specifier: workspace:^
         version: link:../plugin-ts
       '@kubb/renderer-jsx':
         specifier: 'catalog:'
-        version: 5.34.0(@kubb/ast@5.34.0)
+        version: 5.39.0(@kubb/ast@5.39.0)
     devDependencies:
       '@faker-js/faker':
         specifier: ^10.6.0
@@ -1026,7 +1026,7 @@ importers:
     dependencies:
       '@kubb/kit':
         specifier: 'catalog:'
-        version: 5.34.0
+        version: 5.39.0
       '@kubb/plugin-client':
         specifier: workspace:^
         version: link:../plugin-client
@@ -1039,7 +1039,7 @@ importers:
     dependencies:
       '@kubb/kit':
         specifier: 'catalog:'
-        version: 5.34.0
+        version: 5.39.0
       '@kubb/plugin-client':
         specifier: workspace:^
         version: link:../plugin-client
@@ -1055,10 +1055,10 @@ importers:
     dependencies:
       '@kubb/ast':
         specifier: 'catalog:'
-        version: 5.34.0
+        version: 5.39.0
       '@kubb/kit':
         specifier: 'catalog:'
-        version: 5.34.0
+        version: 5.39.0
       '@kubb/plugin-ts':
         specifier: workspace:^
         version: link:../plugin-ts
@@ -1067,7 +1067,7 @@ importers:
         version: link:../plugin-zod
       '@kubb/renderer-jsx':
         specifier: 'catalog:'
-        version: 5.34.0(@kubb/ast@5.34.0)
+        version: 5.39.0(@kubb/ast@5.39.0)
     devDependencies:
       '@internals/ast':
         specifier: workspace:*
@@ -1095,10 +1095,10 @@ importers:
     dependencies:
       '@kubb/ast':
         specifier: 'catalog:'
-        version: 5.34.0
+        version: 5.39.0
       '@kubb/kit':
         specifier: 'catalog:'
-        version: 5.34.0
+        version: 5.39.0
       '@kubb/plugin-faker':
         specifier: workspace:^
         version: link:../plugin-faker
@@ -1107,7 +1107,7 @@ importers:
         version: link:../plugin-ts
       '@kubb/renderer-jsx':
         specifier: 'catalog:'
-        version: 5.34.0(@kubb/ast@5.34.0)
+        version: 5.39.0(@kubb/ast@5.39.0)
     devDependencies:
       '@internals/ast':
         specifier: workspace:*
@@ -1119,23 +1119,23 @@ importers:
         specifier: workspace:*
         version: link:../../internals/utils
       msw:
-        specifier: ^3.0.8
-        version: 3.0.8(@types/node@22.20.7)(supports-color@8.1.1)(typescript@7.0.2)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
+        specifier: ^3.0.9
+        version: 3.0.9(@types/node@22.20.7)(supports-color@8.1.1)(typescript@7.0.2)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
 
   packages/plugin-react-query:
     dependencies:
       '@kubb/ast':
         specifier: 'catalog:'
-        version: 5.34.0
+        version: 5.39.0
       '@kubb/kit':
         specifier: 'catalog:'
-        version: 5.34.0
+        version: 5.39.0
       '@kubb/plugin-ts':
         specifier: workspace:^
         version: link:../plugin-ts
       '@kubb/renderer-jsx':
         specifier: 'catalog:'
-        version: 5.34.0(@kubb/ast@5.34.0)
+        version: 5.39.0(@kubb/ast@5.39.0)
     devDependencies:
       '@internals/ast':
         specifier: workspace:*
@@ -1153,17 +1153,17 @@ importers:
         specifier: workspace:*
         version: link:../plugin-client
       '@tanstack/react-query':
-        specifier: ^5.108.4
-        version: 5.108.4(@types/react@19.3.3)(react@19.3.1)
+        specifier: ^5.108.6
+        version: 5.108.6(@types/react@19.3.3)(react@19.3.1)
 
   packages/plugin-redoc:
     dependencies:
       '@kubb/ast':
         specifier: 'catalog:'
-        version: 5.34.0
+        version: 5.39.0
       '@kubb/kit':
         specifier: 'catalog:'
-        version: 5.34.0
+        version: 5.39.0
     devDependencies:
       '@internals/ast':
         specifier: workspace:*
@@ -1173,16 +1173,16 @@ importers:
     dependencies:
       '@kubb/ast':
         specifier: 'catalog:'
-        version: 5.34.0
+        version: 5.39.0
       '@kubb/kit':
         specifier: 'catalog:'
-        version: 5.34.0
+        version: 5.39.0
       '@kubb/plugin-ts':
         specifier: workspace:^
         version: link:../plugin-ts
       '@kubb/renderer-jsx':
         specifier: 'catalog:'
-        version: 5.34.0(@kubb/ast@5.34.0)
+        version: 5.39.0(@kubb/ast@5.39.0)
     devDependencies:
       '@internals/ast':
         specifier: workspace:*
@@ -1207,13 +1207,13 @@ importers:
     dependencies:
       '@kubb/ast':
         specifier: 'catalog:'
-        version: 5.34.0
+        version: 5.39.0
       '@kubb/kit':
         specifier: 'catalog:'
-        version: 5.34.0
+        version: 5.39.0
       '@kubb/renderer-jsx':
         specifier: 'catalog:'
-        version: 5.34.0(@kubb/ast@5.34.0)
+        version: 5.39.0(@kubb/ast@5.39.0)
       '@typescript/typescript6':
         specifier: ^6.0.2
         version: 6.0.2
@@ -1232,7 +1232,7 @@ importers:
         version: link:../../internals/utils
       '@kubb/parser-ts':
         specifier: 'catalog:'
-        version: 5.34.0(@kubb/ast@5.34.0)(@kubb/core@5.34.0)
+        version: 5.39.0(@kubb/ast@5.39.0)(@kubb/core@5.39.0)
       typescript:
         specifier: 'catalog:'
         version: 7.0.2
@@ -1241,13 +1241,13 @@ importers:
     dependencies:
       '@kubb/ast':
         specifier: 'catalog:'
-        version: 5.34.0
+        version: 5.39.0
       '@kubb/kit':
         specifier: 'catalog:'
-        version: 5.34.0
+        version: 5.39.0
       '@kubb/renderer-jsx':
         specifier: 'catalog:'
-        version: 5.34.0(@kubb/ast@5.34.0)
+        version: 5.39.0(@kubb/ast@5.39.0)
     devDependencies:
       '@internals/ast':
         specifier: workspace:*
@@ -1259,23 +1259,23 @@ importers:
         specifier: workspace:*
         version: link:../../internals/utils
       valibot:
-        specifier: ^1.5.0
-        version: 1.5.0(typescript@7.0.2)
+        specifier: ^1.6.0
+        version: 1.6.0(typescript@7.0.2)
 
   packages/plugin-vue-query:
     dependencies:
       '@kubb/ast':
         specifier: 'catalog:'
-        version: 5.34.0
+        version: 5.39.0
       '@kubb/kit':
         specifier: 'catalog:'
-        version: 5.34.0
+        version: 5.39.0
       '@kubb/plugin-ts':
         specifier: workspace:^
         version: link:../plugin-ts
       '@kubb/renderer-jsx':
         specifier: 'catalog:'
-        version: 5.34.0(@kubb/ast@5.34.0)
+        version: 5.39.0(@kubb/ast@5.39.0)
     devDependencies:
       '@internals/ast':
         specifier: workspace:*
@@ -1293,23 +1293,23 @@ importers:
         specifier: workspace:*
         version: link:../plugin-client
       '@tanstack/vue-query':
-        specifier: ^5.108.4
-        version: 5.108.4(vue@3.5.46(typescript@7.0.2))
+        specifier: ^5.108.6
+        version: 5.108.6(vue@3.5.47(typescript@7.0.2))
       vue:
-        specifier: ^3.5.46
-        version: 3.5.46(typescript@7.0.2)
+        specifier: ^3.5.47
+        version: 3.5.47(typescript@7.0.2)
 
   packages/plugin-zod:
     dependencies:
       '@kubb/ast':
         specifier: 'catalog:'
-        version: 5.34.0
+        version: 5.39.0
       '@kubb/kit':
         specifier: 'catalog:'
-        version: 5.34.0
+        version: 5.39.0
       '@kubb/renderer-jsx':
         specifier: 'catalog:'
-        version: 5.34.0(@kubb/ast@5.34.0)
+        version: 5.39.0(@kubb/ast@5.39.0)
     devDependencies:
       '@internals/ast':
         specifier: workspace:*
@@ -1334,13 +1334,13 @@ importers:
         version: link:../../internals/utils
       '@kubb/adapter-oas':
         specifier: 'catalog:'
-        version: 5.34.0(@scalar/openapi-types@0.9.10)
+        version: 5.39.0(@scalar/openapi-types@0.9.10)
       '@kubb/core':
         specifier: 'catalog:'
-        version: 5.34.0
+        version: 5.39.0
       '@kubb/parser-ts':
         specifier: 'catalog:'
-        version: 5.34.0(@kubb/ast@5.34.0)(@kubb/core@5.34.0)
+        version: 5.39.0(@kubb/ast@5.39.0)(@kubb/core@5.39.0)
       '@kubb/plugin-axios':
         specifier: workspace:*
         version: link:../../packages/plugin-axios
@@ -1388,7 +1388,7 @@ importers:
         version: link:../../packages/plugin-zod
       kubb:
         specifier: 'catalog:'
-        version: 5.34.0(@scalar/openapi-types@0.9.10)(rolldown@1.3.4)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
+        version: 5.39.0(@scalar/openapi-types@0.9.10)(rolldown@1.3.4)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
       zod:
         specifier: ^4.6.7
         version: 4.6.7
@@ -1404,7 +1404,7 @@ importers:
         version: 0.5.0
       vitest:
         specifier: 'catalog:'
-        version: 5.1.2(@types/node@22.20.7)(@vitest/coverage-v8@5.1.2)(msw@3.0.8(@types/node@22.20.7)(supports-color@8.1.1)(typescript@7.0.2)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1)))(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
+        version: 5.1.2(@types/node@22.20.7)(@vitest/coverage-v8@5.1.2)(msw@3.0.9(@types/node@22.20.7)(supports-color@8.1.1)(typescript@7.0.2)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1)))(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
 
   tests/e2e:
     dependencies:
@@ -1413,10 +1413,10 @@ importers:
         version: 10.6.0
       '@kubb/adapter-oas':
         specifier: 'catalog:'
-        version: 5.34.0(@scalar/openapi-types@0.9.10)
+        version: 5.39.0(@scalar/openapi-types@0.9.10)
       '@kubb/parser-ts':
         specifier: 'catalog:'
-        version: 5.34.0(@kubb/ast@5.34.0)(@kubb/core@5.34.0)
+        version: 5.39.0(@kubb/ast@5.39.0)(@kubb/core@5.39.0)
       '@kubb/plugin-axios':
         specifier: workspace:*
         version: link:../../packages/plugin-axios
@@ -1451,26 +1451,26 @@ importers:
         specifier: ^2.4.0
         version: 2.4.0
       '@tanstack/react-query':
-        specifier: ^5.108.4
-        version: 5.108.4(@types/react@19.3.3)(react@19.3.1)
+        specifier: ^5.108.6
+        version: 5.108.6(@types/react@19.3.3)(react@19.3.1)
       '@tanstack/vue-query':
-        specifier: ^5.108.4
-        version: 5.108.4(vue@3.5.46(typescript@7.0.2))
+        specifier: ^5.108.6
+        version: 5.108.6(vue@3.5.47(typescript@7.0.2))
       axios:
-        specifier: ^1.21.1
-        version: 1.21.1(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
+        specifier: ^1.22.0
+        version: 1.22.0(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
       cypress:
         specifier: ^16.5.0
         version: 16.5.0
       kubb:
         specifier: 'catalog:'
-        version: 5.34.0(@scalar/openapi-types@0.9.10)(rolldown@1.3.4)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
+        version: 5.39.0(@scalar/openapi-types@0.9.10)(rolldown@1.3.4)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
       msw:
-        specifier: ^3.0.8
-        version: 3.0.8(@types/node@22.20.7)(supports-color@8.1.1)(typescript@7.0.2)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
+        specifier: ^3.0.9
+        version: 3.0.9(@types/node@22.20.7)(supports-color@8.1.1)(typescript@7.0.2)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
       oxfmt:
         specifier: 'catalog:'
-        version: 0.81.0(svelte@5.59.2)
+        version: 0.81.0(svelte@5.60.2)
       oxlint:
         specifier: 'catalog:'
         version: 1.96.0
@@ -1481,8 +1481,8 @@ importers:
         specifier: ^2.5.1
         version: 2.5.1(react@19.3.1)
       vue:
-        specifier: ^3.5.46
-        version: 3.5.46(typescript@7.0.2)
+        specifier: ^3.5.47
+        version: 3.5.47(typescript@7.0.2)
       zod:
         specifier: ^4.6.7
         version: 4.6.7
@@ -1495,10 +1495,10 @@ importers:
     dependencies:
       '@kubb/adapter-oas':
         specifier: 'catalog:'
-        version: 5.34.0(@scalar/openapi-types@0.9.10)
+        version: 5.39.0(@scalar/openapi-types@0.9.10)
       '@kubb/core':
         specifier: 'catalog:'
-        version: 5.34.0
+        version: 5.39.0
       '@kubb/plugin-axios':
         specifier: workspace:*
         version: link:../../packages/plugin-axios
@@ -1513,14 +1513,14 @@ importers:
         version: link:../../packages/plugin-zod
       kubb:
         specifier: 'catalog:'
-        version: 5.34.0(@scalar/openapi-types@0.9.10)(rolldown@1.3.4)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
+        version: 5.39.0(@scalar/openapi-types@0.9.10)(rolldown@1.3.4)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
     devDependencies:
       typescript:
         specifier: 'catalog:'
         version: 7.0.2
       vitest:
         specifier: 'catalog:'
-        version: 5.1.2(@types/node@22.20.7)(@vitest/coverage-v8@5.1.2)(msw@3.0.8(@types/node@22.20.7)(supports-color@8.1.1)(typescript@7.0.2)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1)))(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
+        version: 5.1.2(@types/node@22.20.7)(@vitest/coverage-v8@5.1.2)(msw@3.0.9(@types/node@22.20.7)(supports-color@8.1.1)(typescript@7.0.2)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1)))(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
 
 packages:
 
@@ -1576,8 +1576,8 @@ packages:
     resolution: {integrity: sha512-FdS99KzRb4fVUCeMcXcIyUCa6wkUHVyIqFEd1joVERZ+dOVHV77Aq4owRKnfb5LDJ1Ank1ZY+9b0qJG6jGHDIg==}
     engines: {node: ^22.11 || ^24 || >=26}
 
-  '@changesets/changelog-github@2.0.0':
-    resolution: {integrity: sha512-i2c9rub+cYmgzYZ+xc6cFP/mOXRkd0pgcINOdsjC2rVGBWw95Kds7Nfpl9PHIB7QSmTfQdvkThVaUeYsW9tI8w==}
+  '@changesets/changelog-github@2.0.1':
+    resolution: {integrity: sha512-mIHmO9iMRPcdORzrhY1ZwyQ+rPj6PxjzjjidyIhYEYepr4Sqy9cZiVpzPCd5YMywEa3XR2t7BJk5CHVmtCx/DQ==}
     engines: {node: ^22.11 || ^24 || >=26}
 
   '@changesets/cli@3.1.0':
@@ -1762,61 +1762,64 @@ packages:
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
 
-  '@kubb/adapter-oas@5.34.0':
-    resolution: {integrity: sha512-0/hcQTvloIGcaZMLpna8964FilNhidm0yYTSWLOLy9YyhgzMebztw0CuB4ZSTYv9IXOK1L6DBJK+ZszrOymWlA==}
+  '@kubb/adapter-oas@5.39.0':
+    resolution: {integrity: sha512-2DgbrlF9ssXHtiMhLi82Kdgp43X/q/3Qw4/m17nL7RJjyjqp1Jwh5mH9lijIdRm6P5B4ha5+0DTDcokBVUol4g==}
     engines: {node: '>=22.22'}
 
-  '@kubb/ast@5.34.0':
-    resolution: {integrity: sha512-ZTw6hztT+4MgBs2QA0PMhegngoabnLuO1lUJpy2yL7d2KsdShOKr+3Q814jT+Ibw4doQkWJfcdGg4XfkN33otg==}
+  '@kubb/ast@5.39.0':
+    resolution: {integrity: sha512-TvV96jxY8jdDraVLo24CGZ9R/DPofjVP8iQCEJWM/MLeyh0z381As/mnxNwOj5OWZJlyp5FrRBMOZ2jgyCEzMQ==}
     engines: {node: '>=22.22'}
 
-  '@kubb/cli@5.34.0':
-    resolution: {integrity: sha512-U86NwRuQYt9YMRuQwxcJNuJ0E5dUS3sSEhssJ6IHWo1G/0BM/Lum1ApT5XO06tbPbeMHxEsZrt2DiWe21Nhxyw==}
+  '@kubb/cli@5.39.0':
+    resolution: {integrity: sha512-cwqdxGOoBtQgMeUQ11saA9TXyGF2Hyei5gPXSkNP7WJ30M6PHhcLlscUeLOxBdGlILIM4FYx/0bNgwUY/gKh/A==}
     engines: {node: '>=22.22'}
     hasBin: true
     peerDependencies:
-      '@kubb/adapter-oas': 5.34.0
-      '@kubb/studio': 5.34.0
+      '@kubb/adapter-oas': 5.39.0
+      '@kubb/build': 5.39.0
+      '@kubb/studio': 5.39.0
     peerDependenciesMeta:
       '@kubb/adapter-oas':
+        optional: true
+      '@kubb/build':
         optional: true
       '@kubb/studio':
         optional: true
 
-  '@kubb/core@5.34.0':
-    resolution: {integrity: sha512-GD4ww1E7j21lXT14ZwkFQz8EiFGDsOHqwVJTAa2fSiVm3ap9ftD+DtJ7ty0EGH2nSipv/w4CGs7gVJQmd1g2QA==}
+  '@kubb/core@5.39.0':
+    resolution: {integrity: sha512-p6CFBx4k4JRpmYLvtDRvsshUNMjQ6OmAJsWDxzPMdleP1n0YUkw5Ep+r1XpyQ06CJX7CrxwromR7j6Nxi3Yi5g==}
     engines: {node: '>=22.22'}
 
-  '@kubb/kit@5.34.0':
-    resolution: {integrity: sha512-16A5idkBDzkGRMsohYa9X/veJiH7xmotDC1nnzrf4mqL+Or3ZWHYyd7tB8GZgZQl+M6RmEokBIl6wjwUxJJpdA==}
+  '@kubb/kit@5.39.0':
+    resolution: {integrity: sha512-zWFwBWL/VGNxXPfMaCcbAdssguIa9JxTSlvWHG3B0bpNWCnyfjtw6tu19eh0gz66Er3jU4Uw8AVEFWI8uX9IkQ==}
     engines: {node: '>=22.22'}
 
-  '@kubb/parser-md@5.34.0':
-    resolution: {integrity: sha512-qezTPEjWjfJXb/DVZIaEXZ+cyWOzXsN/QffhYK4SwZPgHcW9ybXc5/VWe0jDKo9CE8TDC0zDikLTKptLhaOylw==}
-    engines: {node: '>=22.22'}
-    peerDependencies:
-      '@kubb/ast': ^5.34.0
-      '@kubb/core': ^5.34.0
-
-  '@kubb/parser-ts@5.34.0':
-    resolution: {integrity: sha512-SHkZfW3WpuzCPLsU7BychJgSw4dzNJp7G9YJa49RD7a3yMMAfm6lVtlgSXWzqZNdrYhFITMc/F0BdYVxRAfwxA==}
+  '@kubb/parser-md@5.39.0':
+    resolution: {integrity: sha512-pTC2z55GDz8Hl50j0XUdyF9DKgtfY1455C4kjDnUohMrvq9OFVAGG/JuZBIH6jtaAudaf0VV+RJs2eT7r9mD6A==}
     engines: {node: '>=22.22'}
     peerDependencies:
-      '@kubb/ast': ^5.34.0
-      '@kubb/core': ^5.34.0
+      '@kubb/ast': ^5.39.0
+      '@kubb/core': ^5.39.0
 
-  '@kubb/plugin-barrel@5.34.0':
-    resolution: {integrity: sha512-z9YGe1OspmWMkvXeOcCrZ+ZhZAdw+5lDL2O6e66FCfKYxy9O24CpGCmVD81+Ucq7Sry1RY7z8i/P5NZPeEJNLw==}
-    engines: {node: '>=22.22'}
-
-  '@kubb/renderer-jsx@5.34.0':
-    resolution: {integrity: sha512-YCAIs/s22+BhZGZueLuDiiqxeK0lO+qUGf5khlmnGUpLO0RjYQDeDb65CYXejSrfMPd6pL1TwPIg1yugedA8/w==}
+  '@kubb/parser-ts@5.39.0':
+    resolution: {integrity: sha512-hae21sQXEtyeaLRvENvaPBWFI5ZzSpYp+sFeFQ1tnFtAlKv/wMMzpFRZv8b3SPS1Ai+mUw/Ws3qwoi+veXHb6w==}
     engines: {node: '>=22.22'}
     peerDependencies:
-      '@kubb/ast': ^5.34.0
+      '@kubb/ast': ^5.39.0
+      '@kubb/core': ^5.39.0
 
-  '@kubb/studio@5.34.0':
-    resolution: {integrity: sha512-29SsofsTMS2ysMZAmQxofQX0G93azabB6K8leuKwQurhlyPJUxpNHjfi+oNyVaebSABUv0gYv7EzW+Mahg+I6g==}
+  '@kubb/plugin-barrel@5.39.0':
+    resolution: {integrity: sha512-wF740hTStz3bdZ0lPYMxMJqJF5aeGLzN7QxpCQQx1UzSxd2TJr/3WCVNraOO55JZ70SF60376VKnOVhCGQ2s9g==}
+    engines: {node: '>=22.22'}
+
+  '@kubb/renderer-jsx@5.39.0':
+    resolution: {integrity: sha512-eWp7EHFgeNSdhueBr5cC+B6h3e8pktBOlexys7feM9fduf/1jRJq7I1u9SitaPEJPBpXKAVdiXayZ8yLGb5neQ==}
+    engines: {node: '>=22.22'}
+    peerDependencies:
+      '@kubb/ast': ^5.39.0
+
+  '@kubb/studio@5.39.0':
+    resolution: {integrity: sha512-z16Cl9h7X08KaxpUiuOR9cgf3s7edKNKXkAWSohrow9z4n0qGCGlP56GZzTms3nNKOxtLIctH4hYs+WrcnzPIw==}
     engines: {node: '>=22.22'}
 
   '@manypkg/find-root@3.1.0':
@@ -1858,8 +1861,8 @@ packages:
   '@msw/url@0.1.3':
     resolution: {integrity: sha512-IvN0kCVRFtr12gBS3Nk8PRqjWjE/80ydze2DNQ0Z74ZjnMDWibVoaYFqGv9vR2LoiUfcVgEVaBWLFyp15M5YJg==}
 
-  '@mswjs/interceptors@0.45.14':
-    resolution: {integrity: sha512-2y8lEnhEKzgxSoALB7ibIPpUJ68YqWmvGjYO2D6Z4dAmMAr7kG9Poh6HiW1poT+okHGSr6LgsbqO8rDDH7MsSg==}
+  '@mswjs/interceptors@0.45.15':
+    resolution: {integrity: sha512-/coXOxUYnMMs9qo89dvi7wi+H8KZScaCxM5I7M66Sy6ftIYrHsoO5XbHr3Y598ybwHhKgZhy5NjHg7lPvPRv3A==}
     engines: {node: '>=22'}
 
   '@napi-rs/keyring-darwin-arm64@2.1.2':
@@ -2332,8 +2335,8 @@ packages:
     resolution: {integrity: sha512-mLKp3z5kqnHZfmJy774CEwuLrjVc2lIpLKqibz253Z/oZCSCccZZ1HtCDWqhScagP9F32LXV4O2tJV1Ie88Y7w==}
     engines: {node: '>=22'}
 
-  '@solidjs/signals@2.0.4':
-    resolution: {integrity: sha512-U/Z0DOsoJO18Wsw/5piSrJhtj85nMOOD/ldn8ZP+CCA5RVcu4GDheNTOECOZwxCS+l7BVIzIakToJC91Q6lMXQ==}
+  '@solidjs/signals@2.0.5':
+    resolution: {integrity: sha512-oiqlo1pQYs6YjXqmdHv7Iw8K8LPUeez0JHrLCViZg7JfPGyF+0yTjPLoI9tsW6GIla6dPwFuVX+1ChSWpuGugQ==}
     engines: {node: '>=22.12.0'}
 
   '@sveltejs/acorn-typescript@1.0.13':
@@ -2345,11 +2348,11 @@ packages:
     resolution: {integrity: sha512-DIpUSOhPfQ7u/qfUi/Wgm0wBO56MyBYXGvnlI0NcauDRPqdBUlAZZjW2Dxm92m+k1UWVhKw8YJ4f47+75Aujyw==}
     engines: {node: '>=20'}
 
-  '@tanstack/query-core@5.108.4':
-    resolution: {integrity: sha512-2Ks5dlLWz4eXJrthOyG0qW3SLt3xx0RrQmAmN0rnmogiaaOYuWiAe6HAm9KE2b2v8nig+vraNz8fsfZ6fF6zFg==}
+  '@tanstack/query-core@5.108.6':
+    resolution: {integrity: sha512-HvF8gQzWHTd3rSQcY/0wa11qeeCXSd5AOiqzJGiE6tSnA81Y61/aEgt9j94FcBPscMNof+ViDnWPBCOOrxW2fw==}
 
-  '@tanstack/react-query@5.108.4':
-    resolution: {integrity: sha512-GlTa94kfEKTVsbzXe58rFA3GZ0ZE7N1aFtbZAfOS3XxMv8YNn4C+8rsz40LorHLazdm5PsqCroWaYAR+ZkMXMQ==}
+  '@tanstack/react-query@5.108.6':
+    resolution: {integrity: sha512-kPEd8Vx2KoF80G7PhIdTJ3FHGGLtg9lUgIH4E92HlxCCIit8sa3GuKejEo4V2jezU7ebv3rmRuKMinAYXz+jPA==}
     peerDependencies:
       '@types/react': ^18 || ^19
       react: ^18 || ^19
@@ -2357,8 +2360,8 @@ packages:
       '@types/react':
         optional: true
 
-  '@tanstack/vue-query@5.108.4':
-    resolution: {integrity: sha512-yvvIjGz3g8vxN+CCBFS7HC6o+RtIsMtgTQFbXsxxeNjOro219CT+55peW6APpGlkxU9FZGIVy6KuNgWlL7agnQ==}
+  '@tanstack/vue-query@5.108.6':
+    resolution: {integrity: sha512-hRQPZgy+moH+FxzKPsFB8Vijak41grGoUZqGf49bzb7LZ7cNEEttDmYEu7XVSdei9DEttKOwnfXVbe65JYFIEg==}
     peerDependencies:
       '@vue/composition-api': ^1.1.2
       vue: ^2.6.0 || ^3.3.0
@@ -2587,40 +2590,35 @@ packages:
   '@vitest/spy@5.1.2':
     resolution: {integrity: sha512-PQl0/3+p9GaY71+MHywN6oyHfLhVDD5kcbm7oNRldA2F0ExMU3S8RQdnpteJ9gFAdK5P6KCgE6LqCpUgy57KzA==}
 
-  '@vue/compiler-core@3.5.46':
-    resolution: {integrity: sha512-yb+N8/mgBcoeqCJPVyJI/D3OphLrSMXnB3ZQUNmRLU/1fsMW4bFfdJWNi9oIj7+EA3ULKKkP7b/VCpcYQYeiuQ==}
+  '@vue/compiler-core@3.5.47':
+    resolution: {integrity: sha512-xbUKXtPx9xM48gdpGatozxMydqwwCxwa3N3HRH2bsDwlwgwVPPAY5Of7Zjn9tRuf1bQi9IrNEUvfriA7xYALhA==}
 
-  '@vue/compiler-dom@3.5.46':
-    resolution: {integrity: sha512-Bj3lCSw3DQnDRDxw115XqdLDd0+18Nftlgd8OXSGG+ud74hxJIE17eYrM+VWgQrTMsvJbLh9Hzf2MkwAzru36Q==}
+  '@vue/compiler-dom@3.5.47':
+    resolution: {integrity: sha512-FSRyMXkIo+qfYNAUFpPipSvXzsbH7uQ2cIcNIk4/kpcSwoy2osIIrVyuPNG1vW6Anvf6kU8Oib+iYs2hBRoikA==}
 
-  '@vue/compiler-sfc@3.5.46':
-    resolution: {integrity: sha512-hjUvMxGh+QIgegwksfp6BRBYleE/a8veZHvTR6sa+o+bM4HU+WnrUZlhN0X+pDcsl8Lhwmbu72xPvLMk3XUwog==}
+  '@vue/compiler-sfc@3.5.47':
+    resolution: {integrity: sha512-T2DRi7JtfgcHcrs8Anx3nR04DXmNvyQ63H6zAWCgKSybqZJFlH+U1A6tMwapFrxJLZC7fklLDP8C9BxIuLnHLQ==}
 
-  '@vue/compiler-ssr@3.5.46':
-    resolution: {integrity: sha512-qebChL3aP0m1k+TlSf+fZWvOwAf3flBCi5o+n01ykR3DX4mTIWheFltmoiQ12+z66/4cGeXqbB2P7sPWkGhQNQ==}
+  '@vue/compiler-ssr@3.5.47':
+    resolution: {integrity: sha512-7Ck+2eIkftCCw/07GaGJhPoH5UB2GLmP4XQz5BjyVyuL0CEKw0WQvLVb0iTdhMsSdcvcWfKTC+/Tf/NJGOa27w==}
 
   '@vue/devtools-api@6.6.4':
     resolution: {integrity: sha512-sGhTPMuXqZ1rVOk32RylztWkfXTRhuS7vgAKv0zjqk8gbsHkJ7xfFf+jbySxt7tWObEJwyKaHMikV/WGDiQm8g==}
 
-  '@vue/reactivity@3.5.46':
-    resolution: {integrity: sha512-+FHtYTvGxgFoX3oRs7soz6JHizGv50Q26WJN6PWtXuTLXRfkfUpDUTRuoTA/kiZVVt8NMeMpsPQLh9h++ReUjQ==}
+  '@vue/reactivity@3.5.47':
+    resolution: {integrity: sha512-6iuspHOyn9yenqhwELQiOeBa+JX3bpLVadwg8cwNkslqcOJZHuSUsbF7EUw92nV4ifKjZzF78EQnLThHwOnfAA==}
 
-  '@vue/runtime-core@3.5.46':
-    resolution: {integrity: sha512-eJUzKAUaHAmtnys/l9qduPzUnBrYMkmsCU7TN+vbSOSpm8kcETT7nacKxIO4MBej/XiOraVzq+lSeZv7o1//jQ==}
+  '@vue/runtime-core@3.5.47':
+    resolution: {integrity: sha512-hd5oji/0YlB14d4kLvma8nj9q0ltYuWLS9Oi7IBNdqhNTPNxzmMRi4iRfI6X7I6uf6a7GtD7PZYdGZb/9fvixw==}
 
-  '@vue/runtime-dom@3.5.46':
-    resolution: {integrity: sha512-6L7lbBvXTYBFFjIt25a0pgdpmn3Ns8RqUnNVibRzF4bgyiWJvqOhKEV5MXYWKlCttZE3aGeJN8mveo+6IrIKXA==}
+  '@vue/runtime-dom@3.5.47':
+    resolution: {integrity: sha512-uESQlsglAWF40lkSuO9Ymto+NCagWP1DbLpZpMvXNCV+AADqxuH5aaxJruy//Yuy0Vt2th/25PYcEawPl3YnBw==}
 
-  '@vue/server-renderer@3.5.46':
-    resolution: {integrity: sha512-4mc0YWREc6OZ5pDCigvKPDzIUV+aciiH92yvyTS6xaHHxW/80rMceQQn11pYe7OEEBt2YQgYWR9zF8QF30GJUQ==}
+  '@vue/server-renderer@3.5.47':
+    resolution: {integrity: sha512-WoHtOIi0msvWk85150TcCEWdKfeEcPO2wo8yQ0lWi1UWiNjiVWi+5ZKYhO4gHe4D5Nb0uBVBzZJOtJfS+JAstA==}
 
-  '@vue/shared@3.5.46':
-    resolution: {integrity: sha512-P1WePbdzHrcIciWtmY2Im9EFhdakd3rZxYqvalOa3SfoxtF35Q8Uhmj1tKn6bWP4utcOpN8ao6BoJUItq0Uf+g==}
-
-  '@yuku-toolchain/darwin-arm64@0.28.1':
-    resolution: {integrity: sha512-xMtZUwiGvJH90ogLjRrnG5+YEhinKti8qMPF18bd5z0ahSoaHWyBoe16evT7cSUxid0JEaZvh6H3daDPwDw4+g==}
-    cpu: [arm64]
-    os: [darwin]
+  '@vue/shared@3.5.47':
+    resolution: {integrity: sha512-MrIBiAoWPEs9NBg2ZElTghaUMDfpVL+Zbogw31saY9vmHXShBncOAUzuYkAVASRWB3AsDhgCcn8L9LDG7Lez2Q==}
 
   '@yuku-toolchain/darwin-arm64@0.29.0':
     resolution: {integrity: sha512-/K9IaF2LUmB2czLZcWuq6qKnADbKddhHb5Bsxh2JUExPO+E7lAdRDoN4TwBUuwHMfgashiQcn9eH2DXWCZzRHw==}
@@ -2630,11 +2628,6 @@ packages:
   '@yuku-toolchain/darwin-arm64@0.30.0':
     resolution: {integrity: sha512-JTS4zLO21uiVRmGIsCyZsD/w63CvCtnVTCvgdThnN/ZZzO0JjLGbpUMkx7yyJY0W2tJi9n/wl0ZPkP26qcoyZg==}
     cpu: [arm64]
-    os: [darwin]
-
-  '@yuku-toolchain/darwin-x64@0.28.1':
-    resolution: {integrity: sha512-aI60ScUkZgVEX5GHZfpiAAfTb9e7L6NUxfSU7Ucn+34GyrtswvBapEntbYKPzUuy5ubtVcD9vSWgptm/mlyTxQ==}
-    cpu: [x64]
     os: [darwin]
 
   '@yuku-toolchain/darwin-x64@0.29.0':
@@ -2647,11 +2640,6 @@ packages:
     cpu: [x64]
     os: [darwin]
 
-  '@yuku-toolchain/linux-arm64@0.28.1':
-    resolution: {integrity: sha512-JYDBUtSI4CHfR9VxSvoJvcD8MS4qhuOk4MAMAqoouHq9Hky/fQbvGkN1VxTiwRtEcYtMp3JUs7vtsSZmbGk4lw==}
-    cpu: [arm64]
-    os: [linux]
-
   '@yuku-toolchain/linux-arm64@0.29.0':
     resolution: {integrity: sha512-had9b9VCcAjmowzFzW/g8tc9TNDQNNwkpPgAMoCyXg4zuhdmSAMlHE5EoC0OrP7PvPejJ//Pre4NQBy/a4ewRA==}
     cpu: [arm64]
@@ -2660,11 +2648,6 @@ packages:
   '@yuku-toolchain/linux-arm64@0.30.0':
     resolution: {integrity: sha512-pbkuJ4EJGvkJlN7hqNVgl1f8k339/9DaZ3yNHQYpikUmRIz3Op9dkvQr3vAW6o4KrZdVuIb7boKxkKNgPh8PIw==}
     cpu: [arm64]
-    os: [linux]
-
-  '@yuku-toolchain/linux-x64@0.28.1':
-    resolution: {integrity: sha512-lEWh0UkCr195bQj4DNlpww/B7hPeuotE0hpKbC2oz4STHqYxCEoaMzNOf9vr5Ydjwr9egEDepA0XRsu5xP+z8w==}
-    cpu: [x64]
     os: [linux]
 
   '@yuku-toolchain/linux-x64@0.29.0':
@@ -2677,11 +2660,6 @@ packages:
     cpu: [x64]
     os: [linux]
 
-  '@yuku-toolchain/win32-arm64@0.28.1':
-    resolution: {integrity: sha512-CUiumoJIwNiH9Utm5SbG5GaEaJRUatEXgG5HcPj2yEWh4kxTmEbigB346C3HEmtc+zbRLY0T0XsFO5RGSZaj2A==}
-    cpu: [arm64]
-    os: [win32]
-
   '@yuku-toolchain/win32-arm64@0.29.0':
     resolution: {integrity: sha512-bw5H+NIe+amIIbW8s36t73znCZTeLN7bd64unZSLuNkcJjlEmnDTtmC6rcgGiWhIOPAdTW1e0kSohJJ0GrZs/g==}
     cpu: [arm64]
@@ -2690,11 +2668,6 @@ packages:
   '@yuku-toolchain/win32-arm64@0.30.0':
     resolution: {integrity: sha512-VO3Cmfzisj0yoKohszmVTg5sDlD+1wDNfxk/wifWpsNAE38vbpW6hioF8bMBAEI/I3rha0gdO5cbgkm1yokElg==}
     cpu: [arm64]
-    os: [win32]
-
-  '@yuku-toolchain/win32-x64@0.28.1':
-    resolution: {integrity: sha512-CSTUi/ya58q2PuWTpk//BNSpXgOz7ol45T+SDuU7QfD/vN1FcLjSh99KDQzLf4AbIy43ORUw5UFehhfMGPNj9w==}
-    cpu: [x64]
     os: [win32]
 
   '@yuku-toolchain/win32-x64@0.29.0':
@@ -2788,8 +2761,8 @@ packages:
   aws4@1.13.2:
     resolution: {integrity: sha512-lHe62zvbTB5eEABUVi/AwVh0ZKY9rMMDhmm+eeyuuUQbQ3+J+fONVQOZyj+DdrvD4BY33uYniyRJ4UJIaSKAfw==}
 
-  axios@1.21.1:
-    resolution: {integrity: sha512-6eI5Q/Y4u/Um9dDlsRoq5pY2rxnUTv+L4PpLitnbk/i4jb3MxLZ5CsN5Ih3IysbeRYK4pR+P7qfMsOQl9fwwFQ==}
+  axios@1.22.0:
+    resolution: {integrity: sha512-lVasoE0YvI6ep7jo1dAsukB7lV6VO7uqQZv03ylIc4g7Y2Vamnl0Fim+EBPgp24gUPgqbDXRAMvynAW4KK119g==}
 
   axobject-query@4.1.0:
     resolution: {integrity: sha512-qIj0G9wZbMGNLjLmg1PT6v2mE9AH2zlnADJD/2tC6E00hgmhUOfEB6greHPAfLRSufHqROIUTkw6E+M3lH0PTQ==}
@@ -2972,10 +2945,6 @@ packages:
   devalue@6.0.4:
     resolution: {integrity: sha512-8L3d5HaKt6/wnWKRtwmJu7qrLM6YiGb6mxktIFfgjQzQzIAR5vAZdHioZv/252Pp4SN/xu47oxe7RlwoZzWTTA==}
     engines: {node: '>=18'}
-
-  diff@9.0.0:
-    resolution: {integrity: sha512-svtcdpS8CgJyqAjEQIXdb3OjhFVVYjzGAPO8WGCmRbrml64SPw/jJD4GoE98aR7r25A0XcgrK3F02yw9R/vhQw==}
-    engines: {node: '>=0.3.1'}
 
   dts-resolver@3.0.0:
     resolution: {integrity: sha512-1T1f+z+4tl9XD+m+0HBgWoL/nm0bOIffyWaUuUSBlFg/86IWvfx+wjNaO/ybU0AJzG9/Mi5hBUgGV6zCmWEN7Q==}
@@ -3284,8 +3253,8 @@ packages:
   js-tokens@4.0.0:
     resolution: {integrity: sha512-RdJUflcE3cUzKiMqQgsCu06FPu9UdIJO0beYbPhHN4k6apgJtifcoCtT9bcxOpYBtpD2kCM6Sbzg4CausW/PKQ==}
 
-  js-yaml@5.5.0:
-    resolution: {integrity: sha512-paNr4LFIFPjeeSmwNYdrb8FafLLG/Cr2Af3GjbsHJ5CxIjH4r0c2emlmRdAtpPAieP1gRVzk6buBbVP5gBMGAg==}
+  js-yaml@5.5.1:
+    resolution: {integrity: sha512-yGfcrUmqLe9gF2XWYmoS05HHltnn8w+OW/F7EYBUXXTnqTRjOcliEcSQ/K4joI5ioKhwkAemxHAnxMNuwT5JLg==}
     hasBin: true
 
   jsbn@0.1.1:
@@ -3317,8 +3286,8 @@ packages:
   jsprim@2.0.2:
     resolution: {integrity: sha512-gqXddjPqQ6G40VdnI6T6yObEC+pDNvyP95wdQhkWkg7crHH3km5qP1FsOXEkzEQwnz6gz5qGTn1c2Y52wP3OyQ==}
 
-  kubb@5.34.0:
-    resolution: {integrity: sha512-YTjRAaSrsy6OSaRL5l0umuLyENW5rTjPK/hbcxWAZ5P+bnErdfFAXBPmlvkkk+1myecRTnYaq9AUGFw+o1VHXw==}
+  kubb@5.39.0:
+    resolution: {integrity: sha512-F37Z3/kEzBIELBuyqzpVhCVTc2ZUE2fonUy2Alid3sERGxdVzToPdUKNIl567E+tEO3rAPRXQEqCn/5WHWeNlQ==}
     engines: {node: '>=22.22'}
     hasBin: true
 
@@ -3466,8 +3435,8 @@ packages:
   ms@2.1.3:
     resolution: {integrity: sha512-6FlzubTLZG3J2a/NVCAleEhjzq5oxgHyaCU9yYXvcLsvoVaHJq/s5xXI6/XXP6tz7R9xAOtHnSO/tXtF3WRTlA==}
 
-  msw@3.0.8:
-    resolution: {integrity: sha512-impdVoyKxfwDM1v9gr9wAsAPYbPgt+xv58pHduptDEA6pPERX8bNRqEyvv+7CWObpqVDUg2PWeitdvj7Xk22Fw==}
+  msw@3.0.9:
+    resolution: {integrity: sha512-QX4w5L7axiFhrFrGme5jVWTNpOI43lruNG4sdw2skd1+xNR3hssb7rECEGkaPQtaxekZ322iNkMgASw+DUKHfQ==}
     engines: {node: '>=22.12.0'}
     hasBin: true
     peerDependencies:
@@ -3599,8 +3568,8 @@ packages:
     resolution: {integrity: sha512-P1Qzj0XXZjMda74C7qiVnBG90UKNbyNUAOeQRBW8X63RsIMV57gevRqjnkELdwtZ/S2/uQFksJhmwuN8xShLPw==}
     engines: {node: ^10 || ^12 || >=14}
 
-  prettier@3.10.1:
-    resolution: {integrity: sha512-70vp3ZUYoPlFbF9uiTdXHUUCGEIp7d4+6p+8DYbkm2jP7x/3i/paXVF6dopSI3zd/CEitrZN1rc4i85xWmmXlg==}
+  prettier@3.10.2:
+    resolution: {integrity: sha512-VQGIFOC0JNYLvfT57+Tre9wvgpc1Njx0JcnTDwRD6IFQGPTfPMghvi2A7gSwa/I0emKTK4KpBIN4mWYHyCDNDQ==}
     engines: {node: '>=14'}
     hasBin: true
 
@@ -3614,10 +3583,6 @@ packages:
 
   proxy-from-env@1.0.0:
     resolution: {integrity: sha512-F2JHgJQ1iqwnHDcQjVBsq3n/uoaFL+iPW/eAeL7kVxy/2RrWaN4WroKjjvbsoRtv0ftelNyC01bjRhn/bhcf4A==}
-
-  proxy-from-env@2.1.0:
-    resolution: {integrity: sha512-cJ+oHTW1VAEa8cJslgmUZrc+sjRKgAKl3Zyse6+PV38hZe/V6Z14TbCuXcan9F9ghlz4QrFr2c92TNF82UkYHA==}
-    engines: {node: '>=10'}
 
   pump@3.0.4:
     resolution: {integrity: sha512-VS7sjc6KR7e1ukRFhQSY5LM2uBWAUPiOPa/A3mkKmiMwSmRFUITt0xuj+/lesgnCv+dPIEYlkzrcyXgquIHMcA==}
@@ -3660,8 +3625,8 @@ packages:
   rfdc@1.4.1:
     resolution: {integrity: sha512-q1b3N5QkRUWUl7iyylaaj3kOpIT0N2i9MqIEQXP73GVsN9cw3fdx8X63cEmWhJGi2PPCF23Ijp7ktmd39rawIA==}
 
-  rolldown-plugin-dts@0.30.2:
-    resolution: {integrity: sha512-Q3wRlwawifZeN1llb1BaeZfimmJMF/WHzm7z5ieZ8g2CWHQM0gvVWLYPbgBglsXJqcd405gc+3LS2NzSevbYNQ==}
+  rolldown-plugin-dts@0.30.4:
+    resolution: {integrity: sha512-JCZj34O8DiDeudF/S+XQsXYW0/02CFR7FpEu12i6tezDZY/6/Nog6XiZp8zKWl+Ux7Z6CtR0Aw6bBAUoTRYURw==}
     engines: {node: ^22.18.0 || ^24.11.0 || >=26.0.0}
     peerDependencies:
       '@volar/typescript': ~2.4.0
@@ -3758,8 +3723,8 @@ packages:
     resolution: {integrity: sha512-stxByr12oeeOyY2BlviTNQlYV5xOj47GirPr4yA1hE9JCtxfQN0+tVbkxwCtYDQWhEKWFHsEK48ORg5jrouCAg==}
     engines: {node: '>=20'}
 
-  solid-js@2.0.4:
-    resolution: {integrity: sha512-RaBVDtzYGgQEAcMa9QgyT8UdzOayFgXJ1w1/f8vz7aoeF5tQDZwrHLfM1PDTIuprb8RdMWFGZwwyKCXtXEUX0w==}
+  solid-js@2.0.5:
+    resolution: {integrity: sha512-NCckQA6aM+SJQqRJr8Cnb6l7xqKrwW1srq6Ebz09LH7cOFlj8lUxY9UmrnMjjzlPW2Ylq+hyyp+0f2hHyfN8lA==}
     engines: {node: '>=22.12.0'}
 
   source-map-js@1.3.0:
@@ -3806,8 +3771,8 @@ packages:
     resolution: {integrity: sha512-MpUEN2OodtUzxvKQl72cUF7RQ5EiHsGvSsVG0ia9c5RbWGL2CI4C7EpPS8UTBIplnlzZiNuV56w+FuNxy3ty2Q==}
     engines: {node: '>=10'}
 
-  svelte@5.59.2:
-    resolution: {integrity: sha512-XsSgJYzoRJ1GfD5IOJorwRy77eIEv8I1p+3wDQGkDIEbVd8BFXCy4PTQ8diPtuazRRHq6IWidBg2m3rDrqNtcA==}
+  svelte@5.60.2:
+    resolution: {integrity: sha512-AlsscDbX17QNh1MV4ZO/7a8XpjDrWTDX8Wv3QjHzFATvC7NL+z/PRvu0poBAkVZe8dvpvieGBqcJio7aopkh0A==}
     engines: {node: '>=18'}
 
   swr@2.5.1:
@@ -3836,8 +3801,8 @@ packages:
     resolution: {integrity: sha512-b/8GRMdnY4cqkfCLyaFpTGIv1qwfi3oT0mWaepwT++6Z/ZrYehNfZZ2JDKVLKGhNoEkS3IIB1ELtCT0XS5DtOA==}
     engines: {node: '>=20.0.0'}
 
-  tinyexec@1.4.0:
-    resolution: {integrity: sha512-PV6lIcJQh57aFeJDwx16JNHmgFRh5xguzallrDW1qe8nAghYgr5MKz2K5k7wEyV/ygZhdnIAP8+HZSarHPBCsg==}
+  tinyexec@1.5.1:
+    resolution: {integrity: sha512-ncVVchJeBcLMSNzA59tp8kx2Z6KYoQxMexzwWxBAA5NctPBN2iJxAlfRAgIGAnnTCevY3MPO0MA2aPE070LYfw==}
     engines: {node: '>=18'}
 
   tinyglobby@0.2.17:
@@ -3885,14 +3850,14 @@ packages:
     resolution: {integrity: sha512-L0Orpi8qGpRG//Nd+H90vFB+3iHnue1zSSGmNOOCh1GLJ7rUKVwV2HvijphGQS2UmhUZewS9VgvxYIdgr+fG1A==}
     hasBin: true
 
-  tsdown@0.23.7:
-    resolution: {integrity: sha512-w9nmWyEimfqQ7/HpVeKTldAeBvWGXiaWyNP7xaxSrr0GhKxsngEyTWqk1nOruRqvqRSkdpMMkpV2BcoWfLB4Uw==}
+  tsdown@0.23.8:
+    resolution: {integrity: sha512-f8KCYyJhd1fV2tPVGbPCbWGOLtnOiAntgfQoK1e7nWnuY4MpudJB4JTPzQ4mA7ANcDs/vTCQfQXJWieZ5MVxeQ==}
     engines: {node: ^22.18.0 || ^24.11.0 || >=26.0.0}
     hasBin: true
     peerDependencies:
       '@arethetypeswrong/core': ^0.18.1
-      '@tsdown/css': 0.23.7
-      '@tsdown/exe': 0.23.7
+      '@tsdown/css': 0.23.8
+      '@tsdown/exe': 0.23.8
       '@vitejs/devtools': '*'
       publint: ^0.3.8
       tsx: '*'
@@ -3959,8 +3924,8 @@ packages:
     resolution: {integrity: sha512-gptHNQghINnc/vTGIk0SOFGFNXw7JVrlRUtConJRlvaw6DuX0wO5Jeko9sWrMBhh+PsYAZ7oXAiOnf/UKogyiw==}
     engines: {node: '>= 10.0.0'}
 
-  unplugin-kubb@5.34.0:
-    resolution: {integrity: sha512-OULvxITCS9ba93gsNoJNGCMNnAkfG9pA/T2W6b0/rVDjRhvudJum2B4c+BhdtmKISNLhQP37KIM4Tl/Qw0ei3Q==}
+  unplugin-kubb@5.39.0:
+    resolution: {integrity: sha512-TBduTnYUpkHkVs42a7XYqugAUw/wEJrzs2TRD5bdWXoBrl8Y4berIHnZejlVAG6sir2FwLbgatF0hvUYCKS2gw==}
     engines: {node: '>=22.22'}
     peerDependencies:
       '@farmfe/core': ^1.7.0 || ^2.0.0
@@ -4037,8 +4002,8 @@ packages:
     peerDependencies:
       react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
 
-  valibot@1.5.0:
-    resolution: {integrity: sha512-nil6AkP2TChWL43Z5uJ6GTxX01CUA+g8LWUM+N/rB9NBbkUMaUsi9PUNzlUPgoKASgmx9f7eGOYpJ04/fSa6FQ==}
+  valibot@1.6.0:
+    resolution: {integrity: sha512-r8Cpu38zehdfONp8KbtWDDAFR3S3sklmSm0hAn61yC5WUKJvMr4LTds+c3kQqkjw4bKliHlo29doqZk0mbiTXQ==}
     peerDependencies:
       typescript: '>=5'
     peerDependenciesMeta:
@@ -4147,8 +4112,8 @@ packages:
       '@vue/composition-api':
         optional: true
 
-  vue@3.5.46:
-    resolution: {integrity: sha512-0kW5CgfjMPBqmH158049SaE1muufp+K/ZyrwvSEwrwYky6QB7zL2y8kXfruneKb9O12eh0xAJL6CVSpzb9o0Kg==}
+  vue@3.5.47:
+    resolution: {integrity: sha512-eb2WX28Y895u9wSVVDXr5pvipHb3U8wSvYqoT5UUqG5idmNjT169BDnhigOfkEP+zI6nDVnhHqZgrERpJ90M0w==}
     peerDependencies:
       typescript: '*'
     peerDependenciesMeta:
@@ -4220,15 +4185,6 @@ packages:
     resolution: {integrity: sha512-jIH9yLR9wqr0wOS0TpBvo/g/2UgZH5qePVbjgRliiF0BYvOZyaBknKsF+x9Iht0O6sqgnB93rCICdOZFecJuDw==}
     engines: {node: '>=12'}
 
-  yuku@0.28.1:
-    resolution: {integrity: sha512-l899L8rSywcq9OLHf8JNQKpgyrBUL7UNJ7JqefoSVy0oYaFpdf3HoF72EVQFNWYr9HqMw0nGw1r1DefNujOnLQ==}
-    engines: {node: '>=16.4.0'}
-    peerDependencies:
-      '@yuku-toolchain/wasm': 0.28.1
-    peerDependenciesMeta:
-      '@yuku-toolchain/wasm':
-        optional: true
-
   yuku@0.29.0:
     resolution: {integrity: sha512-OH6BnKyiWne+Wl66epz46J1+QfmX1MGu238R/NUsMqsLA06xz2XiaTnFpa93w2y/iT7m39Z3nntSPCbMIH53Iw==}
     engines: {node: '>=16.4.0'}
@@ -4259,13 +4215,13 @@ snapshots:
     dependencies:
       fzf: 0.5.2
       package-manager-detector: 1.10.0
-      tinyexec: 1.4.0
+      tinyexec: 1.5.1
       tinyglobby: 0.2.17
 
   '@apidevtools/json-schema-ref-parser@16.1.1(@types/json-schema@7.0.15)':
     dependencies:
       '@types/json-schema': 7.0.15
-      js-yaml: 5.5.0
+      js-yaml: 5.5.1
 
   '@babel/code-frame@7.29.7':
     dependencies:
@@ -4313,7 +4269,7 @@ snapshots:
     dependencies:
       '@changesets/types': 7.1.0
 
-  '@changesets/changelog-github@2.0.0':
+  '@changesets/changelog-github@2.0.1':
     dependencies:
       '@changesets/get-github-info': 1.0.1
       '@changesets/types': 7.1.0
@@ -4340,7 +4296,7 @@ snapshots:
       launch-editor: 2.14.2
       package-manager-detector: 1.10.0
       semver: 7.8.6
-      tinyexec: 1.4.0
+      tinyexec: 1.5.1
 
   '@changesets/config@4.1.0':
     dependencies:
@@ -4355,7 +4311,7 @@ snapshots:
   '@changesets/format@0.1.3':
     dependencies:
       package-manager-detector: 1.10.0
-      tinyexec: 1.4.0
+      tinyexec: 1.5.1
 
   '@changesets/get-dependents-graph@3.0.1':
     dependencies:
@@ -4372,7 +4328,7 @@ snapshots:
       '@changesets/types': 7.1.0
       '@manypkg/get-packages': 3.1.0
       picomatch: 4.0.7
-      tinyexec: 1.4.0
+      tinyexec: 1.5.1
 
   '@changesets/parse@1.1.0':
     dependencies:
@@ -4527,82 +4483,82 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.3
       '@jridgewell/sourcemap-codec': 1.6.0
 
-  '@kubb/adapter-oas@5.34.0(@scalar/openapi-types@0.9.10)':
+  '@kubb/adapter-oas@5.39.0(@scalar/openapi-types@0.9.10)':
     dependencies:
-      '@kubb/core': 5.34.0
-      '@kubb/kit': 5.34.0
+      '@kubb/core': 5.39.0
+      '@kubb/kit': 5.39.0
       '@readme/openapi-parser': 11.0.0(@scalar/openapi-types@0.9.10)
       '@scalar/openapi-upgrader': 0.5.6
       api-ref-bundler: 1.1.0
-      js-yaml: 5.5.0
+      js-yaml: 5.5.1
     transitivePeerDependencies:
       - '@scalar/openapi-types'
 
-  '@kubb/ast@5.34.0': {}
+  '@kubb/ast@5.39.0': {}
 
-  '@kubb/cli@5.34.0(@kubb/adapter-oas@5.34.0(@scalar/openapi-types@0.9.10))(@kubb/studio@5.34.0)':
+  '@kubb/cli@5.39.0(@kubb/adapter-oas@5.39.0(@scalar/openapi-types@0.9.10))(@kubb/studio@5.39.0)':
     dependencies:
+      '@clack/core': 1.6.0
       '@clack/prompts': 1.9.0
       '@gunshi/plugin-dryrun': 0.37.3
-      '@kubb/core': 5.34.0
+      '@kubb/core': 5.39.0
       '@napi-rs/keyring': 2.1.2
       chokidar: 6.0.0
-      diff: 9.0.0
       gunshi: 0.37.3
       jiti: 2.7.0
       package-manager-detector: 1.10.0
-      tinyexec: 1.4.0
+      tinyexec: 1.5.1
       verkit: 0.5.0
       yuku: 0.30.0
     optionalDependencies:
-      '@kubb/adapter-oas': 5.34.0(@scalar/openapi-types@0.9.10)
-      '@kubb/studio': 5.34.0
+      '@kubb/adapter-oas': 5.39.0(@scalar/openapi-types@0.9.10)
+      '@kubb/studio': 5.39.0
     transitivePeerDependencies:
       - '@yuku-toolchain/wasm'
 
-  '@kubb/core@5.34.0':
+  '@kubb/core@5.39.0':
     dependencies:
-      '@kubb/ast': 5.34.0
-      tinyexec: 1.4.0
+      '@kubb/ast': 5.39.0
+      tinyexec: 1.5.1
       verkit: 0.5.0
 
-  '@kubb/kit@5.34.0':
+  '@kubb/kit@5.39.0':
     dependencies:
-      '@kubb/ast': 5.34.0
-      '@kubb/core': 5.34.0
-      '@kubb/renderer-jsx': 5.34.0(@kubb/ast@5.34.0)
+      '@kubb/ast': 5.39.0
+      '@kubb/core': 5.39.0
+      '@kubb/renderer-jsx': 5.39.0(@kubb/ast@5.39.0)
 
-  '@kubb/parser-md@5.34.0(@kubb/ast@5.34.0)(@kubb/core@5.34.0)':
+  '@kubb/parser-md@5.39.0(@kubb/ast@5.39.0)(@kubb/core@5.39.0)':
     dependencies:
-      '@kubb/ast': 5.34.0
-      '@kubb/core': 5.34.0
+      '@kubb/ast': 5.39.0
+      '@kubb/core': 5.39.0
       yaml: 2.9.1
 
-  '@kubb/parser-ts@5.34.0(@kubb/ast@5.34.0)(@kubb/core@5.34.0)':
+  '@kubb/parser-ts@5.39.0(@kubb/ast@5.39.0)(@kubb/core@5.39.0)':
     dependencies:
-      '@kubb/ast': 5.34.0
-      '@kubb/core': 5.34.0
+      '@kubb/ast': 5.39.0
+      '@kubb/core': 5.39.0
       yuku: 0.30.0
     transitivePeerDependencies:
       - '@yuku-toolchain/wasm'
 
-  '@kubb/plugin-barrel@5.34.0':
+  '@kubb/plugin-barrel@5.39.0':
     dependencies:
-      '@kubb/core': 5.34.0
-      '@kubb/kit': 5.34.0
+      '@kubb/core': 5.39.0
+      '@kubb/kit': 5.39.0
 
-  '@kubb/renderer-jsx@5.34.0(@kubb/ast@5.34.0)':
+  '@kubb/renderer-jsx@5.39.0(@kubb/ast@5.39.0)':
     dependencies:
-      '@kubb/ast': 5.34.0
+      '@kubb/ast': 5.39.0
       yaml: 2.9.1
 
-  '@kubb/studio@5.34.0':
+  '@kubb/studio@5.39.0':
     dependencies:
-      '@kubb/ast': 5.34.0
-      '@kubb/core': 5.34.0
+      '@kubb/ast': 5.39.0
+      '@kubb/core': 5.39.0
       capnweb: 0.13.1
       ofetch: 1.5.1
-      tinyexec: 1.4.0
+      tinyexec: 1.5.1
       yuku: 0.30.0
     transitivePeerDependencies:
       - '@yuku-toolchain/wasm'
@@ -4631,9 +4587,9 @@ snapshots:
       '@modelcontextprotocol/core': 2.4.0
       zod: 4.6.7
 
-  '@msw/serve@0.11.0(msw@3.0.8(@types/node@22.20.7)(supports-color@8.1.1)(typescript@7.0.2)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1)))':
+  '@msw/serve@0.11.0(msw@3.0.9(@types/node@22.20.7)(supports-color@8.1.1)(typescript@7.0.2)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1)))':
     dependencies:
-      msw: 3.0.8(@types/node@22.20.7)(supports-color@8.1.1)(typescript@7.0.2)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
+      msw: 3.0.9(@types/node@22.20.7)(supports-color@8.1.1)(typescript@7.0.2)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
       ws: 8.23.1
     transitivePeerDependencies:
       - bufferutil
@@ -4641,7 +4597,7 @@ snapshots:
 
   '@msw/url@0.1.3': {}
 
-  '@mswjs/interceptors@0.45.14(supports-color@8.1.1)':
+  '@mswjs/interceptors@0.45.15(supports-color@8.1.1)':
     dependencies:
       '@open-draft/until': 3.0.1
       '@types/debug': 4.1.13
@@ -4912,7 +4868,7 @@ snapshots:
       '@scalar/helpers': 0.21.2
       '@scalar/openapi-types': 0.9.10
 
-  '@solidjs/signals@2.0.4': {}
+  '@solidjs/signals@2.0.5': {}
 
   '@sveltejs/acorn-typescript@1.0.13(acorn@8.19.0)':
     dependencies:
@@ -4922,22 +4878,22 @@ snapshots:
     dependencies:
       remove-accents: 0.5.0
 
-  '@tanstack/query-core@5.108.4': {}
+  '@tanstack/query-core@5.108.6': {}
 
-  '@tanstack/react-query@5.108.4(@types/react@19.3.3)(react@19.3.1)':
+  '@tanstack/react-query@5.108.6(@types/react@19.3.3)(react@19.3.1)':
     dependencies:
-      '@tanstack/query-core': 5.108.4
+      '@tanstack/query-core': 5.108.6
       react: 19.3.1
     optionalDependencies:
       '@types/react': 19.3.3
 
-  '@tanstack/vue-query@5.108.4(vue@3.5.46(typescript@7.0.2))':
+  '@tanstack/vue-query@5.108.6(vue@3.5.47(typescript@7.0.2))':
     dependencies:
       '@tanstack/match-sorter-utils': 9.2.6
-      '@tanstack/query-core': 5.108.4
+      '@tanstack/query-core': 5.108.6
       '@vue/devtools-api': 6.6.4
-      vue: 3.5.46(typescript@7.0.2)
-      vue-demi: 0.14.10(vue@3.5.46(typescript@7.0.2))
+      vue: 3.5.47(typescript@7.0.2)
+      vue-demi: 0.14.10(vue@3.5.47(typescript@7.0.2))
 
   '@turbo/darwin-64@2.11.13':
     optional: true
@@ -5066,7 +5022,7 @@ snapshots:
       obug: 3.0.0
       std-env: 4.3.0
       tinyrainbow: 3.2.0
-      vitest: 5.1.2(@types/node@22.20.7)(@vitest/coverage-v8@5.1.2)(msw@3.0.8(@types/node@22.20.7)(supports-color@8.1.1)(typescript@7.0.2)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1)))(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
+      vitest: 5.1.2(@types/node@22.20.7)(@vitest/coverage-v8@5.1.2)(msw@3.0.9(@types/node@22.20.7)(supports-color@8.1.1)(typescript@7.0.2)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1)))(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
 
   '@vitest/istanbul-lib-coverage@2.1.1': {}
 
@@ -5074,84 +5030,78 @@ snapshots:
     dependencies:
       '@vitest/istanbul-lib-coverage': 2.1.1
 
-  '@vitest/mocker@5.1.2(msw@3.0.8(@types/node@22.20.7)(supports-color@8.1.1)(typescript@7.0.2)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1)))(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))':
+  '@vitest/mocker@5.1.2(msw@3.0.9(@types/node@22.20.7)(supports-color@8.1.1)(typescript@7.0.2)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1)))(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))':
     dependencies:
       '@jridgewell/trace-mapping': 0.3.31
       '@vitest/spy': 5.1.2
       estree-walker: 3.0.3
       magic-string: 1.4.5
     optionalDependencies:
-      msw: 3.0.8(@types/node@22.20.7)(supports-color@8.1.1)(typescript@7.0.2)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
+      msw: 3.0.9(@types/node@22.20.7)(supports-color@8.1.1)(typescript@7.0.2)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
       vite: 8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1)
 
   '@vitest/spy@5.1.2': {}
 
-  '@vue/compiler-core@3.5.46':
+  '@vue/compiler-core@3.5.47':
     dependencies:
       '@babel/parser': 7.29.15
-      '@vue/shared': 3.5.46
+      '@vue/shared': 3.5.47
       entities: 7.0.1
       estree-walker: 2.0.2
       source-map-js: 1.3.0
 
-  '@vue/compiler-dom@3.5.46':
+  '@vue/compiler-dom@3.5.47':
     dependencies:
-      '@vue/compiler-core': 3.5.46
-      '@vue/shared': 3.5.46
+      '@vue/compiler-core': 3.5.47
+      '@vue/shared': 3.5.47
 
-  '@vue/compiler-sfc@3.5.46':
+  '@vue/compiler-sfc@3.5.47':
     dependencies:
       '@babel/parser': 7.29.15
-      '@vue/compiler-core': 3.5.46
-      '@vue/compiler-dom': 3.5.46
-      '@vue/compiler-ssr': 3.5.46
-      '@vue/shared': 3.5.46
+      '@vue/compiler-core': 3.5.47
+      '@vue/compiler-dom': 3.5.47
+      '@vue/compiler-ssr': 3.5.47
+      '@vue/shared': 3.5.47
       estree-walker: 2.0.2
       magic-string: 0.30.21
       postcss: 8.5.34
       source-map-js: 1.3.0
 
-  '@vue/compiler-ssr@3.5.46':
+  '@vue/compiler-ssr@3.5.47':
     dependencies:
-      '@vue/compiler-dom': 3.5.46
-      '@vue/shared': 3.5.46
+      '@vue/compiler-dom': 3.5.47
+      '@vue/shared': 3.5.47
 
   '@vue/devtools-api@6.6.4': {}
 
-  '@vue/reactivity@3.5.46':
+  '@vue/reactivity@3.5.47':
     dependencies:
-      '@vue/shared': 3.5.46
+      '@vue/shared': 3.5.47
 
-  '@vue/runtime-core@3.5.46':
+  '@vue/runtime-core@3.5.47':
     dependencies:
-      '@vue/reactivity': 3.5.46
-      '@vue/shared': 3.5.46
+      '@vue/reactivity': 3.5.47
+      '@vue/shared': 3.5.47
 
-  '@vue/runtime-dom@3.5.46':
+  '@vue/runtime-dom@3.5.47':
     dependencies:
-      '@vue/reactivity': 3.5.46
-      '@vue/runtime-core': 3.5.46
-      '@vue/shared': 3.5.46
+      '@vue/reactivity': 3.5.47
+      '@vue/runtime-core': 3.5.47
+      '@vue/shared': 3.5.47
       csstype: 3.2.4
 
-  '@vue/server-renderer@3.5.46':
+  '@vue/server-renderer@3.5.47':
     dependencies:
-      '@vue/compiler-ssr': 3.5.46
-      '@vue/runtime-dom': 3.5.46
-      '@vue/shared': 3.5.46
+      '@vue/compiler-ssr': 3.5.47
+      '@vue/runtime-dom': 3.5.47
+      '@vue/shared': 3.5.47
 
-  '@vue/shared@3.5.46': {}
-
-  '@yuku-toolchain/darwin-arm64@0.28.1':
-    optional: true
+  '@vue/shared@3.5.47': {}
 
   '@yuku-toolchain/darwin-arm64@0.29.0':
     optional: true
 
   '@yuku-toolchain/darwin-arm64@0.30.0':
-    optional: true
-
-  '@yuku-toolchain/darwin-x64@0.28.1':
     optional: true
 
   '@yuku-toolchain/darwin-x64@0.29.0':
@@ -5160,16 +5110,10 @@ snapshots:
   '@yuku-toolchain/darwin-x64@0.30.0':
     optional: true
 
-  '@yuku-toolchain/linux-arm64@0.28.1':
-    optional: true
-
   '@yuku-toolchain/linux-arm64@0.29.0':
     optional: true
 
   '@yuku-toolchain/linux-arm64@0.30.0':
-    optional: true
-
-  '@yuku-toolchain/linux-x64@0.28.1':
     optional: true
 
   '@yuku-toolchain/linux-x64@0.29.0':
@@ -5178,16 +5122,10 @@ snapshots:
   '@yuku-toolchain/linux-x64@0.30.0':
     optional: true
 
-  '@yuku-toolchain/win32-arm64@0.28.1':
-    optional: true
-
   '@yuku-toolchain/win32-arm64@0.29.0':
     optional: true
 
   '@yuku-toolchain/win32-arm64@0.30.0':
-    optional: true
-
-  '@yuku-toolchain/win32-x64@0.28.1':
     optional: true
 
   '@yuku-toolchain/win32-x64@0.29.0':
@@ -5261,12 +5199,11 @@ snapshots:
 
   aws4@1.13.2: {}
 
-  axios@1.21.1(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1):
+  axios@1.22.0(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1):
     dependencies:
       follow-redirects: 1.16.3(debug@4.4.3(supports-color@8.1.1))
       form-data: 4.0.6
       https-proxy-agent: 5.0.1(supports-color@8.1.1)
-      proxy-from-env: 2.1.0
     transitivePeerDependencies:
       - debug
       - supports-color
@@ -5460,8 +5397,6 @@ snapshots:
   detect-libc@2.1.2: {}
 
   devalue@6.0.4: {}
-
-  diff@9.0.0: {}
 
   dts-resolver@3.0.0: {}
 
@@ -5731,7 +5666,7 @@ snapshots:
 
   js-tokens@4.0.0: {}
 
-  js-yaml@5.5.0:
+  js-yaml@5.5.1:
     dependencies:
       argparse: 3.0.4
 
@@ -5762,21 +5697,22 @@ snapshots:
       json-schema: 0.4.0
       verror: 1.10.0
 
-  kubb@5.34.0(@scalar/openapi-types@0.9.10)(rolldown@1.3.4)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1)):
+  kubb@5.39.0(@scalar/openapi-types@0.9.10)(rolldown@1.3.4)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1)):
     dependencies:
-      '@kubb/adapter-oas': 5.34.0(@scalar/openapi-types@0.9.10)
-      '@kubb/ast': 5.34.0
-      '@kubb/cli': 5.34.0(@kubb/adapter-oas@5.34.0(@scalar/openapi-types@0.9.10))(@kubb/studio@5.34.0)
-      '@kubb/core': 5.34.0
-      '@kubb/kit': 5.34.0
-      '@kubb/parser-md': 5.34.0(@kubb/ast@5.34.0)(@kubb/core@5.34.0)
-      '@kubb/parser-ts': 5.34.0(@kubb/ast@5.34.0)(@kubb/core@5.34.0)
-      '@kubb/plugin-barrel': 5.34.0
-      '@kubb/renderer-jsx': 5.34.0(@kubb/ast@5.34.0)
-      '@kubb/studio': 5.34.0
-      unplugin-kubb: 5.34.0(@scalar/openapi-types@0.9.10)(rolldown@1.3.4)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
+      '@kubb/adapter-oas': 5.39.0(@scalar/openapi-types@0.9.10)
+      '@kubb/ast': 5.39.0
+      '@kubb/cli': 5.39.0(@kubb/adapter-oas@5.39.0(@scalar/openapi-types@0.9.10))(@kubb/studio@5.39.0)
+      '@kubb/core': 5.39.0
+      '@kubb/kit': 5.39.0
+      '@kubb/parser-md': 5.39.0(@kubb/ast@5.39.0)(@kubb/core@5.39.0)
+      '@kubb/parser-ts': 5.39.0(@kubb/ast@5.39.0)(@kubb/core@5.39.0)
+      '@kubb/plugin-barrel': 5.39.0
+      '@kubb/renderer-jsx': 5.39.0(@kubb/ast@5.39.0)
+      '@kubb/studio': 5.39.0
+      unplugin-kubb: 5.39.0(@scalar/openapi-types@0.9.10)(rolldown@1.3.4)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
     transitivePeerDependencies:
       - '@farmfe/core'
+      - '@kubb/build'
       - '@nuxt/kit'
       - '@nuxt/schema'
       - '@rsbuild/core'
@@ -5909,11 +5845,11 @@ snapshots:
 
   ms@2.1.3: {}
 
-  msw@3.0.8(@types/node@22.20.7)(supports-color@8.1.1)(typescript@7.0.2)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1)):
+  msw@3.0.9(@types/node@22.20.7)(supports-color@8.1.1)(typescript@7.0.2)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1)):
     dependencies:
       '@inquirer/confirm': 6.4.1(@types/node@22.20.7)
       '@msw/url': 0.1.3
-      '@mswjs/interceptors': 0.45.14(supports-color@8.1.1)
+      '@mswjs/interceptors': 0.45.15(supports-color@8.1.1)
       cookie: 2.0.2
       headers-polyfill: 5.0.1
       is-node-process: 1.2.0
@@ -5969,7 +5905,7 @@ snapshots:
 
   outvariant@1.4.3: {}
 
-  oxfmt@0.81.0(svelte@5.59.2):
+  oxfmt@0.81.0(svelte@5.60.2):
     dependencies:
       tinypool: 2.2.0
     optionalDependencies:
@@ -5992,7 +5928,7 @@ snapshots:
       '@oxfmt/binding-win32-arm64-msvc': 0.81.0
       '@oxfmt/binding-win32-ia32-msvc': 0.81.0
       '@oxfmt/binding-win32-x64-msvc': 0.81.0
-      svelte: 5.59.2
+      svelte: 5.60.2
 
   oxlint@1.96.0:
     optionalDependencies:
@@ -6044,15 +5980,13 @@ snapshots:
       picocolors: 1.1.1
       source-map-js: 1.3.0
 
-  prettier@3.10.1: {}
+  prettier@3.10.2: {}
 
   pretty-bytes@5.6.0: {}
 
   process@0.11.10: {}
 
   proxy-from-env@1.0.0: {}
-
-  proxy-from-env@2.1.0: {}
 
   pump@3.0.4:
     dependencies:
@@ -6089,13 +6023,13 @@ snapshots:
 
   rfdc@1.4.1: {}
 
-  rolldown-plugin-dts@0.30.2(rolldown@1.3.4)(typescript@7.0.2):
+  rolldown-plugin-dts@0.30.4(rolldown@1.3.4)(typescript@7.0.2):
     dependencies:
       dts-resolver: 3.0.0
       get-tsconfig: 5.0.0-beta.6
       obug: 3.0.0
       rolldown: 1.3.4
-      yuku: 0.28.1
+      yuku: 0.30.0
     optionalDependencies:
       typescript: 7.0.2
     transitivePeerDependencies:
@@ -6190,9 +6124,9 @@ snapshots:
       ansi-styles: 6.2.3
       is-fullwidth-code-point: 5.1.0
 
-  solid-js@2.0.4:
+  solid-js@2.0.5:
     dependencies:
-      '@solidjs/signals': 2.0.4
+      '@solidjs/signals': 2.0.5
       seroval: 1.8.3
       seroval-plugins: 1.8.0(seroval@1.8.3)
 
@@ -6247,7 +6181,7 @@ snapshots:
     dependencies:
       has-flag: 4.0.0
 
-  svelte@5.59.2:
+  svelte@5.60.2:
     dependencies:
       '@jridgewell/remapping': 2.3.5
       '@jridgewell/sourcemap-codec': 1.6.0
@@ -6288,7 +6222,7 @@ snapshots:
       pathe: 2.0.3
       pnpm-workspace-yaml: 1.9.1
       restore-cursor: 5.1.0
-      tinyexec: 1.4.0
+      tinyexec: 1.5.1
       tinyglobby: 0.2.17
       unconfig: 7.5.0
       verkit: 0.5.0
@@ -6298,7 +6232,7 @@ snapshots:
 
   tinybench@6.2.5: {}
 
-  tinyexec@1.4.0: {}
+  tinyexec@1.5.1: {}
 
   tinyglobby@0.2.17:
     dependencies:
@@ -6335,7 +6269,7 @@ snapshots:
 
   tree-kill@1.2.2: {}
 
-  tsdown@0.23.7(typescript@7.0.2):
+  tsdown@0.23.8(typescript@7.0.2):
     dependencies:
       cac: 7.1.1
       defu: 6.1.7
@@ -6345,8 +6279,8 @@ snapshots:
       obug: 3.0.0
       picomatch: 4.0.7
       rolldown: 1.3.4
-      rolldown-plugin-dts: 0.30.2(rolldown@1.3.4)(typescript@7.0.2)
-      tinyexec: 1.4.0
+      rolldown-plugin-dts: 0.30.4(rolldown@1.3.4)(typescript@7.0.2)
+      tinyexec: 1.5.1
       tinyglobby: 0.2.17
       tinyps: 0.5.2
       unconfig-core: 7.5.0
@@ -6424,14 +6358,14 @@ snapshots:
 
   universalify@2.0.1: {}
 
-  unplugin-kubb@5.34.0(@scalar/openapi-types@0.9.10)(rolldown@1.3.4)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1)):
+  unplugin-kubb@5.39.0(@scalar/openapi-types@0.9.10)(rolldown@1.3.4)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1)):
     dependencies:
-      '@kubb/adapter-oas': 5.34.0(@scalar/openapi-types@0.9.10)
-      '@kubb/ast': 5.34.0
-      '@kubb/core': 5.34.0
-      '@kubb/parser-md': 5.34.0(@kubb/ast@5.34.0)(@kubb/core@5.34.0)
-      '@kubb/parser-ts': 5.34.0(@kubb/ast@5.34.0)(@kubb/core@5.34.0)
-      '@kubb/plugin-barrel': 5.34.0
+      '@kubb/adapter-oas': 5.39.0(@scalar/openapi-types@0.9.10)
+      '@kubb/ast': 5.39.0
+      '@kubb/core': 5.39.0
+      '@kubb/parser-md': 5.39.0(@kubb/ast@5.39.0)(@kubb/core@5.39.0)
+      '@kubb/parser-ts': 5.39.0(@kubb/ast@5.39.0)(@kubb/core@5.39.0)
+      '@kubb/plugin-barrel': 5.39.0
       jiti: 2.7.0
       unplugin: 3.7.0(rolldown@1.3.4)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
       yuku: 0.30.0
@@ -6464,7 +6398,7 @@ snapshots:
     dependencies:
       react: 19.3.1
 
-  valibot@1.5.0(typescript@7.0.2):
+  valibot@1.6.0(typescript@7.0.2):
     optionalDependencies:
       typescript: 7.0.2
 
@@ -6490,10 +6424,10 @@ snapshots:
       napi-windows-process-start-time: 0.1.0
       yaml: 2.9.1
 
-  vitest@5.1.2(@types/node@22.20.7)(@vitest/coverage-v8@5.1.2)(msw@3.0.8(@types/node@22.20.7)(supports-color@8.1.1)(typescript@7.0.2)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1)))(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1)):
+  vitest@5.1.2(@types/node@22.20.7)(@vitest/coverage-v8@5.1.2)(msw@3.0.9(@types/node@22.20.7)(supports-color@8.1.1)(typescript@7.0.2)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1)))(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1)):
     dependencies:
       '@types/chai': 5.2.3
-      '@vitest/mocker': 5.1.2(msw@3.0.8(@types/node@22.20.7)(supports-color@8.1.1)(typescript@7.0.2)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1)))(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
+      '@vitest/mocker': 5.1.2(msw@3.0.9(@types/node@22.20.7)(supports-color@8.1.1)(typescript@7.0.2)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1)))(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
       chai: 6.3.0
       es-module-lexer: 2.3.2
       expect-type: 1.4.0
@@ -6502,7 +6436,7 @@ snapshots:
       picomatch: 4.0.7
       std-env: 4.3.0
       tinybench: 6.2.5
-      tinyexec: 1.4.0
+      tinyexec: 1.5.1
       tinyglobby: 0.2.17
       vite: 8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1)
       why-is-node-running: 3.2.1
@@ -6512,17 +6446,17 @@ snapshots:
     transitivePeerDependencies:
       - msw
 
-  vue-demi@0.14.10(vue@3.5.46(typescript@7.0.2)):
+  vue-demi@0.14.10(vue@3.5.47(typescript@7.0.2)):
     dependencies:
-      vue: 3.5.46(typescript@7.0.2)
+      vue: 3.5.47(typescript@7.0.2)
 
-  vue@3.5.46(typescript@7.0.2):
+  vue@3.5.47(typescript@7.0.2):
     dependencies:
-      '@vue/compiler-dom': 3.5.46
-      '@vue/compiler-sfc': 3.5.46
-      '@vue/runtime-dom': 3.5.46
-      '@vue/server-renderer': 3.5.46
-      '@vue/shared': 3.5.46
+      '@vue/compiler-dom': 3.5.47
+      '@vue/compiler-sfc': 3.5.47
+      '@vue/runtime-dom': 3.5.47
+      '@vue/server-renderer': 3.5.47
+      '@vue/shared': 3.5.47
     optionalDependencies:
       typescript: 7.0.2
 
@@ -6564,15 +6498,6 @@ snapshots:
   yauzl@3.4.0:
     dependencies:
       pend: 1.2.0
-
-  yuku@0.28.1:
-    optionalDependencies:
-      '@yuku-toolchain/darwin-arm64': 0.28.1
-      '@yuku-toolchain/darwin-x64': 0.28.1
-      '@yuku-toolchain/linux-arm64': 0.28.1
-      '@yuku-toolchain/linux-x64': 0.28.1
-      '@yuku-toolchain/win32-arm64': 0.28.1
-      '@yuku-toolchain/win32-x64': 0.28.1
 
   yuku@0.29.0:
     optionalDependencies:

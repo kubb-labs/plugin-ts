@@ -167,6 +167,7 @@ async function renderOperation(props: RenderProps) {
     node: ast.factory.createInput({
       schemas: (props.enumNames ?? []).map((name) => ast.factory.createSchema({ type: 'enum', name, enumValues: [] })),
     }),
+    document: undefined,
     sources: undefined,
   }
   const tsPlugin = props.tsEnum

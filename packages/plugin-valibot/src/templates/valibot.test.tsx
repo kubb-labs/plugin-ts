@@ -93,7 +93,7 @@ describe('valibotGenerator schema', () => {
 
   test('a schema with a Date field also gets an input variant that encodes', async () => {
     const { driver, context } = setup('inputVariant', { inferred: true })
-    driver.input = { node: ast.factory.createInput({ schemas: [staySchema] }), sources: undefined }
+    driver.input = { node: ast.factory.createInput({ schemas: [staySchema] }), document: undefined, sources: undefined }
     const node = createSchema({
       type: 'object',
       primitive: 'object',
@@ -111,7 +111,7 @@ describe('valibotGenerator schema', () => {
 
   test('a circular schema is annotated, so its v.lazy self-reference compiles', async () => {
     const { driver, context } = setup('circular', { inferred: true })
-    driver.input = { node: ast.factory.createInput({ schemas: [petSchema] }), sources: undefined }
+    driver.input = { node: ast.factory.createInput({ schemas: [petSchema] }), document: undefined, sources: undefined }
 
     await renderTemplate(valibotSchema, petSchema, { ...context, driver, printer: createPrinterValibot })
 
@@ -179,7 +179,7 @@ describe('valibotGenerator operation', () => {
 
   test('a request body that is a circular schema prints inline without its readOnly keys', async () => {
     const { driver, context } = setup('circularBody')
-    driver.input = { node: ast.factory.createInput({ schemas: [petSchema] }), sources: undefined }
+    driver.input = { node: ast.factory.createInput({ schemas: [petSchema] }), document: undefined, sources: undefined }
     const node = createOperation({
       operationId: 'addPet',
       method: 'POST',
@@ -222,7 +222,7 @@ describe('valibotGenerator operation', () => {
         createSchema({ ...petSchema, name: undefined }),
       ],
     })
-    driver.input = { node: ast.factory.createInput({ schemas: [target] }), sources: undefined }
+    driver.input = { node: ast.factory.createInput({ schemas: [target] }), document: undefined, sources: undefined }
     const node = createOperation({
       operationId: 'addPet',
       method: 'POST',
