@@ -18,6 +18,7 @@
     }
   ],
   "optionalDependencies": ["plugin-ts", "plugin-zod"],
+  "requires": ["types"],
   "runtimeDependencies": {
     "@tanstack/react-query": "^5.82.0"
   },

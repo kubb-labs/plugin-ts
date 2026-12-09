@@ -17,6 +17,7 @@
       "github": "stijnvanhulle"
     }
   ],
+  "provides": [{ "name": "types" }],
   "compatibility": {
     "kubb": ">=5.19.0",
     "node": ">=22.22"
