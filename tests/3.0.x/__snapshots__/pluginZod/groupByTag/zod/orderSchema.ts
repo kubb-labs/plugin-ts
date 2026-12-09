@@ -7,10 +7,23 @@ import * as z from 'zod'
 import { orderStatusEnumSchema } from './orderStatusEnumSchema'
 
 export const orderSchema = z.object({
-  id: z.coerce.bigint().pipe(z.int64()).optional().meta({ examples: [10] }),
-  petId: z.coerce.bigint().pipe(z.int64()).optional().meta({ examples: [198772] }),
-  quantity: z.int32().optional().meta({ examples: [7] }),
+  /**
+   * @example 10
+   */
+  id: z.coerce.bigint().pipe(z.int64()).optional(),
+  /**
+   * @example 198772
+   */
+  petId: z.coerce.bigint().pipe(z.int64()).optional(),
+  /**
+   * @example 7
+   */
+  quantity: z.int32().optional(),
   shipDate: z.iso.datetime().optional(),
-  status: orderStatusEnumSchema.optional().describe('Order Status').meta({ examples: ['approved'] }),
+  /**
+   * Order Status
+   * @example 'approved'
+   */
+  status: orderStatusEnumSchema.optional(),
   complete: z.boolean().optional(),
 })

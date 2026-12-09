@@ -71,10 +71,18 @@ To change `int64` fields for every plugin, set the adapter's [`integerType`](htt
 
 ## Remove descriptions
 
-A schema's `description` prints as a `.describe()` call and as the JSDoc comment above the schema const, which editors show on hover. Pass the [description-removal macro](https://kubb.dev/extensions/kubb-labs/plugin-ts/guides/customization#remove-descriptions) to `pluginZod({ macros: [dropDescriptions] })` to drop a schema's own `.describe()` calls.
+A schema's `title`, `description`, `deprecated` and `examples` print as JSDoc by default, which editors show on hover and which adds nothing at runtime. Set the [`meta`](https://kubb.dev/extensions/kubb-labs/plugin-zod/options#meta) option to also add them as Zod metadata, which `schema.description` and `z.toJSONSchema()` read, or to drop them:
 
-> [!NOTE]
-> A `$ref` to a described component keeps its `.describe()` call, such as `owner: ownerSchema.describe('An owner')`, because a macro does not visit a `$ref` target.
+```typescript [kubb.config.ts]
+pluginZod({
+  // JSDoc for editors and Zod metadata at runtime.
+  meta: ['jsdoc', 'schema'],
+  // Or only the description at runtime: meta: { description: ['jsdoc', 'schema'] }
+  // Or drop all metadata: meta: false
+})
+```
+
+A `$ref` adds only the metadata set beside it at runtime, such as `owner: ownerSchema.describe('The pet owner')`. The referenced schema's own title and description stay on that schema and are not copied to every place that uses it. Its JSDoc still describes the referenced schema, so editors show it on hover.
 
 ## Encode custom types
 

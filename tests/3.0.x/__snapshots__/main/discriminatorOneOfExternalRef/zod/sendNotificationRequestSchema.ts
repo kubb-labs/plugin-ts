@@ -17,4 +17,4 @@ export const sendNotificationRequestSchema: z.ZodType = z.union([
   orderCreatedNotificationDTOSchema.extend({
     notificationType: z.enum(['ORDER_CREATED']),
   }),
-]).describe('Notification payload.')
+])

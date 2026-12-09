@@ -10,7 +10,7 @@ export const deletePetHeaderApiKeySchema = z.string().optional()
 /**
  * Pet id to delete
  */
-export const deletePetPathPetIdSchema = z.coerce.bigint().pipe(z.int64()).describe('Pet id to delete')
+export const deletePetPathPetIdSchema = z.coerce.bigint().pipe(z.int64())
 
 export const deletePetStatus400Schema = z.unknown()
 

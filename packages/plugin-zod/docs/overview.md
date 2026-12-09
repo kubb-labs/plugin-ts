@@ -9,11 +9,12 @@ The Zod plugin generates a Zod v4 schema for every schema in your OpenAPI spec, 
 - No other plugins are needed.
 - Install `zod` v4 in the app that uses the generated code. Some options need a later minor:
 
-| Option             | Needs            |
-| ------------------ | ---------------- |
-| `oneOfType: 'xor'` | Zod 4.2 or later |
-| `compile`          | Zod 4.5 or later |
-| `typeGuards`       | Zod 4.6 or later |
+| Option                       | Needs               |
+| ---------------------------- | ------------------- |
+| `meta: 'schema'` with `mini` | Zod 4.1.13 or later |
+| `oneOfType: 'xor'`           | Zod 4.2 or later    |
+| `compile`                    | Zod 4.5 or later    |
+| `typeGuards`                 | Zod 4.6 or later    |
 
 ## Options worth knowing
 

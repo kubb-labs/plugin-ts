@@ -178,6 +178,34 @@ export type CompileOptions = {
 }
 
 /**
+ * Where a piece of schema metadata is printed.
+ * - `'jsdoc'`: a JSDoc comment above the schema const or object property, shown on hover in an editor.
+ * - `'schema'`: the schema's runtime metadata, `.meta({ … })` (or `.check(z.meta({ … }))` with `mini`),
+ *   read by `z.toJSONSchema()` and `schema.description`.
+ */
+export type MetaTarget = 'jsdoc' | 'schema'
+
+/**
+ * Where one metadata field is printed: one target, both as `['jsdoc', 'schema']`, or `false` to leave it out.
+ */
+export type MetaPlacement = MetaTarget | Array<MetaTarget> | false
+
+/**
+ * The OpenAPI metadata fields plugin-zod can print.
+ */
+export type MetaField = 'title' | 'description' | 'deprecated' | 'examples'
+
+/**
+ * Placement per metadata field. A field you omit keeps its default.
+ */
+export type MetaOptions = Partial<Record<MetaField, MetaPlacement>>
+
+/**
+ * The resolved `meta` option: the targets each field prints to.
+ */
+export type ResolvedMetaOptions = Record<MetaField, Array<MetaTarget>>
+
+/**
  * Where the generated Zod schemas are written and how they are exported, plus the optional
  * `group` strategy. The `group` option organizes `output.mode: 'directory'` output into per-tag or per-path subdirectories.
  *
@@ -255,6 +283,17 @@ export type PluginZodOptions = PluginOptions<PluginZodResolvedOptions> & {
    */
   compile?: boolean | CompileOptions
   /**
+   * Where the schema's `title`, `description`, `deprecated` and `examples` are printed: as JSDoc, as Zod
+   * metadata (`.meta({ … })`), both, or not at all. Pass one placement for every field, or an object per field.
+   * By default every field is JSDoc only; runtime metadata is opt-in with `'schema'`.
+   * All `'schema'` fields of a schema share one `.meta({ … })` call; a description on its own prints as `.describe('…')`.
+   *
+   * @default 'jsdoc'
+   * @note With `mini: true`, `'schema'` prints `.check(z.meta({ … }))` or `.check(z.describe('…'))`, which need Zod v4.1.13 or above.
+   * @see https://zod.dev/metadata
+   */
+  meta?: MetaPlacement | MetaOptions
+  /**
    * Switch to Zod Mini's functional API for better tree-shaking. Also defaults
    * `importPath` to `'zod/mini'`.
    *
@@ -304,6 +343,7 @@ export type PluginZodResolvedOptions = ResolvedPluginOptions<PluginZodResolvedOp
   regexType: NonNullable<PluginZodOptions['regexType']>
   oneOfType: NonNullable<PluginZodOptions['oneOfType']>
   compile: NonNullable<PluginZodOptions['compile']>
+  meta: ResolvedMetaOptions
   mini: NonNullable<PluginZodOptions['mini']>
   typeGuards: NonNullable<PluginZodOptions['typeGuards']>
   printer: PluginZodOptions['printer']

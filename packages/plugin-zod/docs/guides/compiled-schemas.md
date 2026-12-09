@@ -30,7 +30,7 @@ export const petSchema = z.compile(
 Kubb leaves these schemas without `z.compile(...)`:
 
 - Schemas with circular references (`z.lazy`).
-- Bare `$ref` response aliases. An alias that adds a description, such as `petSchema.describe('A pet')`, is compiled.
+- Bare `$ref` response aliases. An alias that adds its own runtime metadata with `meta: 'schema'`, such as `petSchema.describe('A pet')`, is compiled.
 - With `strict: true`, a `z.coerce` or `z.xor` schema, a union with such a member, and a schema that reaches a circular one through a `$ref`, so the module loads without a `ZodCompileUnsupportedError`.
 
 ## Coerced and int64 fields

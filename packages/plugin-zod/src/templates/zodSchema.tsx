@@ -1,10 +1,10 @@
 import { ast } from '@internals/ast'
-import { getCircularNames, requirePrinter, schemaComments } from '@internals/shared'
+import { getCircularNames, requirePrinter } from '@internals/shared'
 import { File } from '@kubb/renderer-jsx'
 import { defineTemplate } from '@kubb/kit'
 import { Zod } from '../components/Zod.tsx'
 import type { PluginZod } from '../types.ts'
-import { aliasKind } from '../utils.ts'
+import { aliasKind, schemaMetaComments } from '../utils.ts'
 import { collectDirectionalRefNames, containsDirectionalNode } from '../printers/printerZod.ts'
 import type { PrinterZodOptions } from '../printers/printerZod.ts'
 
@@ -14,7 +14,7 @@ import type { PrinterZodOptions } from '../printers/printerZod.ts'
 export const zodSchema = defineTemplate<PluginZod>({
   kind: ast.node.kinds.schema,
   render(node, ctx) {
-    const { output, compile, mini, inferred, typeGuards, importPath, group } = ctx.options
+    const { output, compile, mini, inferred, typeGuards, importPath, group, meta: metaOptions } = ctx.options
     const printer = requirePrinter(ctx)
 
     if (!node.name) {
@@ -48,6 +48,7 @@ export const zodSchema = defineTemplate<PluginZod>({
     const assertName = typeGuards ? ctx.resolver.schema.assertName(node.name) : null
 
     const schemaPrinter = printer.with({ direction: 'decode' })
+    const comments = schemaMetaComments(node, metaOptions)
 
     return (
       <File {...meta.file}>
@@ -68,7 +69,7 @@ export const zodSchema = defineTemplate<PluginZod>({
           mini={mini}
           cyclic={cyclicSchemas.has(node.name)}
           compile={compile}
-          comments={schemaComments(node)}
+          comments={comments}
         />
         {hasDirectionalNode && (
           <Zod
@@ -83,7 +84,7 @@ export const zodSchema = defineTemplate<PluginZod>({
             mini={mini}
             cyclic={cyclicSchemas.has(node.name)}
             compile={compile}
-            comments={schemaComments(node)}
+            comments={comments}
           />
         )}
       </File>

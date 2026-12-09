@@ -7,6 +7,7 @@ import { toZodTypeResolver } from './resolvers/toZodTypeResolver.ts'
 import { zodOperation } from './templates/zodOperation.tsx'
 import { zodSchema } from './templates/zodSchema.tsx'
 import type { PluginZod } from './types.ts'
+import { resolveMetaOptions } from './utils.ts'
 
 /**
  * Canonical plugin name for `@kubb/plugin-zod`. Used for driver lookups and
@@ -51,6 +52,7 @@ export const pluginZod = defineExtension<PluginZod>({
       include,
       override = [],
       compile = false,
+      meta,
       mini = false,
       guidType = 'uuid',
       regexType = 'literal',
@@ -89,6 +91,7 @@ export const pluginZod = defineExtension<PluginZod>({
       regexType,
       oneOfType,
       compile,
+      meta: resolveMetaOptions(meta),
       mini,
       typeGuards,
       printer,

@@ -10,7 +10,18 @@ import {
   shouldCoerce,
   variesByDirection as probeDirection,
 } from '@internals/shared'
-import { applyModifiers, buildObjectShape, lengthConstraints, numberConstraints, patternKeySchema, printWithOmit } from '../utils.ts'
+import {
+  applyModifiers,
+  buildObjectShape,
+  defaultMetaOptions,
+  lengthConstraints,
+  numberConstraints,
+  patternKeySchema,
+  pickMeta,
+  runtimeMetaSource,
+  printWithOmit,
+  propertyMeta,
+} from '../utils.ts'
 import type { ObjectShapeContext } from '../utils.ts'
 import { buildScalarNodes, buildZodNodes, withInputChecks, type ZodDialect } from './zodNodes.ts'
 import type { Direction } from '@internals/shared/types'
@@ -107,6 +118,14 @@ export type PrinterZodOptions = {
    */
   direction?: Direction
   /**
+   * Where `title`, `description`, `deprecated` and `examples` print: the resolved `meta` plugin option.
+   * The printer writes the `'schema'` fields as `.meta({ … })` (`.check(z.meta({ … }))` with mini) and the
+   * `'jsdoc'` fields of object properties as JSDoc; the template writes the JSDoc above the schema const.
+   *
+   * @default { title: ['jsdoc'], description: ['jsdoc'], deprecated: ['jsdoc'], examples: ['jsdoc'] }
+   */
+  meta?: PluginZod['resolvedOptions']['meta']
+  /**
    * Custom handler map for node type overrides.
    */
   nodes?: PrinterZodNodes
@@ -155,6 +174,7 @@ function strictOneOfMember(member: string, node: ast.SchemaNode, cyclicSchemas?:
  */
 function buildZodObjectShape(ctx: ObjectShapeContext, node: ast.SchemaNode): string {
   return buildObjectShape(ctx, node, ({ name, value, schema, required, meta, cyclic }) => {
+    const { schemaMeta, jsDoc } = propertyMeta({ schema, meta, options: ctx.options.meta })
     const body = applyModifiers({
       value,
       schema,
@@ -162,15 +182,11 @@ function buildZodObjectShape(ctx: ObjectShapeContext, node: ast.SchemaNode): str
       optional: schema.optional || required === false,
       nullish: schema.nullish,
       defaultValue: meta.default,
-      // When a property schema is not a ref but the metadata is from a ref (e.g., discriminator
-      // property override), skip applying the description from the ref target to avoid applying
-      // metadata from a replaced schema.
-      description: schema.type !== ast.schema.types.ref && meta.type === ast.schema.types.ref ? undefined : meta.description,
-      examples: meta.examples,
+      meta: schemaMeta,
     })
-    if (!cyclic) return `${objectKey(name)}: ${body}`
+    if (!cyclic) return `${jsDoc}${objectKey(name)}: ${body}`
     const returnType = recursiveGetterType({ ctx, schema, required })
-    return returnType ? `get ${objectKey(name)}(): ${returnType} { return ${body} }` : lazyGetter({ name, body })
+    return `${jsDoc}${returnType ? `get ${objectKey(name)}(): ${returnType} { return ${body} }` : lazyGetter({ name, body })}`
   })
 }
 
@@ -361,8 +377,7 @@ export const printerZod = createPrinter<PrinterZodFactory>((options) => {
           optional: meta.optional,
           nullish: meta.nullish,
           defaultValue: meta.default,
-          description: meta.description,
-          examples: meta.examples,
+          meta: pickMeta(runtimeMetaSource(node, meta), this.options.meta ?? defaultMetaOptions, 'schema'),
         }),
       )
     },

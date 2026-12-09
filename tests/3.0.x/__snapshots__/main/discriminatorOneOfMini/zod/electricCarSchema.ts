@@ -9,5 +9,8 @@ import { vehicleSchema } from './vehicleSchema'
 
 export const electricCarSchema = z.extend(vehicleSchema, {
   type: electricCarTypeEnumSchema,
+  /**
+   * Battery capacity in kWh
+   */
   batteryCapacity: z.optional(z.number()),
 })

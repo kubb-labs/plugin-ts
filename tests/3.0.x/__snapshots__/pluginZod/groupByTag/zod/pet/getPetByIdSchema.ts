@@ -9,7 +9,7 @@ import { petSchema } from '../petSchema'
 /**
  * ID of pet to return
  */
-export const getPetByIdPathPetIdSchema = z.coerce.bigint().pipe(z.int64()).describe('ID of pet to return')
+export const getPetByIdPathPetIdSchema = z.coerce.bigint().pipe(z.int64())
 
 export const getPetByIdStatus200SchemaJson = petSchema
 

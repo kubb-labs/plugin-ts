@@ -15,6 +15,7 @@ Pass these options to `pluginZod()`. Shared options link to [Shared plugin optio
 | [`regexType`](#regextype)                                                 | How an OpenAPI `pattern` is written.                                                 | `'literal'`                                  |
 | [`oneOfType`](#oneoftype)                                                 | How a `oneOf` is validated.                                                          | `'union'`                                    |
 | [`compile`](#compile)                                                     | Wrap schemas in `z.compile` for fast-path validation.                                | `false`                                      |
+| [`meta`](#meta)                                                           | Print `title`, `description`, `deprecated`, `examples` as JSDoc, `.meta()`, or both. | `'jsdoc'`                                    |
 | [`mini`](#mini)                                                           | Generate Zod Mini schemas.                                                           | `false`                                      |
 | [`typeGuards`](#typeguards)                                               | Generate `is*` type guards and `assert*` assertions.                                 | `false`                                      |
 | [`printer`](#printer)                                                     | Replace the handler for a schema type.                                               | None                                         |
@@ -196,6 +197,65 @@ Zod throws when a part cannot be compiled, except in schemas Kubb leaves uncompi
 ::
 
 Circular schemas and coerced fields, `int64` included, stay on the interpreter. See [Compile Zod schemas](https://kubb.dev/extensions/kubb-labs/plugin-zod/guides/compiled-schemas).
+
+### meta
+
+Where a schema's `title`, `description`, `deprecated` and `examples` are printed. Pass one placement for every field, or an object with a placement per field. A field the object leaves out keeps its default.
+
+|          |                                                                                    |
+| -------- | ---------------------------------------------------------------------------------- |
+| Type     | `MetaPlacement \| { title?, description?, deprecated?, examples?: MetaPlacement }` |
+| Required | `false`                                                                            |
+| Default  | `'jsdoc'`                                                                          |
+
+`MetaPlacement` is one of:
+
+::field-group
+
+:::field{name="'schema'"}
+Zod metadata, `.meta({ … })`, which `z.toJSONSchema()` and `schema.description` read at runtime. All `'schema'` fields of a schema share one `.meta()` call, and a description on its own prints as the shorter `.describe('…')`. With `mini`, it prints `.check(z.meta({ … }))` or `.check(z.describe('…'))`, which need Zod 4.1.13 or later.
+:::
+
+:::field{name="'jsdoc'"}
+A JSDoc comment above the schema const and above each object property, which editors show on hover. `title` and `description` print as text lines, `deprecated` as `@deprecated`, and each example as an `@example` line.
+:::
+
+:::field{name="['jsdoc', 'schema']"}
+Both.
+:::
+
+:::field{name="false"}
+Neither. `meta: false` leaves out all metadata.
+:::
+
+::
+
+::code-group
+
+```typescript [default]
+/**
+ * Pet
+ * A pet in the store.
+ * @deprecated
+ */
+export const petSchema = z.object({
+  /**
+   * The pet name.
+   * @example 'Rex'
+   */
+  name: z.string(),
+})
+```
+
+```typescript [meta: 'schema']
+export const petSchema = z.object({
+  name: z.string().meta({ description: 'The pet name.', examples: ['Rex'] }),
+}).meta({ title: 'Pet', description: 'A pet in the store.', deprecated: true })
+```
+
+::
+
+A `$ref` schema const prints only the metadata set beside the `$ref`, such as a request body's description. The referenced schema's own metadata stays on that schema.
 
 ### mini
 

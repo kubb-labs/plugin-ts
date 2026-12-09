@@ -1,6 +1,20 @@
 import { ast } from '@internals/ast'
 import { describe, expect, test } from 'vitest'
-import { applyMiniModifiers, applyModifiers, lengthChecksMini, lengthConstraints, numberChecksMini, numberConstraints, omitUnwrapChain } from './utils.ts'
+import {
+  applyMiniModifiers,
+  applyModifiers,
+  lengthChecksMini,
+  lengthConstraints,
+  metaComments,
+  numberChecksMini,
+  numberConstraints,
+  omitUnwrapChain,
+  pickMeta,
+  propertyJSDoc,
+  propertyMeta,
+  resolveMetaOptions,
+  schemaMetaComments,
+} from './utils.ts'
 
 describe('numberConstraints', () => {
   test('no constraints returns empty string', () => {
@@ -72,13 +86,139 @@ describe('applyModifiers', () => {
   })
 
   test('ignores an empty examples array', () => {
-    expect(applyModifiers({ value: 'z.string()', examples: [] })).toBe('z.string()')
+    expect(applyModifiers({ value: 'z.string()', meta: { examples: [] } })).toBe('z.string()')
   })
 
   test('all modifiers combined', () => {
     expect(
-      applyModifiers({ value: 'z.string()', optional: true, nullable: true, defaultValue: 'x', description: 'desc', examples: ['a'] }),
-    ).toMatchInlineSnapshot(`"z.string().nullish().default('x').describe('desc').meta({ examples: ['a'] })"`)
+      applyModifiers({ value: 'z.string()', optional: true, nullable: true, defaultValue: 'x', meta: { description: 'desc', examples: ['a'] } }),
+    ).toMatchInlineSnapshot(`"z.string().nullish().default('x').meta({ description: 'desc', examples: ['a'] })"`)
+  })
+
+  test('prints every metadata field in one .meta() call', () => {
+    expect(
+      applyModifiers({ value: 'z.string()', meta: { title: 'Name', description: 'desc', deprecated: true, examples: ['a', null] } }),
+    ).toMatchInlineSnapshot(`"z.string().meta({ title: 'Name', description: 'desc', deprecated: true, examples: ['a', null] })"`)
+  })
+
+  test('keeps every example, in order, whatever its type', () => {
+    expect(applyModifiers({ value: 'z.unknown()', meta: { examples: ['a', 1, true, null, { id: 1 }, [1, 2]] } })).toMatchInlineSnapshot(
+      `"z.unknown().meta({ examples: ['a', 1, true, null, {"id":1}, [1,2]] })"`,
+    )
+  })
+
+  test('prints .describe() when the description is the only field', () => {
+    expect(applyModifiers({ value: 'z.string()', optional: true, meta: { description: "it's" } })).toMatchInlineSnapshot(
+      `"z.string().optional().describe('it\\'s')"`,
+    )
+  })
+
+  test('prints .meta() when the description comes with another field', () => {
+    expect(applyModifiers({ value: 'z.string()', meta: { description: 'desc', title: 'T' } })).toBe("z.string().meta({ title: 'T', description: 'desc' })")
+    expect(applyModifiers({ value: 'z.string()', meta: { description: 'desc', deprecated: true } })).toBe(
+      "z.string().meta({ description: 'desc', deprecated: true })",
+    )
+    expect(applyModifiers({ value: 'z.string()', meta: { description: 'desc', examples: ['a'] } })).toBe(
+      "z.string().meta({ description: 'desc', examples: ['a'] })",
+    )
+  })
+
+  test('an empty examples list does not stop .describe()', () => {
+    expect(applyModifiers({ value: 'z.string()', meta: { description: 'desc', examples: [] } })).toBe("z.string().describe('desc')")
+  })
+})
+
+describe('resolveMetaOptions', () => {
+  test('defaults to JSDoc for every field', () => {
+    expect(resolveMetaOptions()).toEqual({ title: ['jsdoc'], description: ['jsdoc'], deprecated: ['jsdoc'], examples: ['jsdoc'] })
+  })
+
+  test('a single placement applies to every field', () => {
+    expect(resolveMetaOptions(false)).toEqual({ title: [], description: [], deprecated: [], examples: [] })
+    expect(resolveMetaOptions(['jsdoc', 'schema', 'jsdoc'])).toEqual({
+      title: ['jsdoc', 'schema'],
+      description: ['jsdoc', 'schema'],
+      deprecated: ['jsdoc', 'schema'],
+      examples: ['jsdoc', 'schema'],
+    })
+  })
+
+  test('an object keeps the default for each field it omits', () => {
+    expect(resolveMetaOptions({ description: 'schema', examples: false })).toEqual({
+      title: ['jsdoc'],
+      description: ['schema'],
+      deprecated: ['jsdoc'],
+      examples: [],
+    })
+  })
+})
+
+describe('propertyMeta', () => {
+  const pet = ast.factory.createSchema({ type: 'object', title: 'Pet', description: 'A pet.', deprecated: true, examples: [{ id: 1 }], properties: [] })
+  const ref = (fields: Partial<ast.SchemaNode> = {}) =>
+    ast.factory.createSchema({ type: 'ref', name: 'Pet', ref: '#/components/schemas/Pet', schema: pet, ...fields } as ast.SchemaNode)
+  const runtime = resolveMetaOptions('schema')
+
+  test('a ref adds none of the referenced schema metadata at runtime', () => {
+    const schema = ref()
+    expect(propertyMeta({ schema, meta: ast.ref.mergeSchema(schema), options: runtime }).schemaMeta).toEqual({})
+  })
+
+  test('a ref adds the metadata set beside the $ref at runtime', () => {
+    const schema = ref({ description: 'The ordered pet.' })
+    expect(propertyMeta({ schema, meta: ast.ref.mergeSchema(schema), options: runtime }).schemaMeta).toEqual({ description: 'The ordered pet.' })
+  })
+
+  test('the JSDoc of a ref describes the referenced schema', () => {
+    const schema = ref()
+    expect(propertyMeta({ schema, meta: ast.ref.mergeSchema(schema), options: resolveMetaOptions('jsdoc') }).jsDoc).toContain('A pet.')
+  })
+
+  test('a non-ref keeps all of its own metadata', () => {
+    const schema = ast.factory.createSchema({ type: 'string', title: 'Name', description: 'The name.' })
+    expect(propertyMeta({ schema, meta: ast.ref.mergeSchema(schema), options: runtime }).schemaMeta).toEqual({ title: 'Name', description: 'The name.' })
+  })
+})
+
+describe('meta placement', () => {
+  const schema = { title: 'Pet', description: 'A pet', deprecated: true, examples: [{ id: 1 }] }
+
+  test('pickMeta keeps only the fields placed in the target', () => {
+    const options = resolveMetaOptions({ title: 'schema', description: 'schema', examples: 'schema' })
+    expect(pickMeta(schema, options, 'schema')).toEqual({ title: 'Pet', description: 'A pet', deprecated: undefined, examples: [{ id: 1 }] })
+    expect(pickMeta(schema, options, 'jsdoc')).toEqual({ title: undefined, description: undefined, deprecated: true, examples: undefined })
+  })
+
+  test('metaComments prints the JSDoc fields in order', () => {
+    expect(metaComments(schema, resolveMetaOptions('jsdoc'))).toEqual(['Pet', 'A pet', '@deprecated', '@example {"id":1}'])
+  })
+
+  test('metaComments prints one @example line per example', () => {
+    expect(metaComments({ examples: ['a', 2, null, { id: 1 }] }, resolveMetaOptions('jsdoc'))).toEqual([
+      "@example 'a'",
+      '@example 2',
+      '@example null',
+      '@example {"id":1}',
+    ])
+  })
+
+  test('pickMeta keeps all examples and drops an empty list', () => {
+    expect(pickMeta({ examples: ['a', 'b'] }, resolveMetaOptions('schema'), 'schema').examples).toEqual(['a', 'b'])
+    expect(pickMeta({ examples: [] }, resolveMetaOptions('schema'), 'schema').examples).toBeUndefined()
+  })
+
+  test('schemaMetaComments keeps the metadata of a ref, not of its target', () => {
+    const target = ast.factory.createSchema({ type: 'object', name: 'Pet', description: 'A pet.', deprecated: true, properties: [] })
+    const ref = (fields: { description?: string } = {}) =>
+      ast.factory.createSchema({ type: 'ref', name: 'Pet', ref: '#/components/schemas/Pet', schema: target, ...fields })
+
+    expect(schemaMetaComments(ref({ description: 'Create a new pet' }))).toEqual(['Create a new pet'])
+    expect(schemaMetaComments(ref())).toEqual([])
+  })
+
+  test('propertyJSDoc splits lines and escapes a closing comment', () => {
+    expect(propertyJSDoc([])).toBe('')
+    expect(propertyJSDoc(['First\nSecond */ end'])).toBe('/**\n * First\n * Second * / end\n */\n')
   })
 })
 
@@ -101,6 +241,16 @@ describe('applyMiniModifiers', () => {
 
   test('default value (object)', () => {
     expect(applyMiniModifiers({ value: 'z.object({})', defaultValue: {} })).toBe('z._default(z.object({}), {})')
+  })
+
+  test('adds metadata as a z.meta() check', () => {
+    expect(applyMiniModifiers({ value: 'z.string()', optional: true, meta: { description: 'desc', deprecated: true } })).toMatchInlineSnapshot(
+      `"z.optional(z.string()).check(z.meta({ description: 'desc', deprecated: true }))"`,
+    )
+  })
+
+  test('adds a lone description as a z.describe() check', () => {
+    expect(applyMiniModifiers({ value: 'z.string()', optional: true, meta: { description: 'desc' } })).toBe("z.optional(z.string()).check(z.describe('desc'))")
   })
 })
 

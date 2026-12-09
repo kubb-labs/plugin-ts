@@ -19,10 +19,19 @@ export const addPetResponseSchema = addPetStatus200Schema
 
 export const addPetErrorSchema = addPetStatus405Schema
 
-export const addPetBodySchemaJson = addPetRequestSchema.describe('Create a new pet in the store')
+/**
+ * Create a new pet in the store
+ */
+export const addPetBodySchemaJson = addPetRequestSchema
 
-export const addPetBodySchemaXml = petSchema.describe('Create a new pet in the store')
+/**
+ * Create a new pet in the store
+ */
+export const addPetBodySchemaXml = petSchema
 
-export const addPetBodySchemaFormUrlEncoded = petSchema.describe('Create a new pet in the store')
+/**
+ * Create a new pet in the store
+ */
+export const addPetBodySchemaFormUrlEncoded = petSchema
 
 export const addPetBodySchema = z.union([addPetBodySchemaJson, addPetBodySchemaXml, addPetBodySchemaFormUrlEncoded])

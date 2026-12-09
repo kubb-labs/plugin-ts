@@ -19,7 +19,7 @@ export const placeOrderPatchErrorSchema = placeOrderPatchStatus405Schema
 /**
  * Order payload
  */
-export const placeOrderPatchBodySchema = z.object({}).describe('Order payload')
+export const placeOrderPatchBodySchema = z.object({})
 
 export const placeOrderPatchPathSchema = z.object({
   orderId: placeOrderPatchPathOrderIdSchema,

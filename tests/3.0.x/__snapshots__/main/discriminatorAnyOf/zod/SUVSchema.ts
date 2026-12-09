@@ -9,5 +9,8 @@ import { vehicleSchema } from './vehicleSchema'
 
 export const SUVSchema = vehicleSchema.extend({
   type: typeEnumSchema,
-  offroadCapability: z.boolean().optional().describe('Can handle offroad terrain'),
+  /**
+   * Can handle offroad terrain
+   */
+  offroadCapability: z.boolean().optional(),
 })
