@@ -8,7 +8,7 @@ import { z } from '../../zod.ts'
 /**
  * ID of the order that needs to be deleted
  */
-export const deleteOrderPathOrderIdSchema = z.coerce.bigint().pipe(z.int64()).describe('ID of the order that needs to be deleted')
+export const deleteOrderPathOrderIdSchema = z.coerce.bigint().pipe(z.int64())
 
 export type DeleteOrderPathOrderIdSchemaType = z.infer<typeof deleteOrderPathOrderIdSchema>
 

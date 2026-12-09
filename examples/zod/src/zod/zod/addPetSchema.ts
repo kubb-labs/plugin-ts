@@ -34,15 +34,24 @@ export const addPetErrorSchema = addPetStatus405Schema
 
 export type AddPetErrorSchemaType = z.infer<typeof addPetErrorSchema>
 
-export const addPetBodySchemaJson = addPetRequestSchema.describe('Create a new pet in the store')
+/**
+ * Create a new pet in the store
+ */
+export const addPetBodySchemaJson = addPetRequestSchema
 
 export type AddPetBodySchemaJsonType = z.infer<typeof addPetBodySchemaJson>
 
-export const addPetBodySchemaXml = z.lazy(() => petSchema).describe('Create a new pet in the store')
+/**
+ * Create a new pet in the store
+ */
+export const addPetBodySchemaXml = z.lazy(() => petSchema)
 
 export type AddPetBodySchemaXmlType = z.infer<typeof addPetBodySchemaXml>
 
-export const addPetBodySchemaFormUrlEncoded = z.lazy(() => petSchema).describe('Create a new pet in the store')
+/**
+ * Create a new pet in the store
+ */
+export const addPetBodySchemaFormUrlEncoded = z.lazy(() => petSchema)
 
 export type AddPetBodySchemaFormUrlEncodedType = z.infer<typeof addPetBodySchemaFormUrlEncoded>
 

@@ -9,11 +9,7 @@ import { petSchema } from './petSchema'
 /**
  * Status values that need to be considered for filter
  */
-export const findPetsByStatusQueryStatusSchema = z
-  .enum(['available', 'pending', 'sold'])
-  .optional()
-  .default('available')
-  .describe('Status values that need to be considered for filter')
+export const findPetsByStatusQueryStatusSchema = z.enum(['available', 'pending', 'sold']).optional().default('available')
 
 export type FindPetsByStatusQueryStatusSchemaType = z.infer<typeof findPetsByStatusQueryStatusSchema>
 

@@ -6,36 +6,34 @@
 import { z } from '../../zod.ts'
 
 export const orderSchema = z.object({
-  id: z.coerce
-    .bigint()
-    .pipe(z.int64())
-    .optional()
-    .meta({ examples: [10] }),
-  petId: z.coerce
-    .bigint()
-    .pipe(z.int64())
-    .optional()
-    .meta({ examples: [198772] }),
-  quantity: z
-    .int32()
-    .optional()
-    .meta({ examples: [7] }),
+  /**
+   * @example 10
+   */
+  id: z.coerce.bigint().pipe(z.int64()).optional(),
+  /**
+   * @example 198772
+   */
+  petId: z.coerce.bigint().pipe(z.int64()).optional(),
+  /**
+   * @example 7
+   */
+  quantity: z.int32().optional(),
   shipDate: z.iso.datetime().optional(),
-  status: z
-    .enum(['placed', 'approved', 'delivered'])
-    .optional()
-    .describe('Order Status')
-    .meta({ examples: ['approved'] }),
-  http_status: z
-    .union([z.literal(200), z.literal(400), z.literal(500)])
-    .optional()
-    .describe('HTTP Status')
-    .meta({ examples: [200] }),
-  value: z
-    .union([z.literal(0), z.literal(1), z.literal(2), z.literal(3), z.literal(3.5), z.literal(4)])
-    .optional()
-    .describe('Price')
-    .meta({ examples: [2] }),
+  /**
+   * Order Status
+   * @example 'approved'
+   */
+  status: z.enum(['placed', 'approved', 'delivered']).optional(),
+  /**
+   * HTTP Status
+   * @example 200
+   */
+  http_status: z.union([z.literal(200), z.literal(400), z.literal(500)]).optional(),
+  /**
+   * Price
+   * @example 2
+   */
+  value: z.union([z.literal(0), z.literal(1), z.literal(2), z.literal(3), z.literal(3.5), z.literal(4)]).optional(),
   complete: z.boolean().optional(),
 })
 

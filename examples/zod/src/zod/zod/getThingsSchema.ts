@@ -8,21 +8,21 @@ import { z } from '../../zod.ts'
 /**
  * UUID
  */
-export const getThingsPathUuidSchema = z.string().describe('UUID')
+export const getThingsPathUuidSchema = z.string()
 
 export type GetThingsPathUuidSchemaType = z.infer<typeof getThingsPathUuidSchema>
 
 /**
  * Maximum number of things to return
  */
-export const getThingsQueryLimitSchema = z.int().min(1).max(100).optional().default(100).describe('Maximum number of things to return')
+export const getThingsQueryLimitSchema = z.int().min(1).max(100).optional().default(100)
 
 export type GetThingsQueryLimitSchemaType = z.infer<typeof getThingsQueryLimitSchema>
 
 /**
  * Number of things to skip
  */
-export const getThingsQuerySkipSchema = z.int().min(0).optional().default(0).describe('Number of things to skip')
+export const getThingsQuerySkipSchema = z.int().min(0).optional().default(0)
 
 export type GetThingsQuerySkipSchemaType = z.infer<typeof getThingsQuerySkipSchema>
 

@@ -22,10 +22,19 @@ export const addPetResponseSchema = addPetStatus200Schema
 
 export const addPetErrorSchema = addPetStatus405Schema
 
+/**
+ * Create a new pet in the store
+ */
 export const addPetBodySchemaJson = addPetRequestSchema
 
+/**
+ * Create a new pet in the store
+ */
 export const addPetBodySchemaXml = z.lazy(() => petSchema)
 
+/**
+ * Create a new pet in the store
+ */
 export const addPetBodySchemaFormUrlEncoded = z.lazy(() => petSchema)
 
 export const addPetBodySchema = z.union([addPetBodySchemaJson, addPetBodySchemaXml, addPetBodySchemaFormUrlEncoded])

@@ -28,14 +28,14 @@ export const paymentSchema = v.pipe(
           }),
           value,
         )
-          ? typeof value === 'object' && value !== null && ['creditCard'].every((key) => key in value)
+          ? typeof value === 'object' && value !== null && ['creditCard'].every((key) => Object.prototype.hasOwnProperty.call(value, key))
           : true,
       'Value does not meet a conditional schema',
     ),
     v.check(
       (value) =>
-        typeof value === 'object' && value !== null && ['creditCard'].every((key) => key in value)
-          ? typeof value === 'object' && value !== null && ['billingAddress'].every((key) => key in value)
+        typeof value === 'object' && value !== null && ['creditCard'].every((key) => Object.prototype.hasOwnProperty.call(value, key))
+          ? typeof value === 'object' && value !== null && ['billingAddress'].every((key) => Object.prototype.hasOwnProperty.call(value, key))
           : true,
       'Value does not meet a conditional schema',
     ),

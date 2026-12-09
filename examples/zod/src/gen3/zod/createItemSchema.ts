@@ -9,4 +9,7 @@ export const createItemStatus200Schema = itemSchema
 
 export const createItemResponseSchema = createItemStatus200Schema
 
-export const createItemBodySchema = itemSchema.describe('Item to create')
+/**
+ * Item to create
+ */
+export const createItemBodySchema = itemSchema

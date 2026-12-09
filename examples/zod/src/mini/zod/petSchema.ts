@@ -8,16 +8,28 @@ import { categorySchema } from './categorySchema'
 import { tagSchema } from './tagSchema'
 
 export const petSchema = z.object({
+  /**
+   * @example 10
+   */
   id: z.optional(z.pipe(z.coerce.bigint(), z.int64())),
   get parent() {
     return z.optional(z.array(petSchema))
   },
+  /**
+   * @example 10
+   */
   internalId: z.optional(z.string().check(z.regex(/^[0-9]{1,19}$/))),
+  /**
+   * @example 'doggie'
+   */
   name: z.string(),
   get category() {
     return z.optional(categorySchema)
   },
   photoUrls: z.array(z.string()),
   tags: z.optional(z.array(tagSchema)),
+  /**
+   * pet status in the store
+   */
   status: z.optional(z.enum(['available', 'pending', 'sold'])),
 })

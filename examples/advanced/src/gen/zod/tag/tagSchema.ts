@@ -4,6 +4,9 @@ import * as z from 'zod'
  * @deprecated
  */
 export const tagTagSchema = z.object({
+  /**
+   * @deprecated
+   */
   id: z.int().optional().default(1),
   name: z.string().optional(),
 })

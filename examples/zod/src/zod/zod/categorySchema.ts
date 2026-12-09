@@ -6,15 +6,14 @@
 import { z } from '../../zod.ts'
 
 export const categorySchema = z.object({
-  id: z.coerce
-    .bigint()
-    .pipe(z.int64())
-    .optional()
-    .meta({ examples: [1] }),
-  name: z
-    .string()
-    .optional()
-    .meta({ examples: ['Dogs'] }),
+  /**
+   * @example 1
+   */
+  id: z.coerce.bigint().pipe(z.int64()).optional(),
+  /**
+   * @example 'Dogs'
+   */
+  name: z.string().optional(),
   get parent(): z.ZodOptional<typeof categorySchema> {
     return categorySchema.optional()
   },

@@ -18,7 +18,10 @@ export const addFilesErrorSchema = addFilesStatus405Schema
 export type AddFilesErrorSchemaType = z.infer<typeof addFilesErrorSchema>
 
 export const addFilesBodySchemaJson = z.object({
-  url: z.url().describe('URL of the image to upload'),
+  /**
+   * URL of the image to upload
+   */
+  url: z.url(),
 })
 
 export type AddFilesBodySchemaJsonType = z.infer<typeof addFilesBodySchemaJson>

@@ -9,32 +9,34 @@ import { orderOrderTypeEnumSchema } from './orderOrderTypeEnumSchema'
 import { orderStatusEnumSchema } from './orderStatusEnumSchema'
 
 export const orderSchema = z.object({
-  id: z
-    .int()
-    .optional()
-    .meta({ examples: [10] }),
-  petId: z
-    .int()
-    .optional()
-    .meta({ examples: [198772] }),
-  quantity: z
-    .int32()
-    .optional()
-    .meta({ examples: [7] }),
+  /**
+   * @example 10
+   */
+  id: z.int().optional(),
+  /**
+   * @example 198772
+   */
+  petId: z.int().optional(),
+  /**
+   * @example 7
+   */
+  quantity: z.int32().optional(),
   orderType: orderOrderTypeEnumSchema.optional(),
-  type: z
-    .string()
-    .optional()
-    .describe('Order Status')
-    .meta({ examples: ['approved'] }),
+  /**
+   * Order Status
+   * @example 'approved'
+   */
+  type: z.string().optional(),
   shipDate: z.iso.datetime().optional(),
-  status: orderStatusEnumSchema
-    .optional()
-    .describe('Order Status')
-    .meta({ examples: ['approved'] }),
-  http_status: orderHttpStatusEnumSchema
-    .optional()
-    .describe('HTTP Status')
-    .meta({ examples: [200] }),
+  /**
+   * Order Status
+   * @example 'approved'
+   */
+  status: orderStatusEnumSchema.optional(),
+  /**
+   * HTTP Status
+   * @example 200
+   */
+  http_status: orderHttpStatusEnumSchema.optional(),
   complete: z.boolean().optional(),
 })

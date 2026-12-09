@@ -24,14 +24,14 @@ export const paymentSchema = z.pipe(
             method: z.enum(['card']),
           })
           .safeParse(value).success
-          ? typeof value === 'object' && value !== null && ['creditCard'].every((key) => key in value)
+          ? typeof value === 'object' && value !== null && ['creditCard'].every((key) => Object.prototype.hasOwnProperty.call(value, key))
           : true,
       { message: 'Value does not meet a conditional schema' },
     ),
     z.refine(
       (value) =>
-        typeof value === 'object' && value !== null && ['creditCard'].every((key) => key in value)
-          ? typeof value === 'object' && value !== null && ['billingAddress'].every((key) => key in value)
+        typeof value === 'object' && value !== null && ['creditCard'].every((key) => Object.prototype.hasOwnProperty.call(value, key))
+          ? typeof value === 'object' && value !== null && ['billingAddress'].every((key) => Object.prototype.hasOwnProperty.call(value, key))
           : true,
       { message: 'Value does not meet a conditional schema' },
     ),
@@ -52,6 +52,9 @@ export const paymentSchema = z.pipe(
         ),
       ),
     ),
+    /**
+     * The error of the last failed attempt, as a JSON document
+     */
     lastError: z.optional(
       z.string().check(
         z.refine(

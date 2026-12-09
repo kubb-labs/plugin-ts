@@ -8,18 +8,21 @@ export type CreatePetsQueryBoolParamSchemaType = z.infer<typeof createPetsQueryB
 /**
  * UUID
  */
-export const createPetsPathUuidSchema = z.string().describe('UUID')
+export const createPetsPathUuidSchema = z.string()
 
 export type CreatePetsPathUuidSchemaType = z.infer<typeof createPetsPathUuidSchema>
 
 /**
  * Offset * /
  */
-export const createPetsQueryOffsetSchema = z.int().optional().describe('Offset */')
+export const createPetsQueryOffsetSchema = z.int().optional()
 
 export type CreatePetsQueryOffsetSchemaType = z.infer<typeof createPetsQueryOffsetSchema>
 
-export const createPetsHeaderXEXAMPLESchema = createPetsXEXAMPLEEnumSchema.describe('Header parameters')
+/**
+ * Header parameters
+ */
+export const createPetsHeaderXEXAMPLESchema = createPetsXEXAMPLEEnumSchema
 
 export type CreatePetsHeaderXEXAMPLESchemaType = z.infer<typeof createPetsHeaderXEXAMPLESchema>
 
@@ -30,7 +33,7 @@ export type CreatePetsStatus201SchemaType = z.infer<typeof createPetsStatus201Sc
 /**
  * Pet not found
  */
-export const createPetsStatusDefaultSchema = z.unknown().describe('Pet not found')
+export const createPetsStatusDefaultSchema = z.unknown()
 
 export type CreatePetsStatusDefaultSchemaType = z.infer<typeof createPetsStatusDefaultSchema>
 

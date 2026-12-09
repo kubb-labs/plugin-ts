@@ -6,12 +6,33 @@
 import * as z from 'zod/mini'
 
 export const orderSchema = z.object({
+  /**
+   * @example 10
+   */
   id: z.optional(z.pipe(z.coerce.bigint(), z.int64())),
+  /**
+   * @example 198772
+   */
   petId: z.optional(z.pipe(z.coerce.bigint(), z.int64())),
+  /**
+   * @example 7
+   */
   quantity: z.optional(z.int32()),
   shipDate: z.optional(z.iso.datetime()),
+  /**
+   * Order Status
+   * @example 'approved'
+   */
   status: z.optional(z.enum(['placed', 'approved', 'delivered'])),
+  /**
+   * HTTP Status
+   * @example 200
+   */
   http_status: z.optional(z.union([z.literal(200), z.literal(400), z.literal(500)])),
+  /**
+   * Price
+   * @example 2
+   */
   value: z.optional(z.union([z.literal(0), z.literal(1), z.literal(2), z.literal(3), z.literal(3.5), z.literal(4)])),
   complete: z.optional(z.boolean()),
 })

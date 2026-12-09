@@ -22,10 +22,19 @@ export const updatePetResponseSchema = updatePetStatus200Schema
 
 export const updatePetErrorSchema = z.union([updatePetStatus400Schema, updatePetStatus404Schema, updatePetStatus405Schema])
 
+/**
+ * Update an existent pet in the store
+ */
 export const updatePetBodySchemaJson = z.lazy(() => petSchema)
 
+/**
+ * Update an existent pet in the store
+ */
 export const updatePetBodySchemaXml = z.lazy(() => petSchema)
 
+/**
+ * Update an existent pet in the store
+ */
 export const updatePetBodySchemaFormUrlEncoded = z.lazy(() => petSchema)
 
 export const updatePetBodySchema = z.union([updatePetBodySchemaJson, updatePetBodySchemaXml, updatePetBodySchemaFormUrlEncoded])

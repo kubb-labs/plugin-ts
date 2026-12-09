@@ -8,21 +8,21 @@ import { z } from '../../zod.ts'
 /**
  * ID of pet that needs to be updated
  */
-export const updatePetWithFormPathPetIdSchema = z.coerce.bigint().pipe(z.int64()).describe('ID of pet that needs to be updated')
+export const updatePetWithFormPathPetIdSchema = z.coerce.bigint().pipe(z.int64())
 
 export type UpdatePetWithFormPathPetIdSchemaType = z.infer<typeof updatePetWithFormPathPetIdSchema>
 
 /**
  * Name of pet that needs to be updated
  */
-export const updatePetWithFormQueryNameSchema = z.string().optional().describe('Name of pet that needs to be updated')
+export const updatePetWithFormQueryNameSchema = z.string().optional()
 
 export type UpdatePetWithFormQueryNameSchemaType = z.infer<typeof updatePetWithFormQueryNameSchema>
 
 /**
  * Status of pet that needs to be updated
  */
-export const updatePetWithFormQueryStatusSchema = z.string().optional().describe('Status of pet that needs to be updated')
+export const updatePetWithFormQueryStatusSchema = z.string().optional()
 
 export type UpdatePetWithFormQueryStatusSchemaType = z.infer<typeof updatePetWithFormQueryStatusSchema>
 

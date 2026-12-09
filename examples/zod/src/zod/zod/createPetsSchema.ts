@@ -8,21 +8,21 @@ import { z } from '../../zod.ts'
 /**
  * UUID
  */
-export const createPetsPathUuidSchema = z.string().describe('UUID')
+export const createPetsPathUuidSchema = z.string()
 
 export type CreatePetsPathUuidSchemaType = z.infer<typeof createPetsPathUuidSchema>
 
 /**
  * Offset
  */
-export const createPetsQueryOffsetSchema = z.int().optional().describe('Offset')
+export const createPetsQueryOffsetSchema = z.int().optional()
 
 export type CreatePetsQueryOffsetSchemaType = z.infer<typeof createPetsQueryOffsetSchema>
 
 /**
  * Header parameters
  */
-export const createPetsHeaderXEXAMPLESchema = z.enum(['ONE', 'TWO', 'THREE']).describe('Header parameters')
+export const createPetsHeaderXEXAMPLESchema = z.enum(['ONE', 'TWO', 'THREE'])
 
 export type CreatePetsHeaderXEXAMPLESchemaType = z.infer<typeof createPetsHeaderXEXAMPLESchema>
 

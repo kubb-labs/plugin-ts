@@ -2,22 +2,22 @@
   "lockfileVersion": 1,
   "inputs": {
     "zod": {
-      "hash": "758d73979459768f3a981c259b405263e5a6787e7d70feadeff368989445e305",
+      "hash": "bfddc39cadc59d30a87c8878242771c4f180af5d5eee7b3ad9c5f91ce29c70d8",
       "sources": ["petStore.yaml"]
     },
     "zod-mini": {
-      "hash": "6ed171924c1b3f37a6ff50af1b6ed33cc25aa0583afaa4e8362f3d32febd70df",
+      "hash": "ede1ec8a1d0785b34cbc97c272252cdf13f8861b302994a5903e3e79549ae7eb",
       "sources": ["petStore.yaml"]
     },
     "zod-union": {
-      "hash": "6ce64ec515ee80c9e6efbb3cc432fca88810868b1d8962e20dc678d2e1406ace",
+      "hash": "a18df4b686cf7958bca9d86eb5ba9426ee880fb485857cd5409d38082a59f65d",
       "sources": ["unionWithReadOnly.yaml"]
     }
   },
   "files": {
     "src/gen3/zod/createItemSchema.ts": {
-      "source": "22a4c0ece972a8a7f5d44228631c3b102a57b3e32131e3830ef3f915c35dbe21",
-      "output": "b8b2dbed742e4a24375f54d5ad80a430f8954deddf33c1079c44c5da121afcc5"
+      "source": "47784c3ff1fcbe0ff3b4f4f51844c4d6bfaa5ca8b71fcb4dbe146b8adc755237",
+      "output": "1352152152843d1c736cfdc033bfc63032a5d69710ab0417c1150be80441bb75"
     },
     "src/gen3/zod/itemSchema.ts": {
       "source": "cfb75aae4667cad5dc50410589b5d7d514c96a888942b91d944f106e495785bc",
@@ -32,24 +32,24 @@
       "output": "6c16de055dd07e6e7c1358d6a334962da3f23b4696cb383fc01e3b97e79d9ae9"
     },
     "src/gen3/zod/updateItemSchema.ts": {
-      "source": "ad4f9fc7d708f12befcfaf9369a31508d75a563987fdd51b053325948374edd0",
-      "output": "660f2b386d0787fad248bc29ba1b8b2d6fdfdf99625cec7b68f1f25e1717fec7"
+      "source": "2f2f3ad1ed539f1bd7f0625175302bf190074e73e91bed26e209a6712e7e3751",
+      "output": "840783906216410b609f75c426ba354285f71f8b5729da653044526df398089b"
     },
     "src/mini/zod/addPetRequestSchema.ts": {
-      "source": "1cfe2e57e84cb27ab4ed3e690fa18baadd0e389cc77f5b87f81803cccd2ae6e3",
-      "output": "732656fc19305e1632f3c24552422cc92d2252d23f76f7b27b53e5eee2a43ff6"
+      "source": "52e50297f27ac5e077cbac52ab03c71ebcecf4bbe469db68ae66d27b0ea9b43c",
+      "output": "6656c21366ca86fbddd277988521022464e2d936c46835b3dd6d3bfe1c99a20f"
     },
     "src/mini/zod/addPetSchema.ts": {
-      "source": "909da233d96a9defd0b813ab08560b87023915a110cd150887a61f762c0121cd",
-      "output": "35375e83ff8cd19a410265fb0c968052d6008927ca814c1b5af09e3b67d96b0e"
+      "source": "7a957e4bec6a17934c9014aefaab5c58085dab12318ec4b08205ef5f0a66c2c5",
+      "output": "035e5e5548c6c443039b521ae689f64f6e7e05613062bf7760fa648ff57b8f75"
     },
     "src/mini/zod/apiResponseSchema.ts": {
       "source": "3f5422093dc547fd68095151e448ead9c71555cf91dc73e3a1b910a0d198e775",
       "output": "fe7454d5c634628e783cf12a7e73459474d560b7a68f7784aa3cca03672586b5"
     },
     "src/mini/zod/categorySchema.ts": {
-      "source": "53d8adbcc834ff1f52ecc1f1ea5767715a3ede3f01aeced641133e4e11e6ea02",
-      "output": "360c64cad048edcf6c09ed85a2971bd2b6e37fa60539731ac2b039c4e18b4e4d"
+      "source": "a87548ab4943e55ad6aa14c180820e87adda747310fc16c56c12e8359b49eac1",
+      "output": "4bbcff381cf7a072daead2d3177896ba0c153d638f06a392d31a3551f3989020"
     },
     "src/mini/zod/createPetsSchema.ts": {
       "source": "dda1bab3caa580a2af797d91fdb4ece08c1b388c9b7c8010235e279801af4f0a",
@@ -88,24 +88,24 @@
       "output": "7077f69836f4447ae7617200b7591c2da6087c91777a6e80ca90a6a55ae7d4cd"
     },
     "src/mini/zod/orderSchema.ts": {
-      "source": "c992060585dd1d665c1ed3d8981425a5e7ab9f09c895f5ec20d74d79fbf89b0f",
-      "output": "5fef79a15840542120c55e841d3ffb0ffaec73b0ca0c67a38ae49903d4d78484"
+      "source": "844d20a2dda703cd5a8f78006a643b6c655fc818122a23c3daf43087474fe3f4",
+      "output": "15232c77ab1fb4831a216b648b0b9ba6519217e50707b986561d59196e0c2df7"
     },
     "src/mini/zod/paymentErrorSchema.ts": {
       "source": "b5c71a53783bd9c6ca8658c7db7dae5bfac35837a94291202ff43dcc65d7551c",
       "output": "1552efb0e61442cf2b3e4b13ca42929666561f4ba532e9deff97483a1733c250"
     },
     "src/mini/zod/paymentSchema.ts": {
-      "source": "637f802fb4d141707b8b04db9d83e0a46e562c05b143f7318c3c9dc1460d7f54",
-      "output": "1f62247d9d81c180f251a446b3c5acaa2c406d3b4b3b0441554491c150672a15"
+      "source": "d0c2963eef56daf1489d3e662b6e70910bf0973d3f0ba051facb82d2cefe5621",
+      "output": "64d7e41142013428f361db68f91d7d63f8bc7ef35c98bfe9bc72f983abe69fe6"
     },
     "src/mini/zod/petNotFoundSchema.ts": {
       "source": "20b537f9f08531a9857c5c22dac3fb0c18af08e6874240871312add940918749",
       "output": "b8306d445543e2605ffff8d13150c83ba8b01b091cae78e024ec59a0bf722fad"
     },
     "src/mini/zod/petSchema.ts": {
-      "source": "25d4d5314f56e41f89c08df0d73270c42fdaf0b1e1fb4f9bfb42d4acb20d85c7",
-      "output": "d1ed5f2604f95e5c3a8e6ee40dc2edaf4181b6ed26fd5b8311b66e96335e6fdf"
+      "source": "77c3b43ccb3ccd02f3e9813228e664c78057081f85b27215a75c944f443feb09",
+      "output": "88b198875e6a53b9511687df736f4a8d2b3cf9cd4e847b33507782f7495a2dad"
     },
     "src/mini/zod/phoneNumberSchema.ts": {
       "source": "fb42e3eb5af382ea7e867fb2396f120cb212cba7295f6387a38f84d13d6b1104",
@@ -132,8 +132,8 @@
       "output": "bd3fcfbbb44e07d79b0c68f334995fe3310aa2155c9867b00f00cefbbca2276a"
     },
     "src/mini/zod/updatePetSchema.ts": {
-      "source": "ff0bd6efe7a68110fe06b5040068c1deedd672cf304a097b39c2af185fb91156",
-      "output": "dacb628c3734bc3cbbb0f4da68dd4d815600cdfe843ec4f921aae8266ca3213a"
+      "source": "9c7ec37c9847d402ff78af44e0282886c839f5a83c01f42591bd106669913c46",
+      "output": "b7405f69eeb903daa5fe6e8175909457150e00ac85374ca972b42c43d69c3a79"
     },
     "src/mini/zod/updatePetWithFormSchema.ts": {
       "source": "6f38a131475b1f20298f393112d92b5167adb412c221bb6889bb721fbc27f7ae",
@@ -192,80 +192,80 @@
       "output": "65f54923390dc826df74089d184b1ec6fa57b448716a503b0ab00e12f066e2a3"
     },
     "src/zod/zod/addPetRequestSchema.ts": {
-      "source": "327c0073164ba531073c21c43f6bb3763d3d1995d9bd8716c14b0d28be1c60e1",
-      "output": "58f6b5f4fd566f7cbd12d5f667ff2f5ac0613d6b6bc818b56c74ab6ba30b782d"
+      "source": "69c214be4fe320bb02935ff5056b5ffee56da99aec7659e1049e13ee2a0fa720",
+      "output": "54f8033468803ae73c645c4822a54e52c60f62d131256378e565f2c77d1dc4d4"
     },
     "src/zod/zod/addPetSchema.ts": {
-      "source": "b8100c63e98d31f7d89d93d48a7b0960fee114dd64062e58cc4b7bb22dd462c2",
-      "output": "69e65e5782daba5ad6bb680d3ff6967dce24bd50590a313b87458d4aa897e87b"
+      "source": "f919461d5760b1b337e091ce88b9c7721770a8204f9f0ac2f4515946d0214e68",
+      "output": "de9b17d5b4db82b2bce7a90610a1e9d35fddec8e68e3a61bb21a81f871f77034"
     },
     "src/zod/zod/apiResponseSchema.ts": {
       "source": "2074f1b1b01fbe63478089ba230db33ac0a76780fc61636b10ea44f6ff69a710",
       "output": "62c6d7060f30c26409de9016b49e457e6836eeb448dc584a4f0342dd915572c9"
     },
     "src/zod/zod/categorySchema.ts": {
-      "source": "167c3301e537a4fddd514c69e11c8c9dc3b246586a4ab6279988efba4bf94b4e",
-      "output": "089f18602d166f8298237843c1d3703ae50a071b9d198290d7cee82913823bea"
+      "source": "2ca4fd10ccf8f273f2939bcc06ccb3d626dc0b7e005135f190cddb3322a9b5d5",
+      "output": "b909e184a0192462404d8dbfb8f278e61385e9530433314efc729c169042c869"
     },
     "src/zod/zod/createPetsSchema.ts": {
-      "source": "f9db18c3446cac6efc081cc05b05032fa89045e2e543817aa4c4456bbd482986",
-      "output": "b8f86dbc20a0326dcd3276a544a7b3a22b08ddf69a188835ff86dbae887a43ff"
+      "source": "c9e6e6f8e2960f42c5932fee42978e9c23ee1a2f90ccc2be82d2af8a8c898c24",
+      "output": "e1e0184cecce78c40d4882104fe86d4b63b1f9fbf912f2d47cf6739251936094"
     },
     "src/zod/zod/deleteOrderSchema.ts": {
-      "source": "21d2e8553759eeabba0c4d7f82dea4fa9fa05dc3089e45d38e6422e49e8be1c4",
-      "output": "c2da0df2334c8bdad51b835964d8dc613e4140ce4c3a0b552e586dd9722eac53"
+      "source": "a84e428ecb5f2024a8d633463bb7b35f95124af49faa4d248cdffff4159e9c61",
+      "output": "e1b56697c83823755e7041c3076a59b70ab022c6f61b203f24400389325f13e5"
     },
     "src/zod/zod/deletePetSchema.ts": {
-      "source": "6e29fe3adb4bea1487a1eb682aa7bde3487d7c01489f1433cd3534b42df34aad",
-      "output": "6daffcff9d7146ae5e8475219d59634f878369a81858a26ef0bc98e2bfc42a4e"
+      "source": "57376d648a1c6c391e60bb25da13b1e9024110c71013a6a97e357c50060f60d2",
+      "output": "3ecdcf04c1f8a79119cd449846791ba93b148e6a5dd005489a88e39d781cddeb"
     },
     "src/zod/zod/findPetsByStatusSchema.ts": {
-      "source": "d725bf173b66aa265999bd2076a2a0bfccc3b3a07a9d4465b497bb689b6f8135",
-      "output": "44447db9bc6278a17c4716d9a0641691357a4d080aedd130dae45814289d0a03"
+      "source": "f9fd6723c7c96d20f5d9368b77ad5e4c9316075f333dba45c56e6e696ccac526",
+      "output": "da4eab2cf05e57e5b979dd45e543c7d8f857460a7e6f6be7ae70cdae3c2815ba"
     },
     "src/zod/zod/findPetsByTagsSchema.ts": {
-      "source": "1533781eeb5653d188bdf69917dbe73e12d82ec97319b68c559f1081feb282b7",
-      "output": "a9d08a0def64d76ed7b796b5f77f092edd2e561ed8b9a9d41c3576cdddabf2c5"
+      "source": "68596af2b63fef8c543b50d1cabc8fb54c8440ef73a593e9f90e6e45fdf62911",
+      "output": "bd78fd0e30809cdb9561c335aa0cbd81ea340ba28cff7a977ee89f6ee2eeee34"
     },
     "src/zod/zod/getInventorySchema.ts": {
       "source": "4d7ddbac52d6a26766a873287cc949972478dad03e7c23b547a1b15ff5de01a6",
       "output": "8a8e4ec5a69950956b8570227b1b8fa4d187f8ff5abbd24a7a01cfad09daca0a"
     },
     "src/zod/zod/getOrderByIdSchema.ts": {
-      "source": "44013d419369fda5bf446afeaf0b786fc5e48bb3145a318734f2e2202a895090",
-      "output": "99f9c1ff5ae1f305369c0bbd3731a898003cbc8ae157b08afa502404ac949abf"
+      "source": "1b14895fb7a46b57b4097c49abcb86cc9cd41933c43cc849a9a1db6fa4008668",
+      "output": "ae6dba20966f91ecacd1710b6bd18dad870f5af9bd80f0e610e09491087e7340"
     },
     "src/zod/zod/getPetByIdSchema.ts": {
-      "source": "448a8deecbca351c56bbc66f56d426aa87f7bb62a81888bea0be615e7615d209",
-      "output": "02cac48110752860f80e020b824f963fccf0e5b253e7a2d40663b2679f641852"
+      "source": "8a022b8f9efc80fff0f90975bd293cd64662d03a9fe7fc60d4f82aeab26a1dae",
+      "output": "e07e4e9c72c94f350ee434aa65e0c74652910809ed0e2846177bfa31d8847cc0"
     },
     "src/zod/zod/getThingsSchema.ts": {
-      "source": "0315940a5bc4f8710a270548c919da5f6305886fa40e4e847f552397929fac1b",
-      "output": "598819bb0af07d49d9206feff42f116f8b5a48ec400140942221042a1eb28b7b"
+      "source": "c2d4eceb20f597e92f35ec955ef9aeb948a8e9a611ad70b408f083edcf9847a7",
+      "output": "2a7e785b2a525ddb5c690ef0663c9b4830956aaeebf4ff730c8a81353007cf62"
     },
     "src/zod/zod/operationsSchema.ts": {
       "source": "fd60c9462e45a0bbb86359eff17c322fa1b1766e82e4bad42b54bd54c1e9777d",
       "output": "dcfac3c993d87e9b431d3a4598f04b408155bbcea9199e2427b70575418149b7"
     },
     "src/zod/zod/orderSchema.ts": {
-      "source": "11a6d2e85b23165eac003958d30ac39b74e957ad89b423cb7504ddb508359e3d",
-      "output": "8750516fe2b3c08a030dc9631f51c2f225a08ae3a7e9e4d682fdc570daee8c99"
+      "source": "4aa76fdb86d8d321efb7682288168c927910b230317753bd94afdbc72b6fa155",
+      "output": "20292c21bc23afb4823442ec143baadaab630c11a5d632dd09ba9927cbbc9507"
     },
     "src/zod/zod/paymentErrorSchema.ts": {
       "source": "1556de680e387526180992902d58fa9bc2eb28817291a08f47ce6af9d86921e2",
       "output": "5157cf398623a8b7af8688cd624ec1b87f7fc5a351d6c4507bbac70c15ea89f4"
     },
     "src/zod/zod/paymentSchema.ts": {
-      "source": "4883f423c0d596f2efb5a6a1eb84d70a0fa00923def2330e4dd7318e23460e44",
-      "output": "c579a2f689ac88c49c709f31a63d398b4d2315a15d5c99b5c32b4e2343692b48"
+      "source": "04ca513410ad3133bb75cbab0b9209d8dbcbd0c56eb2197e0ad2246145f3d072",
+      "output": "4f74699bb7317227178c8743fdfae691988a494f66799075577e1f6bdbfdaeba"
     },
     "src/zod/zod/petNotFoundSchema.ts": {
       "source": "c89cf10580369f129c278bf0383102257785a1086de93ad68c869d9675d34d98",
       "output": "f581616ce43d95b3bb17811941ddd37dac13a9a160ae5af4ef3fd76f652c230d"
     },
     "src/zod/zod/petSchema.ts": {
-      "source": "a38ecceab6a76f20c8a7538c684cc04b2809ea13045abef9906a1824cc3eff23",
-      "output": "7ba513a08328e1d91871cc414a422bed70b0d53facdda66b65594ed7739989ce"
+      "source": "c3569b572a78dc6e58e3a6eaa8813634d69eed36f8fa6708636638efc5e16534",
+      "output": "dadb23d02d43b798533d9f432dcb91a7739929dd20449be75d29aae1ce025b77"
     },
     "src/zod/zod/phoneNumberSchema.ts": {
       "source": "5ab567258a7b9a014bce07e2ad5e5aad214ed73bc98a819aec6f54f87d587e12",
@@ -292,16 +292,16 @@
       "output": "4d5e76f9c4591da99af88372a411ea26d1d1c51786f91215d2ecbc084eba87f8"
     },
     "src/zod/zod/updatePetSchema.ts": {
-      "source": "b6e5c69a0f39d9f080d1265865b29ee6de63fb9c490cbe98d0c36f4a3d8e6bdc",
-      "output": "eeaa9d3dd68316ec605285df04ac0d3a8e6d1424706cba7ee44e2840b318abdb"
+      "source": "e3c58c312164c4b54c3423111e8dc3a494f2a00ce74b1924c873f24dae94c7e4",
+      "output": "03541b997435d6b3367fc72baa6043553ffd9d06d4cca914e59335b32a1c7dfe"
     },
     "src/zod/zod/updatePetWithFormSchema.ts": {
-      "source": "d5939f86ec75fc899f23c9c7a88345427094fcd6ee2c1e753f2c3e7d47e7b351",
-      "output": "74f4f001d7482c783f528e538190cf26be13f2f45a720f3a6cfaa89ae8af71c2"
+      "source": "c774bcf04cca17ea60edd681d55a0ffbf81ee90b5738f685ff3579fabbd2e772",
+      "output": "2be55d23f71e423b9d3fcc0d2d9e10443ed39deaa59789f720bbc767ff26bbd6"
     },
     "src/zod/zod/uploadFileSchema.ts": {
-      "source": "05fa1c5e6a5ce23ffbeb64ea7134f6412ad2a074449daf149b973b84d8170760",
-      "output": "3025b01f53ff26c1cf1c0164e88acea9e60c375f69d254695de4a6ec429623c6"
+      "source": "3a02abce8b9ef86bc7b001ce020e0cd09db06bbfebcb9ffa15c9d89cfc5397ff",
+      "output": "5796ac8ef37d1b5d6e3219a770e551c3bbd23715fc9dab896747dfc22c5aaed8"
     }
   }
 }

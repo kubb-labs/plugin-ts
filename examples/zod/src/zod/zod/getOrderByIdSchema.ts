@@ -9,7 +9,7 @@ import { orderSchema } from './orderSchema'
 /**
  * ID of order that needs to be fetched
  */
-export const getOrderByIdPathOrderIdSchema = z.coerce.bigint().pipe(z.int64()).describe('ID of order that needs to be fetched')
+export const getOrderByIdPathOrderIdSchema = z.coerce.bigint().pipe(z.int64())
 
 export type GetOrderByIdPathOrderIdSchemaType = z.infer<typeof getOrderByIdPathOrderIdSchema>
 

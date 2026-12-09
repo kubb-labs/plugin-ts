@@ -8,7 +8,7 @@ import * as z from 'zod'
 /**
  * ID of the order that needs to be deleted
  */
-export const deleteOrderPathOrderIdSchema = z.int().describe('ID of the order that needs to be deleted')
+export const deleteOrderPathOrderIdSchema = z.int()
 
 export const deleteOrderStatus400Schema = z.unknown()
 

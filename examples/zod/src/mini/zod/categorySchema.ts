@@ -6,7 +6,13 @@
 import * as z from 'zod/mini'
 
 export const categorySchema = z.object({
+  /**
+   * @example 1
+   */
   id: z.optional(z.pipe(z.coerce.bigint(), z.int64())),
+  /**
+   * @example 'Dogs'
+   */
   name: z.optional(z.string()),
   get parent() {
     return z.optional(categorySchema)

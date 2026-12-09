@@ -9,7 +9,7 @@ import { orderSchema } from './orderSchema'
 /**
  * ID of order that needs to be fetched
  */
-export const getOrderByIdPathOrderIdSchema = z.int().describe('ID of order that needs to be fetched')
+export const getOrderByIdPathOrderIdSchema = z.int()
 
 export const getOrderByIdStatus200SchemaJson = orderSchema
 
