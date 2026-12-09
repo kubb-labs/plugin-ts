@@ -179,6 +179,9 @@ catalogs:
     '@kubb/ast':
       specifier: ^5.40.0
       version: 5.40.0
+    '@kubb/build':
+      specifier: ^5.40.0
+      version: 5.40.0
     '@kubb/core':
       specifier: ^5.40.0
       version: 5.40.0
@@ -487,6 +490,9 @@ importers:
         specifier: 'catalog:'
         version: 5.40.0(@kubb/build@5.40.0(typescript@7.0.2))(@scalar/openapi-types@0.9.10)(rolldown@1.3.4)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
     devDependencies:
+      '@kubb/build':
+        specifier: 'catalog:'
+        version: 5.40.0(typescript@7.0.2)
       typescript:
         specifier: 'catalog:'
         version: 7.0.2
@@ -4482,7 +4488,6 @@ snapshots:
       - unplugin-unused
       - unrun
       - vue-tsc
-    optional: true
 
   '@kubb/cli@5.40.0(@kubb/adapter-oas@5.40.0(@scalar/openapi-types@0.9.10))(@kubb/build@5.40.0(typescript@7.0.2))(@kubb/studio@5.40.0)':
     dependencies:
