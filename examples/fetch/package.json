@@ -23,7 +23,6 @@
     "kubb": "catalog:"
   },
   "devDependencies": {
-    "@kubb/build": "catalog:",
     "typescript": "catalog:"
   },
   "engines": {
