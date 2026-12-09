@@ -7,6 +7,9 @@ import * as z from 'zod'
 import { findPetsByStatusStatusEnumSchema } from '../findPetsByStatusStatusEnumSchema'
 import { petSchema } from '../petSchema'
 
+/**
+ * Status values that need to be considered for filter
+ */
 export const findPetsByStatusQueryStatusSchema = findPetsByStatusStatusEnumSchema.optional().default('available')
 
 export const findPetsByStatusStatus200SchemaJson = z.array(petSchema)

@@ -13,6 +13,7 @@ import {
   propertyJSDoc,
   propertyMeta,
   resolveMetaOptions,
+  schemaMetaComments,
 } from './utils.ts'
 
 describe('numberConstraints', () => {
@@ -204,6 +205,15 @@ describe('meta placement', () => {
   test('pickMeta keeps all examples and drops an empty list', () => {
     expect(pickMeta({ examples: ['a', 'b'] }, resolveMetaOptions('schema'), 'schema').examples).toEqual(['a', 'b'])
     expect(pickMeta({ examples: [] }, resolveMetaOptions('schema'), 'schema').examples).toBeUndefined()
+  })
+
+  test('schemaMetaComments keeps the metadata of a ref, not of its target', () => {
+    const target = ast.factory.createSchema({ type: 'object', name: 'Pet', description: 'A pet.', deprecated: true, properties: [] })
+    const ref = (fields: { description?: string } = {}) =>
+      ast.factory.createSchema({ type: 'ref', name: 'Pet', ref: '#/components/schemas/Pet', schema: target, ...fields })
+
+    expect(schemaMetaComments(ref({ description: 'Create a new pet' }))).toEqual(['Create a new pet'])
+    expect(schemaMetaComments(ref())).toEqual([])
   })
 
   test('propertyJSDoc splits lines and escapes a closing comment', () => {

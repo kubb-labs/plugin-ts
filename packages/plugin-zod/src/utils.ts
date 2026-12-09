@@ -148,7 +148,7 @@ function formatExample(example: unknown): string {
 /**
  * The `{ title, description, deprecated, examples }` literal for a `.meta()` call, or `null` without metadata.
  */
-export function metaLiteral(meta: SchemaMeta | undefined): string | null {
+function metaLiteral(meta: SchemaMeta | undefined): string | null {
   if (!meta) return null
   const entries = [
     meta.title && `title: ${text.quote(meta.title)}`,
@@ -166,7 +166,7 @@ export function metaLiteral(meta: SchemaMeta | undefined): string | null {
  * `.check(z.meta({ … }))`, which need Zod 4.1.13 or later. Both store the metadata in `z.globalRegistry` on a copy
  * of the schema. Returns `''` without metadata.
  */
-export function metaCall(meta: SchemaMeta | undefined, mini = false): string {
+function metaCall(meta: SchemaMeta | undefined, mini = false): string {
   const literal = metaLiteral(meta)
   if (!literal) return ''
   const onlyDescription = meta?.description && !meta.title && !meta.deprecated && !meta.examples?.length
@@ -189,10 +189,11 @@ export function metaComments(schema: SchemaMeta, options: ResolvedMetaOptions = 
 }
 
 /**
- * The JSDoc comments above a schema const. A ref prints none: the schema it points to carries them.
+ * The JSDoc comments above a schema const. A ref prints only the metadata set on the ref itself, such as a request
+ * body's description beside the `$ref`, not what it would inherit from the referenced schema, which carries its own.
  */
 export function schemaMetaComments(node: ast.SchemaNode, options: ResolvedMetaOptions = defaultMetaOptions): Array<string> {
-  if (node.type === ast.schema.types.ref) return []
+  // A ref node holds only its own fields; `ast.ref.mergeSchema` is what adds the target's.
   return metaComments(node, options)
 }
 

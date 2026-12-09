@@ -255,7 +255,7 @@ export const petSchema = z.object({
 
 ::
 
-A `$ref` schema const prints no JSDoc of its own, because the schema it points to carries it.
+A `$ref` schema const prints only the metadata set beside the `$ref`, such as a request body's description. The referenced schema's own metadata stays on that schema.
 
 ### mini
 
