@@ -1,5 +1,34 @@
 # @kubb/plugin-zod
 
+## 5.14.0
+
+### Minor Changes
+
+- [#1701](https://github.com/kubb-labs/plugins/pull/1701) [`6adcd90`](https://github.com/kubb-labs/plugins/commit/6adcd90e256b7618be297eea62fc04daed2fa16c) Thanks [@KingSora](https://github.com/KingSora)! - Add the `meta` option to choose where a schema's `title`, `description`, `deprecated` and `examples` print: as JSDoc (`'jsdoc'`), as Zod metadata (`'schema'`), both (`['jsdoc', 'schema']`) or not at all (`false`). Pass one placement for every field or an object per field.
+  
+  The default is `'jsdoc'`: metadata prints once, as a JSDoc comment above the schema const and above each object property, instead of both a JSDoc comment and a `.describe()` call. `title` is now printed, and examples move from `.meta({ examples })` to `@example` lines.
+  
+  With `'schema'`, a description on its own prints as `.describe('…')` and anything more as one `.meta({ title, description, deprecated, examples })` call. With `mini: true`, it prints `.check(z.describe(…))` or `.check(z.meta({ … }))`, which need Zod 4.1.13 or later. A `$ref` no longer repeats the referenced schema's title and description where it is used.
+  
+  **Generated schemas no longer carry a description at runtime by default.** `schema.description`, `z.toJSONSchema()` and the tool input schemas of `@kubb/plugin-mcp` no longer see it. To keep runtime descriptions, set `meta: { description: ['jsdoc', 'schema'] }`, or `meta: ['jsdoc', 'schema']` for all metadata.
+
+### Patch Changes
+
+- [#1714](https://github.com/kubb-labs/plugins/pull/1714) [`441f5a1`](https://github.com/kubb-labs/plugins/commit/441f5a1369244eb136cb3d162ea3d84ffa876cd8) Thanks [@stijnvanhulle](https://github.com/stijnvanhulle)! - Check the keys of a key-only `oneOf` member or `if`, `then` and `else` as own keys. An inherited key such as `toString` made `oneOf: [{ required: [toString] }]` accept `{}`.
+
+- [#1671](https://github.com/kubb-labs/plugins/pull/1671) [`3d367b0`](https://github.com/kubb-labs/plugins/commit/3d367b0aaaa8bf9d1fa70aa7f09e19e9ae791068) Thanks [@george-oakling](https://github.com/george-oakling)! - When every member of a `oneOf` only lists `required` keys, keep the members open. Such a member checks which keys are present, not the shape of the value, so the strict member rejected every other key. A `not` over "some field set, but not exactly one", which protobuf converters write for a oneof of more than four fields, then rejected valid values such as `{ id: 'x', a: 'y' }`. A value must still have the keys of exactly one member, which both plugins check on the raw input, except next to inline sibling properties, where the `oneOf` prints as before.
+  
+  ```yaml
+  oneOf:
+    - required: [a]
+    - required: [b]
+  ```
+  
+  ```diff
+  - z.union([z.strictObject({ a: z.unknown() }), z.strictObject({ b: z.unknown() })])
+  + z.unknown().refine((value) => …, { message: "Value must match exactly one schema", abort: true }).pipe(z.union([z.unknown().refine((value) => …).pipe(z.object({ a: z.unknown() })), z.unknown().refine((value) => …).pipe(z.object({ b: z.unknown() }))]))
+  ```
+
 ## 5.13.12
 
 ### Patch Changes
