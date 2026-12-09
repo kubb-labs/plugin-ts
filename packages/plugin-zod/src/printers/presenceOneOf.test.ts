@@ -30,6 +30,8 @@ const document = {
       Counted: { type: 'object', properties: { count: { type: 'number' } } },
       NextToRef: { allOf: [{ $ref: '#/components/schemas/Counted' }, { oneOf: [present('a'), present('b')] }] },
       Single: { oneOf: [present('a')] },
+      SingleInherited: { oneOf: [present('toString')] },
+      ExtendsSingleInherited: { allOf: [{ $ref: '#/components/schemas/SingleInherited' }, { type: 'object', properties: { d: { type: 'string' } } }] },
       ExtendsSingle: { allOf: [{ $ref: '#/components/schemas/Single' }, { type: 'object', properties: { d: { type: 'string' } } }] },
       ExtendsOneOfKeys: { allOf: [{ $ref: '#/components/schemas/OneOfKeys' }, { type: 'object', properties: { d: { type: 'string' } } }] },
       OneOfObjects: {
@@ -97,6 +99,16 @@ describe.each([
     expect(schema.parse({ a: 1 })).toEqual({ a: 1 })
     expect(schema.parse({ toString: 1 })).toEqual({ toString: 1 })
     expect(schema.safeParse({}).success).toBe(false)
+  })
+
+  test('checks a single member whose key every object inherits as an own key, also as the base of an allOf', () => {
+    const schema = evaluate(print('SingleInherited'))
+    const extended = evaluate(print('ExtendsSingleInherited'), { SingleInherited: schema })
+
+    expect(schema.parse({ toString: 1, other: 2 })).toEqual({ toString: 1 })
+    expect(schema.safeParse({}).success).toBe(false)
+    expect(extended.safeParse({ toString: 1, d: 'x' }).success).toBe(true)
+    expect(extended.safeParse({ d: 'x' }).success).toBe(false)
   })
 
   test('merges with a $ref sibling that coerces its property', () => {

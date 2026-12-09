@@ -188,6 +188,30 @@ export function isPresenceOnly(node: ast.SchemaNode): node is ast.ObjectSchemaNo
   )
 }
 
+export type PresenceOneOf = {
+  members: Array<ast.ObjectSchemaNode>
+  /** Whether each member checks its own keys before its object schema. */
+  guarded: boolean
+}
+
+/**
+ * How a `oneOf` prints when every member only requires keys (`isPresenceOnly`), or `null` when one does not. The
+ * members stay open, and with several of them each member also checks its own keys, so an inherited key such as
+ * `toString` cannot make the union pick the wrong member. A single member stays a bare object, which an `allOf` can
+ * extend, unless one of its keys is inherited by every object: the object schema finds that key with `in`, so `{}`
+ * would match.
+ */
+export function getPresenceOneOf(members: ReadonlyArray<ast.SchemaNode>): PresenceOneOf | null {
+  if (members.length === 0 || !members.every(isPresenceOnly)) return null
+  const presenceMembers = members as Array<ast.ObjectSchemaNode>
+  return { members: presenceMembers, guarded: presenceMembers.length > 1 || presenceMembers.some(hasInheritedKey) }
+}
+
+// A key every object inherits from `Object.prototype`, such as `toString` or `constructor`.
+function hasInheritedKey({ properties }: ast.ObjectSchemaNode): boolean {
+  return properties.some(({ name }) => name in Object.prototype)
+}
+
 /**
  * Whether the `coercion` option turns on conversion for a type.
  */
@@ -296,6 +320,8 @@ export function getObjectKind(node: ast.SchemaNode, { circularSchemas }: ObjectK
     }
 
     if (current.type === 'union') {
+      // A single key-only member with an inherited key prints with a key check, which an object schema cannot extend.
+      if (current.strategy === 'one' && getPresenceOneOf(current.members ?? [])?.guarded) return null
       return current.members?.length === 1 ? kindOf(current.members[0]!) : null
     }
 

@@ -34,10 +34,14 @@ export function conditionExpression({ schema, matches }: ConditionExpressionOpti
     .join(' && ')
 }
 
-// Own keys only, since `in` and an object schema also find inherited keys such as `toString`. A value that is not an
-// object passes, so the object schema rejects it.
-const NOT_OBJECT = 'typeof value !== "object" || value === null || Array.isArray(value)'
+/** A raw-input test that passes every value that is not a plain object, so the object schema after it rejects them. */
+export const NOT_OBJECT = 'typeof value !== "object" || value === null || Array.isArray(value)'
+
+/** The error message of a `oneOf` check that counts the members a value matches. */
+export const ONE_OF_MESSAGE = 'Value must match exactly one schema'
+
 const keyList = ({ properties }: ast.ObjectSchemaNode) => `[${properties.map(({ name }) => text.quote(name)).join(', ')}]`
+// Own keys only, since `in` and an object schema also find inherited keys such as `toString`.
 const hasOwnKeys = (keys: string) => `${keys}.every((key) => Object.prototype.hasOwnProperty.call(value, key))`
 
 /**
@@ -48,7 +52,7 @@ export function presenceExpression(members: ReadonlyArray<ast.ObjectSchemaNode>)
 }
 
 /**
- * Tests that `value` has the keys of one such member, so the union only picks the member whose keys are present.
+ * Tests that `value` has every key of `member` as an own key, so an inherited key such as `toString` does not count.
  */
 export function memberPresenceExpression(member: ast.ObjectSchemaNode): string {
   return `${NOT_OBJECT} || ${hasOwnKeys(keyList(member))}`

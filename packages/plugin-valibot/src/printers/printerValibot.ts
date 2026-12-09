@@ -4,10 +4,11 @@ import {
   containsDirectionalNode as containsDirectional,
   getChecks,
   getObjectKind,
-  isComposedObject,
+  getPresenceOneOf,
   integerFormatPattern,
-  isPresenceOnly,
+  isComposedObject,
   memberPresenceExpression,
+  ONE_OF_MESSAGE,
   presenceExpression,
   preserveRequiredProperties,
   shouldCoerce,
@@ -361,16 +362,12 @@ export const printerValibot = createPrinter<PrinterValibotFactory>((options) => 
       const isStrictOneOf = node.strategy === 'one' && !isXor && !isDiscriminated && !hasSiblingProperties
       // Members that only require keys must allow the other keys, so they stay as declared and a check on the raw input
       // counts the members whose keys are present.
-      const presenceMembers = isStrictOneOf && nodeMembers.every(isPresenceOnly) ? nodeMembers : undefined
-      const isStrict = isStrictOneOf && !presenceMembers
-      // Several members each check their own keys too, so the union picks the member whose keys are present. A single
-      // member stays a bare object, which an `allOf` can extend.
-      const guardedMembers = presenceMembers && presenceMembers.length > 1 ? presenceMembers : undefined
+      const presence = isStrictOneOf ? getPresenceOneOf(nodeMembers) : null
+      const isStrict = isStrictOneOf && !presence
       const members = nodeMembers
         .map((member, index) => {
           const output = this.transform(isStrict ? strictOneOfNode(member) : member)
-          const presenceMember = guardedMembers?.[index]
-          if (output && presenceMember) return printNullable(member, pipe(UNKNOWN, [`v.check((value) => ${memberPresenceExpression(presenceMember)})`, output]))
+          if (output && presence?.guarded) return pipe(UNKNOWN, [`v.check((value) => ${memberPresenceExpression(presence.members[index]!)})`, output])
           return printNullable(member, output && isStrict ? strictMember({ member: output, node: member, cyclicSchemas }) : output)
         })
         .filter((member): member is string => Boolean(member))
@@ -380,10 +377,10 @@ export const printerValibot = createPrinter<PrinterValibotFactory>((options) => 
 
       if (isDiscriminated) return `v.variant(${text.quote(discriminatorPropertyName)}, ${buildList(members)})`
       const union = `v.union(${buildList(members)})`
-      if (presenceMembers) return pipe(UNKNOWN, [`v.check((value) => ${presenceExpression(presenceMembers)}, "Value must match exactly one schema")`, union])
+      if (presence) return pipe(UNKNOWN, [`v.check((value) => ${presenceExpression(presence.members)}, ${JSON.stringify(ONE_OF_MESSAGE)})`, union])
       // Valibot has no xor schema, so a check on the raw input counts the members that match.
       return isXor
-        ? `((schema) => v.pipe(v.unknown(), v.check((value) => schema.options.filter((member) => v.is(member, value)).length === 1, "Value must match exactly one schema"), schema))(${union})`
+        ? `((schema) => v.pipe(v.unknown(), v.check((value) => schema.options.filter((member) => v.is(member, value)).length === 1, ${JSON.stringify(ONE_OF_MESSAGE)}), schema))(${union})`
         : union
     },
     intersection(node) {

@@ -1,5 +1,14 @@
 import { ast } from '@internals/ast'
-import { conditionExpression, defaultLiteral, formatDefault, getChecks, getContainsCount, type NumericBounds, numericLiteral } from '@internals/shared'
+import {
+  conditionExpression,
+  defaultLiteral,
+  formatDefault,
+  getChecks,
+  getContainsCount,
+  NOT_OBJECT,
+  type NumericBounds,
+  numericLiteral,
+} from '@internals/shared'
 import { objectKey, toRegExpString } from '@internals/utils'
 import { text } from '@kubb/kit'
 import type { PrinterValibotNodes, PrinterValibotOptions } from './printers/printerValibot.ts'
@@ -22,9 +31,6 @@ export type ApplyModifiersOptions = {
 }
 
 export const UNKNOWN = 'v.unknown()'
-
-// A check on the raw input skips every value that is not a plain object.
-const NOT_OBJECT = 'typeof value !== "object" || value === null || Array.isArray(value)'
 
 // Actions for string `format`s that Valibot checks with a dedicated action.
 export const stringFormatActions = new Map<string | undefined, string>([
