@@ -82,7 +82,7 @@
     "@internals/ast": "workspace:*",
     "@internals/shared": "workspace:*",
     "@internals/utils": "workspace:*",
-    "valibot": "^1.5.0"
+    "valibot": "^1.6.0"
   },
   "peerDependencies": {
     "valibot": "^1.2.0"
