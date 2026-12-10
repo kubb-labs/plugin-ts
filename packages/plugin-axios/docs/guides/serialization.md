@@ -104,7 +104,7 @@ To pick a request content type, set `contentType` on the call. A body without a 
 
 - Every built-in media type sends an encoded body as is: `FormData`, `URLSearchParams`, `Blob`, `ArrayBuffer`, typed arrays, streams, and strings. Under a JSON media type, a string is JSON-encoded.
 - For a `FormData` body, the runtime removes `Content-Type`, so the transport sets it with the multipart boundary.
-- A web `ReadableStream` body goes through the axios fetch adapter, because the http and XHR adapters cannot send one. An `options.adapter` on the call, or an adapter on `getAxiosInstance()`, is kept.
+- A web `ReadableStream` body goes through the axios fetch adapter, because the http and XHR adapters cannot send one. An `options.adapter` on the call is always kept. An adapter on `getAxiosInstance()` is kept unless it equals axios's default adapter list.
 - XML, YAML, and CSV have no built-in encoder, so an object under one throws a `TypeError`. Pass the encoded string, cast to the body type (`body: xml as unknown as AddPetBodyXml`), or add a media type.
 
 See also [Default content types](https://kubb.dev/extensions/kubb-labs/plugin-axios/guides/serialization#default-content-types) and [`bigint` request bodies](https://kubb.dev/extensions/kubb-labs/plugin-axios/guides/serialization#bigint-request-bodies).

@@ -255,4 +255,4 @@ When you register [native axios interceptors](#native-axios-interceptors) next t
 
 `credentials` maps to axios's `withCredentials`. In the browser, `'include'` sends cookies on a cross-origin call, and `'same-origin'` and `'omit'` do not. The axios fetch adapter takes the value as is.
 
-In the browser, `credentials: 'omit'` switches the call to the fetch adapter, because XHR cannot leave out same-origin cookies. An `options.adapter` on the call, or an adapter on `getAxiosInstance()`, is kept, and then `'omit'` cannot leave out same-origin cookies under XHR.
+In the browser, `credentials: 'omit'` switches the call to the fetch adapter, because XHR cannot leave out same-origin cookies. An `options.adapter` on the call is always kept. An adapter on `getAxiosInstance()` is kept unless it equals axios's default adapter list. A kept XHR adapter cannot leave out same-origin cookies for `'omit'`.
