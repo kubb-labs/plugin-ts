@@ -5,7 +5,15 @@ import { describe, expect, it } from 'vitest'
 import { print } from './factory.ts'
 import { printerTs } from './printers/printerTs.ts'
 import { resolverTs } from './resolvers/resolverTs.ts'
-import { buildParams, buildPropertyJSDocComments, buildResponseComments, getExampleValues, resolveInlineEnumNames } from './utils.ts'
+import {
+  buildParams,
+  buildPropertyJSDocComments,
+  buildResponseComments,
+  collectDiscriminantEnumRefs,
+  findDiscriminantEnum,
+  getExampleValues,
+  resolveInlineEnumNames,
+} from './utils.ts'
 
 describe('resolveInlineEnumNames', () => {
   it.each(['Key', 'Value'])('checks the emitted enum alias with suffix %s', (typeSuffix) => {
@@ -226,5 +234,54 @@ describe('getExampleValues', () => {
       '<caption>Serialized</caption> a=1\n\\@deprecated',
     ])
     expect(getExampleValues([{ summary: 'empty' }])).toBeUndefined()
+  })
+})
+
+describe('findDiscriminantEnum', () => {
+  const enumOptions = { type: 'enum', constCasing: 'camelCase', typeSuffix: 'Key', keyCasing: 'none' } as const
+  const enumRef = (enumNode: ast.SchemaNode) =>
+    ast.factory.createSchema({ type: 'ref', name: 'PetType', ref: '#/components/schemas/PetType', schema: enumNode })
+  const petType = enumRef(ast.factory.createSchema({ type: 'enum', primitive: 'string', enumValues: ['cat', 'dog'] }))
+  const objectWith = (schema: ast.SchemaNode, required = true) =>
+    ast.factory.createSchema({ type: 'object', properties: [ast.factory.createProperty({ name: 'petType', required, schema })] })
+  const childRef = (schema: ast.SchemaNode) => ast.factory.createSchema({ type: 'ref', name: 'Cat', ref: '#/components/schemas/Cat', schema })
+  const discriminant = (...values: Array<string>) => objectWith(ast.factory.createSchema({ type: 'enum', primitive: 'string', enumValues: values }))
+
+  it.each([
+    ['a ref', childRef(objectWith(petType))],
+    ['an intersection behind a ref', childRef(ast.factory.createSchema({ type: 'intersection', members: [objectWith(petType)] }))],
+  ])('finds the enum through %s', (_name, sibling) => {
+    const member = discriminant('dog')
+    const found = findDiscriminantEnum({ member, siblings: [sibling, member], enumOptions })
+
+    expect(found?.keys).toEqual(['dog'])
+    expect(found?.enumRef.ref).toBe('#/components/schemas/PetType')
+  })
+
+  it.each([
+    ['enums print as literals', { enumOptions: { ...enumOptions, type: 'literal' } as const }],
+    ['the property is optional', { member: objectWith(ast.factory.createSchema({ type: 'enum', primitive: 'string', enumValues: ['cat'] }), false) }],
+    ['the enum lacks the value', { member: discriminant('fish') }],
+    ['the sibling property is a plain string', { sibling: childRef(objectWith(ast.factory.createSchema({ type: 'string' }))) }],
+    [
+      'the sibling enum is an unregistered const',
+      { sibling: childRef(objectWith(enumRef(ast.factory.createSchema({ type: 'enum', primitive: 'string', enumValues: ['cat'] })))) },
+    ],
+  ])(
+    'returns undefined when %s',
+    (_name, overrides: { enumOptions?: typeof enumOptions | { type: 'literal' }; member?: ast.SchemaNode; sibling?: ast.SchemaNode }) => {
+      const member = overrides.member ?? discriminant('cat')
+      const sibling = overrides.sibling ?? childRef(objectWith(petType))
+
+      expect(findDiscriminantEnum({ member, siblings: [sibling, member], enumOptions: { ...enumOptions, ...overrides.enumOptions } })).toBeUndefined()
+    },
+  )
+
+  it('collects the enum refs of every discriminant in a union', () => {
+    const narrowed = (value: string) => ast.factory.createSchema({ type: 'intersection', members: [childRef(objectWith(petType)), discriminant(value)] })
+    const node = ast.factory.createSchema({ type: 'union', members: [narrowed('cat'), narrowed('dog')] })
+
+    expect(collectDiscriminantEnumRefs({ node, enumOptions }).map((ref) => ref.ref)).toEqual(['#/components/schemas/PetType', '#/components/schemas/PetType'])
+    expect(collectDiscriminantEnumRefs({ node, enumOptions: { ...enumOptions, type: 'literal' } })).toEqual([])
   })
 })

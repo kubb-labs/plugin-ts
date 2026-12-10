@@ -212,7 +212,12 @@ function findEnumPropertyRef({
   }
 
   const property = ast.schema.narrow(schema, 'object')?.properties.find((prop) => prop.name === propertyName)
-  const enumRef = property && ast.schema.narrow(property.schema, 'ref')
+
+  return property && toEnumRef(property.schema, enumSchemaNames)
+}
+
+function toEnumRef(schema: ast.SchemaNode, enumSchemaNames?: ReadonlySet<string>): { enumRef: ast.RefSchemaNode; enumNode: ast.EnumSchemaNode } | undefined {
+  const enumRef = ast.schema.narrow(schema, 'ref')
   const enumNode = ast.schema.narrow(enumRef?.schema ?? undefined, 'enum')
   const name = enumRef && ast.ref.getName(enumRef)
   // A `const` the adapter did not register as a named enum prints as a literal, which intersects fine.
