@@ -405,6 +405,47 @@ describe('printerTs', () => {
         }"
       `)
     })
+
+    it('reads the enum through a nullable union', async () => {
+      const enumPrinter = printerTs({ resolver: resolverTs, optionalType: 'questionToken', arrayType: 'array', enum: enumEnum })
+      const nullablePetType = ast.factory.createSchema({ type: 'union', members: [petType, ast.factory.createSchema({ type: 'null' })] })
+      const nullableCat = ast.factory.createSchema({
+        type: 'object',
+        properties: [ast.factory.createProperty({ name: 'petType', required: true, schema: nullablePetType })],
+      })
+      const node = ast.factory.createSchema({ type: 'intersection', members: [nullableCat, narrowed('cat').members![1]!] })
+
+      expect(await formatTS(enumPrinter.transform(node))).toContain('petType: PetType.cat')
+    })
+
+    it('keeps the JSDoc of the discriminant property', async () => {
+      const enumPrinter = printerTs({ resolver: resolverTs, optionalType: 'questionToken', arrayType: 'array', enum: enumEnum })
+      const literal = ast.factory.createSchema({
+        type: 'object',
+        properties: [
+          ast.factory.createProperty({
+            name: 'petType',
+            required: true,
+            schema: ast.factory.createSchema({ type: 'enum', primitive: 'string', enumValues: ['cat'], description: 'Kind of pet' }),
+          }),
+        ],
+      })
+      const node = ast.factory.createSchema({ type: 'intersection', members: [cat, literal] })
+
+      expect(await formatTS(enumPrinter.transform(node))).toContain('@description Kind of pet')
+    })
+
+    it('leaves the member to a user object handler', async () => {
+      const enumPrinter = printerTs({
+        resolver: resolverTs,
+        optionalType: 'questionToken',
+        arrayType: 'array',
+        enum: enumEnum,
+        nodes: { object: () => 'Custom' },
+      })
+
+      expect(await formatTS(enumPrinter.transform(narrowed('cat')))).toBe('Cat & Custom')
+    })
   })
 
   describe('array', () => {

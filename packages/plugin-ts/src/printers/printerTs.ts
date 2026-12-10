@@ -135,6 +135,8 @@ function printDiscriminantAsEnumMember({
   siblings: ReadonlyArray<ast.SchemaNode>
   options: PrinterTsOptions
 }): factory.TsNode | null {
+  // A user's `object` or `enum` handler prints the member itself.
+  if (options.nodes?.object || options.nodes?.enum) return null
   const found = findDiscriminantEnum({ member, siblings, enumOptions: options.enum, enumSchemaNames: options.enumSchemaNames })
   const refName = found && ast.ref.getName(found.enumRef)
   if (!found || !refName) return null
@@ -147,14 +149,14 @@ function printDiscriminantAsEnumMember({
   })
   if (!type) return null
 
-  return factory.createTypeLiteralNode([
-    factory.createPropertySignature({
-      questionToken: false,
-      name: found.property.name,
-      type,
-      readOnly: ast.ref.mergeSchema(found.property.schema)?.readOnly,
-    }),
-  ])
+  const propertyNode = factory.createPropertySignature({
+    questionToken: false,
+    name: found.property.name,
+    type,
+    readOnly: ast.ref.mergeSchema(found.property.schema)?.readOnly,
+  })
+
+  return factory.createTypeLiteralNode([factory.appendJSDocToNode({ node: propertyNode, comments: buildPropertyJSDocComments(found.property.schema) })])
 }
 
 /**

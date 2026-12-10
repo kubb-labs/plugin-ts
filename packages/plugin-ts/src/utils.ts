@@ -216,8 +216,14 @@ function findEnumPropertyRef({
   return property && toEnumRef(property.schema, enumSchemaNames)
 }
 
+// Unwraps a nullable `anyOf` or an `allOf` wrapper to the single schema inside it.
+function unwrapSchema(schema: ast.SchemaNode): ast.SchemaNode {
+  const members = ast.schema.narrow(schema, 'union')?.members?.filter((member) => member.type !== 'null') ?? ast.schema.narrow(schema, 'intersection')?.members
+  return members?.length === 1 ? unwrapSchema(members[0]!) : schema
+}
+
 function toEnumRef(schema: ast.SchemaNode, enumSchemaNames?: ReadonlySet<string>): { enumRef: ast.RefSchemaNode; enumNode: ast.EnumSchemaNode } | undefined {
-  const enumRef = ast.schema.narrow(schema, 'ref')
+  const enumRef = ast.schema.narrow(unwrapSchema(schema), 'ref')
   const enumNode = ast.schema.narrow(enumRef?.schema ?? undefined, 'enum')
   const name = enumRef && ast.ref.getName(enumRef)
   // A `const` the adapter did not register as a named enum prints as a literal, which intersects fine.
