@@ -37,6 +37,7 @@ const defaultOptions: PluginFetch['resolvedOptions'] = {
   override: [],
   group: null,
   baseURL: undefined,
+  runtime: true,
   throwOnErrorDefault: true,
   validator: false,
   auth: { mode: 'optional' },
@@ -260,6 +261,13 @@ describe('clientGenerator operation', () => {
       name: 'addPetWithSecurity',
       node: { ...createPetNode, auth: [[{ scheme: 'petstore_auth', scopes: ['write:pets', 'read:pets'] }]] },
       options: {},
+      meta: securityMeta,
+    },
+    // `runtime: false` imports `securitySchemes` from the spec's own `spec.ts` and the client from `importPath`.
+    {
+      name: 'addPetWithSecurityWithoutRuntime',
+      node: { ...createPetNode, auth: [[{ scheme: 'petstore_auth', scopes: ['write:pets', 'read:pets'] }]] },
+      options: { runtime: false, importPath: '../../api/client' },
       meta: securityMeta,
     },
     // The document's global `bearerAuth`, which the adapter copies onto an operation without its own `security`.

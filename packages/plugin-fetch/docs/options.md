@@ -85,6 +85,27 @@ export type ResponseErrorConfig<TError = unknown> = MyHttpError<TError>
 
 To write the whole client yourself, with no `.kubb/` runtime, use [`@kubb/plugin-client`](https://kubb.dev/extensions/kubb-labs/plugin-client).
 
+### runtime
+
+Whether Kubb writes the `.kubb/` runtime. Set `false` with `importPath` when several configs share one client and another config already writes the runtime, which your `importPath` module re-exports.
+
+|          |           |
+| -------- | --------- |
+| Type     | `boolean` |
+| Required | `false`   |
+| Default  | `true`    |
+
+The `servers` and `securitySchemes` of each spec differ, so they are written to `spec.ts` in the output folder, and the operations import `securitySchemes` from there. Your module must also export `toHeadersStandardSchema` when you use `validator`. `runtime: false` without `importPath` is an error.
+
+```typescript [kubb.config.ts]
+const shared = { importPath: '../../api/client' }
+
+export default defineConfig([
+  { input: './specs/pets.yaml', output: { path: './src/gen/pets' }, plugins: [pluginTs(), pluginFetch(shared)] },
+  { input: './specs/store.yaml', output: { path: './src/gen/store' }, plugins: [pluginTs(), pluginFetch({ ...shared, runtime: false })] },
+])
+```
+
 ### throwOnErrorDefault
 
 The `throwOnError` of a call that leaves it out. `override` and `client.setConfig({ throwOnError })` do not change it, and query hooks always pass `true`. See [Set the generated default](https://kubb.dev/extensions/kubb-labs/plugin-fetch/guides/error-handling#set-the-generated-default).

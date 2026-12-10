@@ -24,7 +24,15 @@ export function createClientTemplates<TFactory extends ContractClientFactory>({ 
       kind: ast.node.kinds.operations,
       render({ operations: nodes }, ctx) {
         return (
-          <ClientRuntime nodes={nodes} root={ctx.root} templates={templates} baseURL={ctx.options.baseURL} servers={ctx.meta.servers} auth={ctx.meta.auth} />
+          <ClientRuntime
+            nodes={nodes}
+            root={ctx.root}
+            templates={templates}
+            baseURL={ctx.options.baseURL}
+            servers={ctx.meta.servers}
+            auth={ctx.meta.auth}
+            runtime={ctx.options.runtime}
+          />
         )
       },
     }),
@@ -33,7 +41,7 @@ export function createClientTemplates<TFactory extends ContractClientFactory>({ 
       render(node, ctx) {
         if (!ast.http.isOperation(node)) return null
 
-        const { returnType, throwOnErrorDefault, importPath } = ctx.options
+        const { returnType, throwOnErrorDefault, importPath, runtime } = ctx.options
         const custom = templates === undefined
 
         const resolvedTypes = resolveOperationTypes()
@@ -49,8 +57,9 @@ export function createClientTemplates<TFactory extends ContractClientFactory>({ 
         const clientPath = importPath ?? path.resolve(ctx.root, '.kubb/client.ts')
         const clientRoot = importPath === undefined ? file.path : undefined
         // The headers validator helper ships in `.kubb/standardSchema.ts`; only a custom client module exports it itself.
-        const standardSchemaPath = custom && importPath ? importPath : path.resolve(ctx.root, '.kubb/standardSchema.ts')
-        const standardSchemaRoot = custom && importPath ? undefined : file.path
+        // Without a written runtime, `importPath` provides it, `toHeadersStandardSchema` included.
+        const standardSchemaPath = (custom || !runtime) && importPath ? importPath : path.resolve(ctx.root, '.kubb/standardSchema.ts')
+        const standardSchemaRoot = (custom || !runtime) && importPath ? undefined : file.path
         const stream = getStream(node)?.shape ?? null
 
         const clientValueImports = [
@@ -59,7 +68,7 @@ export function createClientTemplates<TFactory extends ContractClientFactory>({ 
             data: ['client', 'unwrapResult', 'resolveThrowOnError'],
             full: ['client', 'withUnwrap', 'resolveThrowOnError'],
           }[returnType],
-          ...(!custom && data.security ? ['securitySchemes'] : []),
+          ...(!custom && runtime && data.security ? ['securitySchemes'] : []),
         ]
 
         const clientTypeImports = stream
@@ -78,6 +87,10 @@ export function createClientTemplates<TFactory extends ContractClientFactory>({ 
               root={clientRoot}
               path={clientPath}
             />
+
+            {!custom && !runtime && data.security && (
+              <File.Import names={[{ name: 'securitySchemes', space: 'value' }]} root={file.path} path={path.resolve(ctx.root, 'spec.ts')} />
+            )}
 
             {code.join(data.typeNames).imports.map((imp) => (
               <File.Import key={imp.path} names={ast.imports.asType(imp)} root={file.path} path={imp.path} />

@@ -67,7 +67,7 @@ export function createSdkTemplate<TFactory extends ContractClientFactory>({ temp
   return defineTemplate<TFactory>({
     kind: ast.node.kinds.operations,
     render({ operations: nodes }, ctx) {
-      const { output, returnType, throwOnErrorDefault, sdk } = ctx.options
+      const { output, returnType, throwOnErrorDefault, sdk, runtime } = ctx.options
 
       if (!sdk) return null
 
@@ -92,7 +92,10 @@ export function createSdkTemplate<TFactory extends ContractClientFactory>({ temp
       const { importPath } = ctx.options
       const clientPath = importPath ?? path.resolve(ctx.root, '.kubb/client.ts')
       // `.kubb/client.ts` does not re-export the headers validator helper, so it always comes from the runtime.
-      const standardSchemaPath = path.resolve(ctx.root, '.kubb/standardSchema.ts')
+      // Without a written runtime, `importPath` provides it, `toHeadersStandardSchema` included.
+      const standardSchemaPath = !runtime && importPath ? importPath : path.resolve(ctx.root, '.kubb/standardSchema.ts')
+      const standardSchemaRoot = (file: string) => (!runtime && importPath ? undefined : file)
+      const specPath = path.resolve(ctx.root, 'spec.ts')
       const importRoot = (file: string) => (importPath === undefined ? file : undefined)
 
       const renderClassFile = ({ name: className, file, operations: ops }: Pick<SdkController, 'name' | 'file' | 'operations'>) => {
@@ -110,7 +113,7 @@ export function createSdkTemplate<TFactory extends ContractClientFactory>({ temp
                   'createClient',
                   returnType === 'data' ? 'unwrapResult' : 'withUnwrap',
                   'resolveThrowOnError',
-                  ...(ops.some((op) => op.security) ? ['securitySchemes'] : []),
+                  ...(runtime && ops.some((op) => op.security) ? ['securitySchemes'] : []),
                 ].map((name) => ({ name, space: 'value' as const })),
                 ...Array.from(
                   new Set([
@@ -129,6 +132,10 @@ export function createSdkTemplate<TFactory extends ContractClientFactory>({ temp
               path={clientPath}
             />
 
+            {!runtime && ops.some((op) => op.security) && (
+              <File.Import names={[{ name: 'securitySchemes', space: 'value' }]} root={file.path} path={specPath} />
+            )}
+
             {typeImports.map((imp) => (
               <File.Import key={imp.path} names={ast.imports.asType(imp)} root={file.path} path={imp.path} />
             ))}
@@ -138,7 +145,7 @@ export function createSdkTemplate<TFactory extends ContractClientFactory>({ temp
             ))}
 
             {ops.some((op) => op.validatorHooks.headers) && (
-              <File.Import names={[{ name: 'toHeadersStandardSchema', space: 'value' }]} root={file.path} path={standardSchemaPath} />
+              <File.Import names={[{ name: 'toHeadersStandardSchema', space: 'value' }]} root={standardSchemaRoot(file.path)} path={standardSchemaPath} />
             )}
 
             <SdkClient name={className} operations={ops} returnType={returnType} throwOnErrorDefault={throwOnErrorDefault} />
@@ -182,7 +189,15 @@ export function createSdkTemplate<TFactory extends ContractClientFactory>({ temp
 
       return (
         <>
-          <ClientRuntime nodes={nodes} root={ctx.root} templates={templates} baseURL={ctx.options.baseURL} servers={ctx.meta.servers} auth={ctx.meta.auth} />
+          <ClientRuntime
+            nodes={nodes}
+            root={ctx.root}
+            templates={templates}
+            baseURL={ctx.options.baseURL}
+            servers={ctx.meta.servers}
+            auth={ctx.meta.auth}
+            runtime={runtime}
+          />
           {files}
         </>
       )
