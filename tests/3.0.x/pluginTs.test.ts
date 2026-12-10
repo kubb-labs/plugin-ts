@@ -43,10 +43,7 @@ const configs: Array<{ name: string; config: BuildConfig }> = [
 
   // ─── discriminator ───────────────────────────────────────────────────────
   {
-    /**
-     * Regression: a discriminant on a property typed as a shared named enum prints the enum member,
-     * because `Cat & { petType: 'cat' }` is `never` when `petType` is a TypeScript enum.
-     */
+    // Regression: `Cat & { petType: 'cat' }` is `never` when `petType` is a TypeScript enum.
     name: 'discriminatorSharedEnum',
     config: {
       root: __dirname,

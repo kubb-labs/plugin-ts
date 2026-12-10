@@ -181,13 +181,8 @@ export function buildParams({ params, serializedExamples }: BuildParamsOptions):
  */
 export type DiscriminantEnum = {
   property: ast.PropertyNode
-  /**
-   * The ref to the enum schema, such as `#/components/schemas/PetType`.
-   */
   enumRef: ast.RefSchemaNode
-  /**
-   * The enum key of each discriminant value, in order.
-   */
+  /** The enum key of each discriminant value, in order. */
   keys: Array<string>
 }
 

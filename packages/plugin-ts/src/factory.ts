@@ -236,12 +236,6 @@ function applyEnumKeyCasing(key: string, keyCasing: 'screamingSnakeCase' | 'snak
 /**
  * Returns the member name a TypeScript `enum` declaration gives `key`. A numeric key gets the enum name as a prefix,
  * because an enum member name cannot start with a digit.
- *
- * @example
- * ```ts
- * enumMemberName({ key: 'cat', typeName: 'PetType' }) // 'cat'
- * enumMemberName({ key: 1, typeName: 'Level' }) // 'Level_1'
- * ```
  */
 export function enumMemberName({
   key,
