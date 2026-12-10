@@ -1,14 +1,9 @@
 import path from 'node:path'
 
-/**
- * A module a generated file imports from. `root` is the importing file when `path` is a file path to make relative, and `undefined` when `path` is written as given.
- */
+/** A module a generated file imports from. `root` is the importing file when `path` is made relative, else `undefined`. */
 export type RuntimeModule = { path: string; root: string | undefined }
 
-/**
- * Resolves the modules a generated file imports the runtime from. With `importPath` they come from your module, which `runtime: false` or a custom client
- * leaves to provide the headers validator too. Without a written runtime, `securitySchemes` come from the spec's own `spec.ts`.
- */
+/** Resolves where a generated file imports the runtime from: `importPath`, the bundled `.kubb/`, or the spec's `spec.ts` for `securitySchemes`. */
 export function resolveRuntimeModules({
   root,
   file,
