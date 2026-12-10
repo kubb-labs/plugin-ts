@@ -1,6 +1,6 @@
 {
   "name": "@kubb/plugin-ky",
-  "version": "0.7.4",
+  "version": "0.8.0",
   "description": "Generate a slim, type-safe HTTP client with Kubb based on Ky.",
   "keywords": [
     "api-client",
