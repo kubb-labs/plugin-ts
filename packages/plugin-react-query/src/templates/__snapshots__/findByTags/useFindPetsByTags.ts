@@ -13,7 +13,7 @@ import { queryOptions, useQuery } from '@tanstack/react-query'
 
 export const findPetsByTagsQueryKey = ({ query }: Omit<FindPetsByTagsOptions, 'headers'>) => [{ url: '/pet/findByTags' }, ...(query ? [query] : [])] as const
 
-type FindPetsByTagsQueryKey = ReturnType<typeof findPetsByTagsQueryKey>
+export type FindPetsByTagsQueryKey = ReturnType<typeof findPetsByTagsQueryKey>
 
 export function findPetsByTagsQueryOptions(
   { query }: FindPetsByTagsOptions,

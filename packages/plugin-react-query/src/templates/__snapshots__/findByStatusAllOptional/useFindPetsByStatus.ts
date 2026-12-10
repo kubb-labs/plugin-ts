@@ -14,7 +14,7 @@ import { queryOptions, useQuery } from '@tanstack/react-query'
 export const findPetsByStatusQueryKey = ({ query }: Omit<FindPetsByStatusOptions, 'headers'> = {}) =>
   [{ url: '/pet/findByStatus' }, ...(query ? [query] : [])] as const
 
-type FindPetsByStatusQueryKey = ReturnType<typeof findPetsByStatusQueryKey>
+export type FindPetsByStatusQueryKey = ReturnType<typeof findPetsByStatusQueryKey>
 
 export function findPetsByStatusQueryOptions(
   { query }: FindPetsByStatusOptions = {},

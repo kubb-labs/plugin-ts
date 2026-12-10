@@ -14,7 +14,7 @@ import { infiniteQueryOptions, useInfiniteQuery } from '@tanstack/react-query'
 export const findPetsByTagsInfiniteQueryKey = ({ query }: Omit<FindPetsByTagsOptions, 'headers'>) =>
   [{ url: '/pet/findByTags', infinite: true }, ...(query ? [query] : [])] as const
 
-type FindPetsByTagsInfiniteQueryKey = ReturnType<typeof findPetsByTagsInfiniteQueryKey>
+export type FindPetsByTagsInfiniteQueryKey = ReturnType<typeof findPetsByTagsInfiniteQueryKey>
 
 export function findPetsByTagsInfiniteQueryOptions(
   { query }: FindPetsByTagsOptions,

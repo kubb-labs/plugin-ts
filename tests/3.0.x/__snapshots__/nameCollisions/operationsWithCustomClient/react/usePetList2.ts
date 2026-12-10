@@ -12,7 +12,7 @@ import { queryOptions, useQuery } from '@tanstack/react-query'
 
 export const petList2QueryKey = () => [{ url: '/pets/second' }] as const
 
-type PetList2QueryKey = ReturnType<typeof petList2QueryKey>
+export type PetList2QueryKey = ReturnType<typeof petList2QueryKey>
 
 export function petList2QueryOptions(config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>> = {}) {
   const queryKey = petList2QueryKey()

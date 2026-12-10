@@ -102,6 +102,7 @@ export function createQueryTemplate({ variant }: { variant: QueryTemplateVariant
             tsResolver={hook.tsResolver}
             transformer={ctx.options.queryKey}
             variant={variant}
+            exportType
           />
 
           {infiniteOptions ? (

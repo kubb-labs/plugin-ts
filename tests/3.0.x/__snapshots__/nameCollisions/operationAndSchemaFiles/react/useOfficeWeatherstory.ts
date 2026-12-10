@@ -12,7 +12,7 @@ import { queryOptions, useQuery } from '@tanstack/react-query'
 
 export const officeWeatherstoryQueryKey = () => [{ url: '/stories' }] as const
 
-type OfficeWeatherstoryQueryKey = ReturnType<typeof officeWeatherstoryQueryKey>
+export type OfficeWeatherstoryQueryKey = ReturnType<typeof officeWeatherstoryQueryKey>
 
 export function officeWeatherstoryQueryOptions(config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>> = {}) {
   const queryKey = officeWeatherstoryQueryKey()

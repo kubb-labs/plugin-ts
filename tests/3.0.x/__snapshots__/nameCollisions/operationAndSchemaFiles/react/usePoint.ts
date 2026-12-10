@@ -21,7 +21,7 @@ type PointOptions = {
 
 export const pointQueryKey = ({ path }: Omit<PointOptions, 'headers'>) => [{ url: '/points/:id', params: path }] as const
 
-type PointQueryKey = ReturnType<typeof pointQueryKey>
+export type PointQueryKey = ReturnType<typeof pointQueryKey>
 
 export function pointQueryOptions({ path }: PointOptions, config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>> = {}) {
   const queryKey = pointQueryKey({ path })
