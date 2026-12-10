@@ -69,6 +69,7 @@ Each plugin ships its docs in `packages/<name>/docs/`. The registry reads the fo
   | Required | `false`       |
   | Default  | `'docs.html'` |
   ```
+
 - `docs/guides/<id>.md`: one how-to guide per file, in file name order.
 - Every file starts with a `# Title` line and a one-paragraph description. Use no frontmatter or raw HTML, and write links as absolute `https://kubb.dev/...` URLs.
 - Registry metadata (display name, category, icon, maintainers, dependencies, runtime dependencies, compatibility) lives in `kubb-extension.json`. If the generated code imports a library, list it under `runtimeDependencies` with a range inside the plugin's optional peer range. Leave out libraries a project keeps in `devDependencies`, such as `msw`, `cypress`, and `@faker-js/faker`.
