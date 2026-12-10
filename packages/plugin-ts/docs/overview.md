@@ -1,8 +1,6 @@
 # TypeScript
 
-The TypeScript plugin generates a type for every schema in your OpenAPI spec and the request, response, and parameter types of each operation.
-
-Other Kubb plugins import these types, so Kubb runs this plugin before them, whatever the order of `plugins`.
+The TypeScript plugin generates a type for every schema in your OpenAPI spec and the request, response, and parameter types of each operation. Other Kubb plugins import these types, so Kubb runs this plugin before them, whatever the order of `plugins`.
 
 ## Setup
 

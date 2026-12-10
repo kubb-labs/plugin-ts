@@ -1,34 +1,28 @@
 # Options
 
-Pass these options to `pluginTs()`. Shared options list only their default here and link to [Shared plugin options](https://kubb.dev/docs/5.x/reference/plugin-options).
+Pass these options to `pluginTs()`. It also takes the shared [`group`](https://kubb.dev/docs/5.x/reference/plugin-options#group), [`include`](https://kubb.dev/docs/5.x/reference/plugin-options#include), [`exclude`](https://kubb.dev/docs/5.x/reference/plugin-options#exclude), [`override`](https://kubb.dev/docs/5.x/reference/plugin-options#override), and [`macros`](https://kubb.dev/docs/5.x/reference/plugin-options#macros) options with their shared defaults.
 
 ## Options overview
 
-| Option                                                                    | Purpose                                                                              | Default                                                                               |
-| ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------- |
-| [`output`](https://kubb.dev/docs/5.x/reference/plugin-options#output)     | Where files are written.                                                             | `{ path: 'types', barrel: { type: 'named' } }`                                        |
-| [`group`](https://kubb.dev/docs/5.x/reference/plugin-options#group)       | Split output by tag or path.                                                         | None                                                                                  |
-| [`enum`](#enum)                                                           | How enums are generated and named.                                                   | `{ type: 'asConst', constCasing: 'camelCase', typeSuffix: 'Key', keyCasing: 'none' }` |
-| ↳ [`enum.type`](#enumtype)                                                | Representation of each enum.                                                         | `'asConst'`                                                                           |
-| ↳ [`enum.constCasing`](#enumconstcasing)                                  | Casing of the `as const` object.                                                     | `'camelCase'`                                                                         |
-| ↳ [`enum.typeSuffix`](#enumtypesuffix)                                    | Suffix of the companion type.                                                        | `'Key'`                                                                               |
-| ↳ [`enum.keyCasing`](#enumkeycasing)                                      | Casing of enum keys.                                                                 | `'none'`                                                                              |
-| [`syntaxType`](#syntaxtype)                                               | Type aliases or interfaces for object schemas.                                       | `'type'`                                                                              |
-| [`optionalType`](#optionaltype)                                           | How optional properties are written.                                                 | `'questionToken'`                                                                     |
-| [`arrayType`](#arraytype)                                                 | `Type[]` or `Array<Type>`.                                                           | `'array'`                                                                             |
-| [`operations`](#operations)                                               | Per-operation type files, or inline types in consumers.                              | `'inline'`                                                                            |
-| [`printer`](#printer)                                                     | Replace the handler for a schema type.                                               | None                                                                                  |
-| [`include`](https://kubb.dev/docs/5.x/reference/plugin-options#include)   | Keep only operations and schemas that match.                                         | None                                                                                  |
-| [`exclude`](https://kubb.dev/docs/5.x/reference/plugin-options#exclude)   | Skip operations and schemas that match.                                              | `[]`                                                                                  |
-| [`override`](https://kubb.dev/docs/5.x/reference/plugin-options#override) | Apply different options per pattern.                                                 | `[]`                                                                                  |
-| [`resolver`](https://kubb.dev/docs/5.x/reference/plugin-options#resolver) | Customize generated names and file paths. See [resolver members](#resolver-members). | `resolverTs`                                                                          |
-| [`macros`](https://kubb.dev/docs/5.x/reference/plugin-options#macros)     | Rewrite AST nodes before printing.                                                   | `[]`                                                                                  |
+| Option                                                                    | Purpose                                                                              | Default                                        |
+| ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ | ---------------------------------------------- |
+| [`output`](https://kubb.dev/docs/5.x/reference/plugin-options#output)     | Where files are written.                                                             | `{ path: 'types', barrel: { type: 'named' } }` |
+| [`enum.type`](#enumtype)                                                  | Representation of each enum.                                                         | `'asConst'`                                    |
+| [`enum.constCasing`](#enumconstcasing)                                    | Casing of the `as const` object.                                                     | `'camelCase'`                                  |
+| [`enum.typeSuffix`](#enumtypesuffix)                                      | Suffix of the companion type.                                                        | `'Key'`                                        |
+| [`enum.keyCasing`](#enumkeycasing)                                        | Casing of enum keys.                                                                 | `'none'`                                       |
+| [`syntaxType`](#syntaxtype)                                               | Type aliases or interfaces for object schemas.                                       | `'type'`                                       |
+| [`optionalType`](#optionaltype)                                           | How optional properties are written.                                                 | `'questionToken'`                              |
+| [`arrayType`](#arraytype)                                                 | `Type[]` or `Array<Type>`.                                                           | `'array'`                                      |
+| [`operations`](#operations)                                               | Per-operation type files, or inline types in consumers.                              | `'inline'`                                     |
+| [`printer`](#printer)                                                     | Replace the handler for a schema type.                                               | None                                           |
+| [`resolver`](https://kubb.dev/docs/5.x/reference/plugin-options#resolver) | Customize generated names and file paths. See [resolver members](#resolver-members). | `resolverTs`                                   |
 
 ## Option details
 
 ### enum
 
-How enums are generated and named.
+How enums are generated and named. `constCasing` and `typeSuffix` apply only to `'asConst'`. `keyCasing` also applies to `'enum'` and `'constEnum'`.
 
 |          |                                                                                       |
 | -------- | ------------------------------------------------------------------------------------- |
@@ -36,11 +30,9 @@ How enums are generated and named.
 | Required | `false`                                                                               |
 | Default  | `{ type: 'asConst', constCasing: 'camelCase', typeSuffix: 'Key', keyCasing: 'none' }` |
 
-`constCasing` and `typeSuffix` apply only to `'asConst'`. `keyCasing` also applies to `'enum'` and `'constEnum'`.
-
 #### enum.type
 
-Representation of each enum.
+How enums are written.
 
 |          |                                                                      |
 | -------- | -------------------------------------------------------------------- |
@@ -63,7 +55,7 @@ Writes a `const enum`, inlined at compile time. With `--isolatedModules`, code c
 :::
 
 :::field{name="'literal'"}
-Writes a named union type with no runtime value.
+Writes a named union type with no runtime value, such as `export type PetStatus = 'available' | 'pending' | 'sold'`.
 :::
 
 :::field{name="'inlineLiteral'"}
@@ -72,31 +64,14 @@ Inlines the `'literal'` union of an enum declared on a property. A component enu
 
 ::
 
-::code-group
-
 ```typescript ['asConst' (default)]
 export const petStatus = {
   available: 'available',
-  pending: 'pending',
-  sold: 'sold',
+  // ...
 } as const
 
 export type PetStatusKey = (typeof petStatus)[keyof typeof petStatus]
 ```
-
-```typescript ['enum']
-export enum PetStatus {
-  available = 'available',
-  pending = 'pending',
-  sold = 'sold',
-}
-```
-
-```typescript ['literal']
-export type PetStatus = 'available' | 'pending' | 'sold'
-```
-
-::
 
 #### enum.constCasing
 
@@ -122,17 +97,13 @@ Names the const `PetStatus`, the same as the schema.
 
 #### enum.typeSuffix
 
-Suffix of the companion type when `type` is `'asConst'`. The const name never changes. Set `''` with `constCasing: 'pascalCase'` to name both `PetStatus`.
+Suffix of the companion type, such as `PetStatusValue` with `'Value'`. The const name never changes. Set `''` with `constCasing: 'pascalCase'` to name both `PetStatus`.
 
 |          |          |
 | -------- | -------- |
 | Type     | `string` |
 | Required | `false`  |
 | Default  | `'Key'`  |
-
-```typescript [typeSuffix: 'Value']
-export type PetStatusValue = (typeof petStatus)[keyof typeof petStatus]
-```
 
 #### enum.keyCasing
 
@@ -143,8 +114,6 @@ Casing of enum key names.
 | Type     | `'none' \| 'camelCase' \| 'pascalCase' \| 'snakeCase' \| 'screamingSnakeCase'` |
 | Required | `false`                                                                        |
 | Default  | `'none'`                                                                       |
-
-Keys each casing writes for the enum value `enum value`:
 
 ::field-group
 
@@ -242,7 +211,7 @@ Writes `tags: Array<string>`, which reads better for complex elements.
 
 ### operations
 
-Whether each operation gets a types file with types such as `AddPetOptions`, `AddPetResponses`, and `AddPetStatus200`.
+Whether each operation gets a types file, with types such as `AddPetOptions` and `AddPetStatus200`.
 
 |          |                        |
 | -------- | ---------------------- |
@@ -276,31 +245,19 @@ Replaces the handler for a schema type such as `'integer'` or `'date'`. Each han
 
 ## Resolver members
 
-`resolver` takes one patch or an array of patches, merged over `resolverTs` from left to right. Members you leave out keep the default. Besides the shared `name`, `file`, and `imports` members of [`resolver`](https://kubb.dev/docs/5.x/reference/plugin-options#resolver), `resolverTs` has these:
+`resolver` takes one patch or an array of patches, merged over `resolverTs` from left to right. Next to the shared `name`, `file`, and `imports` [members](https://kubb.dev/docs/5.x/reference/plugin-options#resolver), `resolverTs` has these members. Each returns the name as a string. `node` is the `OperationNode`, `param` the `ParameterNode`, and `statusCode` the `StatusCode`. For `enum.keyName`, `node` is `{ name?: string | null }`.
 
-::code-collapse{name="ResolverTs patch members"}
-
-```typescript [Partial override]
-type ResolverTsPatch = {
-  param?: {
-    name?(node: OperationNode, param: ParameterNode): string    // → 'DeletePetPathPetId'
-    path?(node: OperationNode, param: ParameterNode): string     // → 'GetPetByIdPath'
-    query?(node: OperationNode, param: ParameterNode): string    // → 'FindPetsByStatusQuery'
-    headers?(node: OperationNode, param: ParameterNode): string  // → 'DeletePetHeaders'
-    cookies?(node: OperationNode, param: ParameterNode): string  // → 'GetCookiesCookies'
-  }
-  response?: {
-    status?(node: OperationNode, statusCode: StatusCode): string // → 'ListPetsStatus200'
-    headers?(node: OperationNode, statusCode: StatusCode): string // → 'ListPetsStatus200Headers'
-    options?(node: OperationNode): string                        // → 'ListPetsOptions'
-    responses?(node: OperationNode): string                      // → 'ListPetsResponses'
-    response?(node: OperationNode): string                       // → 'ListPetsResponse'
-    body?(node: OperationNode): string                           // → 'CreatePetBody'
-  }
-  enum?: {
-    keyName?(node: { name?: string | null }, enumTypeSuffix?: string): string // → 'PetStatusKey'
-  }
-}
-```
-
-::
+| Member               | Arguments                 | Example name                 |
+| -------------------- | ------------------------- | ---------------------------- |
+| `param.name`         | `(node, param)`           | `'DeletePetPathPetId'`       |
+| `param.path`         | `(node, param)`           | `'GetPetByIdPath'`           |
+| `param.query`        | `(node, param)`           | `'FindPetsByStatusQuery'`    |
+| `param.headers`      | `(node, param)`           | `'DeletePetHeaders'`         |
+| `param.cookies`      | `(node, param)`           | `'GetCookiesCookies'`        |
+| `response.status`    | `(node, statusCode)`      | `'ListPetsStatus200'`        |
+| `response.headers`   | `(node, statusCode)`      | `'ListPetsStatus200Headers'` |
+| `response.options`   | `(node)`                  | `'ListPetsOptions'`          |
+| `response.responses` | `(node)`                  | `'ListPetsResponses'`        |
+| `response.response`  | `(node)`                  | `'ListPetsResponse'`         |
+| `response.body`      | `(node)`                  | `'CreatePetBody'`            |
+| `enum.keyName`       | `(node, enumTypeSuffix?)` | `'PetStatusKey'`             |

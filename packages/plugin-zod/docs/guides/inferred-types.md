@@ -1,71 +1,32 @@
 # Infer TypeScript types from Zod schemas
 
-Set `inferred` to export a `z.infer` type next to each Zod schema, or `z.input` and `z.output` types for codecs, so you can skip `@kubb/plugin-ts`.
+Set `inferred` to export a type next to each Zod schema, so you can skip `@kubb/plugin-ts`.
 
 ## Turn on inferred types
 
-With `inferred: true`, each schema gets a `z.infer` type named with the PascalCase schema name plus `SchemaType`, so `petSchema` gets `PetSchemaType`.
-
-::code-group
-
-```typescript [kubb.config.ts]
-import { pluginZod } from '@kubb/plugin-zod'
-
-pluginZod({ inferred: true })
-```
+With `pluginZod({ inferred: true })`, each schema gets a `z.infer` type named with the PascalCase schema name plus `SchemaType`:
 
 ```typescript [src/gen/zod/petSchema.ts]
-export const petSchema = z.object({
-  id: z.int(),
-  name: z.string(),
-})
+export const petSchema = z.object({ id: z.int(), name: z.string() })
 
 export type PetSchemaType = z.infer<typeof petSchema>
 ```
-
-::
 
 To rename the types, see [Prefix inferred types](https://kubb.dev/extensions/kubb-labs/plugin-zod/guides/customization#prefix-inferred-types).
 
 ## Type codecs on each side
 
-With `inferred: 'codec'`, Kubb writes `z.input<typeof schema>` for request schemas (bodies and params) and `z.output<typeof schema>` for response schemas.
-
-- Use it with codecs: a request takes the domain value, such as a `Date`, which the schema encodes. A response returns the decoded value.
-- Clients and query hooks take their operation types from these instead of `@kubb/plugin-ts`.
-- `'direction'` is the deprecated name for `'codec'`.
+With `inferred: 'codec'`, Kubb writes `z.input<typeof schema>` for request schemas (bodies and params) and `z.output<typeof schema>` for response schemas. A request takes the domain value, such as a `Date`, and a response returns the decoded value. Clients and query hooks take their operation types from these instead of `@kubb/plugin-ts`. `'direction'` is the deprecated name for `'codec'`.
 
 > [!WARNING]
-> With `'codec'`, set `validator: { request: 'zod', params: 'zod' }` in [`@kubb/plugin-fetch`](https://kubb.dev/extensions/kubb-labs/plugin-fetch/options#validator) or [`@kubb/plugin-axios`](https://kubb.dev/extensions/kubb-labs/plugin-axios/options#validator). Without request validation, the client sends the domain value unencoded.
+> With `'codec'`, set `validator: { request: 'zod', params: 'zod' }` in [`@kubb/plugin-fetch`](https://kubb.dev/extensions/kubb-labs/plugin-fetch/options#validator) or [`@kubb/plugin-axios`](https://kubb.dev/extensions/kubb-labs/plugin-axios/options#validator), or the client sends the domain value unencoded.
 
-When a [printer](https://kubb.dev/extensions/kubb-labs/plugin-zod/options#printer) handler returns a different expression per `this.options.direction`, Kubb also writes an `${name}InputSchema` for request bodies, `$ref`s included. Its type gets the `InputSchemaType` suffix:
-
-```typescript [src/gen/zod/slotSchema.ts]
-export type SlotSchemaType = z.output<typeof slotSchema>
-
-export type SlotInputSchemaType = z.input<typeof slotInputSchema>
-```
-
-See [Encode custom types](https://kubb.dev/extensions/kubb-labs/plugin-zod/guides/customization#encode-custom-types) for a full example.
+When a [printer](https://kubb.dev/extensions/kubb-labs/plugin-zod/options#printer) handler returns a different expression per `this.options.direction`, Kubb also writes an `${name}InputSchema` for request bodies, `$ref`s included, typed as `SlotInputSchemaType = z.input<typeof slotInputSchema>`. See [Encode custom types](https://kubb.dev/extensions/kubb-labs/plugin-zod/guides/customization#encode-custom-types).
 
 ## Response types per status code
 
-`inferred` also writes a `ResponsesSchema` per operation, with one schema per status code, and its type.
+`inferred` also writes a `ResponsesSchema` per operation, such as `listPetsResponsesSchema = z.object({ '200': listPetsStatus200Schema })`, with its `ListPetsResponsesSchemaType`. [`@kubb/plugin-fetch`](https://kubb.dev/extensions/kubb-labs/plugin-fetch) and [`@kubb/plugin-axios`](https://kubb.dev/extensions/kubb-labs/plugin-axios) key their `RequestResult` on it when `@kubb/plugin-ts` is absent.
 
-```typescript [src/gen/zod/listPetsSchema.ts]
-export const listPetsResponsesSchema = z.object({
-  '200': listPetsStatus200Schema,
-})
+## Type guards
 
-export type ListPetsResponsesSchemaType = z.infer<typeof listPetsResponsesSchema>
-```
-
-[`@kubb/plugin-fetch`](https://kubb.dev/extensions/kubb-labs/plugin-fetch) and [`@kubb/plugin-axios`](https://kubb.dev/extensions/kubb-labs/plugin-axios) key their `RequestResult` on it when `@kubb/plugin-ts` is absent.
-
-## Type guards with inferred types
-
-Guards from [`typeGuards`](https://kubb.dev/extensions/kubb-labs/plugin-zod/options#typeguards) (Zod 4.6 or later) narrow to `z.input`, the value before defaults and transforms run. The generated type, such as `PetSchemaType`, is the output type, so call `parse` to get it. With [`mini: true`](https://kubb.dev/extensions/kubb-labs/plugin-zod/options#mini), the guards call `z.validate` and `z.parse`.
-
-```typescript [src/gen/zod/petSchema.ts]
-export const isPet = (data: unknown): data is z.input<typeof petSchema> => petSchema.validate(data)
-```
+Guards from [`typeGuards`](https://kubb.dev/extensions/kubb-labs/plugin-zod/options#typeguards) (Zod 4.6 or later) narrow to `z.input`, the value before defaults and transforms run. Call `parse` for the output type, such as `PetSchemaType`. With [`mini: true`](https://kubb.dev/extensions/kubb-labs/plugin-zod/options#mini), the guards call `z.validate` and `z.parse`.

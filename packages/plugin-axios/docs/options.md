@@ -1,34 +1,32 @@
 # Options
 
-Pass these options to `pluginAxios()`. Shared options link to [Shared plugin options](https://kubb.dev/docs/5.x/reference/plugin-options).
+Options of `pluginAxios()`. Shared options link to [Shared plugin options](https://kubb.dev/docs/5.x/reference/plugin-options).
 
 ## Options overview
 
-| Option                                                                    | Purpose                                                     | Default                                          |
-| ------------------------------------------------------------------------- | ----------------------------------------------------------- | ------------------------------------------------ |
-| [`output`](https://kubb.dev/docs/5.x/reference/plugin-options#output)     | Where files are written.                                    | `{ path: 'clients', barrel: { type: 'named' } }` |
-| [`group`](https://kubb.dev/docs/5.x/reference/plugin-options#group)       | Split output by tag or path.                                | None                                             |
-| [`baseURL`](#baseurl)                                                     | Base URL the client starts with.                            | None                                             |
-| [`importPath`](#importpath)                                               | Module the operations import the client from.               | `.kubb/client.ts`                                |
-| [`throwOnErrorDefault`](#throwonerrordefault)                             | Throw on a non-2xx response unless a call says otherwise.   | `true`                                           |
-| [`validator`](#validator)                                                 | Validate requests and responses with Zod or Valibot.        | `false`                                          |
-| [`auth`](#auth)                                                           | How generated functions take `auth`.                        | None                                             |
-| [`auth.mode`](#auth)                                                      | Optional `auth`, or required when a token is needed.        | `'optional'`                                     |
-| [`returnType`](#returntype)                                               | What a call resolves to.                                    | `'full'`                                         |
-| [`sdk`](#sdk)                                                             | Generate classes instead of standalone functions.           | None                                             |
-| [`sdk.mode`](#sdk)                                                        | One class per tag, or one class with every operation.       | `'tag'`                                          |
-| [`sdk.name`](#sdk)                                                        | Name and file of the root or flat class.                    | None, or `'sdk'` with `mode: 'flat'`             |
-| [`include`](https://kubb.dev/docs/5.x/reference/plugin-options#include)   | Keep only operations that match.                            | None                                             |
-| [`exclude`](https://kubb.dev/docs/5.x/reference/plugin-options#exclude)   | Skip operations that match.                                 | `[]`                                             |
-| [`override`](https://kubb.dev/docs/5.x/reference/plugin-options#override) | Options per pattern, except `throwOnErrorDefault`.          | `[]`                                             |
-| [`resolver`](https://kubb.dev/docs/5.x/reference/plugin-options#resolver) | Generated names and paths, plus the [SDK names](#resolver). | `resolverClient`                                 |
-| [`macros`](https://kubb.dev/docs/5.x/reference/plugin-options#macros)     | Rewrite AST nodes before printing.                          | `[]`, run after the built-in client macros       |
+| Option                                                                    | Purpose                                            | Default                                          |
+| ------------------------------------------------------------------------- | -------------------------------------------------- | ------------------------------------------------ |
+| [`output`](https://kubb.dev/docs/5.x/reference/plugin-options#output)     | Where files are written.                           | `{ path: 'clients', barrel: { type: 'named' } }` |
+| [`group`](https://kubb.dev/docs/5.x/reference/plugin-options#group)       | Split output by tag or path.                       | None                                             |
+| [`baseURL`](#baseurl)                                                     | Base URL the client starts with.                   | None                                             |
+| [`importPath`](#importpath)                                               | Module the operations import the client from.      | `.kubb/client.ts`                                |
+| [`throwOnErrorDefault`](#throwonerrordefault)                             | Throw on a non-2xx response by default.            | `true`                                           |
+| [`validator`](#validator)                                                 | Validate with Zod or Valibot.                      | `false`                                          |
+| [`auth`](#auth)                                                           | How generated functions take `auth`.               | `{ mode: 'optional' }`                           |
+| [`returnType`](#returntype)                                               | What a call resolves to.                           | `'full'`                                         |
+| [`sdk`](#sdk)                                                             | Generate classes.                                  | None, `mode: 'tag'` when set                     |
+| [`sdk.name`](#sdk)                                                        | Root or flat class name.                           | None, or `'sdk'` with `mode: 'flat'`             |
+| [`include`](https://kubb.dev/docs/5.x/reference/plugin-options#include)   | Keep only operations that match.                   | None                                             |
+| [`exclude`](https://kubb.dev/docs/5.x/reference/plugin-options#exclude)   | Skip operations that match.                        | `[]`                                             |
+| [`override`](https://kubb.dev/docs/5.x/reference/plugin-options#override) | Options per pattern, except `throwOnErrorDefault`. | `[]`                                             |
+| [`resolver`](https://kubb.dev/docs/5.x/reference/plugin-options#resolver) | Names and paths, plus [SDK names](#resolver).      | `resolverClient`                                 |
+| [`macros`](https://kubb.dev/docs/5.x/reference/plugin-options#macros)     | Rewrite AST nodes.                                 | `[]`, run after the built-in client macros       |
 
 ## Option details
 
 ### baseURL
 
-The base URL the client starts with. `client.setConfig({ baseURL })` replaces it at runtime.
+The base URL the client starts with. `client.setConfig({ baseURL })` replaces it at runtime, and the spec's top-level `servers` URL is never used. See [Set the base URL](https://kubb.dev/extensions/kubb-labs/plugin-axios/guides/configure-requests#set-the-base-url).
 
 |          |          |
 | -------- | -------- |
@@ -41,30 +39,16 @@ A `${...}` interpolation becomes a template literal, so it reads the environment
 pluginAxios({ baseURL: '${process.env.API_URL}' })
 ```
 
-> [!NOTE]
-> The spec's top-level `servers` URL is never used. See [Set the base URL](https://kubb.dev/extensions/kubb-labs/plugin-axios/guides/configure-requests#set-the-base-url).
-
 ### importPath
 
-The module the generated operations import the client from, used verbatim. Kubb still writes the `.kubb/` runtime, including `config.ts`. Your module re-exports it and replaces only what you need, such as a configured `client`.
+The module the generated operations import the client from, used verbatim. It must resolve from each generated file, such as `'../../client'` from `src/gen/clients/` to `src/client.ts`, a package name, or an alias.
 
 |          |          |
 | -------- | -------- |
 | Type     | `string` |
 | Required | `false`  |
 
-The specifier must resolve from each generated file, so use a relative path, a package name, or an alias:
-
-```typescript
-pluginAxios({ importPath: '../../client' }) // from src/gen/clients/ to src/client.ts
-```
-
-```typescript
-// src/client.ts
-export * from './gen/.kubb/client.ts'
-```
-
-The module must export everything `.kubb/client.ts` exports, so start from `export *`. This module configures the client once, narrows `throwOnError` to `true`, and uses its own error type:
+Your module must export everything `.kubb/client.ts` exports, so start from `export *` and replace only what you need. This one configures the client, narrows `throwOnError` to `true`, and uses its own error type:
 
 ::code-collapse{name="Custom client module with its own error type"}
 
@@ -83,7 +67,7 @@ export class MyHttpError<TError = unknown> extends Error {
 export const client = createKubbClient({ baseURL: 'https://api.example.com' })
 client.interceptors.error.use((error) => new MyHttpError(error))
 
-// SDK classes call `createClient`, so start every new client from the configured one.
+// SDK classes call `createClient`
 export const createClient: typeof createKubbClient = (config) => client.extend(config)
 
 export type Options<TData extends DataShape, ThrowOnError extends boolean = true, TRequest = NativeRequest, TResponse = NativeResponse> = Omit<
@@ -97,13 +81,13 @@ export type ResponseErrorConfig<TError = unknown> = MyHttpError<TError>
 ::
 
 - Keep the type parameters of `Options`, and write the narrowed field as `ThrowOnError & true`. A plain `throwOnError?: true` does not compile in the generated functions.
-- `ResponseErrorConfig` and `RequestConfig` reach the query hooks only. The generated functions take their result type from the runtime. The error interceptor converts an error only when the call throws.
+- `ResponseErrorConfig` and `RequestConfig` reach the query hooks only, and the error interceptor converts only thrown errors.
 
 To write the whole client yourself, with no `.kubb/` runtime, use [`@kubb/plugin-client`](https://kubb.dev/extensions/kubb-labs/plugin-client).
 
 ### throwOnErrorDefault
 
-The `throwOnError` a generated function or SDK method uses when the call leaves it out. `override` and `client.setConfig({ throwOnError })` do not change it. Query hooks always pass `throwOnError: true`.
+The `throwOnError` of a call that leaves it out. `override` and `client.setConfig({ throwOnError })` do not change it, and query hooks always pass `true`. See [Set the generated default](https://kubb.dev/extensions/kubb-labs/plugin-axios/guides/error-handling#set-the-generated-default).
 
 |          |           |
 | -------- | --------- |
@@ -111,15 +95,9 @@ The `throwOnError` a generated function or SDK method uses when the call leaves 
 | Required | `false`   |
 | Default  | `true`    |
 
-```typescript
-// with pluginAxios({ throwOnErrorDefault: false })
-const result = await getPetById({ path: { petId: 1 } })
-if (result.error !== undefined) console.error(result.status, result.error)
-```
-
 ### validator
 
-Checks requests and responses against the schemas of `@kubb/plugin-zod` or `@kubb/plugin-valibot`. Add `pluginZod()` for `'zod'` or `pluginValibot()` for `'valibot'`. A value that fails its schema throws a `ValidationError`.
+Checks requests and responses against the schemas of `@kubb/plugin-zod` or `@kubb/plugin-valibot`, so add `pluginZod()` or `pluginValibot()`.
 
 |          |                                                                   |
 | -------- | ----------------------------------------------------------------- |
@@ -130,7 +108,7 @@ Checks requests and responses against the schemas of `@kubb/plugin-zod` or `@kub
 ::field-group
 
 :::field{name="false"}
-Default value. No validation. The response is cast to the generated type.
+Default. No validation. The response is cast to the generated type.
 :::
 
 :::field{name="'zod'"}
@@ -142,29 +120,20 @@ Works as `'zod'`, with the schemas of `@kubb/plugin-valibot`.
 :::
 
 :::field{name="{ request?, params?, response? }"}
-Opts in per part, with `'zod'` or `'valibot'` as the value. Use one library for every part. `request` checks the body and `params` the path, query, header, and cookie params before the send. `response` works as `'zod'`.
+Opts in per part, with one library for every part. `request` checks the body and `params` the path, query, header, and cookie params before the send.
 :::
 
 ::
 
-```typescript [kubb.config.ts]
-import { defineConfig } from 'kubb/config'
-import { pluginTs } from '@kubb/plugin-ts'
-import { pluginZod } from '@kubb/plugin-zod'
-import { pluginAxios } from '@kubb/plugin-axios'
-
-export default defineConfig({
-  input: './petStore.yaml',
-  output: { path: './src/gen' },
-  plugins: [pluginTs(), pluginZod(), pluginAxios({ validator: { request: 'zod', params: 'zod', response: 'zod' } })],
-})
+```typescript
+plugins: [pluginTs(), pluginZod(), pluginAxios({ validator: { request: 'zod', params: 'zod', response: 'zod' } })]
 ```
 
-See [Turn validation off at runtime](https://kubb.dev/extensions/kubb-labs/plugin-axios/guides/error-handling#turn-validation-off-at-runtime) and [Parameter validation](https://kubb.dev/extensions/kubb-labs/plugin-axios/guides/serialization#parameter-validation).
+See [Validation failures](https://kubb.dev/extensions/kubb-labs/plugin-axios/guides/error-handling#validation-failures) and [Turn validation off at runtime](https://kubb.dev/extensions/kubb-labs/plugin-axios/guides/error-handling#turn-validation-off-at-runtime).
 
 ### auth
 
-Sets how generated functions take the `auth` option.
+How generated functions take `auth`. SDK classes take it in their constructor instead.
 
 |          |                                       |
 | -------- | ------------------------------------- |
@@ -174,22 +143,14 @@ Sets how generated functions take the `auth` option.
 ::field-group
 
 :::field{name="mode: 'optional'"}
-Default value. Every generated function takes `auth` as an optional option. Use it when `client.setConfig({ auth })` supplies the token, and with the query plugins, which pass a partial config.
+Default. Every function takes an optional `auth`, for when `client.setConfig({ auth })` supplies the token, and for the query plugins.
 :::
 
 :::field{name="mode: 'required'"}
-A function whose operation needs a security scheme takes `auth` as a required option, so leaving it out fails at compile time. An operation without `security`, or one that allows `{}` (anonymous access), keeps it optional.
+A function whose operation needs a security scheme requires `auth`, so leaving it out fails at compile time. An operation without `security`, or that allows `{}`, keeps it optional.
 :::
 
 ::
-
-SDK classes take `auth` in their constructor and ignore this option.
-
-```ts
-// with pluginAxios({ auth: { mode: 'required' } })
-await addPet({ body, auth: () => getToken() })
-await addPet({ body }) // Type error: `auth` is missing
-```
 
 ### returnType
 
@@ -204,7 +165,7 @@ What a generated function or SDK method resolves to. The query plugins and `@kub
 ::field-group
 
 :::field{name="'full'"}
-Default value. The full result: `{ status, data, error, contentType, headers, request, response }`.
+Default. The full result: `{ status, data, error, contentType, headers, request, response }`.
 :::
 
 :::field{name="'data'"}
@@ -213,17 +174,11 @@ The success body. With `throwOnError: false`, the full result, so the caller can
 
 ::
 
-```typescript
-pluginAxios({ returnType: 'data' })
-
-const pet = await getPetById({ path: { petId: 1 } }) // Pet, not { status, data, ... }
-```
-
 See [Read headers with `returnType: 'data'`](https://kubb.dev/extensions/kubb-labs/plugin-axios/guides/error-handling#read-headers-with-returntype-data).
 
 ### sdk
 
-Generates classes instead of standalone functions. Each instance builds its own client from its config, so two environments are two instances.
+Generates classes whose methods work as the standalone functions. Each instance builds its own client.
 
 |          |                                             |
 | -------- | ------------------------------------------- |
@@ -233,7 +188,7 @@ Generates classes instead of standalone functions. Each instance builds its own 
 ::field-group
 
 :::field{name="mode: 'tag'"}
-Default value. One class per tag, such as `PetClient`. With `name`, a root class also shares one client with every tag: `new PetStore(config).pet.getPetById(...)`. Throws [`KUBB_INVALID_PLUGIN_OPTIONS`](https://kubb.dev/docs/5.x/reference/diagnostics#kubb-invalid-plugin-options) with single-file output.
+Default. One class per tag, such as `PetClient`. With `name`, a root class shares one client with every tag. Throws [`KUBB_INVALID_PLUGIN_OPTIONS`](https://kubb.dev/docs/5.x/reference/diagnostics#kubb-invalid-plugin-options) with single-file output.
 :::
 
 :::field{name="mode: 'flat'"}
@@ -242,22 +197,14 @@ One class named by `name`, with every operation as a method. Without `name`, the
 
 ::
 
-Methods take the same options and return the same result as the standalone functions. Interceptors on the root class's `client` reach every tag:
-
-```typescript
-const api = new PetStore({ baseURL: 'https://petstore.swagger.io/v2' })
-api.client.interceptors.request.use((request) => request)
-await api.pet.getPetById({ path: { petId: 1 } })
-
-const pets = new PetClient(api.client) // a tag class also accepts an existing client
-```
+With `const api = new PetStore(config)`, call `api.pet.getPetById(...)`. Interceptors on `api.client` reach every tag, and `new PetClient(api.client)` reuses that client.
 
 > [!WARNING]
 > The query plugins and `@kubb/plugin-mcp` call the standalone functions, so leave `sdk` unset for them.
 
 ### resolver
 
-Adds three members to the shared [`resolver`](https://kubb.dev/docs/5.x/reference/plugin-options#resolver). Members you leave out keep `resolverClient`. Pass an array to merge several patches over `resolverClient`, left to right.
+Adds three members to the shared [`resolver`](https://kubb.dev/docs/5.x/reference/plugin-options#resolver). Members you leave out keep `resolverClient`, and an array merges several patches over it, left to right.
 
 |          |                                 |
 | -------- | ------------------------------- |

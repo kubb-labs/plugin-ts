@@ -1,34 +1,20 @@
 # Coerce input with Valibot
 
-Set `coercion` to convert form data and query strings before Valibot validates them, and see which checks each key changes.
+Set `coercion` to convert form data and query strings before Valibot validates them.
 
 ## Turn on coercion
 
-Pass `true` to coerce strings, numbers, and dates, or an object to pick the primitives. A coerced schema starts from `v.unknown()` and converts with a `to*` action, such as Valibot's [toNumber](https://valibot.dev/api/toNumber/).
-
-::code-group
-
 ```typescript [kubb.config.ts]
-import { pluginValibot } from '@kubb/plugin-valibot'
-
 pluginValibot({ coercion: { numbers: true } })
 ```
 
-```typescript [Before]
-limit: v.optional(v.pipe(v.number(), v.integer())),
-```
+A coerced schema starts from `v.unknown()` and converts with a `to*` action, such as Valibot's [toNumber](https://valibot.dev/api/toNumber/).
 
-```typescript [After]
-limit: v.optional(v.pipe(v.unknown(), v.toNumber(), v.integer())),
-```
-
-::
-
-| Value                            | Effect                                                                                                                                                                                                  |
-| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `false` (default)                | No coercion, except `format: int64` fields, which use `v.toBigint()` because JSON holds a number or a string. With the adapter's `integerType: 'number'`, they print `v.pipe(v.number(), v.integer())`. |
-| `true`                           | Coerces strings, numbers, and dates with `v.toString()`, `v.toNumber()`, and `v.toDate()`.                                                                                                              |
-| `{ dates?, strings?, numbers? }` | Coerces only the primitives you pick.                                                                                                                                                                   |
+| Value                            | Effect                                                                                                                                                                                           |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `false` (default)                | No coercion. `format: int64` fields still use `v.toBigint()`, because JSON holds a number or a string. With the adapter's `integerType: 'number'`, they print `v.pipe(v.number(), v.integer())`. |
+| `true`                           | Coerces strings, numbers, and dates with `v.toString()`, `v.toNumber()`, and `v.toDate()`.                                                                                                       |
+| `{ dates?, strings?, numbers? }` | Coerces only the primitives you pick.                                                                                                                                                            |
 
 ## Coerce strings
 
@@ -42,7 +28,6 @@ limit: v.optional(v.pipe(v.unknown(), v.toNumber(), v.integer())),
 `numbers` prints number and integer fields as `v.pipe(v.unknown(), v.toNumber())`.
 
 - Integers keep `v.integer()`. `format: int8`, `int16`, `int32`, and their `uint` forms keep the `v.minValue()` and `v.maxValue()` of their range.
-- `format: int64` fields typed as `bigint`, the adapter default, keep `v.toBigint()` with or without this option.
 
 ## Coerce dates
 

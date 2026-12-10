@@ -13,7 +13,7 @@
 
 ### output
 
-Where the HTML file is written. Unlike the shared `output` option, it takes only `path`.
+Unlike the shared `output` option, it takes only `path`.
 
 |          |                         |
 | -------- | ----------------------- |

@@ -1,33 +1,28 @@
 # Vue Query
 
-The Vue Query plugin generates TanStack Query `queryOptions` factories, query and mutation keys, and optional composables from your OpenAPI spec.
-
-- `hooks: true` adds `useQuery` and `useMutation` composables that take reactive parameters, with infinite variants on request.
-- The plugin ships no HTTP client. Each helper calls a function of your client plugin.
+The Vue Query plugin generates TanStack Query `queryOptions` factories and cache keys from your OpenAPI spec, plus optional `useQuery` and `useMutation` composables with reactive parameters and infinite variants.
 
 ## Setup
 
-- Add `@kubb/plugin-ts`, or `pluginZod({ inferred: 'codec' })` with `zod` v4 in the app.
-- Add one client plugin: `@kubb/plugin-fetch`, `@kubb/plugin-axios`, `@kubb/plugin-ky`, or `@kubb/plugin-client`. Leave `sdk` unset on it, so it keeps the standalone functions the composables call.
+- Add `@kubb/plugin-ts`, or `pluginZod({ inferred: 'codec' })` with `zod` v4.
+- Add one client plugin: `@kubb/plugin-fetch`, `@kubb/plugin-axios`, `@kubb/plugin-ky`, or `@kubb/plugin-client`. Leave `sdk` unset on it so the composables can call its standalone functions.
 - Install `@tanstack/vue-query` 5.41 or a later v5 release and `vue` 3.3 or later in the app.
-- Set the base URL, auth, and `validator` on the client plugin. With `@kubb/plugin-client`, the base URL lives in your client module.
+- Set the base URL, auth, and `validator` on the client plugin.
 
 ## Options worth knowing
 
-| Option              | What it does                                                                                     |
-| ------------------- | ------------------------------------------------------------------------------------------------ |
-| `client`            | Picks `'fetch'`, `'axios'`, `'ky'`, or `'client'` when several client plugins are registered.    |
-| `hooks`             | Adds the `use*` composables. `infinite` needs it.                                                |
-| `query`, `mutation` | Which HTTP methods become queries and mutations. `false` skips them.                             |
-| `infinite`          | Adds infinite queries to operations with the `infinite.queryParam` parameter, `'id'` by default. |
+| Option     | What it does                                                              |
+| ---------- | ------------------------------------------------------------------------- |
+| `client`   | Picks the client plugin when several are registered.                      |
+| `hooks`    | Adds `use*` composables, which `infinite` needs.                          |
+| `infinite` | Infinite queries for operations with the `infinite.queryParam` parameter. |
 
 ## Example
 
-This config generates composables that call the Fetch client.
+This config generates composables that call the Fetch client:
 
 ```typescript [kubb.config.ts]
 import { defineConfig } from 'kubb/config'
-import { adapterOas } from '@kubb/adapter-oas'
 import { pluginTs } from '@kubb/plugin-ts'
 import { pluginFetch } from '@kubb/plugin-fetch'
 import { pluginVueQuery } from '@kubb/plugin-vue-query'
@@ -35,13 +30,8 @@ import { pluginVueQuery } from '@kubb/plugin-vue-query'
 export default defineConfig({
   input: './petStore.yaml',
   output: { path: './src/gen' },
-  adapter: adapterOas({ integerType: 'number' }),
-  plugins: [
-    pluginTs(),
-    pluginFetch(),
-    pluginVueQuery({ hooks: true }),
-  ],
+  plugins: [pluginTs(), pluginFetch(), pluginVueQuery({ hooks: true })],
 })
 ```
 
-[Options](https://kubb.dev/extensions/kubb-labs/plugin-vue-query/options) lists every option. Next, [call operations](https://kubb.dev/extensions/kubb-labs/plugin-vue-query/guides/calling-operations).
+Next, [call operations](https://kubb.dev/extensions/kubb-labs/plugin-vue-query/guides/calling-operations).

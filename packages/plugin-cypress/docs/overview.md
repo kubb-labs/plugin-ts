@@ -1,8 +1,6 @@
 # Cypress
 
-The Cypress plugin generates a typed `cy.request()` helper for each operation in your OpenAPI spec. A helper returns `Cypress.Chainable<{Operation}Response>`.
-
-Each helper takes grouped `path`, `query`, `headers`, `cookies`, and `body` parameters named after the spec.
+The Cypress plugin generates a typed `cy.request()` helper for each operation in your OpenAPI spec. A helper returns `Cypress.Chainable<{Operation}Response>` and takes grouped `path`, `query`, `headers`, `cookies`, and `body` parameters named after the spec.
 
 ## Setup
 

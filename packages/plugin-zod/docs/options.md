@@ -1,13 +1,12 @@
 # Options
 
-Pass these options to `pluginZod()`. Shared options link to [Shared plugin options](https://kubb.dev/docs/5.x/reference/plugin-options).
+Pass these options to `pluginZod()`. It also takes the shared [`group`](https://kubb.dev/docs/5.x/reference/plugin-options#group), [`include`](https://kubb.dev/docs/5.x/reference/plugin-options#include), [`exclude`](https://kubb.dev/docs/5.x/reference/plugin-options#exclude), [`override`](https://kubb.dev/docs/5.x/reference/plugin-options#override), and [`macros`](https://kubb.dev/docs/5.x/reference/plugin-options#macros) options with their shared defaults.
 
 ## Options overview
 
 | Option                                                                    | Purpose                                                                              | Default                                      |
 | ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ | -------------------------------------------- |
 | [`output`](https://kubb.dev/docs/5.x/reference/plugin-options#output)     | Where files are written.                                                             | `{ path: 'zod', barrel: { type: 'named' } }` |
-| [`group`](https://kubb.dev/docs/5.x/reference/plugin-options#group)       | Split output by tag or path.                                                         | None                                         |
 | [`importPath`](#importpath)                                               | Module the generated files import `z` from.                                          | `'zod'`, or `'zod/mini'` with `mini`         |
 | [`inferred`](#inferred)                                                   | Export a type next to each schema.                                                   | `false`                                      |
 | [`coercion`](#coercion)                                                   | Coerce input before validation.                                                      | `false`                                      |
@@ -19,25 +18,19 @@ Pass these options to `pluginZod()`. Shared options link to [Shared plugin optio
 | [`mini`](#mini)                                                           | Generate Zod Mini schemas.                                                           | `false`                                      |
 | [`typeGuards`](#typeguards)                                               | Generate `is*` type guards and `assert*` assertions.                                 | `false`                                      |
 | [`printer`](#printer)                                                     | Replace the handler for a schema type.                                               | None                                         |
-| [`include`](https://kubb.dev/docs/5.x/reference/plugin-options#include)   | Keep only operations and schemas that match.                                         | None                                         |
-| [`exclude`](https://kubb.dev/docs/5.x/reference/plugin-options#exclude)   | Skip operations and schemas that match.                                              | `[]`                                         |
-| [`override`](https://kubb.dev/docs/5.x/reference/plugin-options#override) | Apply different options per pattern.                                                 | `[]`                                         |
 | [`resolver`](https://kubb.dev/docs/5.x/reference/plugin-options#resolver) | Customize generated names and file paths. See [resolver members](#resolver-members). | `resolverZod`                                |
-| [`macros`](https://kubb.dev/docs/5.x/reference/plugin-options#macros)     | Rewrite AST nodes before printing.                                                   | `[]`                                         |
 
 ## Option details
 
 ### importPath
 
-Module the generated files import `z` from, such as your own module that re-exports Zod.
+Module the generated files import `z` from, such as your own module that re-exports Zod. `'zod'` and `'zod/mini'` are imported as `import * as z`. Any other module is imported as `import { z }`, so export `z` by name.
 
 |          |                                 |
 | -------- | ------------------------------- |
 | Type     | `'zod' \| 'zod/mini' \| string` |
 | Required | `false`                         |
 | Default  | `mini ? 'zod/mini' : 'zod'`     |
-
-`'zod'` and `'zod/mini'` are imported as `import * as z`. Any other module is imported as `import { z }`, so export `z` by name.
 
 ### inferred
 
@@ -65,24 +58,12 @@ Deprecated name for `'codec'`.
 
 ::
 
-::code-group
-
-```typescript [true]
-export type PetSchemaType = z.infer<typeof petSchema>
-```
-
-```typescript ['codec' (request)]
-export type PutEventBodySchemaType = z.input<typeof putEventBodySchema>
-```
-
-::
-
 > [!WARNING]
 > With `'codec'`, set `validator: { request: 'zod', params: 'zod' }` in [`@kubb/plugin-fetch`](https://kubb.dev/extensions/kubb-labs/plugin-fetch/options#validator) or [`@kubb/plugin-axios`](https://kubb.dev/extensions/kubb-labs/plugin-axios/options#validator), or the client sends the domain value unencoded.
 
 ### coercion
 
-Wraps schemas in `z.coerce` to convert input, such as form data and query params, before validation.
+Wraps schemas in `z.coerce` to convert input, such as form data and query params, before validation. Coerced fields lose some format checks, such as `jwt`. See [Coerce input with Zod](https://kubb.dev/extensions/kubb-labs/plugin-zod/guides/coercion).
 
 |          |                                                                        |
 | -------- | ---------------------------------------------------------------------- |
@@ -105,8 +86,6 @@ Coerces only the primitives you pick.
 :::
 
 ::
-
-Coerced fields lose some format checks, such as `jwt`. See [Coerce input with Zod](https://kubb.dev/extensions/kubb-labs/plugin-zod/guides/coercion).
 
 ### guidType
 
@@ -154,7 +133,7 @@ Writes `.regex(new RegExp("^[a-z]+$"))`.
 
 ### oneOfType
 
-How a `oneOf` without a discriminator is validated. Use `'xor'` when values may carry extra keys.
+How a `oneOf` without a discriminator is validated.
 
 |          |                    |
 | -------- | ------------------ |
@@ -169,14 +148,14 @@ Writes `z.union([...])` with strict object members, so extra keys fail, even key
 :::
 
 :::field{name="'xor'"}
-Writes `z.xor([...])`, which passes only when exactly one member matches. Needs Zod 4.2 or later.
+Writes `z.xor([...])`, which passes only when exactly one member matches, so values may carry extra keys. Needs Zod 4.2 or later.
 :::
 
 ::
 
 ### compile
 
-Wraps schemas in `z.compile(...)`, which generates validation code instead of interpreting the schema on each call. Needs Zod 4.5 or later.
+Wraps schemas in `z.compile(...)`, which generates validation code instead of interpreting the schema on each call. Needs Zod 4.5 or later. Circular schemas and coerced fields, `int64` included, stay on the interpreter. See [Compile Zod schemas](https://kubb.dev/extensions/kubb-labs/plugin-zod/guides/compiled-schemas).
 
 |          |                                   |
 | -------- | --------------------------------- |
@@ -196,19 +175,15 @@ Zod throws when a part cannot be compiled, except in schemas Kubb leaves uncompi
 
 ::
 
-Circular schemas and coerced fields, `int64` included, stay on the interpreter. See [Compile Zod schemas](https://kubb.dev/extensions/kubb-labs/plugin-zod/guides/compiled-schemas).
-
 ### meta
 
-Where a schema's `title`, `description`, `deprecated` and `examples` are printed. Pass one placement for every field, or an object with a placement per field. A field the object leaves out keeps its default.
+Where a schema's `title`, `description`, `deprecated` and `examples` are printed. Pass one placement for every field, or an object such as `{ description: ['jsdoc', 'schema'] }` with a placement per field. A field the object leaves out keeps its default.
 
 |          |                                                                                    |
 | -------- | ---------------------------------------------------------------------------------- |
 | Type     | `MetaPlacement \| { title?, description?, deprecated?, examples?: MetaPlacement }` |
 | Required | `false`                                                                            |
 | Default  | `'jsdoc'`                                                                          |
-
-`MetaPlacement` is one of:
 
 ::field-group
 
@@ -230,36 +205,18 @@ Neither. `meta: false` leaves out all metadata.
 
 ::
 
-::code-group
+| Placement             | Prints                                                                                                                                                                                                                                                                         |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `'jsdoc'`             | A JSDoc comment above the schema const and each object property, which editors show on hover: text lines, `@deprecated`, and one `@example` per example.                                                                                                                       |
+| `'schema'`            | Zod metadata that `z.toJSONSchema()` and `schema.description` read at runtime, in one `.meta({ … })` call per schema, or `.describe('…')` for a lone description. With `mini`, it prints `.check(z.meta({ … }))` or `.check(z.describe('…'))`, which need Zod 4.1.13 or later. |
+| `['jsdoc', 'schema']` | Both.                                                                                                                                                                                                                                                                          |
+| `false`               | Nothing.                                                                                                                                                                                                                                                                       |
 
-```typescript [default]
-/**
- * Pet
- * A pet in the store.
- * @deprecated
- */
-export const petSchema = z.object({
-  /**
-   * The pet name.
-   * @example 'Rex'
-   */
-  name: z.string(),
-})
-```
-
-```typescript [meta: 'schema']
-export const petSchema = z.object({
-  name: z.string().meta({ description: 'The pet name.', examples: ['Rex'] }),
-}).meta({ title: 'Pet', description: 'A pet in the store.', deprecated: true })
-```
-
-::
-
-A `$ref` schema const prints only the metadata set beside the `$ref`, such as a request body's description. The referenced schema's own metadata stays on that schema.
+A `$ref` schema const prints only the metadata set beside the `$ref`, such as a request body's description. The referenced schema keeps its own metadata.
 
 ### mini
 
-Beta. Generates [Zod Mini](https://zod.dev/packages/mini) schemas, which use functions instead of method chains so bundlers can drop unused validators. Sets the `importPath` default to `'zod/mini'`.
+Beta. Generates [Zod Mini](https://zod.dev/packages/mini) schemas, which use functions instead of method chains so bundlers can drop unused validators: `z.string().optional()` becomes `z.optional(z.string())`. Sets the `importPath` default to `'zod/mini'`.
 
 |          |           |
 | -------- | --------- |
@@ -267,21 +224,9 @@ Beta. Generates [Zod Mini](https://zod.dev/packages/mini) schemas, which use fun
 | Required | `false`   |
 | Default  | `false`   |
 
-::code-group
-
-```typescript [mini: false]
-status: z.string().optional(),
-```
-
-```typescript [mini: true]
-status: z.optional(z.string()),
-```
-
-::
-
 ### typeGuards
 
-Generates `is*` type guards and `assert*` assertions with Zod's `validate` API. Needs Zod 4.6 or later. Both narrow to `z.input`, the value before defaults and transforms run. Call `parse` for the output type.
+Generates `is<Schema>` type guards and `assert<Schema>` assertions with Zod's `validate` API. Needs Zod 4.6 or later. Both narrow to `z.input`, the value before defaults and transforms run, so call `parse` for the output type.
 
 |          |                                                 |
 | -------- | ----------------------------------------------- |
@@ -301,19 +246,9 @@ Both default to `true`, so `{ assert: false }` writes only the `is*` guards.
 
 ::
 
-::code-collapse{name="Guards added to petSchema.ts with typeGuards: true"}
-
-```typescript [src/gen/zod/petSchema.ts]
+```typescript
 export const isPet = (data: unknown): data is z.input<typeof petSchema> => petSchema.validate(data)
-
-export function assertPet(data: unknown): asserts data is z.input<typeof petSchema> {
-  if (!petSchema.validate(data)) {
-    petSchema.parse(data)
-  }
-}
 ```
-
-::
 
 ### printer
 
@@ -324,58 +259,23 @@ Replaces the handler for a schema type such as `'integer'`. Each handler returns
 | Type     | `{ nodes?: PrinterZodNodes \| PrinterZodMiniNodes }` |
 | Required | `false`                                              |
 
-```typescript [kubb.config.ts]
-import { pluginZod } from '@kubb/plugin-zod'
-
-pluginZod({
-  printer: {
-    nodes: {
-      integer() {
-        return 'z.number()'
-      },
-    },
-  },
-})
-```
-
 To convert requests and responses differently, branch on `this.options.direction`, as in [Encode custom types](https://kubb.dev/extensions/kubb-labs/plugin-zod/guides/customization#encode-custom-types).
 
 ## Resolver members
 
-`resolver` takes one patch or an array of patches, merged over `resolverZod` from left to right. Members you leave out keep the default. Besides the shared members of [`resolver`](https://kubb.dev/docs/5.x/reference/plugin-options#resolver), `resolverZod` has these:
+`resolver` takes one patch or an array of patches, merged over `resolverZod` from left to right. Besides the shared members of [`resolver`](https://kubb.dev/docs/5.x/reference/plugin-options#resolver), `resolverZod` has these:
 
-::code-collapse{name="ResolverZod patch members"}
-
-```typescript [Partial override]
+```text
 type ResolverZodPatch = {
-  schema?: {
-    typeName?(name: string): string
-    type?(name: string): string
-    inputName?(name: string): string
-    inputTypeName?(name: string): string
-    isName?(name: string): string
-    assertName?(name: string): string
-  }
-  param?: {
-    name?(node: OperationNode, param: ParameterNode): string
-    path?(node: OperationNode, param: ParameterNode): string
-    query?(node: OperationNode, param: ParameterNode): string
-    headers?(node: OperationNode, param: ParameterNode): string
-    cookies?(node: OperationNode, param: ParameterNode): string
-  }
-  response?: {
-    status?(node: OperationNode, statusCode: StatusCode): string
-    headers?(node: OperationNode, statusCode: StatusCode): string
-    body?(node: OperationNode): string
-    responses?(node: OperationNode): string
-    response?(node: OperationNode): string
-    error?(node: OperationNode): string
-    options?(node: OperationNode): string
-  }
+  // (name: string) => string
+  schema?: { typeName?, type?, inputName?, inputTypeName?, isName?, assertName? }
+  // (node: OperationNode, param: ParameterNode) => string
+  param?: { name?, path?, query?, headers?, cookies? }
+  // (node: OperationNode, statusCode: StatusCode) => string for status and headers,
+  // (node: OperationNode) => string for the rest
+  response?: { status?, headers?, body?, responses?, response?, error?, options? }
 }
 ```
-
-::
 
 ## Format and type mappings
 

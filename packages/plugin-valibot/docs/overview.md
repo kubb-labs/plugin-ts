@@ -1,22 +1,17 @@
 # Valibot
 
-The Valibot plugin generates a Valibot v1 schema for every schema in your OpenAPI spec, plus the parameter, request, and response schemas of each operation.
-
-Every generated schema is a [Standard Schema](https://standardschema.dev), so any library that takes one can validate with it.
-
-`@kubb/plugin-fetch`, `@kubb/plugin-axios`, `@kubb/plugin-ky`, and `@kubb/plugin-client` validate with these schemas when you set their `validator` option to `'valibot'`.
+The Valibot plugin generates a Valibot v1 schema for every schema in your OpenAPI spec, plus the parameter, request, and response schemas of each operation. Client plugins such as `@kubb/plugin-fetch` validate with these schemas when you set their `validator` option to `'valibot'`. Each schema is also a [Standard Schema](https://standardschema.dev), so any library that takes one can validate with it.
 
 ## Setup
 
-- No other plugins are needed.
-- Install `valibot` 1.2 or later in the app that uses the generated code.
+No other plugins are needed. Install `valibot` 1.2 or later.
 
 ## Options worth knowing
 
 | Option                                                                                  | Default | What it does                                                        |
 | --------------------------------------------------------------------------------------- | ------- | ------------------------------------------------------------------- |
 | [`inferred`](https://kubb.dev/extensions/kubb-labs/plugin-valibot/options#inferred)     | `false` | Adds a type next to each schema, so you can skip `@kubb/plugin-ts`. |
-| [`coercion`](https://kubb.dev/extensions/kubb-labs/plugin-valibot/options#coercion)     | `false` | Converts input before validation, such as query strings.            |
+| [`coercion`](https://kubb.dev/extensions/kubb-labs/plugin-valibot/options#coercion)     | `false` | Converts input, such as query strings, before validation.           |
 | [`typeGuards`](https://kubb.dev/extensions/kubb-labs/plugin-valibot/options#typeguards) | `false` | Adds `is*` type guards and `assert*` assertions.                    |
 | [`printer`](https://kubb.dev/extensions/kubb-labs/plugin-valibot/options#printer)       | None    | Replaces the Valibot call for a schema type.                        |
 
@@ -32,7 +27,7 @@ The two plugins share option names, generated names, and file layout. These Zod 
 
 ## Example
 
-For a `Pet` schema, this config writes `src/gen/valibot/petSchema.ts` with a `v.InferOutput` type:
+This config writes `src/gen/valibot/petSchema.ts` for the `Pet` schema:
 
 ::code-group
 
@@ -48,13 +43,10 @@ export default defineConfig({
 ```
 
 ```typescript [src/gen/valibot/petSchema.ts]
-import * as v from 'valibot'
-
 export const petSchema = v.object({
   id: v.pipe(v.number(), v.integer()),
   name: v.string(),
-  status: v.optional(v.string()),
-  tags: v.optional(v.array(v.string())),
+  // ...
 })
 
 export type PetSchemaType = v.InferOutput<typeof petSchema>

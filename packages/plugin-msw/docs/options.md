@@ -1,21 +1,16 @@
 # Options
 
-Pass these options to `pluginMsw()`. Shared options list only their default here and link to [Shared plugin options](https://kubb.dev/docs/5.x/reference/plugin-options).
+Pass these options to `pluginMsw()`. It also takes the shared [`group`](https://kubb.dev/docs/5.x/reference/plugin-options#group), [`include`](https://kubb.dev/docs/5.x/reference/plugin-options#include), [`exclude`](https://kubb.dev/docs/5.x/reference/plugin-options#exclude), [`override`](https://kubb.dev/docs/5.x/reference/plugin-options#override), and [`macros`](https://kubb.dev/docs/5.x/reference/plugin-options#macros) options with their shared defaults.
 
 ## Options overview
 
 | Option                                                                    | Purpose                                                                              | Default                                           |
 | ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ | ------------------------------------------------- |
 | [`output`](https://kubb.dev/docs/5.x/reference/plugin-options#output)     | Where files are written.                                                             | `{ path: 'handlers', barrel: { type: 'named' } }` |
-| [`group`](https://kubb.dev/docs/5.x/reference/plugin-options#group)       | Split output by tag or path.                                                         | None                                              |
 | [`baseURL`](#baseurl)                                                     | Base URL prepended to every handler's path.                                          | None                                              |
 | [`handlers`](#handlers)                                                   | Write a `handlers.ts` that exports every handler.                                    | `false`                                           |
 | [`parser`](#parser)                                                       | Source of the response body each handler returns.                                    | `'data'`                                          |
-| [`include`](https://kubb.dev/docs/5.x/reference/plugin-options#include)   | Keep only operations that match.                                                     | None                                              |
-| [`exclude`](https://kubb.dev/docs/5.x/reference/plugin-options#exclude)   | Skip operations that match.                                                          | `[]`                                              |
-| [`override`](https://kubb.dev/docs/5.x/reference/plugin-options#override) | Apply different options per pattern.                                                 | `[]`                                              |
 | [`resolver`](https://kubb.dev/docs/5.x/reference/plugin-options#resolver) | Customize generated names and file paths. See [resolver members](#resolver-members). | `resolverMsw`                                     |
-| [`macros`](https://kubb.dev/docs/5.x/reference/plugin-options#macros)     | Rewrite AST nodes before printing.                                                   | `[]`                                              |
 
 ## Option details
 
@@ -38,29 +33,13 @@ To set it at runtime, pass `{ baseURL }` as a handler's second argument or to [`
 
 ### handlers
 
-Writes a `handlers.ts` with every handler in operation order.
+Writes a `handlers.ts` with every handler in operation order. It exports `handlers`, every handler with the configured `baseURL`, for `setupServer(...handlers)` or `setupWorker(...handlers)`. It also exports `createHandlers(options?)`, which builds the same list with a runtime `baseURL`, such as `createHandlers({ baseURL })`.
 
 |          |           |
 | -------- | --------- |
 | Type     | `boolean` |
 | Required | `false`   |
 | Default  | `false`   |
-
-| Export                     | What it is                                                                                                 |
-| -------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| `handlers`                 | Every handler with the configured `baseURL`, for `setupServer(...handlers)` or `setupWorker(...handlers)`. |
-| `createHandlers(options?)` | Builds the same list with a `baseURL` passed at runtime.                                                   |
-
-```typescript [src/gen/handlers/handlers.ts]
-import { getPetHandler } from './getPetHandler'
-import { addPetHandler } from './addPetHandler'
-
-export function createHandlers(options?: { baseURL?: string }) {
-  return [getPetHandler(undefined, options), addPetHandler(undefined, options)] as const
-}
-
-export const handlers = createHandlers()
-```
 
 ### parser
 
@@ -75,7 +54,7 @@ Source of the response body each handler returns.
 ::field-group
 
 :::field{name="'data'"}
-Returns the data you pass, typed with the `@kubb/plugin-ts` types. Without `data`, the handler sends the success response's first example, if the spec has one. Pass `null` to send a `null` body.
+Returns the data you pass, typed with the `@kubb/plugin-ts` types. Without `data`, the handler sends the success response's first [example](https://kubb.dev/extensions/kubb-labs/plugin-msw/guides/mock-api#examples-from-the-spec), if the spec has one. Pass `null` to send a `null` body.
 :::
 
 :::field{name="'faker'"}
@@ -84,29 +63,11 @@ Falls back to a `@kubb/plugin-faker` value when `data` is `undefined` or `null` 
 
 ::
 
-See [Examples from the spec](https://kubb.dev/extensions/kubb-labs/plugin-msw/guides/mock-api#examples-from-the-spec).
-
-::code-group
-
-```typescript ['data' (default)]
-return getPetHandlerResponse200(data)
-```
-
-```typescript ['faker']
-return getPetHandlerResponse200(data ?? createGetPetResponse())
-```
-
-::
-
-Each handler file also exports a response helper per documented status code except `default` and `1xx`, such as `getPetHandlerResponse404(data)`. Return one from the callback to mock that status:
-
-```typescript [test-server.ts]
-getPetHandler(() => getPetHandlerResponse404())
-```
+Each handler file also exports a response helper per documented status code except `default` and `1xx`. Return one to mock that status: `getPetHandler(() => getPetHandlerResponse404())`.
 
 ## Resolver members
 
-`resolver` takes one patch or an array of patches, merged over `resolverMsw` from left to right. Members you leave out keep the default. Besides the shared `name`, `file`, and `imports` members of [`resolver`](https://kubb.dev/docs/5.x/reference/plugin-options#resolver), `resolverMsw` has these:
+`resolver` takes one patch or an array of patches, merged over `resolverMsw` from left to right. Next to the shared `name`, `file`, and `imports` [members](https://kubb.dev/docs/5.x/reference/plugin-options#resolver), `resolverMsw` has these:
 
 ```typescript [Partial override]
 type ResolverMswPatch = {

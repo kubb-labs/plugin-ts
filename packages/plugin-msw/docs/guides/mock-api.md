@@ -1,6 +1,6 @@
 # Mock API responses
 
-Generate typed MSW handlers and register them in tests or a browser worker.
+Generate typed MSW handlers and register them in tests or a browser.
 
 ::steps{level="2"}
 
@@ -15,47 +15,14 @@ Add `pluginTs` and `pluginMsw` to `kubb.config.ts`, then run `kubb generate`. Pi
 The default `parser: 'data'` returns the data you pass.
 
 ```typescript [kubb.config.ts]
-import { defineConfig } from 'kubb/config'
-import { pluginTs } from '@kubb/plugin-ts'
-import { pluginMsw } from '@kubb/plugin-msw'
-
-export default defineConfig({
-  input: './petStore.yaml',
-  output: { path: './src/gen' },
-  plugins: [
-    pluginTs(),
-    pluginMsw({ output: { path: 'handlers', mode: 'directory' }, baseURL: 'http://localhost:3000', handlers: true }),
-  ],
-})
+pluginMsw({ output: { path: 'handlers', mode: 'directory' }, baseURL: 'http://localhost:3000', handlers: true })
 ```
 
 ::::
 
 ::::tabs-item{label="Faker mock data"}
 
-Add `pluginFaker` and set [`parser`](https://kubb.dev/extensions/kubb-labs/plugin-msw/options#parser) to `'faker'`. A handler called without data then returns generated values if the success response has a schema.
-
-```typescript [kubb.config.ts]
-import { defineConfig } from 'kubb/config'
-import { pluginTs } from '@kubb/plugin-ts'
-import { pluginFaker } from '@kubb/plugin-faker'
-import { pluginMsw } from '@kubb/plugin-msw'
-
-export default defineConfig({
-  input: './petStore.yaml',
-  output: { path: './src/gen' },
-  plugins: [
-    pluginTs(),
-    pluginFaker(),
-    pluginMsw({
-      output: { path: 'handlers', mode: 'directory' },
-      baseURL: 'http://localhost:3000',
-      parser: 'faker',
-      handlers: true,
-    }),
-  ],
-})
-```
+Add `pluginFaker()` and set [`parser`](https://kubb.dev/extensions/kubb-labs/plugin-msw/options#parser) to `'faker'`, keeping the other options. A handler called without data then returns generated values if the success response has a schema.
 
 ::::
 
@@ -90,29 +57,13 @@ Call `server.listen()` in your test setup, or `await worker.start()` in your bro
 
 ## Supply test data
 
-Call a handler with a response body, or with a callback that returns a `Response`.
-
-```typescript [test-server.ts]
-import { setupServer } from 'msw/node'
-import { getPetByIdHandler } from './src/gen/handlers/getPetByIdHandler'
-
-export const server = setupServer(
-  getPetByIdHandler({ name: 'Rex', photoUrls: [] }),
-)
-```
+Call a handler with a response body, such as `getPetByIdHandler({ name: 'Rex', photoUrls: [] })`, or with a callback that returns a `Response`.
 
 ::
 
 ## Set the base URL at runtime
 
-Kubb writes the `baseURL` option into the handlers at generation time. To pass the host at runtime, use `createHandlers`:
-
-```typescript [test-server.ts]
-import { setupServer } from 'msw/node'
-import { createHandlers } from './src/gen/handlers/handlers'
-
-export const server = setupServer(...createHandlers({ baseURL: getBaseURL() }))
-```
+The `baseURL` option is fixed at generation time. For a runtime host, call `setupServer(...createHandlers({ baseURL: getBaseURL() }))`.
 
 Each handler also takes `{ baseURL }` as its second argument. Pass `undefined` first to keep the default response, such as to mock two services that share a path:
 
@@ -123,19 +74,15 @@ export const server = setupServer(
 )
 ```
 
-For every option, see the [MSW options](https://kubb.dev/extensions/kubb-labs/plugin-msw/options).
-
 ## Less common cases
 
 ### Examples from the spec
 
-With `parser: 'data'`, a handler called without `data` sends the success response's first example, if the spec has one.
+With `parser: 'data'`, a handler called without `data` sends the success response's first example, if the spec has one. Kubb reads the example's `value`, else its `serializedValue`, which is parsed for a JSON response and sent as is for a text response. Pass `null` to send a `null` body instead.
 
-- Kubb reads the example's `value`, else its `serializedValue`.
-- A `serializedValue` is parsed for a JSON response and sent as is for a text response.
-- Pass `null` to send a `null` body instead of the example.
+### Response encoding
 
-The handler sends passed `data` as JSON through `new HttpResponse(JSON.stringify(data), ...)`. Two response types differ:
+The handler sends passed `data` through `JSON.stringify`, with two exceptions:
 
 - A text response, such as `application/xml`, sends a string as is.
 - A `text/event-stream` response frames `data` as one event, so `{ id: 1 }` goes out as `data: {"id":1}` followed by a blank line.

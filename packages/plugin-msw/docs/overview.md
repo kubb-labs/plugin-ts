@@ -30,24 +30,13 @@ import { pluginMsw } from '@kubb/plugin-msw'
 export default defineConfig({
   input: './petStore.yaml',
   output: { path: './src/gen' },
-  plugins: [
-    pluginTs(),
-    pluginMsw({ output: { path: 'handlers', mode: 'directory' }, handlers: true }),
-  ],
+  plugins: [pluginTs(), pluginMsw({ output: { path: 'handlers', mode: 'directory' }, handlers: true })],
 })
 ```
 
 ```typescript [src/gen/handlers/showPetByIdHandler.ts]
-import type { ShowPetByIdResponse } from '../types/ShowPetById'
-import { http, HttpResponse } from 'msw/http'
-
 export function showPetByIdHandlerResponse200(data?: ShowPetByIdResponse) {
-  return new HttpResponse<string>(JSON.stringify(data), {
-    status: 200,
-    headers: {
-      'Content-Type': 'application/json',
-    },
-  })
+  return new HttpResponse<string>(JSON.stringify(data), { status: 200, headers: { 'Content-Type': 'application/json' } })
 }
 
 export function showPetByIdHandler(

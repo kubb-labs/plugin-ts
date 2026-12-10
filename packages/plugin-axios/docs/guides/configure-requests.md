@@ -1,258 +1,155 @@
 # Configure requests
 
-Set the base URL, credentials, shared headers, and interceptors on the generated Axios client, for every call or for one.
+Set the base URL, auth, headers, interceptors, and retries on the generated Axios client, for every call or for one.
 
 ## Where settings apply
 
-Every generated function sends through the shared `client` from `.kubb/client.ts`, unless a call passes its own:
+Generated functions send through the shared `client` from `.kubb/client.ts`, unless a call passes its own:
 
-| Scope               | How                         | Effect                                                                                                                                                                   |
-| ------------------- | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Every call          | `client.setConfig({ ... })` | Merges into the shared config. `headers`, `mediaTypes`, and `serializer` merge per key.                                                                                  |
-| A separate client   | `createClient({ ... })`     | Copies the shared config at creation, without its interceptors.                                                                                                          |
-| A standalone client | `createAxios({ ... })`      | Starts from `.kubb/config.ts` and sends through its own axios instance. Takes nothing from the shared `client` or from `getAxiosInstance()` and its native interceptors. |
-| A child client      | `client.extend({ ... })`    | Copies the shared config and runs the parent's interceptors first.                                                                                                       |
-| One call            | The same key on the call    | Wins over the client for that call.                                                                                                                                      |
+| Scope               | How                         | Effect                                                                                     |
+| ------------------- | --------------------------- | ------------------------------------------------------------------------------------------ |
+| Every call          | `client.setConfig({ ... })` | Merges into the shared config. `headers`, `mediaTypes`, and `serializer` merge per key.    |
+| A separate client   | `createClient({ ... })`     | Copies the shared config, without its interceptors.                                        |
+| A standalone client | `createAxios({ ... })`      | Starts from `.kubb/config.ts` only, with its own axios instance, not `getAxiosInstance()`. |
+| A child client      | `client.extend({ ... })`    | Copies the shared config and runs the parent's interceptors first.                         |
+| One call            | The same key on the call    | Wins over the client.                                                                      |
 
 The client takes `baseURL`, `headers`, `auth`, `credentials`, `options`, `transport`, `serializer`, `mediaTypes`, `validate`, `onValidationError`, and `retry`. `headers` is a record, an array of pairs, or a `Headers` instance:
 
 ```typescript
-import { client, createClient } from './gen/.kubb/client'
-import { getPetById } from './gen/clients/getPetById'
-
 client.setConfig({ baseURL: import.meta.env.VITE_API_URL, headers: { 'X-Client': 'web' } })
 
 const tenant = createClient({ baseURL: 'https://tenant.example.com', auth: () => tenantToken })
 await getPetById({ path: { petId: 1 }, client: tenant })
-
-await getPetById({ path: { petId: 1 }, baseURL: 'http://localhost:3000' })
 ```
 
 ## Set the base URL
 
-A call uses the first base URL it finds:
+A call uses the first base URL it finds. The spec's top-level `servers` URL is never used, even with the `server` option of `adapterOas`.
 
-| Order | Source                                                                                               |
-| ----- | ---------------------------------------------------------------------------------------------------- |
-| 1     | `baseURL` on the call.                                                                               |
-| 2     | The operation's own `servers`, then its path's `servers`.                                            |
-| 3     | The client passed as `client`.                                                                       |
-| 4     | `client.setConfig({ baseURL })`.                                                                     |
-| 5     | The plugin's [`baseURL`](https://kubb.dev/extensions/kubb-labs/plugin-axios/options#baseurl) option. |
-
-> [!NOTE]
-> The spec's top-level `servers` URL is never used, even with the `server` option of `adapterOas`.
-
-See [Which server a call picks](#which-server-a-call-picks) and [Named servers](#named-servers).
+| Order | Source                                                                                                                 |
+| ----- | ---------------------------------------------------------------------------------------------------------------------- |
+| 1     | `baseURL` on the call.                                                                                                 |
+| 2     | The operation's own `servers`, then its path's `servers`. See [Which server a call picks](#which-server-a-call-picks). |
+| 3     | The client passed as `client`.                                                                                         |
+| 4     | `client.setConfig({ baseURL })`, or a [named server](#named-servers).                                                  |
+| 5     | The plugin's [`baseURL`](https://kubb.dev/extensions/kubb-labs/plugin-axios/options#baseurl) option.                   |
 
 ## Authenticate requests
 
-Set `auth` to a token, or to a sync or async function that gets each [security scheme](https://spec.openapis.org/oas/v3.1.0#security-scheme-object) of the call and returns its token. Return `undefined` to skip the scheme:
+Set `auth` to a token, or to a sync or async function that gets each [security scheme](https://spec.openapis.org/oas/v3.1.0#security-scheme-object) of the call and returns its token, or `undefined` to skip it.
 
 ```typescript
-client.setConfig({
-  auth: (auth) => (auth.type === 'apiKey' ? apiKey : localStorage.getItem('token') ?? undefined),
-})
+client.setConfig({ auth: (auth) => (auth.type === 'apiKey' ? apiKey : getToken()) })
 ```
 
-Without `auth`, the client adds no token. The scheme decides where the token goes:
+| Scheme in the spec | `auth` gets                              | The token goes to                                                    |
+| ------------------ | ---------------------------------------- | -------------------------------------------------------------------- |
+| `http` bearer      | `{ type: 'http', scheme: 'bearer' }`     | `Authorization: Bearer <token>`                                      |
+| `http` basic       | `{ type: 'http', scheme: 'basic' }`      | `Authorization: Basic <base64>`. Return the raw `username:password`. |
+| `apiKey` in header | `{ type: 'apiKey', name, in: 'header' }` | the header `name`                                                    |
+| `apiKey` in query  | `{ type: 'apiKey', name, in: 'query' }`  | the query parameter `name`                                           |
+| `apiKey` in cookie | `{ type: 'apiKey', name, in: 'cookie' }` | the `Cookie` header                                                  |
+| `oauth2`           | `{ type: 'oauth2', scopes, flows }`      | `Authorization: Bearer <token>`                                      |
+| `openIdConnect`    | `{ type: 'openIdConnect', scopes, url }` | `Authorization: Bearer <token>`                                      |
 
-| Scheme in the spec | `auth` gets                              | The token goes to               |
-| ------------------ | ---------------------------------------- | ------------------------------- |
-| `http` bearer      | `{ type: 'http', scheme: 'bearer' }`     | `Authorization: Bearer <token>` |
-| `http` basic       | `{ type: 'http', scheme: 'basic' }`      | `Authorization: Basic <base64>` |
-| `apiKey` in header | `{ type: 'apiKey', name, in: 'header' }` | the header named `name`         |
-| `apiKey` in query  | `{ type: 'apiKey', name, in: 'query' }`  | the query parameter `name`      |
-| `apiKey` in cookie | `{ type: 'apiKey', name, in: 'cookie' }` | the `Cookie` header             |
-| `oauth2`           | `{ type: 'oauth2', scopes, flows }`      | `Authorization: Bearer <token>` |
-| `openIdConnect`    | `{ type: 'openIdConnect', scopes, url }` | `Authorization: Bearer <token>` |
-
-> [!NOTE]
-> For basic auth, return the raw `username:password`. The runtime base64-encodes it and adds the `Basic` prefix.
-
-For a credential that no security scheme describes, such as a request signature, add a request interceptor. See [Several security schemes](#several-security-schemes) and [Mutual TLS](#mutual-tls).
+For a credential that no security scheme describes, such as a request signature, add a request interceptor.
 
 ## Add interceptors
 
-`client.interceptors` has three stacks. Each handler gets the value the one before it returned:
+`client.interceptors` has three stacks. Each handler gets the previous handler's value and returns the next, or nothing to keep it:
 
-| Stack      | Runs                                                                         | Gets              | Returns                                        |
-| ---------- | ---------------------------------------------------------------------------- | ----------------- | ---------------------------------------------- |
-| `request`  | After the URL, body, and auth are built, before the send.                    | `ResolvedRequest` | The request, or nothing to keep it.            |
-| `response` | After the body is decoded, before the status check and validator.            | `DecodedResponse` | The result, or nothing to keep it.             |
-| `error`    | When a call fails: `ResponseError`, network error, abort, `ValidationError`. | The error         | Another error to throw, or nothing to keep it. |
+| Stack      | Runs                                                      | Gets and returns                                                                                                         |
+| ---------- | --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `request`  | Before the send.                                          | The [`ResolvedRequest`](https://kubb.dev/extensions/kubb-labs/plugin-axios/guides/transport#write-a-transport-function). |
+| `response` | After decoding, before the status check and validator.    | A `DecodedResponse`: `data`, `status`, `statusText`, `headers`, `contentType`, `request`, and `response`.                |
+| `error`    | On any failure, including aborts and a `ValidationError`. | The error, or another error to throw.                                                                                    |
 
-::code-group
-
-```typescript [request]
+```typescript
 client.interceptors.request.use((request) => {
   request.headers['X-Request-ID'] = crypto.randomUUID()
   return request
 })
-```
-
-```typescript [response]
-client.interceptors.response.use((result) => {
-  console.info(`${result.status} ${result.contentType}`)
-  return result
-})
-```
-
-```typescript [error]
-import { client, ResponseError } from './gen/.kubb/client'
-
-class NotFoundError extends Error {}
 
 client.interceptors.error.use((error) => {
-  if (ResponseError.is(error) && error.status === 401) scheduleTokenRefresh()
   if (ResponseError.is(error) && error.status === 404) return new NotFoundError(error.message)
 })
 ```
 
-::
+Handlers run in registration order, and `use` returns an id for `eject(id)` and `update(id, handler)`.
 
-`ResolvedRequest` has `url`, `method`, `headers`, `body`, `signal`, `credentials`, `options`, and `stream`. `DecodedResponse` has `data`, `status`, `statusText`, `headers`, `contentType`, `request`, and `response`.
-
-Handlers run in the order you register them. `use` returns an id for `eject` and `update`:
-
-```typescript
-const id = client.interceptors.request.use((request) => request)
-client.interceptors.request.update(id, (request) => ({ ...request, headers: { ...request.headers, 'X-Trace': 'on' } }))
-client.interceptors.request.eject(id)
-```
-
-> [!NOTE]
-> With `throwOnError: false`, a non-2xx response resolves, so no error handler runs for it. An error thrown while the `for await` loop reads a stream also skips the error handlers, except a failed `retry` reopen that gets an error status or a body that is not a stream.
+With `throwOnError: false`, a non-2xx response resolves, so no error handler runs for it.
 
 ### Native axios interceptors
 
-For the native `InternalAxiosRequestConfig`, `AxiosResponse`, or `AxiosError`, register on the axios instance that `getAxiosInstance()` returns:
+For the native `InternalAxiosRequestConfig`, `AxiosResponse`, or `AxiosError`, register on `getAxiosInstance()`:
 
 ```typescript
-import { getAxiosInstance } from './gen/.kubb/client'
-
 getAxiosInstance().interceptors.request.use((config) => {
   config.headers.set('traceparent', currentTraceparent())
   return config
 })
 ```
 
-[Interceptor order](#interceptor-order) lists when native handlers run and what they see.
-
-Next, [use a custom transport](https://kubb.dev/extensions/kubb-labs/plugin-axios/guides/transport).
+Native request interceptors run after the `client.interceptors.request` handlers, in reverse order of registration, as axios runs them. Native response interceptors see the raw bytes, before Kubb decodes them. An instance you pass to `createAxiosTransport` keeps its own interceptors.
 
 ## Retry a failed call
 
-Retries are off by default. Set `retry` on the client or on one call. A number is how many times a failed call is sent again:
+Retries are off by default. Set `retry` on the client or a call, where it merges per field. A number sets `limit`, and `false` sends the call once:
 
 ```typescript
-import { client } from './gen/.kubb/client'
-
-client.setConfig({ retry: 2 })
+client.setConfig({ retry: { limit: 3, delay: (retryCount) => 1000 * retryCount } })
 
 await createOrder({ body, retry: { methods: ['POST'] } })
 await chargeCard({ body, retry: false })
 ```
 
-A call's `retry` merges per field over the client's, and `false` sends that call once. Pass an object for more control:
+| Option        | What it does                                                                                                | Default                                            |
+| ------------- | ----------------------------------------------------------------------------------------------------------- | -------------------------------------------------- |
+| `limit`       | How many times the call is sent again.                                                                      | `2`                                                |
+| `methods`     | The methods that are safe to send twice.                                                                    | `GET`, `HEAD`, `OPTIONS`, `PUT`, `DELETE`, `TRACE` |
+| `statusCodes` | The statuses that are retried.                                                                              | `408`, `429`, `500`, `502`, `503`, `504`           |
+| `delay`       | `(retryCount) => milliseconds` to wait. `retryCount` starts at 1.                                           | Exponential from 300 ms with jitter, up to 30 s    |
+| `shouldRetry` | `({ request, response, error, retryCount })` returns `true`, `false`, or `undefined` for the default check. | The status and error check                         |
+| `onRetry`     | Runs before each wait, with the same context plus `delay`.                                                  | None                                               |
 
-| Option        | What it does                                                                         | Default                                            |
-| ------------- | ------------------------------------------------------------------------------------ | -------------------------------------------------- |
-| `limit`       | How many times the call is sent again.                                               | `2`                                                |
-| `methods`     | The methods that are safe to send twice.                                             | `GET`, `HEAD`, `OPTIONS`, `PUT`, `DELETE`, `TRACE` |
-| `statusCodes` | The statuses that are retried.                                                       | `408`, `429`, `500`, `502`, `503`, `504`           |
-| `delay`       | `(retryCount) => milliseconds` to wait. `retryCount` starts at 1.                    | Exponential from 300 ms with jitter, up to 30 s    |
-| `shouldRetry` | `({ request, response, error, retryCount })` returns `true`, `false`, or `undefined` | The status and error check                         |
-| `onRetry`     | Runs before each wait, with the same context plus `delay`.                           | None                                               |
-
-```typescript
-client.setConfig({
-  retry: {
-    limit: 3,
-    delay: (retryCount) => 1000 * retryCount,
-    shouldRetry: ({ response }) => (response?.headers.get('x-no-retry') === 'true' ? false : undefined),
-    onRetry: ({ retryCount, delay }) => console.warn(`Retry ${retryCount} in ${delay} ms`),
-  },
-})
-```
-
-The client retries a status in `statusCodes` and any error the transport throws, including its `timeout`. These rules apply even when `shouldRetry` returns `true`:
+The client retries a status in `statusCodes` and any transport error, including its `timeout`. These rules hold even when `shouldRetry` returns `true`:
 
 - `POST` and `PATCH` are retried only when `methods` names them.
-- A stream body is never retried, because it cannot be read twice.
+- A stream request body is never retried.
 - A `Retry-After` header sets the wait. When it asks for more than a minute, the call is not retried.
 - An aborted `signal` stops the wait and the retries.
-- The request interceptors and the `auth` resolver run once, so every retry sends the same headers.
+- Request interceptors and `auth` run once, so every retry sends the same headers.
 
-A streaming call uses the same `retry`. See [Stop, abort, and resume](https://kubb.dev/extensions/kubb-labs/plugin-axios/guides/server-sent-events#stop-abort-and-resume).
+A stream call uses `retry` to [reopen the stream](https://kubb.dev/extensions/kubb-labs/plugin-axios/guides/server-sent-events#stop-abort-and-resume).
 
 ## Less common cases
 
 ### Which server a call picks
 
-When an operation or path has its own `servers`, the [`server.index`](https://kubb.dev/extensions/kubb-labs/adapter-oas/options#server) of `adapterOas` picks the entry. Without `server.index`, Kubb uses the first one. Kubb skips a relative URL such as `/v2`, or one with `{variable}` placeholders, so the call uses the next source in [Set the base URL](#set-the-base-url).
-
-The plugin's [`baseURL`](https://kubb.dev/extensions/kubb-labs/plugin-axios/options#baseurl) option is written into `.kubb/config.ts`, which `.kubb/client.ts` passes to `setConfig`.
+For an operation or path with its own `servers`, the [`server.index`](https://kubb.dev/extensions/kubb-labs/adapter-oas/options#server) of `adapterOas` picks the entry, else the first. Kubb skips a relative URL such as `/v2`, or one with `{variable}` placeholders, and falls through to the next source.
 
 ### Named servers
 
-When an OpenAPI 3.2 server has a `name`, `.kubb/client.ts` exports its URL in `servers`:
-
-::code-group
-
-```yaml [petStore.yaml]
-servers:
-  - url: https://api.example.com
-    name: production
-  - url: https://staging.example.com
-    name: staging
-```
-
-```typescript [src/api.ts]
-import { client, servers } from './gen/.kubb/client'
-
-client.setConfig({ baseURL: servers.staging })
-```
-
-::
+When an OpenAPI 3.2 server has a `name`, `.kubb/client.ts` exports its URL in `servers`, so `client.setConfig({ baseURL: servers.staging })` picks the one named `staging`.
 
 ### Several security schemes
 
-When an operation lists several security requirements, the runtime sends the first one whose schemes all get a token. A requirement that needs an API key and a session cookie sends both. A header or query key you set yourself wins over the token. An `oauth2` scheme also passes `metadataUrl` to `auth` when the spec has one.
+With several security requirements, the runtime sends the first one whose schemes all get a token. A header or query key you set yourself wins over the token. An `oauth2` scheme also passes `metadataUrl` to `auth` when the spec has one.
 
-`.kubb/client.ts` exports the spec's schemes by name as `securitySchemes`, and each generated call points at its own, with the scopes it needs:
-
-```typescript
-security: [{ ...securitySchemes.petstore_auth, scopes: ['write:pets'] }]
-```
+`.kubb/client.ts` exports the spec's schemes by name as `securitySchemes`, and each generated call points at its own, such as `security: [{ ...securitySchemes.petstore_auth, scopes: ['write:pets'] }]`.
 
 ### Mutual TLS
 
-`securitySchemes` leaves out a `mutualTLS` scheme, because its credential is a client certificate on the connection, not on the request. In Node.js, give an axios instance the certificate:
+`securitySchemes` leaves out `mutualTLS`, a client certificate on the connection. The browser picks it itself. In Node.js, give an axios instance the certificate:
 
 ```typescript
-import { readFileSync } from 'node:fs'
 import { Agent } from 'node:https'
-import axios from 'axios'
-import { client, createAxiosTransport } from './gen/.kubb/client'
 
 const instance = axios.create({ httpsAgent: new Agent({ cert: readFileSync('client.crt'), key: readFileSync('client.key') }) })
-
 client.setConfig({ transport: createAxiosTransport(instance) })
 ```
 
-In the browser, the browser picks the client certificate itself.
-
-### Interceptor order
-
-When you register [native axios interceptors](#native-axios-interceptors) next to `client.interceptors`:
-
-- Native request interceptors run after the `client.interceptors.request` handlers, in reverse order of registration, as axios runs them.
-- Native response interceptors see the raw bytes, before Kubb decodes them.
-- An instance you pass to `createAxiosTransport` keeps its own interceptors.
-
 ### Credentials with axios
 
-`credentials` maps to axios's `withCredentials`. In the browser, `'include'` sends cookies on a cross-origin call, and `'same-origin'` and `'omit'` do not. The axios fetch adapter takes the value as is.
-
-In the browser, `credentials: 'omit'` switches the call to the fetch adapter, because XHR cannot leave out same-origin cookies. An `options.adapter` on the call is always kept. An adapter on `getAxiosInstance()` is kept unless it equals axios's default adapter list. A kept XHR adapter cannot leave out same-origin cookies for `'omit'`.
+`credentials` maps to axios's `withCredentials`: in the browser, only `'include'` sends cookies on a cross-origin call. The axios fetch adapter takes the value as is, and in the browser `'omit'` switches the call to it, because XHR cannot leave out same-origin cookies. An `options.adapter` on the call is always kept. An adapter on `getAxiosInstance()` is kept unless it equals axios's default adapter list, and a kept XHR adapter cannot leave out same-origin cookies for `'omit'`.

@@ -1,28 +1,23 @@
 # Options
 
-Pass these options to `pluginSwr()`. Shared options link to [Shared plugin options](https://kubb.dev/docs/5.x/reference/plugin-options).
+Pass these options to `pluginSwr()`. It also takes the shared [`group`](https://kubb.dev/docs/5.x/reference/plugin-options#group), [`include`](https://kubb.dev/docs/5.x/reference/plugin-options#include), [`exclude`](https://kubb.dev/docs/5.x/reference/plugin-options#exclude), [`override`](https://kubb.dev/docs/5.x/reference/plugin-options#override), and [`macros`](https://kubb.dev/docs/5.x/reference/plugin-options#macros) options with their shared defaults.
 
 ## Options overview
 
-| Option                                                                    | Purpose                                                      | Default                                                                       |
-| ------------------------------------------------------------------------- | ------------------------------------------------------------ | ----------------------------------------------------------------------------- |
-| [`client`](#client)                                                       | Client plugin the hooks call.                                | Auto-detected                                                                 |
-| [`returnType`](#returntype)                                               | What the hooks resolve to.                                   | `'data'`                                                                      |
-| [`query`](#query)                                                         | Which methods become `useSWR` hooks, and the import.         | `{ methods: ['GET', 'QUERY'], importPath: 'swr' }`                            |
-| [`query.methods`](#querymethods)                                          | Methods that become `useSWR` hooks.                          | `['GET', 'QUERY']`                                                            |
-| [`query.importPath`](#queryimportpath)                                    | Import path of `useSWR`.                                     | `'swr'`                                                                       |
-| [`queryKey`](#querykey)                                                   | Build the SWR key of each query.                             | `queryKeyTransformer`                                                         |
-| [`mutation`](#mutation)                                                   | Which methods become `useSWRMutation` hooks, and the import. | `{ methods: ['POST', 'PUT', 'PATCH', 'DELETE'], importPath: 'swr/mutation' }` |
-| [`mutation.methods`](#mutationmethods)                                    | Methods that become `useSWRMutation` hooks.                  | `['POST', 'PUT', 'PATCH', 'DELETE']`                                          |
-| [`mutation.importPath`](#mutationimportpath)                              | Import path of `useSWRMutation`.                             | `'swr/mutation'`                                                              |
-| [`mutationKey`](#mutationkey)                                             | Build the SWR key of each mutation.                          | `mutationKeyTransformer`                                                      |
-| [`output`](https://kubb.dev/docs/5.x/reference/plugin-options#output)     | Where files are written.                                     | `{ path: 'hooks', barrel: { type: 'named' } }`                                |
-| [`group`](https://kubb.dev/docs/5.x/reference/plugin-options#group)       | Split output by tag or path.                                 | None                                                                          |
-| [`include`](https://kubb.dev/docs/5.x/reference/plugin-options#include)   | Keep only operations that match.                             | None                                                                          |
-| [`exclude`](https://kubb.dev/docs/5.x/reference/plugin-options#exclude)   | Skip operations that match.                                  | `[]`                                                                          |
-| [`override`](https://kubb.dev/docs/5.x/reference/plugin-options#override) | Apply different options per pattern.                         | `[]`                                                                          |
-| [`resolver`](#resolver)                                                   | Customize generated names and file paths.                    | `resolverSwr`                                                                 |
-| [`macros`](https://kubb.dev/docs/5.x/reference/plugin-options#macros)     | Rewrite AST nodes before printing.                           | `[]`                                                                          |
+| Option                                                                | Purpose                                     | Default                                        |
+| --------------------------------------------------------------------- | ------------------------------------------- | ---------------------------------------------- |
+| [`client`](#client)                                                   | Client plugin the hooks call.               | Auto-detected                                  |
+| [`returnType`](#returntype)                                           | What the hooks resolve to.                  | `'data'`                                       |
+| [`query`](#query)                                                     | Query settings.                             | `{ methods, importPath }`                      |
+| [`query.methods`](#querymethods)                                      | Methods that become `useSWR` hooks.         | `['GET', 'QUERY']`                             |
+| [`query.importPath`](#queryimportpath)                                | Import path of `useSWR`.                    | `'swr'`                                        |
+| [`queryKey`](#querykey)                                               | Build the SWR key of each query.            | `queryKeyTransformer`                          |
+| [`mutation`](#mutation)                                               | Mutation settings.                          | `{ methods, importPath }`                      |
+| [`mutation.methods`](#mutationmethods)                                | Methods that become `useSWRMutation` hooks. | `['POST', 'PUT', 'PATCH', 'DELETE']`           |
+| [`mutation.importPath`](#mutationimportpath)                          | Import path of `useSWRMutation`.            | `'swr/mutation'`                               |
+| [`mutationKey`](#mutationkey)                                         | Build the SWR key of each mutation.         | `mutationKeyTransformer`                       |
+| [`output`](https://kubb.dev/docs/5.x/reference/plugin-options#output) | Where files are written.                    | `{ path: 'hooks', barrel: { type: 'named' } }` |
+| [`resolver`](#resolver)                                               | Customize generated names and file paths.   | `resolverSwr`                                  |
 
 > [!NOTE]
 > The plugin always generates hooks, so it has no `hooks` option. It does not generate `useSWRInfinite` or suspense hooks.
@@ -31,7 +26,7 @@ Pass these options to `pluginSwr()`. Shared options link to [Shared plugin optio
 
 ### client
 
-The client plugin the hooks call. Kubb detects a lone client plugin, so set `client` only when several are registered. Generation fails when none is.
+The client plugin the hooks call. Set it only with several client plugins. Kubb detects a lone one and fails with none.
 
 |          |                                          |
 | -------- | ---------------------------------------- |
@@ -81,8 +76,6 @@ Resolves to the client's whole `RequestResult`, so a hook can read the status an
 ::
 
 ```typescript
-pluginSwr({ returnType: 'full' })
-
 // with integerType: 'number' on the adapter
 const { data: result } = useGetPetById({ path: { petId: 1 } })
 const etag = result?.response.headers.get('ETag')
@@ -90,7 +83,7 @@ const etag = result?.response.headers.get('ETag')
 
 ### query
 
-Which operations become `useSWR` hooks and where `useSWR` is imported from. `false` skips query output.
+`false` skips query output.
 
 |          |                                                    |
 | -------- | -------------------------------------------------- |
@@ -100,7 +93,7 @@ Which operations become `useSWR` hooks and where `useSWR` is imported from. `fal
 
 #### query.methods
 
-HTTP methods treated as queries. A method in neither this list nor `mutation.methods` gets no hook, so keep `'QUERY'` when you replace it.
+A method in neither this list nor `mutation.methods` gets no hook, so keep `'QUERY'` when you replace it.
 
 |          |                    |
 | -------- | ------------------ |
@@ -129,17 +122,11 @@ Builds each query's SWR key from the operation `node` and `variant: 'query'`. Th
 | Default  | `queryKeyTransformer`                                  |
 
 > [!WARNING]
-> Returned strings are copied into the generated code as written. Wrap a string literal in `JSON.stringify(...)`.
+> Returned strings are copied into the generated code as written, so wrap a string literal in `JSON.stringify(...)`.
 
-To extend the default, spread it instead of reading single entries, which can change between releases. See [SWR keys](https://kubb.dev/extensions/kubb-labs/plugin-swr/guides/query-keys).
+[SWR keys](https://kubb.dev/extensions/kubb-labs/plugin-swr/guides/query-keys) shows how to extend the default.
 
-```typescript
-import { queryKeyTransformer } from '@kubb/plugin-swr'
-
-queryKey: (props) => [JSON.stringify('v2'), ...queryKeyTransformer(props)]
-```
-
-For an operation with header parameters, the key helper also takes optional `headers`. To add them to the key, reference the `headers` binding:
+To key on an operation's optional `headers`, reference the `headers` binding:
 
 ```typescript
 queryKey: (props) => [
@@ -152,7 +139,7 @@ Include only headers that change the response and are safe to keep in caches and
 
 ### mutation
 
-Which operations become `useSWRMutation` hooks and where `useSWRMutation` is imported from. `false` skips mutation output.
+`false` skips mutation output.
 
 |          |                                                                               |
 | -------- | ----------------------------------------------------------------------------- |
@@ -162,7 +149,7 @@ Which operations become `useSWRMutation` hooks and where `useSWRMutation` is imp
 
 #### mutation.methods
 
-HTTP methods treated as mutations. A method also in `query.methods` stays a query.
+A method also in `query.methods` stays a query.
 
 |          |                                      |
 | -------- | ------------------------------------ |
@@ -182,7 +169,7 @@ Module of the default `useSWRMutation` import: `import useSWRMutation from '<imp
 
 ### mutationKey
 
-Builds each mutation's SWR key, for matching keys in SWR's global `mutate`. The builder works like [`queryKey`](#querykey) with `variant: 'mutation'`. The default key is `[{ url }]`.
+Builds each mutation's SWR key, for matching keys in SWR's global `mutate`. The builder works like [`queryKey`](#querykey), with `mutationKeyTransformer` and `variant: 'mutation'`. The default key is `[{ url }]`.
 
 |          |                                                        |
 | -------- | ------------------------------------------------------ |
@@ -190,26 +177,19 @@ Builds each mutation's SWR key, for matching keys in SWR's global `mutate`. The 
 | Required | `false`                                                |
 | Default  | `mutationKeyTransformer`                               |
 
-```typescript
-import { mutationKeyTransformer } from '@kubb/plugin-swr'
-
-mutationKey: (props) => [JSON.stringify('v2'), ...mutationKeyTransformer(props)]
-```
-
 ### resolver
 
-Overrides generated names. Members you leave out keep `resolverSwr`, and an array merges its patches over it from left to right. See [`resolver`](https://kubb.dev/docs/5.x/reference/plugin-options#resolver) for the shared members.
+Members you leave out keep `resolverSwr`. An array merges its patches over it from left to right. [`resolver`](https://kubb.dev/docs/5.x/reference/plugin-options#resolver) lists the shared members.
 
 |          |                              |
 | -------- | ---------------------------- |
 | Type     | `ResolverInput<ResolverSwr>` |
 | Required | `false`                      |
 
-::code-collapse{name="ResolverSwr patch members"}
+::code-collapse{name="Resolver patch members"}
 
-```typescript [Partial override]
+```typescript
 type ResolverSwrPatch = {
-  // plus the shared name, file, and imports members
   query?: {
     name?(node: OperationNode): string // 'useGetPetById'
     optionsName?(node: OperationNode): string // 'getPetByIdQueryOptions'

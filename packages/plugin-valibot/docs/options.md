@@ -1,36 +1,31 @@
 # Options
 
-Pass these options to `pluginValibot()`. Shared options link to [Shared plugin options](https://kubb.dev/docs/5.x/reference/plugin-options).
+Pass these options to `pluginValibot()`. It also takes the shared [`group`](https://kubb.dev/docs/5.x/reference/plugin-options#group), [`include`](https://kubb.dev/docs/5.x/reference/plugin-options#include), [`exclude`](https://kubb.dev/docs/5.x/reference/plugin-options#exclude), [`override`](https://kubb.dev/docs/5.x/reference/plugin-options#override), and [`macros`](https://kubb.dev/docs/5.x/reference/plugin-options#macros) options with their shared defaults.
 
 ## Options overview
 
 | Option                                                                    | Purpose                                                                              | Default                                          |
 | ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ | ------------------------------------------------ |
 | [`output`](https://kubb.dev/docs/5.x/reference/plugin-options#output)     | Where files are written.                                                             | `{ path: 'valibot', barrel: { type: 'named' } }` |
-| [`group`](https://kubb.dev/docs/5.x/reference/plugin-options#group)       | Split output by tag or path.                                                         | None                                             |
 | [`importPath`](#importpath)                                               | Module the generated files import `v` from.                                          | `'valibot'`                                      |
 | [`inferred`](#inferred)                                                   | Export a type next to each schema.                                                   | `false`                                          |
 | [`coercion`](#coercion)                                                   | Convert input before validation.                                                     | `false`                                          |
 | [`coercion.strings`](#coercion)                                           | Convert a `string` with `v.toString()`.                                              | `false`                                          |
 | [`coercion.numbers`](#coercion)                                           | Convert a `number` and an `integer` with `v.toNumber()`.                             | `false`                                          |
 | [`coercion.dates`](#coercion)                                             | Convert a `Date` field of a response with `v.toDate()`.                              | `false`                                          |
+| [`regexType`](#regextype)                                                 | How an OpenAPI `pattern` is written.                                                 | `'literal'`                                      |
+| [`oneOfType`](#oneoftype)                                                 | How a `oneOf` without a discriminator is validated.                                  | `'union'`                                        |
 | [`typeGuards`](#typeguards)                                               | Generate `is*` type guards and `assert*` assertions.                                 | `false`                                          |
 | [`typeGuards.is`](#typeguards)                                            | Generate the `is*` type guard.                                                       | `true`                                           |
 | [`typeGuards.assert`](#typeguards)                                        | Generate the `assert*` function.                                                     | `true`                                           |
-| [`regexType`](#regextype)                                                 | How an OpenAPI `pattern` is written.                                                 | `'literal'`                                      |
-| [`oneOfType`](#oneoftype)                                                 | How a `oneOf` without a discriminator is validated.                                  | `'union'`                                        |
 | [`printer`](#printer)                                                     | Replace the handler for a schema type.                                               | None                                             |
-| [`include`](https://kubb.dev/docs/5.x/reference/plugin-options#include)   | Keep only operations and schemas that match.                                         | None                                             |
-| [`exclude`](https://kubb.dev/docs/5.x/reference/plugin-options#exclude)   | Skip operations and schemas that match.                                              | `[]`                                             |
-| [`override`](https://kubb.dev/docs/5.x/reference/plugin-options#override) | Apply different options per pattern.                                                 | `[]`                                             |
 | [`resolver`](https://kubb.dev/docs/5.x/reference/plugin-options#resolver) | Customize generated names and file paths. See [resolver members](#resolver-members). | `resolverValibot`                                |
-| [`macros`](https://kubb.dev/docs/5.x/reference/plugin-options#macros)     | Rewrite AST nodes before printing.                                                   | `[]`                                             |
 
 ## Option details
 
 ### importPath
 
-Module the generated files import `v` from, such as your own module that re-exports Valibot.
+Module the generated files import `v` from, such as your own module that re-exports Valibot. The module is imported as `import * as v`, so it must export every Valibot function the schemas call.
 
 |          |             |
 | -------- | ----------- |
@@ -38,11 +33,9 @@ Module the generated files import `v` from, such as your own module that re-expo
 | Required | `false`     |
 | Default  | `'valibot'` |
 
-The module is imported as `import * as v`, so it must export every Valibot function the schemas call.
-
 ### inferred
 
-Exports a type next to each schema, so you can skip `@kubb/plugin-ts`.
+Exports a type next to each schema, such as `export type PetSchemaType = v.InferOutput<typeof petSchema>`, so you can skip `@kubb/plugin-ts`. Request schemas, such as body or query schemas, get `v.InferInput`. A schema in a circular reference infers `unknown`. See [Infer TypeScript types from Valibot schemas](https://kubb.dev/extensions/kubb-labs/plugin-valibot/guides/inferred-types).
 
 |          |           |
 | -------- | --------- |
@@ -50,17 +43,9 @@ Exports a type next to each schema, so you can skip `@kubb/plugin-ts`.
 | Required | `false`   |
 | Default  | `false`   |
 
-```typescript [petSchema.ts]
-export type PetSchemaType = v.InferOutput<typeof petSchema>
-```
-
-A request schema, such as a body or query schema, gets `v.InferInput`, the value the caller passes. Every other schema gets `v.InferOutput`. They differ for a schema that converts, such as a `Date` field or a default.
-
-A schema in a circular reference is annotated as `v.GenericSchema`, so its inferred type is `unknown`. Add `@kubb/plugin-ts` for the types of those schemas.
-
 ### coercion
 
-Converts input before validation, so a query string such as `'5'` passes an integer schema.
+Converts input before validation, so a query string such as `'5'` passes an integer schema. `true` turns on all three keys. An `integer` with `format: int64` always converts. See [Coerce input with Valibot](https://kubb.dev/extensions/kubb-labs/plugin-valibot/guides/coercion).
 
 |          |                                                                        |
 | -------- | ---------------------------------------------------------------------- |
@@ -83,28 +68,6 @@ Writes `v.pipe(v.unknown(), v.toDate())` for a response field typed as `Date`, w
 :::
 
 ::
-
-`true` turns on all three. An `integer` with `format: int64` converts with or without this option, because JSON holds a number or a string.
-
-### typeGuards
-
-Generates an `is*` type guard and an `assert*` function for every component schema.
-
-|          |                                                 |
-| -------- | ----------------------------------------------- |
-| Type     | `boolean \| { is?: boolean; assert?: boolean }` |
-| Required | `false`                                         |
-| Default  | `false`                                         |
-
-```typescript [petSchema.ts]
-export const isPet = (data: unknown): data is v.InferInput<typeof petSchema> => v.is(petSchema, data)
-
-export function assertPet(data: unknown): asserts data is v.InferInput<typeof petSchema> {
-  v.assert(petSchema, data)
-}
-```
-
-Both narrow to `v.InferInput`, the value before the schema converts anything.
 
 ### regexType
 
@@ -130,7 +93,7 @@ Writes `v.regex(new RegExp("^[a-z]+$"))`.
 
 ### oneOfType
 
-How a `oneOf` without a discriminator is validated. Use `'xor'` when values may carry extra keys.
+How a `oneOf` without a discriminator is validated.
 
 |          |                    |
 | -------- | ------------------ |
@@ -145,10 +108,24 @@ Writes `v.union([...])` with strict object members, so extra keys fail, even key
 :::
 
 :::field{name="'xor'"}
-Writes `v.union([...])` behind a `v.check` that passes only when exactly one member matches.
+Writes `v.union([...])` behind a `v.check` that passes only when exactly one member matches, so values may carry extra keys.
 :::
 
 ::
+
+### typeGuards
+
+Generates an `is<Schema>` type guard and an `assert<Schema>` function for every component schema. Both narrow to `v.InferInput`, the value before the schema converts anything.
+
+|          |                                                 |
+| -------- | ----------------------------------------------- |
+| Type     | `boolean \| { is?: boolean; assert?: boolean }` |
+| Required | `false`                                         |
+| Default  | `false`                                         |
+
+```typescript
+export const isPet = (data: unknown): data is v.InferInput<typeof petSchema> => v.is(petSchema, data)
+```
 
 ### printer
 
@@ -159,56 +136,21 @@ Replaces the handler for a schema type such as `'date'`. Each handler returns th
 | Type     | `{ nodes?: PrinterValibotNodes }` |
 | Required | `false`                           |
 
-```typescript [kubb.config.ts]
-import { pluginValibot } from '@kubb/plugin-valibot'
-
-pluginValibot({
-  printer: {
-    nodes: {
-      date() {
-        return 'v.pipe(v.string(), v.isoDate(), v.transform((value) => new Date(value)))'
-      },
-    },
-  },
-})
-```
-
 ## Resolver members
 
-`resolver` takes one patch or an array of patches, merged over `resolverValibot` from left to right. Members you leave out keep the default. Besides the shared members of [`resolver`](https://kubb.dev/docs/5.x/reference/plugin-options#resolver), `resolverValibot` has these:
+`resolver` takes one patch or an array of patches, merged over `resolverValibot` from left to right. Besides the shared members of [`resolver`](https://kubb.dev/docs/5.x/reference/plugin-options#resolver), `resolverValibot` has these:
 
-::code-collapse{name="ResolverValibot patch members"}
-
-```typescript [Partial override]
+```text
 type ResolverValibotPatch = {
-  schema?: {
-    typeName?(name: string): string
-    type?(name: string): string
-    inputName?(name: string): string
-    inputTypeName?(name: string): string
-    isName?(name: string): string
-    assertName?(name: string): string
-  }
-  param?: {
-    name?(node: OperationNode, param: ParameterNode): string
-    path?(node: OperationNode, param: ParameterNode): string
-    query?(node: OperationNode, param: ParameterNode): string
-    headers?(node: OperationNode, param: ParameterNode): string
-    cookies?(node: OperationNode, param: ParameterNode): string
-  }
-  response?: {
-    status?(node: OperationNode, statusCode: StatusCode): string
-    headers?(node: OperationNode, statusCode: StatusCode): string
-    body?(node: OperationNode): string
-    responses?(node: OperationNode): string
-    response?(node: OperationNode): string
-    error?(node: OperationNode): string
-    options?(node: OperationNode): string
-  }
+  // (name: string) => string
+  schema?: { typeName?, type?, inputName?, inputTypeName?, isName?, assertName? }
+  // (node: OperationNode, param: ParameterNode) => string
+  param?: { name?, path?, query?, headers?, cookies? }
+  // (node: OperationNode, statusCode: StatusCode) => string for status and headers,
+  // (node: OperationNode) => string for the rest
+  response?: { status?, headers?, body?, responses?, response?, error?, options? }
 }
 ```
-
-::
 
 ## Format and type mappings
 

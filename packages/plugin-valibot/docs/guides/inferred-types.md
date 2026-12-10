@@ -4,67 +4,26 @@ Set `inferred` to export a type next to each Valibot schema, so you can skip `@k
 
 ## Turn on inferred types
 
-With `inferred: true`, each schema gets a type named with the PascalCase schema name plus `SchemaType`, so `petSchema` gets `PetSchemaType`.
-
-::code-group
-
-```typescript [kubb.config.ts]
-import { pluginValibot } from '@kubb/plugin-valibot'
-
-pluginValibot({ inferred: true })
-```
+With `pluginValibot({ inferred: true })`, each schema gets a type named with the PascalCase schema name plus `SchemaType`:
 
 ```typescript [src/gen/valibot/petSchema.ts]
-export const petSchema = v.object({
-  id: v.pipe(v.number(), v.integer()),
-  name: v.string(),
-})
+export const petSchema = v.object({ id: v.pipe(v.number(), v.integer()), name: v.string() })
 
 export type PetSchemaType = v.InferOutput<typeof petSchema>
 ```
 
-::
+To rename the types, see [Prefix inferred types](https://kubb.dev/extensions/kubb-labs/plugin-valibot/guides/customization#prefix-inferred-types). A schema in a circular reference is annotated as `v.GenericSchema`, so its inferred type is `unknown`. Add `@kubb/plugin-ts` for the types of those schemas.
 
-To rename the types, see [Prefix inferred types](https://kubb.dev/extensions/kubb-labs/plugin-valibot/guides/customization#prefix-inferred-types).
+## Type codecs on each side
 
-## Input and output types
+Kubb writes `v.InferInput<typeof schema>` for request schemas (bodies and params) and `v.InferOutput<typeof schema>` for every other schema. A request takes the caller's value, such as a `Date`, which the schema encodes, and a response returns the converted value. They differ only for a schema that converts, such as a `Date` field or a default.
 
-Kubb writes `v.InferInput<typeof schema>` for request schemas (bodies and params) and `v.InferOutput<typeof schema>` for every other schema.
-
-- A request takes the caller's value, such as a `Date`, which the schema encodes.
-- A response returns the converted value.
-- They differ only for a schema that converts, such as a `Date` field or a default.
-
-When a schema prints differently per direction, Kubb also writes an `${name}InputSchema` for request bodies, `$ref`s included. Its type gets the `InputSchemaType` suffix:
-
-```typescript [src/gen/valibot/slotSchema.ts]
-export type SlotSchemaType = v.InferOutput<typeof slotSchema>
-
-export type SlotInputSchemaType = v.InferInput<typeof slotInputSchema>
-```
-
-See [Encode custom types](https://kubb.dev/extensions/kubb-labs/plugin-valibot/guides/customization#encode-custom-types) for a full example.
+When a schema prints differently per direction, Kubb also writes an `${name}InputSchema` for request bodies, `$ref`s included, typed as `SlotInputSchemaType = v.InferInput<typeof slotInputSchema>`. See [Encode custom types](https://kubb.dev/extensions/kubb-labs/plugin-valibot/guides/customization#encode-custom-types).
 
 ## Options and responses per operation
 
-`inferred` also writes two schemas per operation, with their types: an `OptionsSchema` that combines `body`, `path`, `query`, and `headers`, and a `ResponsesSchema` with one schema per status code.
-
-```typescript [src/gen/valibot/listPetsSchema.ts]
-export const listPetsResponsesSchema = v.object({
-  '200': listPetsStatus200Schema,
-})
-
-export type ListPetsResponsesSchemaType = v.InferOutput<typeof listPetsResponsesSchema>
-```
-
-## Circular schemas
-
-A schema in a circular reference is annotated as `v.GenericSchema`, so its inferred type is `unknown`. Add `@kubb/plugin-ts` for the types of those schemas.
+`inferred` also writes a `ResponsesSchema` per operation, such as `listPetsResponsesSchema = v.object({ '200': listPetsStatus200Schema })`, with its `ListPetsResponsesSchemaType`. An `OptionsSchema` per operation combines `body`, `path`, `query`, and `headers`.
 
 ## Type guards
 
-With [`typeGuards`](https://kubb.dev/extensions/kubb-labs/plugin-valibot/options#typeguards), each component schema gets an `is*` guard and an `assert*` function. Both narrow to `v.InferInput`, the value before the schema converts anything.
-
-```typescript [src/gen/valibot/petSchema.ts]
-export const isPet = (data: unknown): data is v.InferInput<typeof petSchema> => v.is(petSchema, data)
-```
+Guards from [`typeGuards`](https://kubb.dev/extensions/kubb-labs/plugin-valibot/options#typeguards) narrow to `v.InferInput`, the value before the schema converts anything.

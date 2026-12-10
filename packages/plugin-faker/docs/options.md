@@ -1,30 +1,25 @@
 # Options
 
-Pass these options to `pluginFaker()`. Shared options list only their default here and link to [Shared plugin options](https://kubb.dev/docs/5.x/reference/plugin-options).
+Pass these options to `pluginFaker()`. It also takes the shared [`group`](https://kubb.dev/docs/5.x/reference/plugin-options#group), [`include`](https://kubb.dev/docs/5.x/reference/plugin-options#include), [`exclude`](https://kubb.dev/docs/5.x/reference/plugin-options#exclude), [`override`](https://kubb.dev/docs/5.x/reference/plugin-options#override), and [`macros`](https://kubb.dev/docs/5.x/reference/plugin-options#macros) options with their shared defaults.
 
 ## Options overview
 
 | Option                                                                    | Purpose                                                                              | Default                                        |
 | ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ | ---------------------------------------------- |
 | [`output`](https://kubb.dev/docs/5.x/reference/plugin-options#output)     | Where files are written.                                                             | `{ path: 'mocks', barrel: { type: 'named' } }` |
-| [`group`](https://kubb.dev/docs/5.x/reference/plugin-options#group)       | Split output by tag or path.                                                         | None                                           |
 | [`typeMode`](#typemode)                                                   | Factory types from the generated values or the declared model.                       | `'inferred'`                                   |
 | [`dateParser`](#dateparser)                                               | Library that formats string date and time fields.                                    | `'faker'`                                      |
 | [`regexGenerator`](#regexgenerator)                                       | Library that turns a regex `pattern` into a string.                                  | `'faker'`                                      |
 | [`locale`](#locale)                                                       | Faker locale of the generated values.                                                | `'en'`                                         |
 | [`seed`](#seed)                                                           | Value passed to `faker.seed(...)` for repeatable output.                             | None                                           |
 | [`printer`](#printer)                                                     | Replace the handler for a schema type.                                               | None                                           |
-| [`include`](https://kubb.dev/docs/5.x/reference/plugin-options#include)   | Keep only operations and schemas that match.                                         | None                                           |
-| [`exclude`](https://kubb.dev/docs/5.x/reference/plugin-options#exclude)   | Skip operations and schemas that match.                                              | `[]`                                           |
-| [`override`](https://kubb.dev/docs/5.x/reference/plugin-options#override) | Apply different options per pattern.                                                 | `[]`                                           |
 | [`resolver`](https://kubb.dev/docs/5.x/reference/plugin-options#resolver) | Customize generated names and file paths. See [resolver members](#resolver-members). | `resolverFaker`                                |
-| [`macros`](https://kubb.dev/docs/5.x/reference/plugin-options#macros)     | Rewrite AST nodes before printing.                                                   | `[]`                                           |
 
 ## Option details
 
 ### typeMode
 
-Sets the input and return types of object and intersection factories. Both modes generate the same values and shallow-merge the overrides.
+Sets the input and return types of object and intersection factories. Both modes generate the same values and shallow-merge overrides.
 
 |          |                          |
 | -------- | ------------------------ |
@@ -44,44 +39,21 @@ Takes a `Partial<Model>` and returns the declared model type, with its optional 
 
 ::
 
-::code-group
-
-```typescript ['inferred' (default)]
-// export function createOrder<TData extends Partial<Order> = object>(data?: TData)
+```typescript
 const order = createOrder({ quantity: 2, complete: true })
-const complete: true = order.complete
 
-// TypeScript error: false is not assignable to true.
-order.complete = false
-```
-
-```typescript ['schema']
-// export function createOrder(data?: Partial<Order>): Order
-const order = createOrder({ quantity: 2, complete: true })
+// 'inferred' only: TypeScript error, false is not assignable to true.
 order.complete = false
 
-// TypeScript error: foo does not exist in Partial<Order>.
+// 'schema': TypeScript error, foo does not exist in Partial<Order>.
 createOrder({ quantity: 2, foo: '' })
 ```
-
-::
 
 To set a mode for some schemas only, use [`override`](https://kubb.dev/docs/5.x/reference/plugin-options#override). A string `pattern` is a regular expression, so `'Order'` also matches `OrderItem`. This sets `typeMode` for `Order` alone:
 
 ```typescript [kubb.config.ts]
-import { defineConfig } from 'kubb/config'
-import { pluginFaker } from '@kubb/plugin-faker'
-import { pluginTs } from '@kubb/plugin-ts'
-
-export default defineConfig({
-  input: './petStore.yaml',
-  output: { path: './src/gen' },
-  plugins: [
-    pluginTs(),
-    pluginFaker({
-      override: [{ type: 'schemaName', pattern: '^Order$', options: { typeMode: 'schema' } }],
-    }),
-  ],
+pluginFaker({
+  override: [{ type: 'schemaName', pattern: '^Order$', options: { typeMode: 'schema' } }],
 })
 ```
 
@@ -140,7 +112,7 @@ Writes `new RandExp(pattern).gen()`, which supports more regex syntax. Install `
 
 ### locale
 
-[Faker locale code](https://fakerjs.dev/api/localization.html). Kubb imports the matching `fakerXX` export from `@faker-js/faker` as `faker`, so generated values fit the target region.
+[Faker locale code](https://fakerjs.dev/api/localization.html). Kubb imports the matching export as `faker`, such as `import { fakerDE_AT as faker } from '@faker-js/faker'` for `'de_AT'`.
 
 |          |          |
 | -------- | -------- |
@@ -148,13 +120,9 @@ Writes `new RandExp(pattern).gen()`, which supports more regex syntax. Install `
 | Required | `false`  |
 | Default  | `'en'`   |
 
-```typescript [locale: 'de_AT']
-import { fakerDE_AT as faker } from '@faker-js/faker'
-```
-
 ### seed
 
-Kubb calls `faker.seed(...)` with this value at the top of each generated file, so every run returns the same data, as snapshot tests need. A second call to the same factory returns the next values in the sequence.
+Each generated file starts with `faker.seed(...)` with this value, so every run returns the same data for snapshot tests. A second call to the same factory returns the next values in the sequence.
 
 |          |                      |
 | -------- | -------------------- |
@@ -163,49 +131,25 @@ Kubb calls `faker.seed(...)` with this value at the top of each generated file, 
 
 ### printer
 
-Replaces the Faker handler for a schema type, such as `'integer'` or `'date'`. Each handler returns the Faker expression as a string. `this.transform` recurses into nested nodes, and `this.options` holds the printer options. See the [printer guide](https://kubb.dev/docs/5.x/how-to/customize#printers).
+Replaces the handler for a schema type, such as `'integer'`. Each handler returns the Faker expression as a string. `this.transform` recurses into nested nodes, and `this.options` holds the printer options. See the [printer guide](https://kubb.dev/docs/5.x/how-to/customize#printers).
 
 |          |                                 |
 | -------- | ------------------------------- |
 | Type     | `{ nodes?: PrinterFakerNodes }` |
 | Required | `false`                         |
 
-```typescript [Map integer schemas to a float]
-import { pluginFaker } from '@kubb/plugin-faker'
-
-pluginFaker({
-  printer: {
-    nodes: {
-      integer() {
-        return 'faker.number.float()'
-      },
-    },
-  },
-})
-```
-
 ## Resolver members
 
-`resolver` takes one patch or an array of patches, merged over `resolverFaker` from left to right. A patch can add a `Mock` suffix so factories do not clash with imported types. Members you leave out keep the default. Besides the shared `name`, `file`, and `imports` members of [`resolver`](https://kubb.dev/docs/5.x/reference/plugin-options#resolver), `resolverFaker` has these:
+`resolver` takes one patch or an array of patches, merged over `resolverFaker` from left to right. A patch can add a `Mock` suffix so factories do not clash with imported types. Next to the shared `name`, `file`, and `imports` [members](https://kubb.dev/docs/5.x/reference/plugin-options#resolver), `resolverFaker` has these members. Each returns the name as a string. `node` is the `OperationNode`, `param` the `ParameterNode`, and `statusCode` the `StatusCode`.
 
-::code-collapse{name="ResolverFaker patch members"}
-
-```typescript [Partial override]
-type ResolverFakerPatch = {
-  param?: {
-    name?(node: OperationNode, param: ParameterNode): string    // → 'createShowPetByIdPathPetId'
-    path?(node: OperationNode, param: ParameterNode): string     // → 'createShowPetByIdPath'
-    query?(node: OperationNode, param: ParameterNode): string    // → 'createListPetsQuery'
-    headers?(node: OperationNode, param: ParameterNode): string  // → 'createDeletePetHeaders'
-    cookies?(node: OperationNode, param: ParameterNode): string  // → 'createGetSessionCookies'
-  }
-  response?: {
-    status?(node: OperationNode, statusCode: StatusCode): string // → 'createListPetsStatus200'
-    body?(node: OperationNode): string                           // → 'createCreatePetsBody'
-    response?(node: OperationNode): string                       // → 'createListPetsResponse'
-    responses?(node: OperationNode): string                      // → 'createListPetsResponses'
-  }
-}
-```
-
-::
+| Member               | Arguments            | Example name                   |
+| -------------------- | -------------------- | ------------------------------ |
+| `param.name`         | `(node, param)`      | `'createShowPetByIdPathPetId'` |
+| `param.path`         | `(node, param)`      | `'createShowPetByIdPath'`      |
+| `param.query`        | `(node, param)`      | `'createListPetsQuery'`        |
+| `param.headers`      | `(node, param)`      | `'createDeletePetHeaders'`     |
+| `param.cookies`      | `(node, param)`      | `'createGetSessionCookies'`    |
+| `response.status`    | `(node, statusCode)` | `'createListPetsStatus200'`    |
+| `response.body`      | `(node)`             | `'createCreatePetsBody'`       |
+| `response.response`  | `(node)`             | `'createListPetsResponse'`     |
+| `response.responses` | `(node)`             | `'createListPetsResponses'`    |
