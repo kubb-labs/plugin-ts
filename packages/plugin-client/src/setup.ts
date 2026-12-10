@@ -71,7 +71,6 @@ export function setupClient({ resolved, macros = [], client }: SetupClientOption
   }
 
   if (!resolved.runtime) {
-    // The runtime comes from `importPath`; only the spec's own `spec.ts` is written, by the runtime template.
     if (resolved.importPath === undefined) {
       throw new Diagnostics.Error({
         code: Diagnostics.code.invalidPluginOptions,

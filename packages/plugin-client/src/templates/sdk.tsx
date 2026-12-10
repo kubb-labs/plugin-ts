@@ -92,7 +92,6 @@ export function createSdkTemplate<TFactory extends ContractClientFactory>({ temp
       const { importPath } = ctx.options
       const clientPath = importPath ?? path.resolve(ctx.root, '.kubb/client.ts')
       // `.kubb/client.ts` does not re-export the headers validator helper, so it always comes from the runtime.
-      // Without a written runtime, `importPath` provides it, `toHeadersStandardSchema` included.
       const standardSchemaPath = !runtime && importPath ? importPath : path.resolve(ctx.root, '.kubb/standardSchema.ts')
       const standardSchemaRoot = (file: string) => (!runtime && importPath ? undefined : file)
       const specPath = path.resolve(ctx.root, 'spec.ts')

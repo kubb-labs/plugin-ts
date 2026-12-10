@@ -57,7 +57,6 @@ export function createClientTemplates<TFactory extends ContractClientFactory>({ 
         const clientPath = importPath ?? path.resolve(ctx.root, '.kubb/client.ts')
         const clientRoot = importPath === undefined ? file.path : undefined
         // The headers validator helper ships in `.kubb/standardSchema.ts`; only a custom client module exports it itself.
-        // Without a written runtime, `importPath` provides it, `toHeadersStandardSchema` included.
         const standardSchemaPath = (custom || !runtime) && importPath ? importPath : path.resolve(ctx.root, '.kubb/standardSchema.ts')
         const standardSchemaRoot = (custom || !runtime) && importPath ? undefined : file.path
         const stream = getStream(node)?.shape ?? null
