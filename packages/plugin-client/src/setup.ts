@@ -24,7 +24,7 @@ export function resolveClientOptions(options: ClientOptions): ClientResolvedOpti
     override = [],
     baseURL,
     importPath,
-    runtime = true,
+    runtime = importPath === undefined,
     throwOnErrorDefault = true,
     validator = false,
     auth,

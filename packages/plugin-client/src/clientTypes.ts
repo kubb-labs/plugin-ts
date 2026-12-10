@@ -76,8 +76,8 @@ export type ClientOptions = PluginOptions<Omit<ClientResolvedOptions, 'throwOnEr
   /** Module the generated operations import the client from, used verbatim. Kubb still writes the `.kubb/` runtime, which the module re-exports. */
   importPath?: string
   /**
-   * Set `false` with `importPath` to skip writing `.kubb/`, so configs share one client. `servers` and `securitySchemes` go to `spec.ts`.
-   * @default true
+   * Whether to write `.kubb/`. With `importPath` it is off, so configs share one client; `servers` and `securitySchemes` go to `spec.ts`.
+   * @default true, or false with `importPath`
    */
   runtime?: boolean
   /**

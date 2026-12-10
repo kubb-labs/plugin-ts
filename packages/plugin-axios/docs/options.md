@@ -48,7 +48,7 @@ The module the generated operations import the client from, used verbatim. It mu
 | Type     | `string` |
 | Required | `false`  |
 
-Your module must export everything `.kubb/client.ts` exports, so start from `export *` and replace only what you need. This one configures the client, narrows `throwOnError` to `true`, and uses its own error type:
+Your module must export everything `.kubb/client.ts` exports. Kubb does not write it with `importPath`, so set [`runtime: true`](#runtime) to write it, then start from `export *` and replace only what you need. This one configures the client, narrows `throwOnError` to `true`, and uses its own error type:
 
 ::code-collapse{name="Custom client module with its own error type"}
 
@@ -87,22 +87,22 @@ To write the whole client yourself, with no `.kubb/` runtime, use [`@kubb/plugin
 
 ### runtime
 
-Whether Kubb writes the `.kubb/` runtime. Set `false` with `importPath` when several configs share one client and another config already writes the runtime, which your `importPath` module re-exports.
+Whether Kubb writes the `.kubb/` runtime. With `importPath` it is off, so configs that share one client module do not each write a copy. Set `true` on the one config whose `.kubb/` your module re-exports.
 
-|          |           |
-| -------- | --------- |
-| Type     | `boolean` |
-| Required | `false`   |
-| Default  | `true`    |
+|          |                                      |
+| -------- | ------------------------------------ |
+| Type     | `boolean`                            |
+| Required | `false`                              |
+| Default  | `true`, or `false` with `importPath` |
 
-The `servers` and `securitySchemes` of each spec differ, so they are written to `spec.ts` in the output folder, and the operations import `securitySchemes` from there. Your module must also export `toHeadersStandardSchema` when you use `validator`. `runtime: false` without `importPath` is an error.
+The `servers` and `securitySchemes` of each spec differ, so they go to `spec.ts` in the output folder, and the operations import `securitySchemes` from there. Your module must export everything the generated files import, and `toHeadersStandardSchema` when you use `validator`. `runtime: false` without `importPath` is an error.
 
 ```typescript [kubb.config.ts]
 const shared = { importPath: '../../api/client' }
 
 export default defineConfig([
-  { input: './specs/pets.yaml', output: { path: './src/gen/pets' }, plugins: [pluginTs(), pluginAxios(shared)] },
-  { input: './specs/store.yaml', output: { path: './src/gen/store' }, plugins: [pluginTs(), pluginAxios({ ...shared, runtime: false })] },
+  { input: './specs/pets.yaml', output: { path: './src/gen/pets' }, plugins: [pluginTs(), pluginAxios({ ...shared, runtime: true })] },
+  { input: './specs/store.yaml', output: { path: './src/gen/store' }, plugins: [pluginTs(), pluginAxios(shared)] },
 ])
 ```
 

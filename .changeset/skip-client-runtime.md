@@ -9,4 +9,4 @@
 '@kubb/plugin-mcp': patch
 ---
 
-`pluginFetch`, `pluginAxios`, and `pluginKy` take `runtime: false`, which skips writing `.kubb/` when `importPath` provides the runtime. Several configs can then share one client without each writing its own copy. The spec's `servers` and `securitySchemes` go to `spec.ts` in the output folder.
+`pluginFetch`, `pluginAxios`, and `pluginKy` no longer write `.kubb/` when `importPath` is set, so configs that share one client module do not each write a copy. Set `runtime: true` on the config whose `.kubb/` your module re-exports. The spec's `servers` and `securitySchemes` go to `spec.ts` in the output folder.
