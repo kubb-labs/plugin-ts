@@ -78,7 +78,7 @@ const { data } = await getPetById({ path: { petId: 1 }, client: testClient })
 | A separate client | `createClient({ transport })`     |
 | One call          | `transport` on the call           |
 
-A client from `createClient()` copies the shared `transport` at creation, so a later `client.setConfig({ transport })` does not reach it. Without a `transport`, it sends with `ky`.
+A client from `createClient()` copies the shared `transport` at creation, so a later `client.setConfig({ transport })` does not reach it. Without a `transport`, it sends through `defaultTransport`, which wraps `ky.create({ retry: 0 })`.
 
 ## Less common cases
 
@@ -90,4 +90,4 @@ When a transport returns a plain `Response`, results and errors carry it as `res
 
 ### What Ky's timeout covers
 
-Ky's `timeout` only waits for the response headers and never ends a started body or stream. To bound the whole call, pass `signal: AbortSignal.timeout(ms)`.
+Ky's `timeout` only waits for the response headers, so it never ends a started body or stream. To bound the whole call, pass `signal: AbortSignal.timeout(ms)`.

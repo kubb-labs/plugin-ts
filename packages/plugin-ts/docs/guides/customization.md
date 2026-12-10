@@ -111,7 +111,6 @@ pluginTs({ macros: [dropDescriptions] })
 export type Pet = {
   /**
    * @description The name of the pet
-   * @type string
    */
   name: string
 }

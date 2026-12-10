@@ -202,7 +202,7 @@ Module for `mutationOptions` and `useMutation`.
 
 ### mutationKey
 
-Builds each mutation's `mutationKey`, for batched invalidations or `useMutationState`. It works like [`queryKey`](#querykey) with `variant: 'mutation'`. The default key is `[{ url }]`.
+Builds each mutation's `mutationKey`, for batched invalidations or `useMutationState`. The builder works like [`queryKey`](#querykey) with `variant: 'mutation'`. The default key is `[{ url }]`.
 
 |          |                                                        |
 | -------- | ------------------------------------------------------ |

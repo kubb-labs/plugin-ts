@@ -47,7 +47,7 @@ export type StreamResult<TResponses, ThrowOnError extends boolean = true, TEvent
 }
 
 export function client<TResponses, ThrowOnError extends boolean = true>(config: RequestConfig) {
-  return send<TResponses, ThrowOnError>(config)
+  return send(config) as Promise<RequestResult<TResponses, ThrowOnError>>
 }
 
 client.stream = async <TResponses, ThrowOnError extends boolean = true, TEvent = ServerSentEvent<SuccessOf<TResponses>>>(

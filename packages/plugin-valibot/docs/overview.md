@@ -62,9 +62,4 @@ export type PetSchemaType = v.InferOutput<typeof petSchema>
 
 ::
 
-## Guides
-
-- [Valibot schemas for OpenAPI formats](https://kubb.dev/extensions/kubb-labs/plugin-valibot/guides/format-mappings)
-- [Infer TypeScript types from Valibot schemas](https://kubb.dev/extensions/kubb-labs/plugin-valibot/guides/inferred-types)
-- [Coerce input with Valibot](https://kubb.dev/extensions/kubb-labs/plugin-valibot/guides/coercion)
-- [Customize generated schemas](https://kubb.dev/extensions/kubb-labs/plugin-valibot/guides/customization)
+Next, [customize the generated schemas](https://kubb.dev/extensions/kubb-labs/plugin-valibot/guides/customization).

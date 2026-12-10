@@ -40,14 +40,14 @@ A mutation hook takes only the options object, with `mutation`, `client`, and `s
 
 ```typescript
 import { mutate } from 'swr'
-import { useCreatePet } from './gen/hooks/useCreatePet'
-import { getPetsQueryKey } from './gen/hooks/useGetPets'
+import { useAddPet } from './gen/hooks/useAddPet'
+import { findPetsByStatusQueryKey } from './gen/hooks/useFindPetsByStatus'
 
-const { trigger, isMutating } = useCreatePet({
-  mutation: { onSuccess: () => mutate(getPetsQueryKey()) },
+const { trigger, isMutating } = useAddPet({
+  mutation: { onSuccess: () => mutate(findPetsByStatusQueryKey({ query: { status: 'available' } })) },
 })
 
-await trigger({ body: { name: 'Fluffy' } })
+await trigger({ body: { name: 'Fluffy', photoUrls: [] } })
 ```
 
 :::

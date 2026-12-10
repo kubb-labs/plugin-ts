@@ -265,8 +265,6 @@ The type of a stream result depends on the response and on `returnType`:
 | `returnType: 'data'`                                    | `Promise<UnwrappedStreamResult<…>>`: the items, or the full result with `throwOnError: false` |
 | `returnType: 'data'`, and the response declares headers | `Promise<UnwrappedStreamResultWithHeaders<…>>`                                                |
 
-In v5, a stream response that declared headers returned a plain `StreamResult`.
-
 ### Stream options Kubb sets
 
 When you call [`client.stream`](#stream-with-the-client) yourself, pass the options a generated stream call gets from the document:

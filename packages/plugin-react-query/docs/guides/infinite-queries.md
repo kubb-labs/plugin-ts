@@ -4,7 +4,7 @@ Generate `useInfiniteQuery` hooks for paginated endpoints, read the next cursor 
 
 ## Generate infinite hooks
 
-Set [`infinite`](https://kubb.dev/extensions/kubb-labs/plugin-react-query/options#infinite) next to `hooks: true`. Only operations that declare `infinite.queryParam` get an infinite hook, which sends each page param as that parameter:
+Set [`infinite`](https://kubb.dev/extensions/kubb-labs/plugin-react-query/options#infinite) next to `hooks: true`. Only operations with a query parameter named by `infinite.queryParam` get an infinite hook, which sends each page param as that parameter:
 
 ::code-group
 
@@ -79,7 +79,7 @@ Generation prints this warning for the operation:
 findPetsByTags: the default infinite page params expect an array response and never end for this one. Set `infinite.getNextPageParam` (or `nextParam`) to read the next page from the response.
 ```
 
-Without `getNextPageParam`, `nextParam`, or `cursorParam`, the hook counts pages until a page is an empty array, so generation warns when the response schema is not an array. It skips the warning when `previousParam` or `getPreviousPageParam` is set, though the count still never ends.
+Without `getNextPageParam`, `nextParam`, or `cursorParam`, the hook counts pages until a page is an empty array, so generation warns when the response schema is not an array. Generation skips the warning when `previousParam` or `getPreviousPageParam` is set, though the count still never ends.
 
 To fix it, set `nextParam` to the cursor path, or `getNextPageParam` to compute the next page.
 

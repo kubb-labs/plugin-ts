@@ -135,4 +135,4 @@ With `parser: 'data'`, a handler called without `data` sends the success respons
 - A `serializedValue` is parsed for a JSON response and sent as is for a text response.
 - Pass `null` to send a `null` body instead of the example.
 
-The handler returns passed `data` through `new HttpResponse(JSON.stringify(data), ...)`, typed with the `@kubb/plugin-ts` types.
+The handler sends passed `data` as JSON through `new HttpResponse(JSON.stringify(data), ...)`. For a text response, such as `application/xml`, a string goes out as is.

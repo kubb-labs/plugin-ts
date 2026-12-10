@@ -250,3 +250,9 @@ When you register [native axios interceptors](#native-axios-interceptors) next t
 - Native request interceptors run after the `client.interceptors.request` handlers, in reverse order of registration, as axios runs them.
 - Native response interceptors see the raw bytes, before Kubb decodes them.
 - An instance you pass to `createAxiosTransport` keeps its own interceptors.
+
+### Credentials with axios
+
+`credentials` maps to axios's `withCredentials`. In the browser, `'include'` sends cookies on a cross-origin call, and `'same-origin'` and `'omit'` do not. The axios fetch adapter takes the value as is.
+
+In the browser, `credentials: 'omit'` switches the call to the fetch adapter, because XHR cannot leave out same-origin cookies. An `options.adapter` on the call, or an adapter on `getAxiosInstance()`, is kept, and then `'omit'` cannot leave out same-origin cookies under XHR.

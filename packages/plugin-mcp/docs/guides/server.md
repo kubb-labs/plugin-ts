@@ -46,7 +46,7 @@ Run the generated entry from the project root:
 npx tsx src/gen/mcp/start.ts
 ```
 
-The server reads MCP messages from stdin, prints nothing on startup, and logs transport errors to stderr. Press `Ctrl+C` to stop it. An MCP client starts the server itself, so you need not keep it running.
+The server reads MCP messages from stdin, prints nothing on startup, and logs transport errors to stderr. Press `Ctrl+C` to stop it. An MCP client starts the server itself, so you do not need to keep it running.
 
 ## Connect Claude Code
 

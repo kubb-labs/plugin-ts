@@ -54,7 +54,7 @@ mutate({ path: { petId: 1 }, query: { name: 'Fluffy' } })
 
 :::tabs-item{label="Infinite"}
 
-Only operations that declare `infinite.queryParam` get an infinite composable. [Infinite queries](https://kubb.dev/extensions/kubb-labs/plugin-vue-query/guides/infinite-queries) covers `nextParam` and `initialPageParam`.
+Only operations with a query parameter named by `infinite.queryParam` get an infinite composable. [Infinite queries](https://kubb.dev/extensions/kubb-labs/plugin-vue-query/guides/infinite-queries) covers `nextParam` and `initialPageParam`.
 
 ```typescript [kubb.config.ts]
 pluginVueQuery({
