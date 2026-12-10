@@ -95,7 +95,7 @@ Whether Kubb writes the `.kubb/` runtime. With `importPath` it is off, so config
 | Required | `false`                              |
 | Default  | `true`, or `false` with `importPath` |
 
-The `servers` and `securitySchemes` of each spec differ, so they go to `spec.ts` in the output folder, and the operations import `securitySchemes` from there. Your module must export everything the generated files import, and `toHeadersStandardSchema` when you use `validator`. `runtime: false` without `importPath` is an error.
+The `servers` and `securitySchemes` of each spec differ, so they go to `spec.ts` in the output folder, and the operations import `securitySchemes` from there. Set `baseURL`, serializers, and media types in your module, because the `baseURL` option applies only to a written runtime. Your module must export everything the generated files import, and `toHeadersStandardSchema` when you use `validator`. `runtime: false` without `importPath` is an error.
 
 ```typescript [kubb.config.ts]
 const shared = { importPath: '../../api/client' }

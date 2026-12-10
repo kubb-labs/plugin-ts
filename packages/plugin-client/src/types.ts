@@ -19,7 +19,7 @@ export type DistributiveOmit<T, K extends PropertyKey> = T extends unknown ? Omi
  * pluginClient({ importPath: '../../../client' })
  * ```
  */
-export type PluginClientOptions = DistributiveOmit<ClientOptions, 'sdk' | 'returnType' | 'baseURL' | 'override'> & {
+export type PluginClientOptions = DistributiveOmit<ClientOptions, 'sdk' | 'returnType' | 'baseURL' | 'override' | 'runtime'> & {
   /**
    * Shape of the value a generated operation resolves to. `'full'` and `'data'` import `withUnwrap` or `unwrapResult`
    * and their types from your `importPath` module, so that module must export them.
