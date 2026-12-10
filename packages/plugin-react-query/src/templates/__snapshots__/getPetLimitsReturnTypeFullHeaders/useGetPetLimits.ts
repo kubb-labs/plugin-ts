@@ -19,7 +19,7 @@ import { queryOptions, useQuery } from '@tanstack/react-query'
 
 export const getPetLimitsQueryKey = ({ path }: Omit<GetPetLimitsOptions, 'headers'>) => [{ url: '/pet/:petId/limits', params: path }] as const
 
-type GetPetLimitsQueryKey = ReturnType<typeof getPetLimitsQueryKey>
+export type GetPetLimitsQueryKey = ReturnType<typeof getPetLimitsQueryKey>
 
 export function getPetLimitsQueryOptions(
   { path }: GetPetLimitsOptions,

@@ -14,7 +14,7 @@ import { queryOptions, useQuery } from '@tanstack/react-query'
 export const createUsersWithListInputQueryKey = ({ body }: Omit<CreateUsersWithListInputOptions, 'headers'>) =>
   [{ url: '/user/createWithList' }, ...(body !== undefined ? [body] : [])] as const
 
-type CreateUsersWithListInputQueryKey = ReturnType<typeof createUsersWithListInputQueryKey>
+export type CreateUsersWithListInputQueryKey = ReturnType<typeof createUsersWithListInputQueryKey>
 
 export function createUsersWithListInputQueryOptions(
   { body }: CreateUsersWithListInputOptions,

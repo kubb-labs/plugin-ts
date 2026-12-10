@@ -14,7 +14,7 @@ import { queryOptions, useQuery } from '@tanstack/react-query'
 export const retrieveMyProfileQueryKey = ({ headers }: Omit<RetrieveMyProfileOptions, 'headers'> & { headers?: RetrieveMyProfileOptions['headers'] } = {}) =>
   [{ url: '/user/me' }] as const
 
-type RetrieveMyProfileQueryKey = ReturnType<typeof retrieveMyProfileQueryKey>
+export type RetrieveMyProfileQueryKey = ReturnType<typeof retrieveMyProfileQueryKey>
 
 export function retrieveMyProfileQueryOptions(
   { headers }: RetrieveMyProfileOptions,
