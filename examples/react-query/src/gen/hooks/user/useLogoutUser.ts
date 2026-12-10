@@ -9,7 +9,7 @@ import { queryOptions } from '@tanstack/react-query'
 
 export const logoutUserQueryKey = () => [{ url: '/user/logout' }] as const
 
-type LogoutUserQueryKey = ReturnType<typeof logoutUserQueryKey>
+export type LogoutUserQueryKey = ReturnType<typeof logoutUserQueryKey>
 
 export function logoutUserQueryOptions(config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>> = {}) {
   const queryKey = logoutUserQueryKey()

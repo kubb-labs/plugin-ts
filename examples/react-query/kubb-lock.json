@@ -2,7 +2,7 @@
   "lockfileVersion": 1,
   "inputs": {
     "src/gen": {
-      "hash": "c06c969268dd9c363dc47803cd4a4c17e51b8961815699baf6d1c2116c54bdbc",
+      "hash": "18668c866758c6c81da2000fbdc5045b3d7a79ce9acfbe72523f09551b1e7b6b",
       "sources": ["petStore.yaml"]
     }
   },
@@ -160,12 +160,12 @@
       "output": "a782fef97c8d0909ad1039114db5c998dcac0e2abfcf324b21c8f9042535fae0"
     },
     "src/gen/hooks/index.ts": {
-      "source": "84e4fcc2880ef497598e039261d5a84151d83d62a7229db45c5b65676d72b399",
-      "output": "a79efdac157b90104c9d219e77640c38c11f96d87ab233483cff9f16bd48f29a"
+      "source": "9a2bf241abe1c54516809c9b5de3df1807adc6ad6b7c5a8fe2cbb54bf7f2e8cf",
+      "output": "47a35bd6ead59341f8f4720b8ef0ccd26ddbba9814cc00a463d87cd7e796a408"
     },
     "src/gen/hooks/pet/index.ts": {
-      "source": "e4a931c59ee02706cbdc36a72a9d7589d6eb0403224ae0356a2026d76cea4305",
-      "output": "fccd423772a3749f78d5d6f7043d3601b205dd8587c37f913c56f4d8d726e4a9"
+      "source": "b83cd603516e571c2ef4117dde84d35b1463619ae51b9d9c2ebf6228a3ef5694",
+      "output": "f7405a5ed7045123bb5a8b411727b81d14f4811104f39dcec124bb761104eada"
     },
     "src/gen/hooks/pet/useAddPet.ts": {
       "source": "80d620a1535d5731bece54b1f497d888732356adc936569f4fca3028bc522639",
@@ -176,16 +176,16 @@
       "output": "ac201ba498cb664b1334612ba70f20de1299636744bc5a3c55d78ae7bef7ee2a"
     },
     "src/gen/hooks/pet/useFindPetsByStatus.ts": {
-      "source": "8bb4deea70c0d22a87db3b4c9b92a4b0e9d6372b3dbb3ef6a5702dfa99e18c93",
-      "output": "b520d5cb4508e6b220872ef330c7f9b12aac034d0b731ef958973fbf329bd511"
+      "source": "4e65ddc4f2ebc691459e23bc4615ecf62ecb3bbe5ee5640860de7135e8110b92",
+      "output": "9cb9a7158ac603f4803e2a22f0218c134e578510f8b021e949b9ae004bf541bd"
     },
     "src/gen/hooks/pet/useFindPetsByTags.ts": {
-      "source": "f20ac0e5d1d07865cdaf5c8f6a3c4773b661491d2df338b9499add4c7a35c813",
-      "output": "81f64ae2bd71cc5009bbc4db2077e4e833140748680297393186f48ec1d47421"
+      "source": "1eb5ff15e8d1205b6e7000f189a968c8af2d07db1e4ba14dc13ac408d55ee714",
+      "output": "344fd79244cb4071b5e2c934bc2161010076c283d221e06271f4ea099cc232a0"
     },
     "src/gen/hooks/pet/useGetPetById.ts": {
-      "source": "6ae6faba04ffd1874d521dcc9531e5c28c733f9bc7ff793273e248099e9be847",
-      "output": "b866460bd3dc7a181d47d2ed5bd8620be34109e249dc482f6a37f56f9a64b269"
+      "source": "b1b40bf05d0e0525ac75720131da3b2f74889e30af63be133a4a3988ea2294d2",
+      "output": "af905dfca16217973b0a3917ceb51c8d79333c28d4de1d7c7281c810550703d4"
     },
     "src/gen/hooks/pet/useUpdatePet.ts": {
       "source": "edb5171bd9504bf681b051c54938dbbd1d5e946a39203aa624d020ac5c4f3c68",
@@ -200,20 +200,20 @@
       "output": "8aeeac5629672e22f46c24f71032e0dfadefe7cfe9177eeda81887e3964dd959"
     },
     "src/gen/hooks/store/index.ts": {
-      "source": "52daccb14aaa79a8903369fa4f31cb313f3663d2cecf97a85ca30987277bc5cd",
-      "output": "081617db196921071739d8f90fa2c212ac1a69060a475134237b2939b612d2e4"
+      "source": "9377606557f98815e5edae8b605ae12f349779eb114c91b50b249b29c2ac3f93",
+      "output": "da6cff1b3553e7cf81cdc02333d547a82b0a26fcf2a7b9c776cbc648ca41ad0c"
     },
     "src/gen/hooks/store/useDeleteOrder.ts": {
       "source": "34430e360bd1a8f53d02dfa0b23f3aa69c3d5fe71817c6e3f67838e224516760",
       "output": "2a5bb092b45ea0a2a52722eefbc34ab55b352047f060edbfc237aae8035c00a8"
     },
     "src/gen/hooks/store/useGetInventory.ts": {
-      "source": "87a2da8d7f53e98bbbc852b15a67909a6b6852e6798adc100a84d122494da603",
-      "output": "25dc73d853a58640a08382abd2fa96395c4eb152b679c0196cbc56d44a72d052"
+      "source": "39313ff003495ef39fd07e197c4520b30d8271112424cda9f7ec9e9e8643fa17",
+      "output": "40f3d27e52e0b2448d3032180bed8f283a026ecf3c086dd34452901218104cb2"
     },
     "src/gen/hooks/store/useGetOrderById.ts": {
-      "source": "9b504dd72ff384bc03503c042c7defff5900054d5192b2f429d06c6ef7947d3d",
-      "output": "bca1f534112df10b88eb22b0ea645c111c53b403fa7f1ff1b59acc462761c57d"
+      "source": "866f7a3ed06fd539f49cbe08d65571a969509b7d42269cc66fab2d4ea9356ab5",
+      "output": "e061c4fcc24d6000c17c51c6468d11c27e1266580f2853b6c161aeae82c7c46c"
     },
     "src/gen/hooks/store/usePlaceOrder.ts": {
       "source": "50be380862821a69686b86591562682c6089b1cc14e5c00dd47c69169677d9af",
@@ -224,8 +224,8 @@
       "output": "5840954db23d46b2254c3c53acfbe830aa05f595032008baba03c808a3e6705d"
     },
     "src/gen/hooks/user/index.ts": {
-      "source": "1b0e9d6fb8b35400a7727710901cc603c1d4831783218ed5254dffc89852db3f",
-      "output": "c0d38edabff4f476b36d81d72b47f2251b5724d9a88bc2f33589a88c0bc0119a"
+      "source": "55522e76e318ce06b6c52ccdf5cb449c00bcd5b8080652da825951f836bd86be",
+      "output": "952461888d63475caf7698a4ba37c3adc45239894f05e153db033d7669321d4e"
     },
     "src/gen/hooks/user/useCreateUser.ts": {
       "source": "a50e1a5727072308cf2f1898562a65cb0064280dd5ebebf93fa4b2d62f98c366",
@@ -240,24 +240,24 @@
       "output": "36df17c7fb81c200795f1992a56a3d506ee882b5c5a88623430eed7cf6d2d06e"
     },
     "src/gen/hooks/user/useGetUserByName.ts": {
-      "source": "1e19194d2c127917c02eb9d309d44d9170ebc663d23dd5b2c411697e851ff06b",
-      "output": "c37cfa3e778dddc213b04fc76d894e48b494cc4372a17150a22a2a683ea335e2"
+      "source": "c449607e21ad226f976ba211c2cd779dd7129847a9dddc25f42a4b700f8d1b84",
+      "output": "b56fe64d9f2036a2470a838a8646b50661ff3ba0791b186ddb0a94b232020fb8"
     },
     "src/gen/hooks/user/useLoginUser.ts": {
-      "source": "0b901e0f0becb6bce5cd9e07264bd519df756aa2f489d32916622992ac61dd01",
-      "output": "c2aedb3e795f762bf2c62ea4d44068d64963ecb53acbecf409513d19c39da2f2"
+      "source": "15a25318c0ef1bf8c88ff960899f3970c0446944cac1fa515da34526d5323f88",
+      "output": "3fb28bc1bbd70578830e8149f33d88cf3838206363669bf9e7ad01477fe20624"
     },
     "src/gen/hooks/user/useLogoutUser.ts": {
-      "source": "984078ca05973bc4ca86772e4897b3967dc67cf5b35f43a92f196a1acfb9deba",
-      "output": "fa61f7d407492cd301e6ff61426fec79dab4dc8437d4119dc6b19b3aefaa661a"
+      "source": "126ea3ff177f227bf22aca5ffe8c5c62cf285ab3ba9b227101ad2f3167138df7",
+      "output": "6ccd69873a491e5dd4097d2521243877897ff4efac535799a0ffafb8153d73c0"
     },
     "src/gen/hooks/user/useUpdateUser.ts": {
       "source": "3483de3d9c58ffb515defeedad4357b61bbcce134689de6ba82779821cc92199",
       "output": "b0cf380b5f9645e9296167101317f6c32398223d348a9894e19c66bcbd697286"
     },
     "src/gen/index.ts": {
-      "source": "055358420432d5f7fc4087c9553cb28ae9a4acbb9ddca70bea85a2e4c375b047",
-      "output": "e5f239049f4f59b7bdf336971fb168866c81587fdf830e545837adfd48d5a38a"
+      "source": "695d8aa26a8d3e774f0802df7cfe68b3905c873ec5288ac170adeab6676d233f",
+      "output": "44f5ecbfc032a55bc7db0d31ec715ae7295a9e539fd2b1e46079d6152c803f7b"
     },
     "src/gen/models/AddPetRequest.ts": {
       "source": "2ffb00454734d36e312267c844f50e93991e1afd649dad4355183b1689311f5b",

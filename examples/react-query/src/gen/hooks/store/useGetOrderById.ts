@@ -21,7 +21,7 @@ type GetOrderByIdStatus200 = Order | string
 
 export const getOrderByIdQueryKey = ({ path }: Omit<GetOrderByIdOptions, 'headers'>) => [{ url: '/store/order/:orderId', params: path }] as const
 
-type GetOrderByIdQueryKey = ReturnType<typeof getOrderByIdQueryKey>
+export type GetOrderByIdQueryKey = ReturnType<typeof getOrderByIdQueryKey>
 
 export function getOrderByIdQueryOptions(
   { path }: GetOrderByIdOptions,

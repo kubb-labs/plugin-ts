@@ -16,7 +16,7 @@ type GetPaymentByIdOptions = {
 
 export const getPaymentByIdQueryKey = ({ path }: Omit<GetPaymentByIdOptions, 'headers'>) => [{ url: '/store/payments/:paymentId', params: path }] as const
 
-type GetPaymentByIdQueryKey = ReturnType<typeof getPaymentByIdQueryKey>
+export type GetPaymentByIdQueryKey = ReturnType<typeof getPaymentByIdQueryKey>
 
 export function getPaymentByIdQueryOptions(
   { path }: GetPaymentByIdOptions,

@@ -2,7 +2,7 @@
   "lockfileVersion": 1,
   "inputs": {
     "petStore": {
-      "hash": "eccebb5629caeba4bf0a3ff17d8bce1bd6b2dd8d67bb3733e8693d8a2938aec7",
+      "hash": "7c7f7e1d3db9e49a6a7ff3317ae30b8ac5f4943f97753e4e737abc2500f05aae",
       "sources": ["petStore.yaml"]
     }
   },
@@ -120,12 +120,12 @@
       "output": "24cc7089c00ac1d7be9df3264712b56d6012b9c8f514acb3788bad1a70387641"
     },
     "src/gen/hooks.ts": {
-      "source": "f8fef6cee94349980dbca4a6d84f530c64612eb5fa278d5b7debf31367a7f85c",
-      "output": "1d3c9c1bc6af7fd58d78f5ce232ba470807db4aa294ba93d5d2fa2825e44288a"
+      "source": "e58280cf38d963331618f3b398eda197ca6195bc07cdcb7189c7522fc6e18973",
+      "output": "73e00d4b66f1c12c08c75914f744a97568c1c8ac534b2485833f09458fdb8cdd"
     },
     "src/gen/index.ts": {
-      "source": "170d6a9236ad3805220e7710dc13d2db1a7ed2db3934775b2dea8f4663e71bcb",
-      "output": "7833d4f54228ab12c11dbe85a7acb003fbf77def2b05543d68dcdd509e5f030e"
+      "source": "d86ee086e49ca3789e847a67053a044a61e43ad623a19851e1fa8ecb18b7712d",
+      "output": "74c61f2647fa84d0ec632505dbf5187861f40f0e1183c3217c721032d1c15d7b"
     },
     "src/gen/models.ts": {
       "source": "3d59127edf84d2d0feebb990eb510ddce565ef1dfbdc47319cc147233cca08bf",

@@ -2,7 +2,7 @@
   "lockfileVersion": 1,
   "inputs": {
     "src/gen": {
-      "hash": "f42a74ba432dbfe2d968b13e638d91c7764383436c75fbc3d2624bf86045958b",
+      "hash": "6e4f6de7cd9165f3cfdbc3e65ae372f6607aada5016fa16990f1f7267b5dc677",
       "sources": ["petStore.yaml"]
     }
   },

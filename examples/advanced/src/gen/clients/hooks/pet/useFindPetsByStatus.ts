@@ -18,7 +18,7 @@ type FindPetsByStatusStatus200 = Array<Pet> | string
 
 export const findPetsByStatusQueryKey = ({ path }: Omit<FindPetsByStatusOptions, 'headers'>) => [{ url: '/pet/findByStatus/:step_id', params: path }] as const
 
-type FindPetsByStatusQueryKey = ReturnType<typeof findPetsByStatusQueryKey>
+export type FindPetsByStatusQueryKey = ReturnType<typeof findPetsByStatusQueryKey>
 
 export function findPetsByStatusQueryOptions(
   { path }: FindPetsByStatusOptions,

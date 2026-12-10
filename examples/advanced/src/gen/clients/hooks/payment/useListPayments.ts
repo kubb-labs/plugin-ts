@@ -24,7 +24,7 @@ type ListPaymentsStatus2xx = Array<Payment>
 export const listPaymentsQueryKey = ({ query }: Omit<ListPaymentsOptions, 'headers' | 'cookies'> = {}) =>
   [{ url: '/store/payments' }, ...(query ? [query] : [])] as const
 
-type ListPaymentsQueryKey = ReturnType<typeof listPaymentsQueryKey>
+export type ListPaymentsQueryKey = ReturnType<typeof listPaymentsQueryKey>
 
 export function listPaymentsQueryOptions(
   { query, cookies }: ListPaymentsOptions = {},

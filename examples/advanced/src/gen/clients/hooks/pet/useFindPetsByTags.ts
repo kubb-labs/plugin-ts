@@ -24,7 +24,7 @@ type FindPetsByTagsStatus200 = Array<Pet> | string
 export const findPetsByTagsQueryKey = ({ query, headers }: Omit<FindPetsByTagsOptions, 'headers'> & { headers?: FindPetsByTagsOptions['headers'] } = {}) =>
   [{ url: '/pet/findByTags' }, ...(query ? [query] : [])] as const
 
-type FindPetsByTagsQueryKey = ReturnType<typeof findPetsByTagsQueryKey>
+export type FindPetsByTagsQueryKey = ReturnType<typeof findPetsByTagsQueryKey>
 
 export function findPetsByTagsQueryOptions(
   { query, headers }: FindPetsByTagsOptions,

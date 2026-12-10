@@ -19,7 +19,7 @@ type LoginUserOptions = {
 
 export const loginUserQueryKey = ({ query }: Omit<LoginUserOptions, 'headers'> = {}) => [{ url: '/user/login' }, ...(query ? [query] : [])] as const
 
-type LoginUserQueryKey = ReturnType<typeof loginUserQueryKey>
+export type LoginUserQueryKey = ReturnType<typeof loginUserQueryKey>
 
 export function loginUserQueryOptions(
   { query }: LoginUserOptions = {},
