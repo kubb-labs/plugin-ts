@@ -3,8 +3,17 @@ import { buildOptionsSchema, buildResponses, getEnumNames, requirePrinter, resol
 import { defineTemplate } from '@kubb/kit'
 import { File } from '@kubb/renderer-jsx'
 import { Type } from '../components/Type.tsx'
-import type { PluginTs } from '../types'
-import { buildParams, buildResponseComments, enumTypeName, isInlineConstEnum, resolveInlineEnumNames } from '../utils.ts'
+import type { PluginTs, ResolvedEnumOptions } from '../types'
+import { buildParams, buildResponseComments, collectDiscriminantEnumRefs, enumTypeName, isInlineConstEnum, resolveInlineEnumNames } from '../utils.ts'
+
+/**
+ * Adds the enums that discriminants print as enum members (`PetType.cat`) to the refs `resolver.imports` reads.
+ */
+function withDiscriminantEnumRefs(node: ast.SchemaNode, enumOptions: ResolvedEnumOptions): ast.SchemaNode {
+  const refs = collectDiscriminantEnumRefs({ node, enumOptions, enumSchemaNames: getEnumNames() })
+
+  return refs.length ? ast.factory.createSchema({ type: 'intersection', members: [node, ...refs] }) : node
+}
 
 /**
  * Built-in template for `@kubb/plugin-ts`. Emits one TypeScript file per
@@ -28,7 +37,7 @@ export const typeSchema = defineTemplate<PluginTs>({
     const enumSchemaNames = getEnumNames()
     const importName = (schemaName: string) => enumTypeName({ resolver, name: schemaName, enumOptions, isEnum: enumSchemaNames.has(schemaName) })
 
-    const imports = resolver.imports({ node, root, output, group: group ?? undefined, name: importName })
+    const imports = resolver.imports({ node: withDiscriminantEnumRefs(node, enumOptions), root, output, group: group ?? undefined, name: importName })
 
     const enumNode = ast.schema.narrow(node, ast.schema.types.enum)
     // An inline `const` (single-value enum the adapter did not register) renders as a literal type,
@@ -86,7 +95,7 @@ export const typeOperation = defineTemplate<PluginTs>({
       if (!schema) return null
       if (!inline && enumOptions.type !== 'inlineLiteral') schema = resolveInlineEnumNames({ node: schema, owner: node.operationId, resolver, enumOptions })
 
-      const imports = resolver.imports({ node: schema, root, output, group: group ?? undefined, name: importName })
+      const imports = resolver.imports({ node: withDiscriminantEnumRefs(schema, enumOptions), root, output, group: group ?? undefined, name: importName })
 
       const schemaPrinter = printer.with({ name, description: schema.description, comments, keysToOmit })
 

@@ -41,6 +41,26 @@ const configs: Array<{ name: string; config: BuildConfig }> = [
     },
   },
 
+  // ─── discriminator ───────────────────────────────────────────────────────
+  {
+    // Regression: `Cat & { petType: 'cat' }` is `never` when `petType` is a TypeScript enum.
+    name: 'discriminatorSharedEnum',
+    config: {
+      root: __dirname,
+      input: '../../schemas/3.0.x/discriminatorSharedEnum.yaml',
+      output: { path: './gen', barrel: false },
+      adapter: adapterOas({ validate: false }),
+      parsers: [parserTs()],
+      storage: fsStorage(),
+      plugins: [
+        pluginTs({
+          output: { path: './types', mode: 'directory', barrel: false },
+          enum: { type: 'enum' },
+        }),
+      ],
+    },
+  },
+
   // ─── exclude / include ───────────────────────────────────────────────────
   {
     name: 'excludeByOperationId',
