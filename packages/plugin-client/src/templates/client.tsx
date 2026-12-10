@@ -1,11 +1,11 @@
 import { ast } from '@internals/ast'
-import path from 'node:path'
 import { resolveOperationTypes, resultTypeName } from '@internals/client'
 import { getStream } from '@internals/shared'
 import { code, defineTemplate } from '@kubb/kit'
 import type { Template } from '@kubb/kit'
 import { File } from '@kubb/renderer-jsx'
 import { resolveOperationData } from '../builders/operationData.ts'
+import { resolveRuntimeModules } from '../builders/runtimeModules.ts'
 import { buildEventStreamImports } from '../builders/returnStatement.ts'
 import { Operation } from '../components/Operation.tsx'
 import { ClientRuntime } from '../components/ClientRuntime.tsx'
@@ -54,11 +54,7 @@ export function createClientTemplates<TFactory extends ContractClientFactory>({ 
 
         // A custom client module is emitted verbatim, so `importPath` is used exactly as configured.
         // The default `.kubb/client.ts` is a file path and is made relative to the operation file.
-        const clientPath = importPath ?? path.resolve(ctx.root, '.kubb/client.ts')
-        const clientRoot = importPath === undefined ? file.path : undefined
-        // The headers validator helper ships in `.kubb/standardSchema.ts`; only a custom client module exports it itself.
-        const standardSchemaPath = (custom || !runtime) && importPath ? importPath : path.resolve(ctx.root, '.kubb/standardSchema.ts')
-        const standardSchemaRoot = (custom || !runtime) && importPath ? undefined : file.path
+        const modules = resolveRuntimeModules({ root: ctx.root, file: file.path, importPath, runtime, custom })
         const stream = getStream(node)?.shape ?? null
 
         const clientValueImports = [
@@ -67,7 +63,7 @@ export function createClientTemplates<TFactory extends ContractClientFactory>({ 
             data: ['client', 'unwrapResult', 'resolveThrowOnError'],
             full: ['client', 'withUnwrap', 'resolveThrowOnError'],
           }[returnType],
-          ...(!custom && runtime && data.security ? ['securitySchemes'] : []),
+          ...(modules.securityFrom === 'client' && data.security ? ['securitySchemes'] : []),
         ]
 
         const clientTypeImports = stream
@@ -83,12 +79,12 @@ export function createClientTemplates<TFactory extends ContractClientFactory>({ 
                 ...clientValueImports.map((name) => ({ name, space: 'value' as const })),
                 ...clientTypeImports.map((name) => ({ name, space: 'type' as const })),
               ]}
-              root={clientRoot}
-              path={clientPath}
+              root={modules.client.root}
+              path={modules.client.path}
             />
 
-            {!custom && !runtime && data.security && (
-              <File.Import names={[{ name: 'securitySchemes', space: 'value' }]} root={file.path} path={path.resolve(ctx.root, 'spec.ts')} />
+            {modules.securityFrom === 'spec' && data.security && (
+              <File.Import names={[{ name: 'securitySchemes', space: 'value' }]} root={modules.spec.root} path={modules.spec.path} />
             )}
 
             {code.join(data.typeNames).imports.map((imp) => (
@@ -98,7 +94,11 @@ export function createClientTemplates<TFactory extends ContractClientFactory>({ 
               <File.Import key={imp.path} names={ast.file.getNames(imp)} root={file.path} path={imp.path} />
             ))}
             {validatorHooks.headers && (
-              <File.Import names={[{ name: 'toHeadersStandardSchema', space: 'value' }]} root={standardSchemaRoot} path={standardSchemaPath} />
+              <File.Import
+                names={[{ name: 'toHeadersStandardSchema', space: 'value' }]}
+                root={modules.standardSchema.root}
+                path={modules.standardSchema.path}
+              />
             )}
 
             <Operation
