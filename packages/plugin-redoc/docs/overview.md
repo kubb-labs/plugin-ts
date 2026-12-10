@@ -7,7 +7,8 @@ The Redoc plugin generates one Redoc HTML page with your OpenAPI spec embedded. 
 
 ## Setup
 
-No other plugins or packages are needed. The adapter must produce a document with a string `openapi` or `swagger` field, as the default `adapterOas` does. Otherwise the build fails with `KUBB_ADAPTER_REQUIRED`.
+- No other plugins or packages are needed.
+- The adapter must produce a document with a string `openapi` or `swagger` field, as the default `adapterOas` does. Otherwise the build fails with `KUBB_ADAPTER_REQUIRED`.
 
 ## Options worth knowing
 
@@ -21,8 +22,6 @@ The plugin has no other options.
 
 This config writes the page to `src/gen/docs.html`, titled with the spec's `info.title`.
 
-::code-group
-
 ```typescript [kubb.config.ts]
 import { defineConfig } from 'kubb/config'
 import { pluginRedoc } from '@kubb/plugin-redoc'
@@ -35,11 +34,3 @@ export default defineConfig({
   ],
 })
 ```
-
-```text [Output]
-src/
-└── gen/
-    └── docs.html
-```
-
-::

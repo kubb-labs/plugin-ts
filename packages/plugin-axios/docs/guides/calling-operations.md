@@ -1,110 +1,66 @@
 # Call operations
 
-Call a generated function with grouped request options, read the typed result, and pass content types or native axios settings for one call.
+Call a generated function, read its typed result, and set per-call options.
 
 ## Call an operation
 
-Pass each request part under its own key: `path`, `query`, `headers`, `cookies`, or `body`. A key exists only when the operation declares that part:
+Pass each request part the operation declares under its own key: `path`, `query`, `headers`, `cookies`, or `body`. An operation without required parameters takes no argument:
 
 ```typescript
-import { getPetById } from './gen/clients/getPetById'
-import { updatePet } from './gen/clients/updatePet'
+const { data } = await getPetById({ path: { petId: 1 } }) // the parsed pet
 
-const { data } = await getPetById({ path: { petId: 1 } })
-//      ^ the parsed pet, typed from the 200 response
-
-await updatePet({ path: { petId: 1 }, headers: { 'X-Request-ID': 'r-1' }, body: { name: 'Rex', status: 'sold' } })
-
-await getStatus() // no required parameters, no argument
+await updatePet({ path: { petId: 1 }, headers: { 'X-Request-ID': 'r-1' }, body: { name: 'Rex' } })
+await getStatus()
 ```
 
-Path keys keep the spec's names, so `{pet-id}` takes `path: { 'pet-id': 1 }`. Set [`pathParamsCasing: 'camelcase'`](https://kubb.dev/extensions/kubb-labs/adapter-oas/options#pathparamscasing) on the adapter (`@kubb/adapter-oas` 5.20.0 or later) to pass `petId` instead.
-
-> [!NOTE]
-> The examples set [`integerType: 'number'`](https://kubb.dev/extensions/kubb-labs/adapter-oas/options#integertype). With the default `bigint`, an `int64` id takes `1n`.
+The examples set [`integerType: 'number'`](https://kubb.dev/extensions/kubb-labs/adapter-oas/options#integertype). With the default `bigint`, an `int64` id takes `1n`. For the shared keys and `pathParamsCasing`, see [Call operations](https://kubb.dev/extensions/kubb-labs/plugin-client/guides/calling-operations) in `@kubb/plugin-client`. A `matrix` path parameter keeps its spec name.
 
 ## Read the result
 
-A call resolves to a `RequestResult`, a union narrowed by the numeric `status`:
+A call resolves to a `RequestResult`, a union narrowed by `status`:
 
 ```typescript
 type RequestResult = {
   status: number
-  data: TData // the parsed success body, undefined on an error result
-  error: TError // the parsed error body, undefined on a success result
-  contentType: string | undefined // the response media type, without parameters
-  headers: Headers // the response headers
-  request: AxiosRequestConfig // the native request config
-  response: AxiosResponse // the native response
+  data: TData // success body, undefined on an error
+  error: TError // error body, undefined on a success
+  contentType: string | undefined // without parameters
+  headers: Headers // `get` suggests the declared names
+  request: AxiosRequestConfig // native
+  response: AxiosResponse // native
 }
 ```
 
-With the default `throwOnError: true`, a resolved call is always a success. When an operation has several success statuses, narrow on `status`:
-
-```typescript
-const result = await getPetById({ path: { petId: 1 } })
-
-console.info(result.headers.get('x-ratelimit-remaining')) // suggests the declared header names
-if (result.status === 200) console.info(result.data)
-```
+With the default `throwOnError: true`, a resolved call is a success. With several success statuses, check `result.status === 200` before reading `data`.
 
 ## Unwrap the success body
 
-Call `.unwrap()` to get only the success body:
+`.unwrap()` resolves to the success body. On a non-2xx response it throws a `ResponseError`, or with `throwOnError: false` rejects with the error body:
 
 ```typescript
 const pet = await getPetById({ path: { petId: 1 } }).unwrap()
-//    ^ the parsed pet
 ```
 
-| `throwOnError`   | A non-2xx response makes `.unwrap()`              |
-| ---------------- | ------------------------------------------------- |
-| `true` (default) | throw a `ResponseError`, as a plain `await` does. |
-| `false`          | reject with the parsed error body.                |
-
-To get the body from every call, set [`returnType: 'data'`](https://kubb.dev/extensions/kubb-labs/plugin-axios/options#returntype) on the plugin.
+For the body from every call, set [`returnType: 'data'`](https://kubb.dev/extensions/kubb-labs/plugin-axios/options#returntype) on the plugin.
 
 ## Set the content type
 
-When an operation accepts or returns several content types, set `contentType` on the call. A string or `request` sets `Content-Type`, and `response` sets `Accept`:
+For an operation with several content types, a `contentType` string or `request` sets `Content-Type`, and `response` sets `Accept`:
 
-::code-group
-
-```typescript [Request only]
+```typescript
 await uploadAvatar({ path: { petId: 1 }, body: avatarBlob, contentType: 'image/png' })
-```
-
-```typescript [Request and Accept]
 await getPet({ path: { petId: 1 }, contentType: { request: 'application/json', response: 'application/xml' } })
 ```
 
-::
-
 ## Pass native axios options
 
-Pass `options` for axios settings such as `timeout`, `proxy`, `maxRedirects`, `decompress`, or `onUploadProgress`:
-
-```typescript
-await getPetById({ path: { petId: 1 }, options: { timeout: 5_000 } })
-```
-
-`client.setConfig({ options })` sets shared defaults, and per-call options win. Kubb keeps control of the URL, method, headers, body, and status handling, as [Use a custom transport](https://kubb.dev/extensions/kubb-labs/plugin-axios/guides/transport) lists.
+Pass `options` for axios settings such as `timeout`, `proxy`, `maxRedirects`, `decompress`, or `onUploadProgress`, for example `options: { timeout: 5_000 }`. `client.setConfig({ options })` sets defaults, and per-call options win. Kubb keeps control of the URL, method, headers, body, and status handling, as [Use a custom transport](https://kubb.dev/extensions/kubb-labs/plugin-axios/guides/transport#send-through-your-own-axios-instance) lists.
 
 ## Build a URL without sending
 
 `client.getUrl` builds the URL a request would use, with the same base URL and serialization:
 
 ```typescript
-import { client } from './gen/.kubb/client'
-
 const url = client.getUrl({ url: '/pets/{petId}', path: { petId: 1 }, query: { fields: 'name' } })
 // https://petstore.swagger.io/v2/pets/1?fields=name
 ```
-
-Next, [handle errors](https://kubb.dev/extensions/kubb-labs/plugin-axios/guides/error-handling), including `throwOnError: false`.
-
-## Less common cases
-
-### Path parameter casing
-
-[`pathParamsCasing`](https://kubb.dev/extensions/kubb-labs/adapter-oas/options#pathparamscasing) leaves the HTTP request unchanged, except that an operation with a `matrix` path parameter keeps its spec names.

@@ -1,94 +1,48 @@
 # Options
 
-Pass these options to `pluginVueQuery()`. Shared options link to [Shared plugin options](https://kubb.dev/docs/5.x/reference/plugin-options).
+Pass these options to `pluginVueQuery()`. It also takes the shared [`group`](https://kubb.dev/docs/5.x/reference/plugin-options#group), [`include`](https://kubb.dev/docs/5.x/reference/plugin-options#include), [`exclude`](https://kubb.dev/docs/5.x/reference/plugin-options#exclude), [`override`](https://kubb.dev/docs/5.x/reference/plugin-options#override), and [`macros`](https://kubb.dev/docs/5.x/reference/plugin-options#macros) options with their shared defaults.
 
 ## Options overview
 
-| Option                                                                    | Purpose                                                  | Default                                                                              |
-| ------------------------------------------------------------------------- | -------------------------------------------------------- | ------------------------------------------------------------------------------------ |
-| [`client`](#client)                                                       | Client plugin the composables call.                      | Auto-detected                                                                        |
-| [`returnType`](#returntype)                                               | What the composables resolve to.                         | `'data'`                                                                             |
-| [`hooks`](#hooks)                                                         | Emit `use*` composables on top of the factories.         | `false`                                                                              |
-| [`query`](#query)                                                         | Which methods become queries, and the TanStack import.   | `{ methods: ['GET', 'QUERY'], importPath: '@tanstack/vue-query' }`                   |
-| [`query.methods`](#querymethods)                                          | Methods that become queries.                             | `['GET', 'QUERY']`                                                                   |
-| [`query.importPath`](#queryimportpath)                                    | Import path of the query helpers.                        | `'@tanstack/vue-query'`                                                              |
-| [`queryKey`](#querykey)                                                   | Build the `queryKey` of each query.                      | `queryKeyTransformer`                                                                |
-| [`mutation`](#mutation)                                                   | Which methods become mutations, and the TanStack import. | `{ methods: ['POST', 'PUT', 'PATCH', 'DELETE'], importPath: '@tanstack/vue-query' }` |
-| [`mutation.methods`](#mutationmethods)                                    | Methods that become mutations.                           | `['POST', 'PUT', 'PATCH', 'DELETE']`                                                 |
-| [`mutation.importPath`](#mutationimportpath)                              | Import path of the mutation composables.                 | `'@tanstack/vue-query'`                                                              |
-| [`mutationKey`](#mutationkey)                                             | Build the `mutationKey` of each mutation.                | `mutationKeyTransformer`                                                             |
-| [`infinite`](#infinite)                                                   | Generate infinite queries for pagination.                | `false`                                                                              |
-| [`infinite.queryParam`](#infinitequeryparam)                              | Query parameter for the page cursor.                     | `'id'`                                                                               |
-| [`infinite.initialPageParam`](#infiniteinitialpageparam)                  | First `pageParam`.                                       | `0`                                                                                  |
-| [`infinite.nextParam`](#infinitenextparam)                                | Path to the next cursor.                                 | `null`                                                                               |
-| [`infinite.previousParam`](#infinitepreviousparam)                        | Path to the previous cursor.                             | `null`                                                                               |
-| [`infinite.getNextPageParam`](#infinitegetnextpageparam)                  | Compute the next page param.                             | `null`                                                                               |
-| [`infinite.getPreviousPageParam`](#infinitegetpreviouspageparam)          | Compute the previous page param.                         | `null`                                                                               |
-| [`infinite.cursorParam`](#infinitecursorparam)                            | Deprecated cursor field.                                 | `null`                                                                               |
-| [`output`](https://kubb.dev/docs/5.x/reference/plugin-options#output)     | Where files are written.                                 | `{ path: 'hooks', barrel: { type: 'named' } }`                                       |
-| [`group`](https://kubb.dev/docs/5.x/reference/plugin-options#group)       | Split output by tag or path.                             | None                                                                                 |
-| [`include`](https://kubb.dev/docs/5.x/reference/plugin-options#include)   | Keep only operations that match.                         | None                                                                                 |
-| [`exclude`](https://kubb.dev/docs/5.x/reference/plugin-options#exclude)   | Skip operations that match.                              | `[]`                                                                                 |
-| [`override`](https://kubb.dev/docs/5.x/reference/plugin-options#override) | Apply different options per pattern.                     | `[]`                                                                                 |
-| [`resolver`](#resolver)                                                   | Customize generated names and file paths.                | `resolverVueQuery`                                                                   |
-| [`macros`](https://kubb.dev/docs/5.x/reference/plugin-options#macros)     | Rewrite AST nodes before printing.                       | `[]`                                                                                 |
+| Option                                                                | Purpose                                          | Default                                        |
+| --------------------------------------------------------------------- | ------------------------------------------------ | ---------------------------------------------- |
+| [`client`](#client)                                                   | Client plugin the composables call.              | Auto-detected                                  |
+| [`returnType`](#returntype)                                           | What the composables resolve to.                 | `'data'`                                       |
+| [`hooks`](#hooks)                                                     | Emit `use*` composables on top of the factories. | `false`                                        |
+| [`query`](#query)                                                     | Query settings.                                  | `{ methods, importPath }`                      |
+| [`query.methods`](#querymethods)                                      | Methods that become queries.                     | `['GET', 'QUERY']`                             |
+| [`query.importPath`](#queryimportpath)                                | Import path of the query helpers.                | `'@tanstack/vue-query'`                        |
+| [`queryKey`](#querykey)                                               | Build the `queryKey` of each query.              | `queryKeyTransformer`                          |
+| [`mutation`](#mutation)                                               | Mutation settings.                               | `{ methods, importPath }`                      |
+| [`mutation.methods`](#mutationmethods)                                | Methods that become mutations.                   | `['POST', 'PUT', 'PATCH', 'DELETE']`           |
+| [`mutation.importPath`](#mutationimportpath)                          | Import path of the mutation composables.         | `'@tanstack/vue-query'`                        |
+| [`mutationKey`](#mutationkey)                                         | Build the `mutationKey` of each mutation.        | `mutationKeyTransformer`                       |
+| [`infinite`](#infinite)                                               | Generate infinite queries for pagination.        | `false`                                        |
+| [`infinite.queryParam`](#infinitequeryparam)                          | Query parameter for the page cursor.             | `'id'`                                         |
+| [`infinite.initialPageParam`](#infiniteinitialpageparam)              | First `pageParam`.                               | `0`                                            |
+| [`infinite.nextParam`](#infinitenextparam)                            | Path to the next cursor.                         | `null`                                         |
+| [`infinite.previousParam`](#infinitepreviousparam)                    | Path to the previous cursor.                     | `null`                                         |
+| [`infinite.getNextPageParam`](#infinitegetnextpageparam)              | Compute the next page param.                     | `null`                                         |
+| [`infinite.getPreviousPageParam`](#infinitegetpreviouspageparam)      | Compute the previous page param.                 | `null`                                         |
+| [`infinite.cursorParam`](#infinitecursorparam)                        | Deprecated cursor field.                         | `null`                                         |
+| [`output`](https://kubb.dev/docs/5.x/reference/plugin-options#output) | Where files are written.                         | `{ path: 'hooks', barrel: { type: 'named' } }` |
+| [`resolver`](#resolver)                                               | Customize generated names and file paths.        | `resolverVueQuery`                             |
 
 ## Option details
 
 ### client
 
-The client plugin the composables call. Kubb detects a lone client plugin, so set `client` only when several are registered. Generation fails when none is.
+Each value names a client plugin: [`'fetch'`](https://kubb.dev/extensions/kubb-labs/plugin-fetch), [`'axios'`](https://kubb.dev/extensions/kubb-labs/plugin-axios), [`'ky'`](https://kubb.dev/extensions/kubb-labs/plugin-ky), or [`'client'`](https://kubb.dev/extensions/kubb-labs/plugin-client). With `'client'`, your client module must also export `RequestConfig` and `ResponseErrorConfig`. Set it only with several client plugins. Kubb detects a lone one and fails with none.
 
-|          |                                          |
-| -------- | ---------------------------------------- |
-| Type     | `'fetch' \| 'axios' \| 'ky' \| 'client'` |
-| Required | `false`                                  |
-
-::field-group
-
-:::field{name="'fetch'"}
-Calls [`@kubb/plugin-fetch`](https://kubb.dev/extensions/kubb-labs/plugin-fetch).
-:::
-
-:::field{name="'axios'"}
-Calls [`@kubb/plugin-axios`](https://kubb.dev/extensions/kubb-labs/plugin-axios).
-:::
-
-:::field{name="'ky'"}
-Calls [`@kubb/plugin-ky`](https://kubb.dev/extensions/kubb-labs/plugin-ky).
-:::
-
-:::field{name="'client'"}
-Calls [`@kubb/plugin-client`](https://kubb.dev/extensions/kubb-labs/plugin-client). Your client module must also export `RequestConfig` and `ResponseErrorConfig`.
-:::
-
-::
+Type: `'fetch' | 'axios' | 'ky' | 'client'`.
 
 ### returnType
 
-What the composables resolve to.
+`'data'` resolves to the success body. `'full'` resolves to the whole `RequestResult`, so a composable can read the status and headers. `'full'` needs a client plugin with `returnType` `'full'` or `'plain'`, or generation fails.
 
-|          |                    |
-| -------- | ------------------ |
-| Type     | `'data' \| 'full'` |
-| Required | `false`            |
-| Default  | `'data'`           |
-
-::field-group
-
-:::field{name="'data'"}
-Resolves to the success body.
-:::
-
-:::field{name="'full'"}
-Resolves to the client's whole `RequestResult`, so a composable can read the status and headers. Needs a client plugin with `returnType` `'full'` or `'plain'`, or generation fails.
-:::
-
-::
+Type: `'data' | 'full'`.
 
 ```typescript
-pluginVueQuery({ returnType: 'full' })
-
 // with integerType: 'number' on the adapter
 const { data: result } = useGetPetById({ path: { petId: 1 } })
 const etag = result.value?.response.headers.get('ETag')
@@ -96,66 +50,40 @@ const etag = result.value?.response.headers.get('ETag')
 
 ### hooks
 
-Set `true` to generate `useQuery` and `useMutation` composables on top of the `queryOptions` and key helpers. [Call operations](https://kubb.dev/extensions/kubb-labs/plugin-vue-query/guides/calling-operations#what-each-plugin-generates) lists every export.
+Adds `useQuery` and `useMutation` composables on top of the `queryOptions` and key helpers. [Call operations](https://kubb.dev/extensions/kubb-labs/plugin-vue-query/guides/calling-operations#what-each-plugin-generates) lists every export.
 
-|          |           |
-| -------- | --------- |
-| Type     | `boolean` |
-| Required | `false`   |
-| Default  | `false`   |
+Type: `boolean`.
 
 ### query
 
-Which operations become queries and where TanStack Query is imported from. `false` skips query output.
+`false` skips query output.
 
-|          |                                                                    |
-| -------- | ------------------------------------------------------------------ |
-| Type     | `Partial<QueryConfig> \| false`                                    |
-| Required | `false`                                                            |
-| Default  | `{ methods: ['GET', 'QUERY'], importPath: '@tanstack/vue-query' }` |
+Type: `Partial<QueryConfig> | false`.
 
 #### query.methods
 
-HTTP methods treated as queries. A method in neither this list nor `mutation.methods` gets no helper, so keep `'QUERY'` when you replace it.
+A method in neither this list nor `mutation.methods` gets no helper, so keep `'QUERY'` in a custom list.
 
-|          |                    |
-| -------- | ------------------ |
-| Type     | `Array<string>`    |
-| Required | `false`            |
-| Default  | `['GET', 'QUERY']` |
+Type: `Array<string>`.
 
 #### query.importPath
 
 Module for `queryOptions`, `useQuery`, and their infinite variants, such as a wrapper that sets a default `QueryClient`.
 
-|          |                         |
-| -------- | ----------------------- |
-| Type     | `string`                |
-| Required | `false`                 |
-| Default  | `'@tanstack/vue-query'` |
+Type: `string`.
 
 ### queryKey
 
 Builds each query's `queryKey` from the operation `node` and the `variant`: `'query'` or `'infiniteQuery'`. The default key is `[{ url, params }, query, body]`.
 
-|          |                                                        |
-| -------- | ------------------------------------------------------ |
-| Type     | `(props: { node, casing, variant }) => Array<unknown>` |
-| Required | `false`                                                |
-| Default  | `queryKeyTransformer`                                  |
+Type: `(props: { node, casing, variant }) => Array<unknown>`.
 
 > [!WARNING]
 > Returned strings are copied into the generated code as written, so wrap a string literal in `JSON.stringify(...)`.
 
-To extend the default, spread it. See [TanStack Query keys](https://kubb.dev/extensions/kubb-labs/plugin-vue-query/guides/query-keys).
+[TanStack Query keys](https://kubb.dev/extensions/kubb-labs/plugin-vue-query/guides/query-keys) shows how to extend the default.
 
-```typescript
-import { queryKeyTransformer } from '@kubb/plugin-vue-query'
-
-queryKey: (props) => [JSON.stringify('v2'), ...queryKeyTransformer(props)]
-```
-
-For an operation with header parameters, the key helper also takes optional `headers`. To add them to the key, reference the `headers` binding:
+To key on an operation's optional `headers`, reference the `headers` binding:
 
 ```typescript
 queryKey: (props) => [
@@ -168,59 +96,33 @@ Include only headers that change the response and are safe to keep in caches and
 
 ### mutation
 
-Which operations become mutations and where TanStack Query is imported from. `false` skips mutation output.
+`false` skips mutation output.
 
-|          |                                                                                      |
-| -------- | ------------------------------------------------------------------------------------ |
-| Type     | `Partial<MutationConfig> \| false`                                                   |
-| Required | `false`                                                                              |
-| Default  | `{ methods: ['POST', 'PUT', 'PATCH', 'DELETE'], importPath: '@tanstack/vue-query' }` |
+Type: `Partial<MutationConfig> | false`.
 
 #### mutation.methods
 
-HTTP methods treated as mutations. A method also in `query.methods` stays a query.
+A method also in `query.methods` stays a query.
 
-|          |                                      |
-| -------- | ------------------------------------ |
-| Type     | `Array<string>`                      |
-| Required | `false`                              |
-| Default  | `['POST', 'PUT', 'PATCH', 'DELETE']` |
+Type: `Array<string>`.
 
 #### mutation.importPath
 
 Module for `useMutation`. Only used with [`hooks: true`](#hooks).
 
-|          |                         |
-| -------- | ----------------------- |
-| Type     | `string`                |
-| Required | `false`                 |
-| Default  | `'@tanstack/vue-query'` |
+Type: `string`.
 
 ### mutationKey
 
-Builds each mutation's `mutationKey`, for batched invalidations. The builder works like [`queryKey`](#querykey) with `variant: 'mutation'`. The default key is `[{ url }]`.
+Builds each mutation's `mutationKey`, for batched invalidations. The builder works like [`queryKey`](#querykey), with `mutationKeyTransformer` and `variant: 'mutation'`. The default key is `[{ url }]`.
 
-|          |                                                        |
-| -------- | ------------------------------------------------------ |
-| Type     | `(props: { node, casing, variant }) => Array<unknown>` |
-| Required | `false`                                                |
-| Default  | `mutationKeyTransformer`                               |
-
-```typescript
-import { mutationKeyTransformer } from '@kubb/plugin-vue-query'
-
-mutationKey: (props) => [JSON.stringify('v2'), ...mutationKeyTransformer(props)]
-```
+Type: same as `queryKey`.
 
 ### infinite
 
 Adds `infiniteQueryOptions` and `useInfiniteQuery` to each query operation that takes the [`infinite.queryParam`](#infinitequeryparam) parameter. Needs [`hooks: true`](#hooks).
 
-|          |                                    |
-| -------- | ---------------------------------- |
-| Type     | `Partial<InfiniteConfig> \| false` |
-| Required | `false`                            |
-| Default  | `false`                            |
+Type: `Partial<InfiniteConfig> | false`.
 
 > [!WARNING]
 > Set `nextParam` or `getNextPageParam`. Otherwise `hasNextPage` never turns false for a non-array response. See [Infinite queries](https://kubb.dev/extensions/kubb-labs/plugin-vue-query/guides/infinite-queries#hasnextpage-never-turns-false).
@@ -229,103 +131,63 @@ Adds `infiniteQueryOptions` and `useInfiniteQuery` to each query operation that 
 
 Query parameter that carries the page cursor.
 
-|          |          |
-| -------- | -------- |
-| Type     | `string` |
-| Required | `false`  |
-| Default  | `'id'`   |
+Type: `string`.
 
 #### infinite.initialPageParam
 
-`pageParam` of the first fetch. Set it to a value of the query parameter's type.
+`pageParam` of the first fetch, of the query parameter's type.
 
-|          |           |
-| -------- | --------- |
-| Type     | `unknown` |
-| Required | `false`   |
-| Default  | `0`       |
+Type: `unknown`.
 
 #### infinite.nextParam
 
-Path to the next cursor on the response, in dot notation (`'pagination.next.id'`) or array form (`['pagination', 'next', 'id']`).
+Path to the next cursor on the response, such as `'pagination.next.id'` or `['pagination', 'next', 'id']`.
 
-|          |                                   |
-| -------- | --------------------------------- |
-| Type     | `string \| Array<string> \| null` |
-| Required | `false`                           |
-| Default  | `null`                            |
+Type: `string | Array<string> | null`.
 
 #### infinite.previousParam
 
 Path to the previous cursor, in the same forms as `nextParam`.
 
-|          |                                   |
-| -------- | --------------------------------- |
-| Type     | `string \| Array<string> \| null` |
-| Required | `false`                           |
-| Default  | `null`                            |
+Type: same as `nextParam`.
 
 #### infinite.getNextPageParam
 
-Source of TanStack Query's `getNextPageParam`, for a next page you must compute. Pass a string, a function, or `definePageParam`, which types the page and the page parameter.
+Source of TanStack Query's `getNextPageParam`. Pass a string, a function, or `definePageParam`, which types the page and the page parameter.
 
-|          |                                 |
-| -------- | ------------------------------- |
-| Type     | `string \| PageParamFn \| null` |
-| Required | `false`                         |
-| Default  | `null`                          |
+Type: `string | PageParamFn | null`.
 
 > [!NOTE]
 > Only the function's source is copied, so it cannot use variables from the config file.
 
 ```typescript [kubb.config.ts]
-import { definePageParam, pluginVueQuery } from '@kubb/plugin-vue-query'
+import { definePageParam } from '@kubb/plugin-vue-query'
 
-type PetsPage = { hasNext: boolean; number: number }
-
-pluginVueQuery({
-  hooks: true,
-  infinite: {
-    queryParam: 'page',
-    getNextPageParam: definePageParam<PetsPage, number>((lastPage) => (lastPage.hasNext ? lastPage.number + 1 : undefined)),
-  },
-})
+getNextPageParam: definePageParam<{ next?: number }, number>((lastPage) => lastPage.next)
 ```
 
 #### infinite.getPreviousPageParam
 
-Source of TanStack Query's `getPreviousPageParam`, in the same forms as `getNextPageParam`.
+Same as `getNextPageParam`, for TanStack Query's `getPreviousPageParam`.
 
-|          |                                 |
-| -------- | ------------------------------- |
-| Type     | `string \| PageParamFn \| null` |
-| Required | `false`                         |
-| Default  | `null`                          |
+Type: same as `getNextPageParam`.
 
 #### infinite.cursorParam
 
-Deprecated. Use `nextParam` and `previousParam`. A top-level response field, not a dot path, that holds the cursor for both directions.
+Deprecated: use `nextParam` and `previousParam`. A top-level response field (not a dot path) with both cursors.
 
-|          |                  |
-| -------- | ---------------- |
-| Type     | `string \| null` |
-| Required | `false`          |
-| Default  | `null`           |
+Type: `string | null`.
 
 ### resolver
 
-Overrides generated names. Members you leave out keep `resolverVueQuery`, and an array merges its patches over it from left to right. See [`resolver`](https://kubb.dev/docs/5.x/reference/plugin-options#resolver) for the shared members.
+Members you leave out keep `resolverVueQuery`. An array merges its patches over it from left to right. [`resolver`](https://kubb.dev/docs/5.x/reference/plugin-options#resolver) lists the shared members.
 
-|          |                                   |
-| -------- | --------------------------------- |
-| Type     | `ResolverInput<ResolverVueQuery>` |
-| Required | `false`                           |
+Type: `ResolverInput<ResolverVueQuery>`.
 
-::code-collapse{name="ResolverVueQuery patch members"}
+::code-collapse{name="Resolver patch members"}
 
-```typescript [Partial override]
+```typescript
 type ResolverVueQueryPatch = {
-  // plus the shared name, file, and imports members
   query?: {
     name?(node: OperationNode): string // 'useGetPetById'
     optionsName?(node: OperationNode): string // 'getPetByIdQueryOptions'

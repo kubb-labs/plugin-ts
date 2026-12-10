@@ -1,14 +1,10 @@
 # Customize generated types
 
-Prefix TypeScript names, change how a schema type prints, and remove descriptions.
-
-Add each change to `pluginTs()` in the [TypeScript plugin configuration](https://kubb.dev/extensions/kubb-labs/plugin-ts#example).
+Prefix TypeScript names, change how a schema type prints, and remove descriptions through `pluginTs()` in your [TypeScript plugin configuration](https://kubb.dev/extensions/kubb-labs/plugin-ts#example).
 
 ## Prefix type names
 
-Override `resolver.name` and call `resolverTs.name` first to keep the plugin's PascalCase rule.
-
-::code-group
+Call `resolverTs.name` inside `resolver.name` to keep the PascalCase rule.
 
 ```typescript [kubb.config.ts]
 import { pluginTs, resolverTs } from '@kubb/plugin-ts'
@@ -22,58 +18,24 @@ pluginTs({
 })
 ```
 
-```typescript [Before]
-export type Pet = { name: string }
-```
-
-```typescript [After]
-export type ApiPet = { name: string }
-```
-
-::
-
-File names change only when you also override `resolver.file`. See every [resolver member](https://kubb.dev/extensions/kubb-labs/plugin-ts/options#resolver-members).
+`Pet` becomes `ApiPet`. File names change only with a `resolver.file` override. See every [resolver member](https://kubb.dev/extensions/kubb-labs/plugin-ts/options#resolver-members).
 
 ## Map schema types
 
-Replace a [printer handler](https://kubb.dev/extensions/kubb-labs/plugin-ts/options#printer). Each handler returns the TypeScript type as a string.
-
-::code-group
+Each [printer handler](https://kubb.dev/extensions/kubb-labs/plugin-ts/options#printer) returns the TypeScript type as a string.
 
 ```typescript [kubb.config.ts]
-import { pluginTs } from '@kubb/plugin-ts'
-
 pluginTs({
   printer: {
     nodes: {
-      date() {
-        return 'Date'
-      },
-      integer() {
-        return 'bigint'
-      },
+      date: () => 'Date',
+      integer: () => 'bigint',
     },
   },
 })
 ```
 
-```typescript [Before]
-export type Pet = {
-  birthday?: string
-  age?: number
-}
-```
-
-```typescript [After]
-export type Pet = {
-  birthday?: Date
-  age?: bigint
-}
-```
-
-::
-
-Each schema has its own handler:
+`birthday?: string` becomes `birthday?: Date`, and `age?: number` becomes `age?: bigint`. Each schema has its own handler:
 
 | Schema                                  | Handler                               |
 | --------------------------------------- | ------------------------------------- |
@@ -89,10 +51,7 @@ Each schema has its own handler:
 
 Clear schema descriptions with a [macro](https://kubb.dev/docs/5.x/reference/plugin-options#macros).
 
-::code-group
-
 ```typescript [kubb.config.ts]
-import { pluginTs } from '@kubb/plugin-ts'
 import { defineMacro } from 'kubb/kit'
 
 const dropDescriptions = defineMacro({
@@ -107,21 +66,4 @@ const dropDescriptions = defineMacro({
 pluginTs({ macros: [dropDescriptions] })
 ```
 
-```typescript [Before]
-export type Pet = {
-  /**
-   * @description The name of the pet
-   */
-  name: string
-}
-```
-
-```typescript [After]
-export type Pet = {
-  name: string
-}
-```
-
-::
-
-The OpenAPI document stays unchanged. The macro also works with `pluginZod`, with [one exception](https://kubb.dev/extensions/kubb-labs/plugin-zod/guides/customization#remove-descriptions).
+The `@description` JSDoc disappears, and the OpenAPI document stays unchanged. The macro also works with `pluginZod`, with [one exception](https://kubb.dev/extensions/kubb-labs/plugin-zod/guides/customization#remove-descriptions).

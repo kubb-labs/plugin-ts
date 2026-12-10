@@ -1,16 +1,15 @@
 # Call operations
 
-Use the generated `useSWR` and `useSWRMutation` hooks, and skip or freeze a request with the Kubb options.
+Use the generated `useSWR` and `useSWRMutation` hooks, and skip or freeze a request.
 
 ## What each plugin generates
 
-Each hook and its helpers live in a file named after the hook, such as `src/gen/hooks/useGetPetById.ts`.
+Each hook and its helpers live in one file, such as `src/gen/hooks/useGetPetById.ts`.
 
 | Operation                                   | Exports                                                         |
 | ------------------------------------------- | --------------------------------------------------------------- |
 | Query (`GET`, `QUERY`)                      | `getPetByIdQueryKey`, `getPetByIdQueryOptions`, `useGetPetById` |
 | Mutation (`POST`, `PUT`, `PATCH`, `DELETE`) | `updatePetMutationKey`, `useUpdatePet`                          |
-| Infinite or suspense                        | Not generated                                                   |
 | Server-Sent Events or JSON Lines            | Nothing. Call the client function directly.                     |
 
 ## Call a hook
@@ -21,31 +20,20 @@ The examples set [`integerType: 'number'`](https://kubb.dev/extensions/kubb-labs
 
 :::tabs-item{label="Query"}
 
-The first argument takes the request groups: `path`, `query`, `headers`. The second takes SWR options (`SWRConfiguration`) in `query`, request config such as `baseURL` in `client`, and the Kubb options `shouldFetch` and `immutable`.
+The first argument takes the request groups: `path`, `query`, `headers`. The second takes SWR options (`SWRConfiguration`) in `query`, request config such as `baseURL` in `client`, and the Kubb options `shouldFetch` and `immutable`. `immutable: true` sets `revalidateIfStale`, `revalidateOnFocus`, and `revalidateOnReconnect` to `false`, though options in `query` still win.
 
 ```typescript
-import { useGetPetById } from './gen/hooks/useGetPetById'
-
-const { data, error, isLoading } = useGetPetById(
-  { path: { petId: 1 } },
-  { query: { refreshInterval: 30_000 }, client: { baseURL: 'https://api.example.com/v1' } },
-)
+const { data, error } = useGetPetById({ path: { petId: 1 } }, { query: { refreshInterval: 30_000 } })
 ```
 
 :::
 
 :::tabs-item{label="Mutation"}
 
-A mutation hook takes only the options object, with `mutation`, `client`, and `shouldFetch`. Pass the request groups to `trigger`.
+A mutation hook takes only the options object, with `mutation`, `client`, and `shouldFetch`. Pass the request groups to `trigger`. To revalidate an entry, pass its `queryKey` helper to SWR's `mutate`, as [SWR keys](https://kubb.dev/extensions/kubb-labs/plugin-swr/guides/query-keys) explains.
 
 ```typescript
-import { mutate } from 'swr'
-import { useAddPet } from './gen/hooks/useAddPet'
-import { findPetsByStatusQueryKey } from './gen/hooks/useFindPetsByStatus'
-
-const { trigger, isMutating } = useAddPet({
-  mutation: { onSuccess: () => mutate(findPetsByStatusQueryKey({ query: { status: 'available' } })) },
-})
+const { trigger } = useAddPet({ mutation: { onSuccess: () => mutate(findPetsByStatusQueryKey({ query: { status: 'available' } })) } })
 
 await trigger({ body: { name: 'Fluffy', photoUrls: [] } })
 ```
@@ -54,30 +42,14 @@ await trigger({ body: { name: 'Fluffy', photoUrls: [] } })
 
 ::
 
-Pass a `queryKey` helper to SWR's `mutate` to update or revalidate that entry. [SWR keys](https://kubb.dev/extensions/kubb-labs/plugin-swr/guides/query-keys) shows the default keys, which [`queryKey`](https://kubb.dev/extensions/kubb-labs/plugin-swr/options#querykey) and [`mutationKey`](https://kubb.dev/extensions/kubb-labs/plugin-swr/options#mutationkey) change.
-
 ## Skip requests until ready
 
-`shouldFetch: false` gives SWR a `null` key, so the request waits until you pass `true`. On a mutation hook, it makes `trigger` throw a missing-key error.
+`shouldFetch: false` gives SWR a `null` key, so SWR waits until it is `true`. On a mutation hook, it makes `trigger` throw a missing-key error.
 
 ```typescript
-import { useGetPetById } from './gen/hooks/useGetPetById'
-
-export function useSelectedPet(petId: number | undefined) {
-  return useGetPetById({ path: { petId: petId ?? 0 } }, { shouldFetch: petId != null })
-}
-```
-
-## Fetch immutable data
-
-`immutable: true` on a query hook sets `revalidateIfStale`, `revalidateOnFocus`, and `revalidateOnReconnect` to `false`. Options in `query` still win.
-
-```typescript
-const { data } = useGetPetById({ path: { petId: 1 } }, { immutable: true })
+useGetPetById({ path: { petId: petId ?? 0 } }, { shouldFetch: petId != null })
 ```
 
 ## Handle errors
 
-Each hook calls the client with `throwOnError: true`, so a failed request sets SWR's `error`, typed from the spec's error responses.
-
-Next, set the base URL, auth, and interceptors on your client plugin: [plugin-fetch](https://kubb.dev/extensions/kubb-labs/plugin-fetch), [plugin-axios](https://kubb.dev/extensions/kubb-labs/plugin-axios), [plugin-ky](https://kubb.dev/extensions/kubb-labs/plugin-ky), or your own module with [plugin-client](https://kubb.dev/extensions/kubb-labs/plugin-client/guides/write-your-client).
+Each hook calls the client with `throwOnError: true`, so a failed request sets SWR's `error`, typed from the spec's error responses. Set the base URL, auth, and interceptors on your client plugin.

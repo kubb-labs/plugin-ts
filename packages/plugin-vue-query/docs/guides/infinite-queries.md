@@ -1,55 +1,31 @@
 # Infinite queries with useInfiniteQuery
 
-Generate `useInfiniteQuery` composables for paginated endpoints, read the next cursor from the response, and stop once the last page arrives.
+Generate `useInfiniteQuery` composables for paginated endpoints, and stop once the last page arrives.
 
 ## Generate infinite composables
 
-Set [`infinite`](https://kubb.dev/extensions/kubb-labs/plugin-vue-query/options#infinite) next to `hooks: true`. Only operations with a query parameter named by `infinite.queryParam` get an infinite composable, which sends each page param as that parameter:
+Set [`infinite`](https://kubb.dev/extensions/kubb-labs/plugin-vue-query/options#infinite) next to `hooks: true`. Only operations with a query parameter named by `infinite.queryParam` get an infinite composable, which sends each page param as that parameter.
 
 ::code-group
 
 ```typescript [kubb.config.ts]
-import { defineConfig } from 'kubb/config'
-import { pluginTs } from '@kubb/plugin-ts'
-import { pluginFetch } from '@kubb/plugin-fetch'
-import { pluginVueQuery } from '@kubb/plugin-vue-query'
-
-export default defineConfig({
-  input: './petStore.yaml',
-  output: { path: './src/gen' },
-  plugins: [
-    pluginTs(),
-    pluginFetch(),
-    pluginVueQuery({
-      hooks: true,
-      infinite: { queryParam: 'page', initialPageParam: 0, nextParam: 'pagination.next.cursor' },
-    }),
-  ],
+pluginVueQuery({
+  hooks: true,
+  infinite: { queryParam: 'page', initialPageParam: 0, nextParam: 'pagination.next.cursor' },
 })
 ```
 
 ```typescript [Generated]
-// src/gen/hooks/useFindPetsByTagsInfinite.ts, types left out
-export const findPetsByTagsInfiniteQueryKey = ({ query }: { query?: MaybeRefOrGetter<Omit<FindPetsByTagsOptions, 'headers'>['query']> } = {}) =>
-  [{ url: '/pet/findByTags', infinite: true }, ...(query ? [query] : [])] as const
-
-export function findPetsByTagsInfiniteQueryOptions({ query }: { query?: MaybeRefOrGetter<FindPetsByTagsOptions['query']> } = {}, config = {}) {
-  const queryKey = findPetsByTagsInfiniteQueryKey({ query })
-  return infiniteQueryOptions({
-    queryKey,
-    queryFn: async ({ signal, pageParam }) => {
-      return findPetsByTags({ ...config, query: { ...toValue(query), page: pageParam }, signal: config.signal ?? signal, throwOnError: true }).unwrap()
-    },
-    initialPageParam: 0,
-    getNextPageParam: (lastPage) => lastPage?.['pagination']?.['next']?.['cursor'],
-  })
-}
+// src/gen/hooks/useFindPetsByTagsInfinite.ts, shortened
+return infiniteQueryOptions({
+  queryKey,
+  queryFn: ({ signal, pageParam }) => findPetsByTags({ ...config, query: { ...toValue(query), page: pageParam }, signal: config.signal ?? signal, throwOnError: true }).unwrap(),
+  initialPageParam: 0,
+  getNextPageParam: (lastPage) => lastPage?.['pagination']?.['next']?.['cursor'],
+})
 ```
 
 ```typescript [Usage]
-import { ref } from 'vue'
-import { useFindPetsByTagsInfinite } from './gen/hooks/useFindPetsByTagsInfinite'
-
 const tags = ref(['dog'])
 const { data, fetchNextPage, hasNextPage } = useFindPetsByTagsInfinite({ query: () => ({ tags: tags.value }) })
 ```
@@ -57,7 +33,7 @@ const { data, fetchNextPage, hasNextPage } = useFindPetsByTagsInfinite({ query: 
 ::
 
 - Give `initialPageParam` the type of the query parameter.
-- The infinite key adds `infinite: true`, so it never shares a cache entry with the plain query. See [TanStack Query keys](https://kubb.dev/extensions/kubb-labs/plugin-vue-query/guides/query-keys).
+- The infinite key adds `infinite: true`, so it never shares a cache entry with the plain query.
 - A ref or getter in `query` updates the key, so a change starts again from the first page.
 
 ## Read the next page from the response
@@ -75,14 +51,12 @@ The generated `getNextPageParam` comes from the first of these options you set:
 
 ## hasNextPage never turns false
 
-Generation prints this warning for the operation:
+Generation prints this warning when none of `getNextPageParam`, `nextParam`, or `cursorParam` is set and the response schema is not an array:
 
 ```text
 findPetsByTags: the default infinite page params expect an array response and never end for this one. Set `infinite.getNextPageParam` (or `nextParam`) to read the next page from the response.
 ```
 
-Without `getNextPageParam`, `nextParam`, or `cursorParam`, the composable counts pages until a page is an empty array, so generation warns when the response schema is not an array. Generation skips the warning when `previousParam` or `getPreviousPageParam` is set, though the count still never ends.
-
-To fix it, set `nextParam` to the cursor path, or `getNextPageParam` to compute the next page.
+Set `nextParam` to the cursor path, or `getNextPageParam` to compute the next page. Setting only `previousParam` or `getPreviousPageParam` hides the warning, but the page count still never ends.
 
 Next, see every [`infinite` option](https://kubb.dev/extensions/kubb-labs/plugin-vue-query/options#infinite), including `definePageParam` for a typed `getNextPageParam`.

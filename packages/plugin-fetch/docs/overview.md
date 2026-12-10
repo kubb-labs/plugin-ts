@@ -1,26 +1,26 @@
 # Fetch
 
-Generates one typed async function per OpenAPI operation that sends the request with the native Fetch API and returns a result keyed by status code.
+Generates one typed function per OpenAPI operation that sends the request with the native Fetch API and returns a result keyed by status code.
 
-Each function takes grouped `path`, `query`, `headers`, `cookies`, and `body` options. The query plugins and `@kubb/plugin-mcp` call these functions. Kubb copies the runtime into `.kubb/`, so the generated code imports no Kubb package.
+Kubb copies the runtime into `.kubb/`, so the generated code imports no Kubb package.
 
 ## Setup
 
-- Add `@kubb/plugin-ts` for the operation types, or `@kubb/plugin-zod` with `inferred: true`.
-- When you set `validator`, add `@kubb/plugin-zod` with `zod` v4, or `@kubb/plugin-valibot` with `valibot` 1.2 or later. Generation fails without the plugin.
-- No HTTP client package is needed. The code calls the global `fetch`.
+- Add `@kubb/plugin-ts`, or `@kubb/plugin-zod` with `inferred: true`, for the types.
+- With `validator`, add `@kubb/plugin-zod` (`zod` v4) or `@kubb/plugin-valibot` (`valibot` 1.2 or later), or generation fails.
+- No HTTP client package is needed.
 
 ## Options worth knowing
 
-| Option                | Set it to                                                                                     |
-| --------------------- | --------------------------------------------------------------------------------------------- |
-| `baseURL`             | The starting host. The spec's top-level `servers` URL is not used.                            |
-| `validator`           | `'zod'` or `'valibot'` to check response bodies, or `{ request, params, response }` per part. |
-| `throwOnErrorDefault` | `false` to return non-2xx responses as values.                                                |
-| `returnType`          | `'data'` to resolve to the success body instead of the full result.                           |
-| `sdk`                 | Classes instead of functions. Leave it unset for the query plugins and `@kubb/plugin-mcp`.    |
+| Option                | Set it to                                                                               |
+| --------------------- | --------------------------------------------------------------------------------------- |
+| `baseURL`             | The starting host, since the spec's top-level `servers` URL is not used.                |
+| `validator`           | `'zod'` or `'valibot'` to check response bodies.                                        |
+| `throwOnErrorDefault` | `false` to return non-2xx responses as values.                                          |
+| `returnType`          | `'data'` to resolve to the success body.                                                |
+| `sdk`                 | Classes instead of functions. Leave unset for the query plugins and `@kubb/plugin-mcp`. |
 
-See [Options](https://kubb.dev/extensions/kubb-labs/plugin-fetch/options) for every option. Next, [call operations](https://kubb.dev/extensions/kubb-labs/plugin-fetch/guides/calling-operations).
+[Options](https://kubb.dev/extensions/kubb-labs/plugin-fetch/options) lists every option.
 
 ## Example
 
@@ -35,7 +35,7 @@ import { pluginFetch } from '@kubb/plugin-fetch'
 export default defineConfig({
   input: './petStore.yaml',
   output: { path: './src/gen' },
-  adapter: adapterOas({ integerType: 'number' }),
+  adapter: adapterOas({ integerType: 'number' }), // else an int64 petId is a bigint
   plugins: [pluginTs(), pluginFetch({ baseURL: 'https://petstore.swagger.io/v2' })],
 })
 ```
@@ -46,15 +46,4 @@ import { getPetById } from './gen/clients/getPetById'
 const { data } = await getPetById({ path: { petId: 1 } })
 ```
 
-```text [Generated files]
-src/gen/
-├── .kubb/          # the runtime: client.ts, core.ts, config.ts, serializers/, ...
-├── clients/
-│   ├── getPetById.ts
-│   └── index.ts
-└── types/
-```
-
 ::
-
-With [`integerType: 'number'`](https://kubb.dev/extensions/kubb-labs/adapter-oas/options#integertype), an `int64` id such as `petId` is a `number`. With the default `bigint`, pass `1n`.

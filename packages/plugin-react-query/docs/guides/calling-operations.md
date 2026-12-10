@@ -4,7 +4,7 @@ Use the generated TanStack Query hooks and factories in React: queries, mutation
 
 ## What each plugin generates
 
-Each hook and its helpers live in a file named after the hook, such as `src/gen/hooks/useGetPetById.ts`.
+Each hook and its helpers live in one file, such as `src/gen/hooks/useGetPetById.ts`.
 
 | Operation                                   | Exports                                                                                             |
 | ------------------------------------------- | --------------------------------------------------------------------------------------------------- |
@@ -16,18 +16,16 @@ Each hook and its helpers live in a file named after the hook, such as `src/gen/
 
 ## Call a hook
 
-The examples set `hooks: true`, and [`integerType: 'number'`](https://kubb.dev/extensions/kubb-labs/adapter-oas/options#integertype) on the adapter so `petId` is a `number`. Path keys keep their spec names unless you set [`pathParamsCasing`](https://kubb.dev/extensions/kubb-labs/adapter-oas/options#pathparamscasing).
+The examples set `hooks: true` and [`integerType: 'number'`](https://kubb.dev/extensions/kubb-labs/adapter-oas/options#integertype) on the adapter so `petId` is a `number`. Path keys keep their spec names unless you set [`pathParamsCasing`](https://kubb.dev/extensions/kubb-labs/adapter-oas/options#pathparamscasing).
 
 ::tabs
 
 :::tabs-item{label="Query"}
 
-The first argument takes the request groups: `path`, `query`, `headers`. The second takes TanStack Query options in `query`, with `query.client` for the `QueryClient`, and request config such as `baseURL` or `signal` in `client`.
+The first argument takes the request groups: `path`, `query`, `headers`. The second takes TanStack Query options in `query`, with `query.client` for the `QueryClient`, and request config such as `baseURL` or `signal` in `client`. Infinite and suspense hooks take the same arguments.
 
 ```typescript
-import { useGetPetById } from './gen/hooks/useGetPetById'
-
-const { data, error, isLoading } = useGetPetById(
+const { data, error } = useGetPetById(
   { path: { petId: 1 } },
   { query: { staleTime: 60_000 }, client: { baseURL: 'https://api.example.com/v1' } },
 )
@@ -40,68 +38,29 @@ const { data, error, isLoading } = useGetPetById(
 A mutation hook takes only the options object, with `mutation` and `client`. Pass the request groups to `mutate` or `mutateAsync`.
 
 ```typescript
-import { useQueryClient } from '@tanstack/react-query'
-import { useDeletePet } from './gen/hooks/useDeletePet'
-
 const queryClient = useQueryClient()
-const { mutate } = useDeletePet({
-  mutation: { onSuccess: () => queryClient.invalidateQueries() },
-})
+const { mutate } = useDeletePet({ mutation: { onSuccess: () => queryClient.invalidateQueries() } })
 
 mutate({ path: { petId: 1 } })
 ```
 
 :::
 
-:::tabs-item{label="Infinite"}
-
-Only operations with a query parameter named by `infinite.queryParam` get an infinite hook. [Infinite queries](https://kubb.dev/extensions/kubb-labs/plugin-react-query/guides/infinite-queries) covers `nextParam` and `initialPageParam`.
-
-```typescript [kubb.config.ts]
-pluginReactQuery({
-  hooks: true,
-  infinite: { queryParam: 'page', initialPageParam: 0, nextParam: 'pagination.next.cursor' },
-})
-```
-
-```typescript
-import { useFindPetsByTagsInfinite } from './gen/hooks/useFindPetsByTagsInfinite'
-
-const { data, fetchNextPage, hasNextPage } = useFindPetsByTagsInfinite({ query: { tags: ['dog'] } })
-```
-
-:::
-
-:::tabs-item{label="Suspense"}
-
-Set `suspense: {}` next to `hooks: true`. A suspense hook takes the query hook's arguments.
-
-```typescript
-import { useGetPetByIdSuspense } from './gen/hooks/useGetPetByIdSuspense'
-
-const { data } = useGetPetByIdSuspense({ path: { petId: 1 } })
-```
-
-:::
-
 ::
+
+[Infinite queries](https://kubb.dev/extensions/kubb-labs/plugin-react-query/guides/infinite-queries) covers the infinite config.
 
 ## Prefetch and invalidate
 
-The factories work without `hooks`, so you can prefetch or invalidate outside a component:
+The factories work without `hooks`, outside a component:
 
 ```typescript
-import { getPetByIdQueryKey, getPetByIdQueryOptions } from './gen/hooks/useGetPetById'
-import { queryClient } from './queryClient' // the QueryClient you pass to QueryClientProvider
-
 await queryClient.prefetchQuery(getPetByIdQueryOptions({ path: { petId: 1 } }))
 queryClient.invalidateQueries({ queryKey: getPetByIdQueryKey({ path: { petId: 1 } }) })
 ```
 
-[TanStack Query keys](https://kubb.dev/extensions/kubb-labs/plugin-react-query/guides/query-keys) shows the default keys, which [`queryKey`](https://kubb.dev/extensions/kubb-labs/plugin-react-query/options#querykey) and [`mutationKey`](https://kubb.dev/extensions/kubb-labs/plugin-react-query/options#mutationkey) change. To share options across hooks, set [`customOptions`](https://kubb.dev/extensions/kubb-labs/plugin-react-query/options#customoptions).
+[TanStack Query keys](https://kubb.dev/extensions/kubb-labs/plugin-react-query/guides/query-keys) shows the default keys. To share options across hooks, set [`customOptions`](https://kubb.dev/extensions/kubb-labs/plugin-react-query/options#customoptions).
 
 ## Handle errors
 
-Each hook calls the client with `throwOnError: true`, so a failed request sets TanStack Query's `error`, typed from the spec's error responses.
-
-Next, set the base URL, auth, and interceptors on your client plugin: [plugin-fetch](https://kubb.dev/extensions/kubb-labs/plugin-fetch), [plugin-axios](https://kubb.dev/extensions/kubb-labs/plugin-axios), [plugin-ky](https://kubb.dev/extensions/kubb-labs/plugin-ky), or your own module with [plugin-client](https://kubb.dev/extensions/kubb-labs/plugin-client/guides/write-your-client).
+Each hook calls the client with `throwOnError: true`, so a failed request sets TanStack Query's `error`, typed from the spec's error responses. Set the base URL, auth, and interceptors on your client plugin.

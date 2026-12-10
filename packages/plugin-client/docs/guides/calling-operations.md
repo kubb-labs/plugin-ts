@@ -2,6 +2,8 @@
 
 Call a generated function with one grouped options object. It returns your client's promise, typed by your `RequestResult`.
 
+## Call an operation
+
 ```typescript
 import { addPet, getPetById } from './gen/clients'
 
@@ -20,8 +22,6 @@ The examples set [`integerType: 'number'`](https://kubb.dev/extensions/kubb-labs
 | `client`                                      | Another client function for this call, such as a signed or per-tenant client.                                                     |
 | Any other key                                 | Passed to your client as is, such as `signal`.                                                                                    |
 
-Path keys keep their spec names unless you set `pathParamsCasing`. See [Path parameter names](https://kubb.dev/extensions/kubb-labs/plugin-client/guides/calling-operations#path-parameter-names).
-
 ## Handle errors
 
 Your client decides what `throwOnError` does. In the [client from scratch](https://kubb.dev/extensions/kubb-labs/plugin-client/guides/write-your-client#write-the-client), a non-2xx status throws, and `throwOnError: false` returns the error instead:
@@ -33,12 +33,8 @@ if (result.error === undefined) console.log('pet', result.data)
 else console.log('failed', result.response.status)
 ```
 
+## Path parameter names
+
+A path parameter in kebab or snake case, such as `{pet-id}`, keeps that name as its key: pass `path: { 'pet-id': 1 }`. Set [`pathParamsCasing: 'camelcase'`](https://kubb.dev/extensions/kubb-labs/adapter-oas/options#pathparamscasing) on the adapter (`@kubb/adapter-oas` 5.20.0 or later) to pass `path: { petId: 1 }` instead. The HTTP request stays the same.
+
 Next, [validate requests and responses](https://kubb.dev/extensions/kubb-labs/plugin-client/guides/validate-requests-and-responses).
-
-## Less common cases
-
-### Path parameter names
-
-A path parameter in kebab or snake case, such as `{pet-id}`, keeps that name as its key: pass `path: { 'pet-id': 1 }`.
-
-Set [`pathParamsCasing: 'camelcase'`](https://kubb.dev/extensions/kubb-labs/adapter-oas/options#pathparamscasing) on the adapter (`@kubb/adapter-oas` 5.20.0 or later) to pass `path: { petId: 1 }` instead. The HTTP request stays the same.

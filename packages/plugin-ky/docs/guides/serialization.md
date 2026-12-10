@@ -1,74 +1,33 @@
 # Configure serialization
 
-Configure how the generated Ky client serializes OpenAPI parameters and encodes request and response bodies by media type.
-
-Each generated call carries its parameter styles and content types, so most specs need no setup.
+Configure how the generated Ky client serializes OpenAPI parameters and encodes request and response bodies by media type. Each generated call carries its parameter styles and content types, so most specs need no setup.
 
 ## Parameter styles
 
-A parameter without `style` or `explode` in the spec uses its location's default.
+A parameter without `style` or `explode` uses its location's default. Query and path examples use a parameter named `id`:
 
-::tabs
+| Location | Style              | `explode`         | Input                             | Sent                   |
+| -------- | ------------------ | ----------------- | --------------------------------- | ---------------------- |
+| Query    | `form` (default)   | `true`            | `[3, 4, 5]`                       | `id=3&id=4&id=5`       |
+| Query    | `form`             | `false`           | `[3, 4, 5]`                       | `id=3,4,5`             |
+| Query    | `form` (default)   | `true`            | `{ a: 1, b: 2 }`                  | `a=1&b=2`              |
+| Query    | `spaceDelimited`   | `false`           | `[3, 4, 5]`                       | `id=3%204%205`         |
+| Query    | `pipeDelimited`    | `false`           | `[3, 4, 5]`                       | `id=3%7C4%7C5`         |
+| Query    | `deepObject`       | n/a               | `{ a: 1 }`                        | `id%5Ba%5D=1`          |
+| Path     | `simple` (default) | `false`           | `[3, 4, 5]`                       | `3,4,5`                |
+| Path     | `simple` (default) | `false`           | `{ x: 1, y: 2 }`                  | `x,1,y,2`              |
+| Path     | `label`            | `true`            | `[3, 4, 5]`                       | `.3.4.5`               |
+| Path     | `matrix`           | `true`            | `[3, 4, 5]`                       | `;id=3;id=4;id=5`      |
+| Header   | `simple`           | `false` (default) | `'X-Ids': [3, 4]`                 | `X-Ids: 3,4`           |
+| Header   | `simple`           | `false` (default) | `'X-Filter': { role: 'admin' }`   | `X-Filter: role,admin` |
+| Header   | `simple`           | `true`            | `'X-Filter': { role: 'admin' }`   | `X-Filter: role=admin` |
+| Cookie   | `form` (default)   | `false`           | `{ session: 'abc', ids: [1, 2] }` | `session=abc; ids=1,2` |
+| Cookie   | `form`             | `true`            | `{ ids: [1, 2] }`                 | `ids=1; ids=2`         |
+| Cookie   | `cookie`           | `true`            | `{ ids: [1, 2] }`                 | `ids=1; ids=2`         |
 
-:::tabs-item{label="Query"}
-
-For a query parameter named `id`:
-
-| Style            | `explode` | Input            | Sent             |
-| ---------------- | --------- | ---------------- | ---------------- |
-| `form` (default) | `true`    | `[3, 4, 5]`      | `id=3&id=4&id=5` |
-| `form`           | `false`   | `[3, 4, 5]`      | `id=3,4,5`       |
-| `form` (default) | `true`    | `{ a: 1, b: 2 }` | `a=1&b=2`        |
-| `spaceDelimited` | `false`   | `[3, 4, 5]`      | `id=3%204%205`   |
-| `pipeDelimited`  | `false`   | `[3, 4, 5]`      | `id=3%7C4%7C5`   |
-| `deepObject`     | n/a       | `{ a: 1 }`       | `id%5Ba%5D=1`    |
-
-`spaceDelimited` and `pipeDelimited` default `explode` to `false`. A space in a value goes out as `%20`.
-
-:::
-
-:::tabs-item{label="Path"}
-
-For a path parameter named `id`, the segment that replaces `{id}`:
-
-| Style              | `explode` | Input            | Sent              |
-| ------------------ | --------- | ---------------- | ----------------- |
-| `simple` (default) | `false`   | `[3, 4, 5]`      | `3,4,5`           |
-| `simple` (default) | `false`   | `{ x: 1, y: 2 }` | `x,1,y,2`         |
-| `label`            | `true`    | `[3, 4, 5]`      | `.3.4.5`          |
-| `matrix`           | `true`    | `[3, 4, 5]`      | `;id=3;id=4;id=5` |
-
-:::
-
-:::tabs-item{label="Header"}
-
-Headers use the `simple` style, and only `explode` varies. Values go out as they are.
-
-| `explode`         | Input                           | Sent                   |
-| ----------------- | ------------------------------- | ---------------------- |
-| `false` (default) | `'X-Ids': [3, 4]`               | `X-Ids: 3,4`           |
-| `false` (default) | `'X-Filter': { role: 'admin' }` | `X-Filter: role,admin` |
-| `true`            | `'X-Filter': { role: 'admin' }` | `X-Filter: role=admin` |
-
-:::
-
-:::tabs-item{label="Cookie"}
-
-Cookies use the `form` style, or the OpenAPI 3.2 `cookie` style, joined into one `Cookie` header.
-
-| Style            | `explode` | Input                             | Sent                   |
-| ---------------- | --------- | --------------------------------- | ---------------------- |
-| `form` (default) | `false`   | `{ session: 'abc', ids: [1, 2] }` | `session=abc; ids=1,2` |
-| `form`           | `true`    | `{ ids: [1, 2] }`                 | `ids=1; ids=2`         |
-| `cookie`         | `true`    | `{ ids: [1, 2] }`                 | `ids=1; ids=2`         |
-
-`form` percent-encodes values. `cookie` sends them as they are, and a value it cannot send, such as one with `;`, throws a `TypeError`.
-
-:::
-
-::
-
-See also [Delimited styles and allowReserved](#delimited-styles-and-allowreserved).
+- Query: `spaceDelimited` and `pipeDelimited` default `explode` to `false`, and with `explode: true` repeat the key like `form`. A space in a value goes out as `%20`. With `allowReserved`, reserved characters stay as they are, except `#`, `&`, and `+`.
+- Header: values go out as they are.
+- Cookie: all cookies join one `Cookie` header. `form` percent-encodes values. The OpenAPI 3.2 `cookie` style sends values as they are, and one it cannot send, such as one with `;`, throws a `TypeError`.
 
 ## Override parameter serialization
 
@@ -83,7 +42,16 @@ client.setConfig({
 })
 ```
 
-[Serializer files](#serializer-files) lists the file Kubb writes for each key.
+Kubb writes the default serializers to `.kubb/serializers/`:
+
+| Key      | File                                                    | Written for               |
+| -------- | ------------------------------------------------------- | ------------------------- |
+| `query`  | `query.ts`, or `queryStyles.ts` for styled params       | every spec                |
+| `path`   | `path.ts`, plus `pathStyles.ts` for `label` or `matrix` | every spec                |
+| `header` | `headers.ts`                                            | a spec with header params |
+| `cookie` | `cookies.ts`                                            | a spec with cookie params |
+
+A call that needs an unregistered serializer throws a `TypeError` that names it, such as `serializer.cookie`. Without `serializer.header`, an array or object header value goes out as JSON.
 
 ## Built-in media types
 
@@ -98,15 +66,16 @@ client.setConfig({
 
 The runtime matches the lower-cased type without its parameters: the exact type, then a suffix such as `application/*+json`, then a wildcard such as `text/*`, then `*/*`. Write your own keys in lower case.
 
+`.kubb/config.ts` registers the form types only when the spec has a form body, and the stream types only when an operation streams. To send a type the spec does not declare, [add a media type](#add-a-media-type).
+
 ## Encode request bodies
 
-To pick a request content type, set `contentType` on the call. A body without a content type goes out as `application/json`, unless it is already encoded.
+A generated call sends the first request content type the operation declares. Set `contentType` on the call to pick another. A body without a content type goes out as `application/json`, unless it is already encoded.
 
-- Every built-in media type sends an encoded body as is: `FormData`, `URLSearchParams`, `Blob`, `ArrayBuffer`, typed arrays, streams, and strings. Under a JSON media type, a string is JSON-encoded.
+- An encoded body goes out as is: `FormData`, `URLSearchParams`, `Blob`, `ArrayBuffer`, typed arrays, streams, and strings. Under a JSON media type, a string is JSON-encoded.
 - For a `FormData` body, the runtime removes `Content-Type`, so the transport sets it with the multipart boundary.
 - XML, YAML, and CSV have no built-in encoder, so an object under one throws a `TypeError`. Pass the encoded string, cast to the body type (`body: xml as unknown as AddPetBodyXml`), or add a media type.
-
-See also [Default content types](https://kubb.dev/extensions/kubb-labs/plugin-ky/guides/serialization#default-content-types) and [`bigint` request bodies](https://kubb.dev/extensions/kubb-labs/plugin-ky/guides/serialization#bigint-request-bodies).
+- A `bigint` goes out as a JSON number. A value outside the safe-integer range throws a `TypeError` instead of losing precision, so register a media type to send it another way.
 
 ## Add a media type
 
@@ -126,7 +95,9 @@ client.setConfig({
 })
 ```
 
-For how handlers combine, see [Media type merge order](https://kubb.dev/extensions/kubb-labs/plugin-ky/guides/serialization#media-type-merge-order). A streaming format adds `stream`, which reads a 2xx body item by item. The runtime validates each item:
+A handler replaces the entry under the same key, in the built-ins, earlier `setConfig` calls, or, on one call, the client's. An entry with only `decode` still encodes through the next match, such as `*/*`.
+
+A streaming format adds `stream`, which reads a 2xx body item by item. The runtime validates each item:
 
 ```typescript
 client.setConfig({
@@ -136,20 +107,18 @@ client.setConfig({
 
 ## Decode responses
 
-The runtime decodes each body by the response `Content-Type`. A `switch (result.contentType)` narrows `data` for an operation that returns several media types.
+The runtime decodes each body by the response `Content-Type`. A 2xx body without one decodes as the call's `contentType.response`, then `*/*`. A check on `result.contentType` narrows `data`.
 
 | Response                                             | `data`                                                                                  |
 | ---------------------------------------------------- | --------------------------------------------------------------------------------------- |
 | 204, 205, or 304, a `HEAD` request, or an empty body | `undefined`                                                                             |
 | Invalid JSON under a JSON media type                 | Throws a `ValidationError`. Catch it, or register a lenient `application/json` handler. |
 | 2xx with `parseAs` set on the call                   | Read as `'json'`, `'text'`, `'blob'`, `'arrayBuffer'`, or `'stream'`.                   |
+| Every success content type is binary                 | A `Blob`, because Kubb sets `parseAs: 'blob'`.                                          |
 
-See also [Default content types](#default-content-types) and [Binary and vendor responses](#binary-and-vendor-responses).
-
-XML, YAML, and CSV responses are typed `string`, even with an object schema. A media type you register changes the value but not the type, so cast `data`:
+A vendor type such as `application/vnd.github.object` keeps its schema type. XML, YAML, and CSV responses are typed `string`, even with an object schema. A media type you register changes the value but not the type, so cast `data`:
 
 ```typescript
-const result = await getPetById({ path: { petId: 1 }, contentType: { response: 'application/xml' } })
 if (result.contentType === 'application/xml') {
   const pet = result.data as unknown as Pet
 }
@@ -157,67 +126,3 @@ if (result.contentType === 'application/xml') {
 
 > [!NOTE]
 > With the adapter's default [`integerType: 'bigint'`](https://kubb.dev/extensions/kubb-labs/adapter-oas/options#integertype), an `int64` field is typed `bigint`, but `JSON.parse` returns a `number`. Set `integerType: 'number'`, or turn on [`validator: 'zod'`](https://kubb.dev/extensions/kubb-labs/plugin-ky/options#validator), which converts the field. `JSON.parse` loses precision above `Number.MAX_SAFE_INTEGER` either way, so declare an exact 64-bit ID as a string.
-
-## Less common cases
-
-### Delimited styles and allowReserved
-
-For a [query parameter](#parameter-styles):
-
-- With `explode: true`, `spaceDelimited` and `pipeDelimited` repeat the key, like `form`.
-- With `allowReserved`, reserved characters stay as they are, except `#`, `&`, and `+`.
-
-### Serializer files
-
-Kubb writes these files to `.kubb/serializers/` and registers them in `.kubb/config.ts`:
-
-| Key in `serializer` | File                                                           | Written for                    |
-| ------------------- | -------------------------------------------------------------- | ------------------------------ |
-| `query`             | `query.ts`, or `queryStyles.ts` with a styled query parameter  | every spec                     |
-| `path`              | `path.ts`, plus `pathStyles.ts` with a `label` or `matrix` one | every spec                     |
-| `header`            | `headers.ts`                                                   | a spec with a header parameter |
-| `cookie`            | `cookies.ts`                                                   | a spec with a cookie parameter |
-
-A call that needs an unregistered serializer throws a `TypeError` that names it, such as `serializer.cookie`. Without `serializer.header`, an array or object header value goes out as JSON.
-
-### Form and stream media types
-
-`.kubb/config.ts` registers the form and stream types from [Built-in media types](#built-in-media-types) only when the spec uses them. `.kubb/client.ts` passes that config to `setConfig`.
-
-- A form type, from `.kubb/mediaTypes/formData.ts` or `.kubb/mediaTypes/urlencoded.ts`, needs a body of that type.
-- The stream types, `streamMediaTypes` from `.kubb/sse.ts`, need an operation that streams.
-
-To send a type the spec does not declare, [add a media type](#add-a-media-type).
-
-### Default content types
-
-When a call or a response leaves out the content type:
-
-- A generated call sends the first request content type the operation declares.
-- A 2xx response without a `Content-Type` decodes as the call's `contentType.response`, then as `*/*`.
-
-### `bigint` request bodies
-
-A `bigint` in a request body goes out as a JSON number. A value outside the safe-integer range throws a `TypeError` instead of losing precision, so register a media type to send it another way.
-
-### Media type merge order
-
-A handler replaces the entry under the same media type key, both in the built-ins and in earlier `setConfig` calls. A handler passed on one call replaces the client's. An entry with only `decode` still encodes through the next match, such as `*/*`.
-
-### Binary and vendor responses
-
-When every success content type is binary, Kubb sets `parseAs: 'blob'`, so `data` is a `Blob` whatever its media type. The generated types follow what the built-in media types return. A vendor type such as `application/vnd.github.object` keeps its schema type.
-
-### Parameter validation
-
-When [`validator`](https://kubb.dev/extensions/kubb-labs/plugin-ky/options#validator) checks `params`, the call sends what each `<operation>PathSchema`, `QuerySchema`, `HeadersSchema`, or `CookiesSchema` returns:
-
-- A codec param such as a `Date` goes out in its wire form.
-- Path and query keys the spec does not declare, such as a cache-buster, are stripped.
-- Undeclared headers pass through, and declared ones match in any casing. Client-level `headers` are checked too, and `auth` values are not.
-
-With codecs, pair `request` and `params` with [`pluginZod({ inferred: 'codec' })`](https://kubb.dev/extensions/kubb-labs/plugin-zod/options#inferred), so the request types accept domain values such as a `Date`. To skip the checks, [turn validation off at runtime](https://kubb.dev/extensions/kubb-labs/plugin-ky/guides/error-handling#turn-validation-off-at-runtime).
-
-### Error body validation
-
-With `validator` on, a non-2xx body is checked against the schema of its status, then its range such as `5xx`, then `default`. Without a match, it stays unchecked. An error body that fails its schema throws a `ValidationError` instead of the `ResponseError`, also with `throwOnError: false`. The `ValidationError` keeps the response `status`. To recover, see [Validation failures](https://kubb.dev/extensions/kubb-labs/plugin-ky/guides/error-handling#validation-failures).

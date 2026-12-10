@@ -13,23 +13,15 @@
 
 ### output
 
-Where the HTML file is written. Unlike the shared `output` option, it takes only `path`.
+Unlike the shared `output` option, it takes only `path`.
 
-|          |                         |
-| -------- | ----------------------- |
-| Type     | `{ path: string }`      |
-| Required | `false`                 |
-| Default  | `{ path: 'docs.html' }` |
+Type: `{ path: string }`.
 
 #### output.path
 
 File path of the HTML page, resolved against the root `output.path`. It names a file, not a folder.
 
-|          |               |
-| -------- | ------------- |
-| Type     | `string`      |
-| Required | `false`       |
-| Default  | `'docs.html'` |
+Type: `string`.
 
 | `output.path`      | Root `output.path` | Writes                                      |
 | ------------------ | ------------------ | ------------------------------------------- |

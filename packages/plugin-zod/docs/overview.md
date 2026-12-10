@@ -1,8 +1,6 @@
 # Zod
 
-The Zod plugin generates a Zod v4 schema for every schema in your OpenAPI spec, plus the parameter, request, and response schemas of each operation.
-
-`@kubb/plugin-fetch`, `@kubb/plugin-axios`, `@kubb/plugin-ky`, and `@kubb/plugin-client` validate with these schemas when you set their `validator` option to `'zod'`.
+The Zod plugin generates a Zod v4 schema for every schema in your OpenAPI spec, plus the parameter, request, and response schemas of each operation. Client plugins such as `@kubb/plugin-fetch` validate with these schemas when you set their `validator` option to `'zod'`.
 
 ## Setup
 
@@ -22,14 +20,14 @@ The Zod plugin generates a Zod v4 schema for every schema in your OpenAPI spec, 
 | ----------------------------------------------------------------------------------- | --------- | ----------------------------------------------------------------------------- |
 | [`inferred`](https://kubb.dev/extensions/kubb-labs/plugin-zod/options#inferred)     | `false`   | Adds a `z.infer` type next to each schema, so you can skip `@kubb/plugin-ts`. |
 | [`mini`](https://kubb.dev/extensions/kubb-labs/plugin-zod/options#mini)             | `false`   | Beta. Generates Zod Mini schemas for smaller bundles.                         |
-| [`coercion`](https://kubb.dev/extensions/kubb-labs/plugin-zod/options#coercion)     | `false`   | Coerces input before validation, such as query strings.                       |
+| [`coercion`](https://kubb.dev/extensions/kubb-labs/plugin-zod/options#coercion)     | `false`   | Coerces input, such as query strings, before validation.                      |
 | [`oneOfType`](https://kubb.dev/extensions/kubb-labs/plugin-zod/options#oneoftype)   | `'union'` | Validates a `oneOf` with `z.union` or `z.xor`.                                |
 | [`typeGuards`](https://kubb.dev/extensions/kubb-labs/plugin-zod/options#typeguards) | `false`   | Adds `is*` type guards and `assert*` assertions.                              |
 | [`compile`](https://kubb.dev/extensions/kubb-labs/plugin-zod/options#compile)       | `false`   | Wraps schemas in `z.compile` for faster validation.                           |
 
 ## Example
 
-For a `Pet` schema, this config writes `src/gen/zod/petSchema.ts` with a `z.infer` type:
+This config writes `src/gen/zod/petSchema.ts` for the `Pet` schema:
 
 ::code-group
 
@@ -45,13 +43,10 @@ export default defineConfig({
 ```
 
 ```typescript [src/gen/zod/petSchema.ts]
-import * as z from 'zod'
-
 export const petSchema = z.object({
   id: z.int(),
   name: z.string(),
-  status: z.string().optional(),
-  tags: z.array(z.string()).optional(),
+  // ...
 })
 
 export type PetSchemaType = z.infer<typeof petSchema>
