@@ -23,7 +23,12 @@ Pass these options to `pluginClient()`. Shared options link to [Shared plugin op
 
 ### importPath
 
-Type: `string`. Required. Your client module, written into every generated import as given. It must resolve from each generated file: a relative path, a package name, or an alias. [Write your client](https://kubb.dev/extensions/kubb-labs/plugin-client/guides/write-your-client#check-the-contract) lists the exports the module needs.
+Your client module, written into every generated import as given. It must resolve from each generated file: a relative path, a package name, or an alias. [Write your client](https://kubb.dev/extensions/kubb-labs/plugin-client/guides/write-your-client#check-the-contract) lists the exports the module needs.
+
+|          |          |
+| -------- | -------- |
+| Type     | `string` |
+| Required | `true`   |
 
 ```typescript
 pluginClient({ importPath: '../../../client' }) // from src/gen/clients/<tag>/ to src/client.ts. Without `group`: '../../client'
@@ -31,7 +36,13 @@ pluginClient({ importPath: '../../../client' }) // from src/gen/clients/<tag>/ t
 
 ### returnType
 
-Type: `'plain' | 'full' | 'data'`. Default: `'plain'`. What a generated function resolves to. Your module exports each value's helpers, or re-exports them from `@kubb/plugin-client/templates/core.ts`.
+What a generated function resolves to. Your module exports each value's helpers, or re-exports them from `@kubb/plugin-client/templates/core.ts`.
+
+|          |                               |
+| -------- | ----------------------------- |
+| Type     | `'plain' \| 'full' \| 'data'` |
+| Required | `false`                       |
+| Default  | `'plain'`                     |
 
 ::field-group
 
@@ -51,11 +62,23 @@ The body when `throwOnError` is `true`, the full result when `false`. Your modul
 
 ### throwOnErrorDefault
 
-Type: `boolean`. Default: `true`. The `throwOnError` a generated function passes when the call sets none. Your client decides what it does.
+The `throwOnError` a generated function passes when the call sets none. Your client decides what it does.
+
+|          |           |
+| -------- | --------- |
+| Type     | `boolean` |
+| Required | `false`   |
+| Default  | `true`    |
 
 ### validator
 
-Type: `false | 'zod' | 'valibot' | { request?; params?; response? }`. Default: `false`. Passes the schemas of `@kubb/plugin-zod` or `@kubb/plugin-valibot` to your client on `config.validator`, where your client [runs them](https://kubb.dev/extensions/kubb-labs/plugin-client/guides/validate-requests-and-responses).
+Passes the schemas of `@kubb/plugin-zod` or `@kubb/plugin-valibot` to your client on `config.validator`, where your client [runs them](https://kubb.dev/extensions/kubb-labs/plugin-client/guides/validate-requests-and-responses).
+
+|          |                                                                   |
+| -------- | ----------------------------------------------------------------- |
+| Type     | `false \| 'zod' \| 'valibot' \| { request?; params?; response? }` |
+| Required | `false`                                                           |
+| Default  | `false`                                                           |
 
 ::field-group
 
@@ -82,7 +105,12 @@ Per slot, one library for all: `request` the body schema, `params` the path, que
 
 ### auth
 
-Type: `{ mode?: 'optional' | 'required' }`. How generated functions take the `auth` option.
+How generated functions take the `auth` option.
+
+|          |                                       |
+| -------- | ------------------------------------- |
+| Type     | `{ mode?: 'optional' \| 'required' }` |
+| Required | `false`                               |
 
 ::field-group
 

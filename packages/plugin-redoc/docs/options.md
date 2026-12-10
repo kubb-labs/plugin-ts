@@ -15,13 +15,21 @@
 
 Unlike the shared `output` option, it takes only `path`.
 
-Type: `{ path: string }`.
+|          |                         |
+| -------- | ----------------------- |
+| Type     | `{ path: string }`      |
+| Required | `false`                 |
+| Default  | `{ path: 'docs.html' }` |
 
 #### output.path
 
 File path of the HTML page, resolved against the root `output.path`. It names a file, not a folder.
 
-Type: `string`.
+|          |               |
+| -------- | ------------- |
+| Type     | `string`      |
+| Required | `false`       |
+| Default  | `'docs.html'` |
 
 | `output.path`      | Root `output.path` | Writes                                      |
 | ------------------ | ------------------ | ------------------------------------------- |

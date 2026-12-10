@@ -26,7 +26,12 @@ Options of `pluginKy()`. Shared options link to [Shared plugin options](https://
 
 ### baseURL
 
-Type: `string`. The base URL the client starts with. `client.setConfig({ baseURL })` replaces it at runtime, and the spec's top-level `servers` URL is never used. See [Set the base URL](https://kubb.dev/extensions/kubb-labs/plugin-ky/guides/configure-requests#set-the-base-url).
+The base URL the client starts with. `client.setConfig({ baseURL })` replaces it at runtime, and the spec's top-level `servers` URL is never used. See [Set the base URL](https://kubb.dev/extensions/kubb-labs/plugin-ky/guides/configure-requests#set-the-base-url).
+
+|          |          |
+| -------- | -------- |
+| Type     | `string` |
+| Required | `false`  |
 
 A `${...}` interpolation becomes a template literal, so it reads the environment at runtime:
 
@@ -36,7 +41,12 @@ pluginKy({ baseURL: '${process.env.API_URL}' })
 
 ### importPath
 
-Type: `string`. The module the generated operations import the client from, used verbatim. It must resolve from each generated file, such as `'../../client'` from `src/gen/clients/` to `src/client.ts`, a package name, or an alias.
+The module the generated operations import the client from, used verbatim. It must resolve from each generated file, such as `'../../client'` from `src/gen/clients/` to `src/client.ts`, a package name, or an alias.
+
+|          |          |
+| -------- | -------- |
+| Type     | `string` |
+| Required | `false`  |
 
 Your module must export everything `.kubb/client.ts` exports, so start from `export *` and replace only what you need. This one configures the client, narrows `throwOnError` to `true`, and uses its own error type:
 
@@ -77,11 +87,23 @@ To write the whole client yourself, with no `.kubb/` runtime, use [`@kubb/plugin
 
 ### throwOnErrorDefault
 
-Type: `boolean`. Default: `true`. The `throwOnError` of a call that leaves it out. `override` and `client.setConfig({ throwOnError })` do not change it, and query hooks always pass `true`. See [Set the generated default](https://kubb.dev/extensions/kubb-labs/plugin-ky/guides/error-handling#set-the-generated-default).
+The `throwOnError` of a call that leaves it out. `override` and `client.setConfig({ throwOnError })` do not change it, and query hooks always pass `true`. See [Set the generated default](https://kubb.dev/extensions/kubb-labs/plugin-ky/guides/error-handling#set-the-generated-default).
+
+|          |           |
+| -------- | --------- |
+| Type     | `boolean` |
+| Required | `false`   |
+| Default  | `true`    |
 
 ### validator
 
-Type: `false | 'zod' | 'valibot' | { request?; params?; response? }`. Checks requests and responses against the schemas of `@kubb/plugin-zod` or `@kubb/plugin-valibot`, so add `pluginZod()` or `pluginValibot()`.
+Checks requests and responses against the schemas of `@kubb/plugin-zod` or `@kubb/plugin-valibot`, so add `pluginZod()` or `pluginValibot()`.
+
+|          |                                                                   |
+| -------- | ----------------------------------------------------------------- |
+| Type     | `false \| 'zod' \| 'valibot' \| { request?; params?; response? }` |
+| Required | `false`                                                           |
+| Default  | `false`                                                           |
 
 ::field-group
 
@@ -111,7 +133,12 @@ See [Validation failures](https://kubb.dev/extensions/kubb-labs/plugin-ky/guides
 
 ### auth
 
-Type: `{ mode?: 'optional' | 'required' }`. How generated functions take `auth`. SDK classes take it in their constructor instead.
+How generated functions take `auth`. SDK classes take it in their constructor instead.
+
+|          |                                       |
+| -------- | ------------------------------------- |
+| Type     | `{ mode?: 'optional' \| 'required' }` |
+| Required | `false`                               |
 
 ::field-group
 
@@ -127,7 +154,13 @@ A function whose operation needs a security scheme requires `auth`, so leaving i
 
 ### returnType
 
-Type: `'full' | 'data'`. What a generated function or SDK method resolves to. The query plugins and `@kubb/plugin-mcp` read it too.
+What a generated function or SDK method resolves to. The query plugins and `@kubb/plugin-mcp` read it too.
+
+|          |                    |
+| -------- | ------------------ |
+| Type     | `'full' \| 'data'` |
+| Required | `false`            |
+| Default  | `'full'`           |
 
 ::field-group
 
@@ -145,7 +178,12 @@ See [Read headers with `returnType: 'data'`](https://kubb.dev/extensions/kubb-la
 
 ### sdk
 
-Type: `{ mode?: 'tag' | 'flat'; name?: string }`. Generates classes whose methods work as the standalone functions. Each instance builds its own client.
+Generates classes whose methods work as the standalone functions. Each instance builds its own client.
+
+|          |                                             |
+| -------- | ------------------------------------------- |
+| Type     | `{ mode?: 'tag' \| 'flat'; name?: string }` |
+| Required | `false`                                     |
 
 ::field-group
 
@@ -166,7 +204,12 @@ With `const api = new PetStore(config)`, call `api.pet.getPetById(...)`. Interce
 
 ### resolver
 
-Type: `ResolverInput<ResolverClient>`. Adds three members to the shared [`resolver`](https://kubb.dev/docs/5.x/reference/plugin-options#resolver). Members you leave out keep `resolverClient`, and an array merges several patches over it, left to right.
+Adds three members to the shared [`resolver`](https://kubb.dev/docs/5.x/reference/plugin-options#resolver). Members you leave out keep `resolverClient`, and an array merges several patches over it, left to right.
+
+|          |                                 |
+| -------- | ------------------------------- |
+| Type     | `ResolverInput<ResolverClient>` |
+| Required | `false`                         |
 
 | Member               | Names                                                                 | Example                              |
 | -------------------- | --------------------------------------------------------------------- | ------------------------------------ |

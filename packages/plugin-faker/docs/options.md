@@ -21,7 +21,11 @@ Pass these options to `pluginFaker()`. It also takes the shared [`group`](https:
 
 Sets the input and return types of object and intersection factories. Both modes generate the same values and shallow-merge overrides.
 
-Type: `'inferred' | 'schema'`.
+|          |                          |
+| -------- | ------------------------ |
+| Type     | `'inferred' \| 'schema'` |
+| Required | `false`                  |
+| Default  | `'inferred'`             |
 
 - `'inferred'` takes any `Partial<Model>` and keeps its literal types. It returns the generated types merged with the override types, so optional and nullable fields stay concrete.
 - `'schema'` takes a `Partial<Model>` and returns the declared model type, with its optional and nullable fields. Use it for fixtures you change after creation.
@@ -48,7 +52,11 @@ pluginFaker({
 
 Library that formats `date`, `time`, and `date-time` fields typed as strings. Install it in the app.
 
-Type: `'faker' | 'dayjs' | 'moment' | string`.
+|          |                                            |
+| -------- | ------------------------------------------ |
+| Type     | `'faker' \| 'dayjs' \| 'moment' \| string` |
+| Required | `false`                                    |
+| Default  | `'faker'`                                  |
 
 | Value      | A `date` field renders as                             |
 | ---------- | ----------------------------------------------------- |
@@ -65,7 +73,11 @@ Any other module works when its default export has the dayjs API. Kubb imports i
 
 Library that generates strings matching a regex `pattern` in the spec.
 
-Type: `'faker' | 'randexp'`.
+|          |                        |
+| -------- | ---------------------- |
+| Type     | `'faker' \| 'randexp'` |
+| Required | `false`                |
+| Default  | `'faker'`              |
 
 - `'faker'` writes `faker.helpers.fromRegExp(/pattern/)`, with no extra dependency. Faker does not support groups, alternation (`a|b`), or `\s`.
 - `'randexp'` writes `new RandExp(pattern).gen()`, which supports more regex syntax. Install `randexp` in the app.
@@ -74,19 +86,29 @@ Type: `'faker' | 'randexp'`.
 
 [Faker locale code](https://fakerjs.dev/api/localization.html). Kubb imports the matching export as `faker`, such as `import { fakerDE_AT as faker } from '@faker-js/faker'` for `'de_AT'`.
 
-Type: `string`.
+|          |          |
+| -------- | -------- |
+| Type     | `string` |
+| Required | `false`  |
+| Default  | `'en'`   |
 
 ### seed
 
 Each generated file starts with `faker.seed(...)` with this value, so every run returns the same data for snapshot tests. A second call to the same factory returns the next values in the sequence.
 
-Type: `number | number[]`.
+|          |                      |
+| -------- | -------------------- |
+| Type     | `number \| number[]` |
+| Required | `false`              |
 
 ### printer
 
 Replaces the handler for a schema type, such as `'integer'`. Each handler returns the Faker expression as a string. `this.transform` recurses into nested nodes, and `this.options` holds the printer options. See the [printer guide](https://kubb.dev/docs/5.x/how-to/customize#printers).
 
-Type: `{ nodes?: PrinterFakerNodes }`.
+|          |                                 |
+| -------- | ------------------------------- |
+| Type     | `{ nodes?: PrinterFakerNodes }` |
+| Required | `false`                         |
 
 ## Resolver members
 

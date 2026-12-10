@@ -28,13 +28,20 @@ Pass these options to `pluginSwr()`. It also takes the shared [`group`](https://
 
 Each value names a client plugin: [`'fetch'`](https://kubb.dev/extensions/kubb-labs/plugin-fetch), [`'axios'`](https://kubb.dev/extensions/kubb-labs/plugin-axios), [`'ky'`](https://kubb.dev/extensions/kubb-labs/plugin-ky), or [`'client'`](https://kubb.dev/extensions/kubb-labs/plugin-client). With `'client'`, your client module must also export `RequestConfig` and `ResponseErrorConfig`. Set it only with several client plugins. Kubb detects a lone one and fails with none.
 
-Type: `'fetch' | 'axios' | 'ky' | 'client'`.
+|          |                                          |
+| -------- | ---------------------------------------- |
+| Type     | `'fetch' \| 'axios' \| 'ky' \| 'client'` |
+| Required | `false`                                  |
 
 ### returnType
 
 `'data'` resolves to the success body. `'full'` resolves to the whole `RequestResult`, so a hook can read the status and headers. `'full'` needs a client plugin with `returnType` `'full'` or `'plain'`, or generation fails.
 
-Type: `'data' | 'full'`.
+|          |                    |
+| -------- | ------------------ |
+| Type     | `'data' \| 'full'` |
+| Required | `false`            |
+| Default  | `'data'`           |
 
 ```typescript
 // with integerType: 'number' on the adapter
@@ -46,25 +53,41 @@ const etag = result?.response.headers.get('ETag')
 
 `false` skips query output.
 
-Type: `Partial<QueryConfig> | false`.
+|          |                                                    |
+| -------- | -------------------------------------------------- |
+| Type     | `Partial<QueryConfig> \| false`                    |
+| Required | `false`                                            |
+| Default  | `{ methods: ['GET', 'QUERY'], importPath: 'swr' }` |
 
 #### query.methods
 
 A method in neither this list nor `mutation.methods` gets no hook, so keep `'QUERY'` when you replace it.
 
-Type: `Array<string>`.
+|          |                    |
+| -------- | ------------------ |
+| Type     | `Array<string>`    |
+| Required | `false`            |
+| Default  | `['GET', 'QUERY']` |
 
 #### query.importPath
 
 Module of the default `useSWR` import: `import useSWR from '<importPath>'`. Kubb writes the path as given, so a relative path resolves from the generated file.
 
-Type: `string`.
+|          |          |
+| -------- | -------- |
+| Type     | `string` |
+| Required | `false`  |
+| Default  | `'swr'`  |
 
 ### queryKey
 
 Builds each query's SWR key from the operation `node` and `variant: 'query'`. The default key is `[{ url, params }, query, body]`, with only the parts the operation has.
 
-Type: `(props: { node, casing, variant }) => Array<unknown>`.
+|          |                                                        |
+| -------- | ------------------------------------------------------ |
+| Type     | `(props: { node, casing, variant }) => Array<unknown>` |
+| Required | `false`                                                |
+| Default  | `queryKeyTransformer`                                  |
 
 > [!WARNING]
 > Returned strings are copied into the generated code as written, so wrap a string literal in `JSON.stringify(...)`.
@@ -86,31 +109,50 @@ Include only headers that change the response and are safe to keep in caches and
 
 `false` skips mutation output.
 
-Type: `Partial<MutationConfig> | false`.
+|          |                                                                               |
+| -------- | ----------------------------------------------------------------------------- |
+| Type     | `Partial<MutationConfig> \| false`                                            |
+| Required | `false`                                                                       |
+| Default  | `{ methods: ['POST', 'PUT', 'PATCH', 'DELETE'], importPath: 'swr/mutation' }` |
 
 #### mutation.methods
 
 A method also in `query.methods` stays a query.
 
-Type: `Array<string>`.
+|          |                                      |
+| -------- | ------------------------------------ |
+| Type     | `Array<string>`                      |
+| Required | `false`                              |
+| Default  | `['POST', 'PUT', 'PATCH', 'DELETE']` |
 
 #### mutation.importPath
 
 Module of the default `useSWRMutation` import: `import useSWRMutation from '<importPath>'`. Kubb writes the path as given, so a relative path resolves from the generated file.
 
-Type: `string`.
+|          |                  |
+| -------- | ---------------- |
+| Type     | `string`         |
+| Required | `false`          |
+| Default  | `'swr/mutation'` |
 
 ### mutationKey
 
 Builds each mutation's SWR key, for matching keys in SWR's global `mutate`. The builder works like [`queryKey`](#querykey), with `mutationKeyTransformer` and `variant: 'mutation'`. The default key is `[{ url }]`.
 
-Type: same as `queryKey`.
+|          |                                                        |
+| -------- | ------------------------------------------------------ |
+| Type     | `(props: { node, casing, variant }) => Array<unknown>` |
+| Required | `false`                                                |
+| Default  | `mutationKeyTransformer`                               |
 
 ### resolver
 
 Members you leave out keep `resolverSwr`. An array merges its patches over it from left to right. [`resolver`](https://kubb.dev/docs/5.x/reference/plugin-options#resolver) lists the shared members.
 
-Type: `ResolverInput<ResolverSwr>`.
+|          |                              |
+| -------- | ---------------------------- |
+| Type     | `ResolverInput<ResolverSwr>` |
+| Required | `false`                      |
 
 ::code-collapse{name="Resolver patch members"}
 

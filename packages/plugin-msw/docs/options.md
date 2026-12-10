@@ -18,7 +18,10 @@ Pass these options to `pluginMsw()`. It also takes the shared [`group`](https://
 
 Base URL prepended to the path each handler matches. Leave off the trailing slash, because operation paths start with `/`.
 
-Type: `string`.
+|          |          |
+| -------- | -------- |
+| Type     | `string` |
+| Required | `false`  |
 
 | Value                      | Handler matches                                    |
 | -------------------------- | -------------------------------------------------- |
@@ -32,13 +35,21 @@ To set it at runtime, pass `{ baseURL }` as a handler's second argument or to [`
 
 Writes a `handlers.ts` with every handler in operation order. It exports `handlers`, every handler with the configured `baseURL`, for `setupServer(...handlers)` or `setupWorker(...handlers)`. It also exports `createHandlers(options?)`, which builds the same list with a runtime `baseURL`, such as `createHandlers({ baseURL })`.
 
-Type: `boolean`.
+|          |           |
+| -------- | --------- |
+| Type     | `boolean` |
+| Required | `false`   |
+| Default  | `false`   |
 
 ### parser
 
 Source of the response body each handler returns.
 
-Type: `'data' | 'faker'`.
+|          |                     |
+| -------- | ------------------- |
+| Type     | `'data' \| 'faker'` |
+| Required | `false`             |
+| Default  | `'data'`            |
 
 - `'data'` returns the data you pass, typed with the `@kubb/plugin-ts` types. Without `data`, it sends the success response's first [example](https://kubb.dev/extensions/kubb-labs/plugin-msw/guides/mock-api#examples-from-the-spec), if any. Pass `null` for a `null` body.
 - `'faker'` returns `data ?? createGetPetResponse()` from `@kubb/plugin-faker` when the success response has a schema. Other falsy values, such as `0`, are sent as the body. Register `pluginFaker()` next to this plugin.

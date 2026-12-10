@@ -24,13 +24,21 @@ Pass these options to `pluginTs()`. It also takes the shared [`group`](https://k
 
 How enums are generated and named. `constCasing` and `typeSuffix` apply only to `'asConst'`. `keyCasing` also applies to `'enum'` and `'constEnum'`.
 
-Type: `{ type?, constCasing?, typeSuffix?, keyCasing? }`.
+|          |                                                                                       |
+| -------- | ------------------------------------------------------------------------------------- |
+| Type     | `{ type?, constCasing?, typeSuffix?, keyCasing? }`                                    |
+| Required | `false`                                                                               |
+| Default  | `{ type: 'asConst', constCasing: 'camelCase', typeSuffix: 'Key', keyCasing: 'none' }` |
 
 #### enum.type
 
 How enums are written.
 
-Type: `'asConst' | 'enum' | 'constEnum' | 'literal' | 'inlineLiteral'`.
+|          |                                                                      |
+| -------- | -------------------------------------------------------------------- |
+| Type     | `'asConst' \| 'enum' \| 'constEnum' \| 'literal' \| 'inlineLiteral'` |
+| Required | `false`                                                              |
+| Default  | `'asConst'`                                                          |
 
 | Value             | Writes                                                                                                                                             |
 | ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -53,19 +61,31 @@ export type PetStatusKey = (typeof petStatus)[keyof typeof petStatus]
 
 `'camelCase'` names the const `petStatus`. `'pascalCase'` names it `PetStatus`, the same as the schema.
 
-Type: `'camelCase' | 'pascalCase'`.
+|          |                               |
+| -------- | ----------------------------- |
+| Type     | `'camelCase' \| 'pascalCase'` |
+| Required | `false`                       |
+| Default  | `'camelCase'`                 |
 
 #### enum.typeSuffix
 
 Suffix of the companion type, such as `PetStatusValue` with `'Value'`. The const name never changes. Set `''` with `constCasing: 'pascalCase'` to name both `PetStatus`.
 
-Type: `string`.
+|          |          |
+| -------- | -------- |
+| Type     | `string` |
+| Required | `false`  |
+| Default  | `'Key'`  |
 
 #### enum.keyCasing
 
 Casing of enum key names.
 
-Type: `'none' | 'camelCase' | 'pascalCase' | 'snakeCase' | 'screamingSnakeCase'`.
+|          |                                                                                |
+| -------- | ------------------------------------------------------------------------------ |
+| Type     | `'none' \| 'camelCase' \| 'pascalCase' \| 'snakeCase' \| 'screamingSnakeCase'` |
+| Required | `false`                                                                        |
+| Default  | `'none'`                                                                       |
 
 | Value                  | Key for `enum value`        |
 | ---------------------- | --------------------------- |
@@ -79,13 +99,21 @@ Type: `'none' | 'camelCase' | 'pascalCase' | 'snakeCase' | 'screamingSnakeCase'`
 
 `'type'` writes `export type Pet = {…}`, and `'interface'` writes `export interface Pet {…}`, for consumers that need [declaration merging](https://www.totaltypescript.com/type-vs-interface-which-should-you-use).
 
-Type: `'type' | 'interface'`.
+|          |                         |
+| -------- | ----------------------- |
+| Type     | `'type' \| 'interface'` |
+| Required | `false`                 |
+| Default  | `'type'`                |
 
 ### optionalType
 
 How optional properties are written.
 
-Type: `'questionToken' | 'undefined' | 'questionTokenAndUndefined'`.
+|          |                                                                 |
+| -------- | --------------------------------------------------------------- |
+| Type     | `'questionToken' \| 'undefined' \| 'questionTokenAndUndefined'` |
+| Required | `false`                                                         |
+| Default  | `'questionToken'`                                               |
 
 | Value                         | Writes                       | Meaning                                                   |
 | ----------------------------- | ---------------------------- | --------------------------------------------------------- |
@@ -97,13 +125,21 @@ Type: `'questionToken' | 'undefined' | 'questionTokenAndUndefined'`.
 
 `'array'` writes `tags: string[]`. `'generic'` writes `tags: Array<string>`, which reads better for complex elements.
 
-Type: `'array' | 'generic'`.
+|          |                        |
+| -------- | ---------------------- |
+| Type     | `'array' \| 'generic'` |
+| Required | `false`                |
+| Default  | `'array'`              |
 
 ### operations
 
 Whether each operation gets a types file, with types such as `AddPetOptions` and `AddPetStatus200`.
 
-Type: `'export' | 'inline'`.
+|          |                        |
+| -------- | ---------------------- |
+| Type     | `'export' \| 'inline'` |
+| Required | `false`                |
+| Default  | `'inline'`             |
 
 - `'export'` writes one file per operation with its aliases and aggregates, such as `export type AddPetStatus200 = Pet`.
 - `'inline'` writes only the schema types. Consumers such as clients and MSW handlers print operation types inline, such as `Options<{ body: Order; path?: never; ... }>`. An enum declared inside an operation becomes a literal union. A single output file (`output: { path: 'types.ts' }`) still exports operation types.
@@ -112,7 +148,10 @@ Type: `'export' | 'inline'`.
 
 Replaces the handler for a schema type such as `'integer'` or `'date'`. Each handler returns the TypeScript type as a string. `this.transform(node)` prints a nested node, and `this.options` holds the printer options. See the [printer guide](https://kubb.dev/docs/5.x/how-to/customize#printers).
 
-Type: `{ nodes?: PrinterTsNodes }`.
+|          |                              |
+| -------- | ---------------------------- |
+| Type     | `{ nodes?: PrinterTsNodes }` |
+| Required | `false`                      |
 
 > [!WARNING]
 > Returning a TypeScript compiler node is deprecated. [Map schema types](https://kubb.dev/extensions/kubb-labs/plugin-ts/guides/customization#map-schema-types) shows a string handler.

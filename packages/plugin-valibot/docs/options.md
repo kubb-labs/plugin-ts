@@ -27,31 +27,51 @@ Pass these options to `pluginValibot()`. It also takes the shared [`group`](http
 
 Module the generated files import `v` from, such as your own module that re-exports Valibot. The module is imported as `import * as v`, so it must export every Valibot function the schemas call.
 
-Type: `string`.
+|          |             |
+| -------- | ----------- |
+| Type     | `string`    |
+| Required | `false`     |
+| Default  | `'valibot'` |
 
 ### inferred
 
 Exports a type next to each schema, such as `export type PetSchemaType = v.InferOutput<typeof petSchema>`, so you can skip `@kubb/plugin-ts`. Request schemas, such as body or query schemas, get `v.InferInput`. A schema in a circular reference infers `unknown`. See [Infer TypeScript types from Valibot schemas](https://kubb.dev/extensions/kubb-labs/plugin-valibot/guides/inferred-types).
 
-Type: `boolean`.
+|          |           |
+| -------- | --------- |
+| Type     | `boolean` |
+| Required | `false`   |
+| Default  | `false`   |
 
 ### coercion
 
 Converts input before validation, so a query string such as `'5'` passes an integer schema. `true` turns on all three keys. `dates` needs `dateType: 'date'` on the adapter. An `integer` with `format: int64` always converts. See [Coerce input with Valibot](https://kubb.dev/extensions/kubb-labs/plugin-valibot/guides/coercion).
 
-Type: `boolean | { dates?: boolean; strings?: boolean; numbers?: boolean }`.
+|          |                                                                        |
+| -------- | ---------------------------------------------------------------------- |
+| Type     | `boolean \| { dates?: boolean; strings?: boolean; numbers?: boolean }` |
+| Required | `false`                                                                |
+| Default  | `false`                                                                |
 
 ### regexType
 
 `'literal'` writes `v.regex(/^[a-z]+$/)`. `'constructor'` writes `v.regex(new RegExp("^[a-z]+$"))`, for a build that breaks on regex literals or needs a string pattern.
 
-Type: `'literal' | 'constructor'`.
+|          |                              |
+| -------- | ---------------------------- |
+| Type     | `'literal' \| 'constructor'` |
+| Required | `false`                      |
+| Default  | `'literal'`                  |
 
 ### oneOfType
 
 How a `oneOf` without a discriminator is validated.
 
-Type: `'union' | 'xor'`.
+|          |                    |
+| -------- | ------------------ |
+| Type     | `'union' \| 'xor'` |
+| Required | `false`            |
+| Default  | `'union'`          |
 
 - `'union'` writes `v.union([...])` with strict object members, so extra keys fail, even keys the spec allows. When every member only lists `required` keys, such as `oneOf: [{ required: [a] }, { required: [b] }]`, the members stay open and a `v.check` on the raw input requires the keys of exactly one. Next to inline properties, in the same schema or an `allOf`, the members stay open without that check.
 - `'xor'` writes `v.union([...])` behind a `v.check` that passes only when exactly one member matches, so values may carry extra keys.
@@ -60,7 +80,11 @@ Type: `'union' | 'xor'`.
 
 Generates an `is<Schema>` type guard and an `assert<Schema>` function for every component schema. Both narrow to `v.InferInput`, the value before the schema converts anything.
 
-Type: `boolean | { is?: boolean; assert?: boolean }`.
+|          |                                                 |
+| -------- | ----------------------------------------------- |
+| Type     | `boolean \| { is?: boolean; assert?: boolean }` |
+| Required | `false`                                         |
+| Default  | `false`                                         |
 
 ```typescript
 export const isPet = (data: unknown): data is v.InferInput<typeof petSchema> => v.is(petSchema, data)
@@ -70,7 +94,10 @@ export const isPet = (data: unknown): data is v.InferInput<typeof petSchema> => 
 
 Replaces the handler for a schema type such as `'date'`. Each handler returns the Valibot expression as a string. `this.base(node)` returns the built-in output, and `this.transform(node)` recurses into nested nodes. See the [printer guide](https://kubb.dev/docs/5.x/how-to/customize#printers).
 
-Type: `{ nodes?: PrinterValibotNodes }`.
+|          |                                   |
+| -------- | --------------------------------- |
+| Type     | `{ nodes?: PrinterValibotNodes }` |
+| Required | `false`                           |
 
 ## Resolver members
 

@@ -60,7 +60,15 @@ The `internals/` directory provides shared utilities:
 Each plugin ships its docs in `packages/<name>/docs/`. The registry reads the folder from the npm tarball, and [kubb.dev](https://kubb.dev) renders it at `https://kubb.dev/extensions/kubb-labs/<name>`.
 
 - `docs/overview.md` (required): a short lead on what the plugin does, then `## Setup`, `## Options worth knowing`, and `## Example` with `kubb.config.ts`. No `## See also` and no install commands, because kubb.dev adds the install steps and the dependency list to the page.
-- `docs/options.md`: every option.
+- `docs/options.md`: every option. Under each option's heading, put its description, then this table. Leave out the `Default` row when the option has no default.
+
+  ```md
+  |          |               |
+  | -------- | ------------- |
+  | Type     | `string`      |
+  | Required | `false`       |
+  | Default  | `'docs.html'` |
+  ```
 - `docs/guides/<id>.md`: one how-to guide per file, in file name order.
 - Every file starts with a `# Title` line and a one-paragraph description. Use no frontmatter or raw HTML, and write links as absolute `https://kubb.dev/...` URLs.
 - Registry metadata (display name, category, icon, maintainers, dependencies, runtime dependencies, compatibility) lives in `kubb-extension.json`. If the generated code imports a library, list it under `runtimeDependencies` with a range inside the plugin's optional peer range. Leave out libraries a project keeps in `devDependencies`, such as `msw`, `cypress`, and `@faker-js/faker`.

@@ -16,7 +16,10 @@ Pass these options to `pluginCypress()`. It also takes the shared [`group`](http
 
 Base URL that Kubb writes into each helper's request URL, so it needs no runtime setup. The adapter's server URL is not used.
 
-Type: `string`.
+|          |          |
+| -------- | -------- |
+| Type     | `string` |
+| Required | `false`  |
 
 | Value                            | Helper URL                                              | Resolved by                        |
 | -------------------------------- | ------------------------------------------------------- | ---------------------------------- |

@@ -26,13 +26,21 @@ Pass these options to `pluginZod()`. It also takes the shared [`group`](https://
 
 Module the generated files import `z` from, such as your own module that re-exports Zod. `'zod'` and `'zod/mini'` are imported as `import * as z`. Any other module is imported as `import { z }`, so export `z` by name.
 
-Type: `'zod' | 'zod/mini' | string`.
+|          |                                 |
+| -------- | ------------------------------- |
+| Type     | `'zod' \| 'zod/mini' \| string` |
+| Required | `false`                         |
+| Default  | `mini ? 'zod/mini' : 'zod'`     |
 
 ### inferred
 
 Exports a type next to each schema, so you can skip `@kubb/plugin-ts`.
 
-Type: `boolean | 'codec' | 'direction'`.
+|          |                                     |
+| -------- | ----------------------------------- |
+| Type     | `boolean \| 'codec' \| 'direction'` |
+| Required | `false`                             |
+| Default  | `false`                             |
 
 | Value         | Writes                                                                                                                                                                                              |
 | ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -47,25 +55,41 @@ Type: `boolean | 'codec' | 'direction'`.
 
 `true` coerces strings, numbers, and dates, and `{ dates?, strings?, numbers? }` only the picked primitives. Coerced fields lose some format checks, such as `jwt`. With `false`, `format: int64` fields still use `z.coerce.bigint().pipe(z.int64())`. See [Coerce input with Zod](https://kubb.dev/extensions/kubb-labs/plugin-zod/guides/coercion).
 
-Type: `boolean | { dates?: boolean, strings?: boolean, numbers?: boolean }`.
+|          |                                                                        |
+| -------- | ---------------------------------------------------------------------- |
+| Type     | `boolean \| { dates?: boolean, strings?: boolean, numbers?: boolean }` |
+| Required | `false`                                                                |
+| Default  | `false`                                                                |
 
 ### guidType
 
 `'uuid'` writes `z.uuid()`, for an RFC 4122 UUID. `'guid'` writes `z.guid()`, which also accepts Microsoft-style GUIDs.
 
-Type: `'uuid' | 'guid'`.
+|          |                    |
+| -------- | ------------------ |
+| Type     | `'uuid' \| 'guid'` |
+| Required | `false`            |
+| Default  | `'uuid'`           |
 
 ### regexType
 
 `'literal'` writes `.regex(/^[a-z]+$/)`. `'constructor'` writes `.regex(new RegExp("^[a-z]+$"))`, for a build that breaks on regex literals or needs a string pattern.
 
-Type: `'literal' | 'constructor'`.
+|          |                              |
+| -------- | ---------------------------- |
+| Type     | `'literal' \| 'constructor'` |
+| Required | `false`                      |
+| Default  | `'literal'`                  |
 
 ### oneOfType
 
 How a `oneOf` without a discriminator is validated.
 
-Type: `'union' | 'xor'`.
+|          |                    |
+| -------- | ------------------ |
+| Type     | `'union' \| 'xor'` |
+| Required | `false`            |
+| Default  | `'union'`          |
 
 - `'union'` writes `z.union([...])` with strict object members, so extra keys fail, even keys the spec allows. When every member only lists `required` keys, such as `oneOf: [{ required: [a] }, { required: [b] }]`, the members stay open and a `refine` on the raw input requires the keys of exactly one. Next to inline properties, in the same schema or an `allOf`, the members stay open without that check.
 - `'xor'` writes `z.xor([...])`, which passes only when exactly one member matches, so values may carry extra keys. Needs Zod 4.2 or later.
@@ -74,13 +98,21 @@ Type: `'union' | 'xor'`.
 
 Wraps schemas in `z.compile(...)`, which generates validation code instead of interpreting the schema on each call. Needs Zod 4.5 or later. Parts that cannot compile fall back to the interpreter, and with `{ strict: true }` Zod throws instead, except in schemas Kubb leaves uncompiled. Circular schemas and coerced fields, `int64` included, stay on the interpreter. See [Compile Zod schemas](https://kubb.dev/extensions/kubb-labs/plugin-zod/guides/compiled-schemas).
 
-Type: `boolean | { strict?: boolean }`.
+|          |                                   |
+| -------- | --------------------------------- |
+| Type     | `boolean \| { strict?: boolean }` |
+| Required | `false`                           |
+| Default  | `false`                           |
 
 ### meta
 
 Where a schema's `title`, `description`, `deprecated` and `examples` are printed. Pass one placement for every field, or an object such as `{ description: ['jsdoc', 'schema'] }` with a placement per field. A field the object leaves out keeps its default.
 
-Type: `MetaPlacement | { title?, description?, deprecated?, examples?: MetaPlacement }`.
+|          |                                                                                    |
+| -------- | ---------------------------------------------------------------------------------- |
+| Type     | `MetaPlacement \| { title?, description?, deprecated?, examples?: MetaPlacement }` |
+| Required | `false`                                                                            |
+| Default  | `'jsdoc'`                                                                          |
 
 | Placement             | Prints                                                                                                                                                                                                                                                                         |
 | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -95,13 +127,21 @@ A `$ref` schema const prints only the metadata set beside the `$ref`, such as a 
 
 Beta. Generates [Zod Mini](https://zod.dev/packages/mini) schemas, which use functions instead of method chains so bundlers can drop unused validators: `z.string().optional()` becomes `z.optional(z.string())`. Sets the `importPath` default to `'zod/mini'`.
 
-Type: `boolean`.
+|          |           |
+| -------- | --------- |
+| Type     | `boolean` |
+| Required | `false`   |
+| Default  | `false`   |
 
 ### typeGuards
 
 Generates `is<Schema>` type guards and `assert<Schema>` assertions with Zod's `validate` API. Needs Zod 4.6 or later. Both narrow to `z.input`, the value before defaults and transforms run, so call `parse` for the output type. `{ is?, assert? }` both default to `true`, so `{ assert: false }` writes only the guards.
 
-Type: `boolean | { is?: boolean, assert?: boolean }`.
+|          |                                                 |
+| -------- | ----------------------------------------------- |
+| Type     | `boolean \| { is?: boolean, assert?: boolean }` |
+| Required | `false`                                         |
+| Default  | `false`                                         |
 
 ```typescript
 export const isPet = (data: unknown): data is z.input<typeof petSchema> => petSchema.validate(data)
@@ -111,7 +151,10 @@ export const isPet = (data: unknown): data is z.input<typeof petSchema> => petSc
 
 Replaces the handler for a schema type such as `'integer'`. Each handler returns the Zod expression as a string, in Zod Mini syntax when `mini` is `true`. `this.base(node)` returns the built-in output, and `this.transform(node)` recurses into nested nodes. See the [printer guide](https://kubb.dev/docs/5.x/how-to/customize#printers).
 
-Type: `{ nodes?: PrinterZodNodes | PrinterZodMiniNodes }`.
+|          |                                                      |
+| -------- | ---------------------------------------------------- |
+| Type     | `{ nodes?: PrinterZodNodes \| PrinterZodMiniNodes }` |
+| Required | `false`                                              |
 
 To convert requests and responses differently, branch on `this.options.direction`, as in [Encode custom types](https://kubb.dev/extensions/kubb-labs/plugin-zod/guides/customization#encode-custom-types).
 

@@ -19,7 +19,10 @@ Pass these options to `pluginMcp()`. It also takes the shared [`group`](https://
 
 Each value names a client plugin: [`'fetch'`](https://kubb.dev/extensions/kubb-labs/plugin-fetch), [`'axios'`](https://kubb.dev/extensions/kubb-labs/plugin-axios), [`'ky'`](https://kubb.dev/extensions/kubb-labs/plugin-ky), or [`'client'`](https://kubb.dev/extensions/kubb-labs/plugin-client). Set `client` only when several client plugins are registered, because Kubb detects a lone one. Set transport options such as `baseURL` on that plugin, or in your own client module with `'client'`. See [Tool calls and results](https://kubb.dev/extensions/kubb-labs/plugin-mcp/guides/server#tool-calls-and-results).
 
-Type: `'fetch' | 'axios' | 'ky' | 'client'`.
+|          |                                          |
+| -------- | ---------------------------------------- |
+| Type     | `'fetch' \| 'axios' \| 'ky' \| 'client'` |
+| Required | `false`                                  |
 
 > [!WARNING]
 > The build fails when no client plugin is registered, when several are registered and `client` is unset, or when `client` names a plugin that is not registered.
