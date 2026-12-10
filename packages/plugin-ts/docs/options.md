@@ -40,13 +40,29 @@ How enums are written.
 | Required | `false`                                                              |
 | Default  | `'asConst'`                                                          |
 
-| Value             | Writes                                                                                                                                             |
-| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `'asConst'`       | An `as const` object and a union type of its values. Bundlers drop the object when nothing uses it.                                                |
-| `'enum'`          | A TypeScript `enum`, which emits runtime code.                                                                                                     |
-| `'constEnum'`     | A `const enum`, inlined at compile time. With `--isolatedModules`, code cannot use it through a `.d.ts` file, such as a published package's types. |
-| `'literal'`       | A named union type with no runtime value: `export type PetStatus = 'available' \| 'pending' \| 'sold'`.                                            |
-| `'inlineLiteral'` | The `'literal'` union, inlined for an enum declared on a property. A component enum reached through a `$ref` keeps its named type.                 |
+::field-group
+
+:::field{name="'asConst'"}
+Writes an `as const` object and a union type of its values. Bundlers drop the object when nothing uses it.
+:::
+
+:::field{name="'enum'"}
+Writes a TypeScript `enum`, which emits runtime code.
+:::
+
+:::field{name="'constEnum'"}
+Writes a `const enum`, inlined at compile time. With `--isolatedModules`, code cannot use it through a `.d.ts` file, such as a published package's types.
+:::
+
+:::field{name="'literal'"}
+Writes a named union type with no runtime value, such as `export type PetStatus = 'available' | 'pending' | 'sold'`.
+:::
+
+:::field{name="'inlineLiteral'"}
+Inlines the `'literal'` union of an enum declared on a property. A component enum reached through a `$ref` keeps its named type.
+:::
+
+::
 
 ```typescript ['asConst' (default)]
 export const petStatus = {
@@ -59,13 +75,25 @@ export type PetStatusKey = (typeof petStatus)[keyof typeof petStatus]
 
 #### enum.constCasing
 
-`'camelCase'` names the const `petStatus`. `'pascalCase'` names it `PetStatus`, the same as the schema.
+Casing of the const object when `type` is `'asConst'`.
 
 |          |                               |
 | -------- | ----------------------------- |
 | Type     | `'camelCase' \| 'pascalCase'` |
 | Required | `false`                       |
 | Default  | `'camelCase'`                 |
+
+::field-group
+
+:::field{name="'camelCase'"}
+Names the const `petStatus`.
+:::
+
+:::field{name="'pascalCase'"}
+Names the const `PetStatus`, the same as the schema.
+:::
+
+::
 
 #### enum.typeSuffix
 
@@ -87,23 +115,51 @@ Casing of enum key names.
 | Required | `false`                                                                        |
 | Default  | `'none'`                                                                       |
 
-| Value                  | Key for `enum value`        |
-| ---------------------- | --------------------------- |
-| `'none'`               | The raw value from the spec |
-| `'camelCase'`          | `enumValue`                 |
-| `'pascalCase'`         | `EnumValue`                 |
-| `'snakeCase'`          | `enum_value`                |
-| `'screamingSnakeCase'` | `ENUM_VALUE`                |
+::field-group
+
+:::field{name="'none'"}
+Keeps the raw value from the spec.
+:::
+
+:::field{name="'camelCase'"}
+Writes `enumValue`.
+:::
+
+:::field{name="'pascalCase'"}
+Writes `EnumValue`.
+:::
+
+:::field{name="'snakeCase'"}
+Writes `enum_value`.
+:::
+
+:::field{name="'screamingSnakeCase'"}
+Writes `ENUM_VALUE`.
+:::
+
+::
 
 ### syntaxType
 
-`'type'` writes `export type Pet = {…}`, and `'interface'` writes `export interface Pet {…}`, for consumers that need [declaration merging](https://www.totaltypescript.com/type-vs-interface-which-should-you-use).
+How object schemas are declared.
 
 |          |                         |
 | -------- | ----------------------- |
 | Type     | `'type' \| 'interface'` |
 | Required | `false`                 |
 | Default  | `'type'`                |
+
+::field-group
+
+:::field{name="'type'"}
+Writes `export type Pet = { name: string }`.
+:::
+
+:::field{name="'interface'"}
+Writes `export interface Pet { name: string }`, for consumers that need [declaration merging](https://www.totaltypescript.com/type-vs-interface-which-should-you-use).
+:::
+
+::
 
 ### optionalType
 
@@ -115,21 +171,43 @@ How optional properties are written.
 | Required | `false`                                                         |
 | Default  | `'questionToken'`                                               |
 
-| Value                         | Writes                       | Meaning                                                   |
-| ----------------------------- | ---------------------------- | --------------------------------------------------------- |
-| `'questionToken'`             | `type?: string`              | The property may be missing.                              |
-| `'undefined'`                 | `type: string \| undefined`  | The property must exist but may be `undefined`.           |
-| `'questionTokenAndUndefined'` | `type?: string \| undefined` | Either. Use it with `"exactOptionalPropertyTypes": true`. |
+::field-group
+
+:::field{name="'questionToken'"}
+Writes `type?: string`. The property may be missing.
+:::
+
+:::field{name="'undefined'"}
+Writes `type: string | undefined`. The property must exist but may be `undefined`.
+:::
+
+:::field{name="'questionTokenAndUndefined'"}
+Writes `type?: string | undefined`. The property may be missing or `undefined`. Use it with `"exactOptionalPropertyTypes": true`.
+:::
+
+::
 
 ### arrayType
 
-`'array'` writes `tags: string[]`. `'generic'` writes `tags: Array<string>`, which reads better for complex elements.
+Syntax for array types.
 
 |          |                        |
 | -------- | ---------------------- |
 | Type     | `'array' \| 'generic'` |
 | Required | `false`                |
 | Default  | `'array'`              |
+
+::field-group
+
+:::field{name="'array'"}
+Writes `tags: string[]`.
+:::
+
+:::field{name="'generic'"}
+Writes `tags: Array<string>`, which reads better for complex elements.
+:::
+
+::
 
 ### operations
 
@@ -141,8 +219,17 @@ Whether each operation gets a types file, with types such as `AddPetOptions` and
 | Required | `false`                |
 | Default  | `'inline'`             |
 
-- `'export'` writes one file per operation with its aliases and aggregates, such as `export type AddPetStatus200 = Pet`.
-- `'inline'` writes only the schema types. Consumers such as clients and MSW handlers print operation types inline, such as `Options<{ body: Order; path?: never; ... }>`. An enum declared inside an operation becomes a literal union. A single output file (`output: { path: 'types.ts' }`) still exports operation types.
+::field-group
+
+:::field{name="'export'"}
+Writes one file per operation with its aliases and aggregates, such as `export type AddPetStatus200 = Pet`.
+:::
+
+:::field{name="'inline'"}
+Writes only the schema types. Consumers such as clients and MSW handlers print operation types inline, such as `Options<{ body: Order; path?: never; query?: never; headers?: never }>`. An enum declared inside an operation becomes a literal union. A single output file (`output: { path: 'types.ts' }`) still exports operation types, because it also holds the schemas.
+:::
+
+::
 
 ### printer
 

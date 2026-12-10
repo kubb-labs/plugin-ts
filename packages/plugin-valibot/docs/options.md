@@ -45,7 +45,7 @@ Exports a type next to each schema, such as `export type PetSchemaType = v.Infer
 
 ### coercion
 
-Converts input before validation, so a query string such as `'5'` passes an integer schema. `true` turns on all three keys. `dates` needs `dateType: 'date'` on the adapter. An `integer` with `format: int64` always converts. See [Coerce input with Valibot](https://kubb.dev/extensions/kubb-labs/plugin-valibot/guides/coercion).
+Converts input before validation, so a query string such as `'5'` passes an integer schema. `true` turns on all three keys. An `integer` with `format: int64` always converts. See [Coerce input with Valibot](https://kubb.dev/extensions/kubb-labs/plugin-valibot/guides/coercion).
 
 |          |                                                                        |
 | -------- | ---------------------------------------------------------------------- |
@@ -53,15 +53,43 @@ Converts input before validation, so a query string such as `'5'` passes an inte
 | Required | `false`                                                                |
 | Default  | `false`                                                                |
 
+::field-group
+
+:::field{name="strings"}
+Writes `v.pipe(v.unknown(), v.toString())` for a `string`.
+:::
+
+:::field{name="numbers"}
+Writes `v.pipe(v.unknown(), v.toNumber())` for a `number` and an `integer`.
+:::
+
+:::field{name="dates"}
+Writes `v.pipe(v.unknown(), v.toDate())` for a response field typed as `Date`, which needs `dateType: 'date'` on the adapter.
+:::
+
+::
+
 ### regexType
 
-`'literal'` writes `v.regex(/^[a-z]+$/)`. `'constructor'` writes `v.regex(new RegExp("^[a-z]+$"))`, for a build that breaks on regex literals or needs a string pattern.
+How an OpenAPI `pattern` is written inside `v.regex(...)`. Use `'constructor'` when a regex literal breaks your build or you need a string pattern.
 
 |          |                              |
 | -------- | ---------------------------- |
 | Type     | `'literal' \| 'constructor'` |
 | Required | `false`                      |
 | Default  | `'literal'`                  |
+
+::field-group
+
+:::field{name="'literal'"}
+Writes `v.regex(/^[a-z]+$/)`.
+:::
+
+:::field{name="'constructor'"}
+Writes `v.regex(new RegExp("^[a-z]+$"))`.
+:::
+
+::
 
 ### oneOfType
 
@@ -73,8 +101,17 @@ How a `oneOf` without a discriminator is validated.
 | Required | `false`            |
 | Default  | `'union'`          |
 
-- `'union'` writes `v.union([...])` with strict object members, so extra keys fail, even keys the spec allows. When every member only lists `required` keys, such as `oneOf: [{ required: [a] }, { required: [b] }]`, the members stay open and a `v.check` on the raw input requires the keys of exactly one. Next to inline properties, in the same schema or an `allOf`, the members stay open without that check.
-- `'xor'` writes `v.union([...])` behind a `v.check` that passes only when exactly one member matches, so values may carry extra keys.
+::field-group
+
+:::field{name="'union'"}
+Writes `v.union([...])` with strict object members, so extra keys fail, even keys the spec allows. When every member only lists `required` keys, such as `oneOf: [{ required: [a] }, { required: [b] }]`, the members stay open and a `v.check` on the raw input requires the keys of exactly one. Next to inline properties, in the same schema or an `allOf`, the members stay open without that check.
+:::
+
+:::field{name="'xor'"}
+Writes `v.union([...])` behind a `v.check` that passes only when exactly one member matches, so values may carry extra keys.
+:::
+
+::
 
 ### typeGuards
 

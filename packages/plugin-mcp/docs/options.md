@@ -17,12 +17,32 @@ Pass these options to `pluginMcp()`. It also takes the shared [`group`](https://
 
 ### client
 
-Each value names a client plugin: [`'fetch'`](https://kubb.dev/extensions/kubb-labs/plugin-fetch), [`'axios'`](https://kubb.dev/extensions/kubb-labs/plugin-axios), [`'ky'`](https://kubb.dev/extensions/kubb-labs/plugin-ky), or [`'client'`](https://kubb.dev/extensions/kubb-labs/plugin-client). Set `client` only when several client plugins are registered, because Kubb detects a lone one. Set transport options such as `baseURL` on that plugin, or in your own client module with `'client'`. See [Tool calls and results](https://kubb.dev/extensions/kubb-labs/plugin-mcp/guides/server#tool-calls-and-results).
+The client plugin the handlers call. Set `client` only when several client plugins are registered, because Kubb detects a lone one. Set transport options such as `baseURL` on that plugin, or in your own client module with `'client'`. See [Tool calls and results](https://kubb.dev/extensions/kubb-labs/plugin-mcp/guides/server#tool-calls-and-results).
 
 |          |                                          |
 | -------- | ---------------------------------------- |
 | Type     | `'fetch' \| 'axios' \| 'ky' \| 'client'` |
 | Required | `false`                                  |
+
+::field-group
+
+:::field{name="'fetch'"}
+Calls [`@kubb/plugin-fetch`](https://kubb.dev/extensions/kubb-labs/plugin-fetch).
+:::
+
+:::field{name="'axios'"}
+Calls [`@kubb/plugin-axios`](https://kubb.dev/extensions/kubb-labs/plugin-axios).
+:::
+
+:::field{name="'ky'"}
+Calls [`@kubb/plugin-ky`](https://kubb.dev/extensions/kubb-labs/plugin-ky).
+:::
+
+:::field{name="'client'"}
+Calls [`@kubb/plugin-client`](https://kubb.dev/extensions/kubb-labs/plugin-client).
+:::
+
+::
 
 > [!WARNING]
 > The build fails when no client plugin is registered, when several are registered and `client` is unset, or when `client` names a plugin that is not registered.

@@ -27,8 +27,17 @@ Sets the input and return types of object and intersection factories. Both modes
 | Required | `false`                  |
 | Default  | `'inferred'`             |
 
-- `'inferred'` takes any `Partial<Model>` and keeps its literal types. It returns the generated types merged with the override types, so optional and nullable fields stay concrete.
-- `'schema'` takes a `Partial<Model>` and returns the declared model type, with its optional and nullable fields. Use it for fixtures you change after creation.
+::field-group
+
+:::field{name="'inferred'"}
+Takes any `Partial<Model>` and keeps its literal types. Returns the generated value types merged with the override types, so optional and nullable fields keep concrete types.
+:::
+
+:::field{name="'schema'"}
+Takes a `Partial<Model>` and returns the declared model type, with its optional and nullable fields. Use it for fixtures you change after creation.
+:::
+
+::
 
 ```typescript
 const order = createOrder({ quantity: 2, complete: true })
@@ -58,11 +67,21 @@ Library that formats `date`, `time`, and `date-time` fields typed as strings. In
 | Required | `false`                                    |
 | Default  | `'faker'`                                  |
 
-| Value      | A `date` field renders as                             |
-| ---------- | ----------------------------------------------------- |
-| `'faker'`  | `faker.date.anytime().toISOString().substring(0, 10)` |
-| `'dayjs'`  | `dayjs(faker.date.anytime()).format("YYYY-MM-DD")`    |
-| `'moment'` | `moment(faker.date.anytime()).format("YYYY-MM-DD")`   |
+::field-group
+
+:::field{name="'faker'"}
+Renders a `date` field as `faker.date.anytime().toISOString().substring(0, 10)`.
+:::
+
+:::field{name="'dayjs'"}
+Renders a `date` field as `dayjs(faker.date.anytime()).format("YYYY-MM-DD")`.
+:::
+
+:::field{name="'moment'"}
+Renders a `date` field as `moment(faker.date.anytime()).format("YYYY-MM-DD")`.
+:::
+
+::
 
 Any other module works when its default export has the dayjs API. Kubb imports it under its camelCased name, so `'my-date-lib'` becomes `myDateLib`.
 
@@ -79,8 +98,17 @@ Library that generates strings matching a regex `pattern` in the spec.
 | Required | `false`                |
 | Default  | `'faker'`              |
 
-- `'faker'` writes `faker.helpers.fromRegExp(/pattern/)`, with no extra dependency. Faker does not support groups, alternation (`a|b`), or `\s`.
-- `'randexp'` writes `new RandExp(pattern).gen()`, which supports more regex syntax. Install `randexp` in the app.
+::field-group
+
+:::field{name="'faker'"}
+Writes `faker.helpers.fromRegExp(/pattern/)`, with no extra dependency. Faker does not support groups, alternation (`a|b`), or `\s`.
+:::
+
+:::field{name="'randexp'"}
+Writes `new RandExp(pattern).gen()`, which supports more regex syntax. Install `randexp` in the app.
+:::
+
+::
 
 ### locale
 

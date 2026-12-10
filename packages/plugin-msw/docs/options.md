@@ -51,8 +51,17 @@ Source of the response body each handler returns.
 | Required | `false`             |
 | Default  | `'data'`            |
 
-- `'data'` returns the data you pass, typed with the `@kubb/plugin-ts` types. Without `data`, it sends the success response's first [example](https://kubb.dev/extensions/kubb-labs/plugin-msw/guides/mock-api#examples-from-the-spec), if any. Pass `null` for a `null` body.
-- `'faker'` returns `data ?? createGetPetResponse()` from `@kubb/plugin-faker` when the success response has a schema. Other falsy values, such as `0`, are sent as the body. Register `pluginFaker()` next to this plugin.
+::field-group
+
+:::field{name="'data'"}
+Returns the data you pass, typed with the `@kubb/plugin-ts` types. Without `data`, the handler sends the success response's first [example](https://kubb.dev/extensions/kubb-labs/plugin-msw/guides/mock-api#examples-from-the-spec), if the spec has one. Pass `null` to send a `null` body.
+:::
+
+:::field{name="'faker'"}
+Falls back to a `@kubb/plugin-faker` value when `data` is `undefined` or `null` and the success response has a schema. Other falsy values, such as `0`, are sent as the body. Register `pluginFaker()` next to this plugin.
+:::
+
+::
 
 Each handler file also exports a response helper per documented status code except `default` and `1xx`. Return one to mock that status: `getPetHandler(() => getPetHandlerResponse404())`.
 

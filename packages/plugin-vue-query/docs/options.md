@@ -32,22 +32,54 @@ Pass these options to `pluginVueQuery()`. It also takes the shared [`group`](htt
 
 ### client
 
-Each value names a client plugin: [`'fetch'`](https://kubb.dev/extensions/kubb-labs/plugin-fetch), [`'axios'`](https://kubb.dev/extensions/kubb-labs/plugin-axios), [`'ky'`](https://kubb.dev/extensions/kubb-labs/plugin-ky), or [`'client'`](https://kubb.dev/extensions/kubb-labs/plugin-client). With `'client'`, your client module must also export `RequestConfig` and `ResponseErrorConfig`. Set it only with several client plugins. Kubb detects a lone one and fails with none.
+The client plugin the composables call. Set it only with several client plugins. Kubb detects a lone one and fails with none.
 
 |          |                                          |
 | -------- | ---------------------------------------- |
 | Type     | `'fetch' \| 'axios' \| 'ky' \| 'client'` |
 | Required | `false`                                  |
 
+::field-group
+
+:::field{name="'fetch'"}
+Calls [`@kubb/plugin-fetch`](https://kubb.dev/extensions/kubb-labs/plugin-fetch).
+:::
+
+:::field{name="'axios'"}
+Calls [`@kubb/plugin-axios`](https://kubb.dev/extensions/kubb-labs/plugin-axios).
+:::
+
+:::field{name="'ky'"}
+Calls [`@kubb/plugin-ky`](https://kubb.dev/extensions/kubb-labs/plugin-ky).
+:::
+
+:::field{name="'client'"}
+Calls [`@kubb/plugin-client`](https://kubb.dev/extensions/kubb-labs/plugin-client). Your client module must also export `RequestConfig` and `ResponseErrorConfig`.
+:::
+
+::
+
 ### returnType
 
-`'data'` resolves to the success body. `'full'` resolves to the whole `RequestResult`, so a composable can read the status and headers. `'full'` needs a client plugin with `returnType` `'full'` or `'plain'`, or generation fails.
+What the composables resolve to.
 
 |          |                    |
 | -------- | ------------------ |
 | Type     | `'data' \| 'full'` |
 | Required | `false`            |
 | Default  | `'data'`           |
+
+::field-group
+
+:::field{name="'data'"}
+Resolves to the success body.
+:::
+
+:::field{name="'full'"}
+Resolves to the client's whole `RequestResult`, so a composable can read the status and headers. Needs a client plugin with `returnType` `'full'` or `'plain'`, or generation fails.
+:::
+
+::
 
 ```typescript
 // with integerType: 'number' on the adapter
