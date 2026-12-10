@@ -2,7 +2,7 @@
   "lockfileVersion": 1,
   "inputs": {
     "gen": {
-      "hash": "fa50f66ed4458549d34982e565188acb13553404f23ace6cfc5c65d2c54c5541",
+      "hash": "fb409773a2695a8405675096e928b53b085bc685b3736775b165ebf5ac0f9a39",
       "sources": ["petStore.yaml"]
     }
   },
@@ -444,8 +444,8 @@
       "output": "53e01d1128b50c7444d517aab31503baca49461e7ad80a6e2f896d54c5af17a5"
     },
     "src/gen/mocks/createOrderEventFaker.ts": {
-      "source": "4415da7a1b6c60f7a18fe55363f439ada10d3f25dc2131971f7849cff9fa59ee",
-      "output": "d64714a8c38f755af7c437c7619e23cda56da360b4355336b519af2337593c5a"
+      "source": "5d532e35dc14274384a720f5d8b5b74d7f4ff8f2e261ca4fc1a6f33b6cf03fc5",
+      "output": "78238e9dd8747304b6127e6f249b80cb307439c2d6336d0048084a62d2c1577c"
     },
     "src/gen/mocks/createOrderFaker.ts": {
       "source": "79fb9ff44fe245939ae8a718c371e601f80955049a4429539618248b4fde5053",
@@ -664,8 +664,8 @@
       "output": "bc360eae4bb57e14d35a9649171e04a8f4aefb79502ec5c35152703621115213"
     },
     "src/gen/models/ts/OrderEvent.ts": {
-      "source": "b976099f7445f5b903120d353b1916873a167a97a6baff36cb9847b7591c5018",
-      "output": "bde32d525b25ffa40f7c8ca72acc4cda899efb3e3069b5cee8029fec5a2063a1"
+      "source": "d7d13fa7f7b2dfd52dbca0109d3f08e787f4df27585b39749843970022ea0758",
+      "output": "87dccc76ed58f0fceff8247115b0c6beab2b0506fdb3f454358f4f5e50ceebd4"
     },
     "src/gen/models/ts/OrderHttpStatusEnum.ts": {
       "source": "3e1be813d38b1fc980c7839bbee9fa25bf23c8c510cc69689c9a8a805a55978d",
@@ -892,8 +892,8 @@
       "output": "2d3979b23eaad097e2a132f86f0f482980c42442af8786863b2f01ec6079a9c5"
     },
     "src/gen/zod/orderEventSchema.ts": {
-      "source": "dbefea73344c0dcef2d11cea73fcc4d2de50ffddf2c1f61736dc491fb21efbbe",
-      "output": "6e527131117923c5f5bb3a1bfa3afa141ac43714e7b640f76eb17aa51602fce6"
+      "source": "680e3faf3a83299bfdde9b12e6a6178d0b8d5c133392f8d321dbca89d127fa13",
+      "output": "c826983f2c4b721f1d67b64703d555f9684700b4c111170b98770bc6ee72006f"
     },
     "src/gen/zod/orderHttpStatusEnumSchema.ts": {
       "source": "307e3daf6dce6513187fec5ef44ebf1330f72e684193f28226101feb0422be1e",

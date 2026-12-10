@@ -6,11 +6,12 @@
 import type { ElectricCar } from './ElectricCar'
 import type { SUV } from './SUV'
 import type { Sedan } from './Sedan'
+import type { TypeEnumKey } from './TypeEnum'
 
 export type VehicleChoice = Sedan & {
-  type: 'Sedan';
+  type: TypeEnumKey;
 } | SUV & {
-  type: 'SUV';
+  type: TypeEnumKey;
 } | ElectricCar & {
-  type: 'ElectricCar';
+  type: TypeEnumKey;
 }

@@ -5,9 +5,10 @@
 
 import type { SUV } from './SUV'
 import type { Sedan } from './Sedan'
+import type { TypeEnumKey } from './TypeEnum'
 
 export type Car = Sedan & {
-  type: 'Sedan';
+  type: TypeEnumKey;
 } | SUV & {
-  type: 'SUV';
+  type: TypeEnumKey;
 }
