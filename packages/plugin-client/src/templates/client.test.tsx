@@ -262,6 +262,13 @@ describe('clientGenerator operation', () => {
       options: {},
       meta: securityMeta,
     },
+    // `importPath` on a transport imports `securitySchemes` from the spec's own `spec.ts` and the client from `importPath`.
+    {
+      name: 'addPetWithSecurityWithoutRuntime',
+      node: { ...createPetNode, auth: [[{ scheme: 'petstore_auth', scopes: ['write:pets', 'read:pets'] }]] },
+      options: { importPath: '../../api/client' },
+      meta: securityMeta,
+    },
     // The document's global `bearerAuth`, which the adapter copies onto an operation without its own `security`.
     { name: 'findPetsByTagsWithGlobalSecurity', node: { ...findPetsByTagsNode, auth: [[{ scheme: 'bearerAuth' }]] }, options: {}, meta: securityMeta },
     // Two requirements referencing two different schemes (oauth2 bearer + apiKey header).

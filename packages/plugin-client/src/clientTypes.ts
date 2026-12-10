@@ -73,7 +73,7 @@ export type ClientOptions = PluginOptions<Omit<ClientResolvedOptions, 'throwOnEr
    * runtime environment reads dynamic.
    */
   baseURL?: string
-  /** Module the generated operations import the client from, used verbatim. Kubb still writes the `.kubb/` runtime, which the module re-exports. */
+  /** Module the generated operations import the client from, used verbatim. Kubb then writes no `.kubb/` runtime, so point it at one that another config writes. */
   importPath?: string
   /**
    * Default error behavior for generated operations and their client. Per-call `throwOnError`

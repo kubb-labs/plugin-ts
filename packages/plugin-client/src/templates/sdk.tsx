@@ -7,6 +7,7 @@ import { code, defineTemplate, Diagnostics } from '@kubb/kit'
 import type { FileTarget, Template, TemplateContext } from '@kubb/kit'
 import { File } from '@kubb/renderer-jsx'
 import { type OperationData, resolveOperationData } from '../builders/operationData.ts'
+import { resolveRuntimeModules } from '../builders/runtimeModules.ts'
 import { buildEventStreamImports } from '../builders/returnStatement.ts'
 import { SdkClient } from '../components/SdkClient.tsx'
 import { ClientRuntime } from '../components/ClientRuntime.tsx'
@@ -67,7 +68,7 @@ export function createSdkTemplate<TFactory extends ContractClientFactory>({ temp
   return defineTemplate<TFactory>({
     kind: ast.node.kinds.operations,
     render({ operations: nodes }, ctx) {
-      const { output, returnType, throwOnErrorDefault, sdk } = ctx.options
+      const { output, returnType, throwOnErrorDefault, sdk, importPath } = ctx.options
 
       if (!sdk) return null
 
@@ -89,13 +90,11 @@ export function createSdkTemplate<TFactory extends ContractClientFactory>({ temp
 
       const controllers = buildControllers(nodes, ctx, types)
       // `importPath` is written verbatim; the bundled runtime is made relative to each file.
-      const { importPath } = ctx.options
-      const clientPath = importPath ?? path.resolve(ctx.root, '.kubb/client.ts')
-      // `.kubb/client.ts` does not re-export the headers validator helper, so it always comes from the runtime.
-      const standardSchemaPath = path.resolve(ctx.root, '.kubb/standardSchema.ts')
-      const importRoot = (file: string) => (importPath === undefined ? file : undefined)
+      const modulesFor = (file: string) => resolveRuntimeModules({ root: ctx.root, file, importPath, custom: false })
 
       const renderClassFile = ({ name: className, file, operations: ops }: Pick<SdkController, 'name' | 'file' | 'operations'>) => {
+        const modules = modulesFor(file.path)
+        const security = ops.some((op) => op.security)
         const typeImports = code.join(ops.flatMap((op) => op.typeNames)).imports
         const schemaImports = code.join(ops.flatMap((op) => op.schemaNames)).imports
         const resultOps = ops.filter((op) => !getStream(op.node)?.shape)
@@ -110,7 +109,7 @@ export function createSdkTemplate<TFactory extends ContractClientFactory>({ temp
                   'createClient',
                   returnType === 'data' ? 'unwrapResult' : 'withUnwrap',
                   'resolveThrowOnError',
-                  ...(ops.some((op) => op.security) ? ['securitySchemes'] : []),
+                  ...(security && modules.securityFrom === 'client' ? ['securitySchemes'] : []),
                 ].map((name) => ({ name, space: 'value' as const })),
                 ...Array.from(
                   new Set([
@@ -125,9 +124,13 @@ export function createSdkTemplate<TFactory extends ContractClientFactory>({ temp
                   (name) => ({ name, space: 'type' as const }),
                 ),
               ]}
-              root={importRoot(file.path)}
-              path={clientPath}
+              root={modules.client.root}
+              path={modules.client.path}
             />
+
+            {security && modules.securityFrom === 'spec' && (
+              <File.Import names={[{ name: 'securitySchemes', space: 'value' }]} root={modules.spec.root} path={modules.spec.path} />
+            )}
 
             {typeImports.map((imp) => (
               <File.Import key={imp.path} names={ast.imports.asType(imp)} root={file.path} path={imp.path} />
@@ -138,7 +141,11 @@ export function createSdkTemplate<TFactory extends ContractClientFactory>({ temp
             ))}
 
             {ops.some((op) => op.validatorHooks.headers) && (
-              <File.Import names={[{ name: 'toHeadersStandardSchema', space: 'value' }]} root={file.path} path={standardSchemaPath} />
+              <File.Import
+                names={[{ name: 'toHeadersStandardSchema', space: 'value' }]}
+                root={modules.standardSchema.root}
+                path={modules.standardSchema.path}
+              />
             )}
 
             <SdkClient name={className} operations={ops} returnType={returnType} throwOnErrorDefault={throwOnErrorDefault} />
@@ -160,8 +167,8 @@ export function createSdkTemplate<TFactory extends ContractClientFactory>({ temp
                 { name: 'ClientConfig', space: 'type' },
                 { name: 'ClientInstance', space: 'type' },
               ]}
-              root={importRoot(sdkFile.path)}
-              path={clientPath}
+              root={modulesFor(sdkFile.path).client.root}
+              path={modulesFor(sdkFile.path).client.path}
             />
             {controllers.map(({ name, file }) => (
               <File.Import key={name} names={[{ name, space: 'value' }]} root={sdkFile.path} path={file.path} />
@@ -182,7 +189,15 @@ export function createSdkTemplate<TFactory extends ContractClientFactory>({ temp
 
       return (
         <>
-          <ClientRuntime nodes={nodes} root={ctx.root} templates={templates} baseURL={ctx.options.baseURL} servers={ctx.meta.servers} auth={ctx.meta.auth} />
+          <ClientRuntime
+            nodes={nodes}
+            root={ctx.root}
+            templates={templates}
+            baseURL={ctx.options.baseURL}
+            servers={ctx.meta.servers}
+            auth={ctx.meta.auth}
+            importPath={importPath}
+          />
           {files}
         </>
       )

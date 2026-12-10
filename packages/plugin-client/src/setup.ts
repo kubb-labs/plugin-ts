@@ -68,6 +68,9 @@ export function setupClient({ resolved, macros = [], client }: SetupClientOption
     addTemplate(template)
   }
 
+  // With `importPath` the runtime comes from the module it points at, so only the template writes `spec.ts`.
+  if (resolved.importPath !== undefined) return
+
   const root = path.resolve(config.root, config.output.path)
   const files = [
     ['serializers.ts', templatePath('serializers.ts')],
