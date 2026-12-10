@@ -18,7 +18,7 @@ type GetPetByIdStatus200 = Omit<NonNullable<Pet>, 'name'> | string
 
 export const getPetByIdQueryKey = ({ path }: Omit<GetPetByIdOptions, 'headers'>) => [{ url: '/pet/:petId:search', params: path }] as const
 
-type GetPetByIdQueryKey = ReturnType<typeof getPetByIdQueryKey>
+export type GetPetByIdQueryKey = ReturnType<typeof getPetByIdQueryKey>
 
 export function getPetByIdQueryOptions(
   { path }: GetPetByIdOptions,

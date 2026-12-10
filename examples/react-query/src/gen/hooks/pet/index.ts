@@ -1,3 +1,6 @@
+export type { FindPetsByStatusQueryKey } from './useFindPetsByStatus'
+export type { FindPetsByTagsQueryKey } from './useFindPetsByTags'
+export type { GetPetByIdQueryKey } from './useGetPetById'
 export { addPetMutationKey, addPetMutationOptions } from './useAddPet'
 export { deletePetMutationKey, deletePetMutationOptions } from './useDeletePet'
 export { findPetsByStatusQueryKey, findPetsByStatusQueryOptions } from './useFindPetsByStatus'

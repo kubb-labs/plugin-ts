@@ -29,7 +29,7 @@ export const findPetsByTagsInfiniteQueryKey = ({
 }: Omit<FindPetsByTagsOptions, 'headers'> & { headers?: FindPetsByTagsOptions['headers'] } = {}) =>
   [{ url: '/pet/findByTags', infinite: true }, ...(query ? [query] : [])] as const
 
-type FindPetsByTagsInfiniteQueryKey = ReturnType<typeof findPetsByTagsInfiniteQueryKey>
+export type FindPetsByTagsInfiniteQueryKey = ReturnType<typeof findPetsByTagsInfiniteQueryKey>
 
 export function findPetsByTagsInfiniteQueryOptions(
   { query, headers }: FindPetsByTagsOptions,

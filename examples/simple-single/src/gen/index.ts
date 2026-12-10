@@ -8,6 +8,7 @@ export * from './.kubb/serializers/headers'
 export * from './.kubb/serializers/path'
 export * from './.kubb/serializers/queryStyles'
 export * from './.kubb/standardSchema'
+export type { FindPetsByStatusQueryKey, FindPetsByTagsQueryKey, GetInventoryQueryKey, GetOrderByIdQueryKey, GetPetByIdQueryKey } from './hooks'
 export type {
   AddPetBody,
   AddPetBodyFormUrlEncoded,

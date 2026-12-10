@@ -103,7 +103,7 @@ export function addPetMutationOptions<TContext = unknown>(
 export const findPetsByStatusQueryKey = ({ query }: Omit<FindPetsByStatusOptions, 'headers'> = {}) =>
   [{ url: '/pet/findByStatus' }, ...(query ? [query] : [])] as const
 
-type FindPetsByStatusQueryKey = ReturnType<typeof findPetsByStatusQueryKey>
+export type FindPetsByStatusQueryKey = ReturnType<typeof findPetsByStatusQueryKey>
 
 export function findPetsByStatusQueryOptions(
   { query }: FindPetsByStatusOptions = {},
@@ -121,7 +121,7 @@ export function findPetsByStatusQueryOptions(
 export const findPetsByTagsQueryKey = ({ query }: Omit<FindPetsByTagsOptions, 'headers'> = {}) =>
   [{ url: '/pet/findByTags' }, ...(query ? [query] : [])] as const
 
-type FindPetsByTagsQueryKey = ReturnType<typeof findPetsByTagsQueryKey>
+export type FindPetsByTagsQueryKey = ReturnType<typeof findPetsByTagsQueryKey>
 
 export function findPetsByTagsQueryOptions(
   { query }: FindPetsByTagsOptions = {},
@@ -138,7 +138,7 @@ export function findPetsByTagsQueryOptions(
 
 export const getPetByIdQueryKey = ({ path }: Omit<GetPetByIdOptions, 'headers'>) => [{ url: '/pet/:petId', params: path }] as const
 
-type GetPetByIdQueryKey = ReturnType<typeof getPetByIdQueryKey>
+export type GetPetByIdQueryKey = ReturnType<typeof getPetByIdQueryKey>
 
 export function getPetByIdQueryOptions(
   { path }: GetPetByIdOptions,
@@ -197,7 +197,7 @@ export function uploadFileMutationOptions<TContext = unknown>(
 
 export const getInventoryQueryKey = () => [{ url: '/store/inventory' }] as const
 
-type GetInventoryQueryKey = ReturnType<typeof getInventoryQueryKey>
+export type GetInventoryQueryKey = ReturnType<typeof getInventoryQueryKey>
 
 export function getInventoryQueryOptions(
   config: Partial<Omit<RequestConfig, 'path' | 'query' | 'body' | 'headers' | 'cookies' | 'url' | 'throwOnError'>> = {},
@@ -241,7 +241,7 @@ export function placeOrderPatchMutationOptions<TContext = unknown>(
 
 export const getOrderByIdQueryKey = ({ path }: Omit<GetOrderByIdOptions, 'headers'>) => [{ url: '/store/order/:orderId', params: path }] as const
 
-type GetOrderByIdQueryKey = ReturnType<typeof getOrderByIdQueryKey>
+export type GetOrderByIdQueryKey = ReturnType<typeof getOrderByIdQueryKey>
 
 export function getOrderByIdQueryOptions(
   { path }: GetOrderByIdOptions,

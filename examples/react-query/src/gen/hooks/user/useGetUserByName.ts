@@ -21,7 +21,7 @@ type GetUserByNameStatus200 = User | string
 
 export const getUserByNameQueryKey = ({ path }: Omit<GetUserByNameOptions, 'headers'>) => [{ url: '/user/:username', params: path }] as const
 
-type GetUserByNameQueryKey = ReturnType<typeof getUserByNameQueryKey>
+export type GetUserByNameQueryKey = ReturnType<typeof getUserByNameQueryKey>
 
 export function getUserByNameQueryOptions(
   { path }: GetUserByNameOptions,

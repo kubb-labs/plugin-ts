@@ -2,55 +2,55 @@
   "lockfileVersion": 1,
   "inputs": {
     "src/legacy": {
-      "hash": "428001fdbc268906aa4d7a81bc97433249865d79c324f9552a5a4360014a308b",
+      "hash": "127cf8180a9ceb8123bb12177fbea6ec66d4cfc731d460c69c0b2a98bb11acfd",
       "sources": ["petStore.yaml"]
     },
     "src/gen": {
-      "hash": "7ced92b132909d7ba1156eca34d6ca4c774a8cc58d5c6b1b1c48d0d644208973",
+      "hash": "0faedbaab544ec9c5a75ee67936104f4768fd87eac3a608da6a1be03204d390f",
       "sources": ["petStore.yaml"]
     },
     "src/gen2": {
-      "hash": "443fdc8ed74b765fa26d5d8ef1ae82a5d530952053bf5c07ea00e61eb1470ba8",
+      "hash": "0b093ae21d4064e0bb9768d4f351ae5bf1b9c8555a11d3285538aaa47d547f9d",
       "sources": ["petStore.yaml"]
     },
     "src/gen3": {
-      "hash": "8b5ef27497760ca7ba916df82c56caff4451e236a18721d12ba62941e146a9bd",
+      "hash": "33e3c39fc8512cdadab42dc77225a3bb8823dbb1777de7f6e5e08cf0df51ba79",
       "sources": ["petStore.yaml"]
     },
     "src/gen4": {
-      "hash": "ddbb29b51a7d0880e0e280ea7a1ccbb50767d9d5ce4e757b9c6fe419837c6966",
+      "hash": "8282fdc4377f959484a9745457b6e4e4dae8f1503b72e934ff6694ced2d0114d",
       "sources": ["petStore.yaml"]
     },
     "src/gen5": {
-      "hash": "b43c2eb5dfa4b94c624c76b0a659720ba7d68e4c30bd47609882cacaa4b0b5f0",
+      "hash": "12a5e197673cf80a4263c26efa7ad25f2841cd387008feea5099da98483ce72f",
       "sources": ["petStore.yaml"]
     },
     "src/gen6": {
-      "hash": "b9e3a627c35474d62b5da11950f5ee8586ff54c580629929046f1c08a260afc7",
+      "hash": "24f5b5e11cc9d3003dfd1ceabf46447b7609f26159abcfd4ee5d3fc37ef86740",
       "sources": ["petStore.yaml"]
     },
     "src/gen7": {
-      "hash": "a8ea410922e1f2bd2ac754fa6e0ec90d26438aad057ee06d7b3ab60bc0b8576c",
+      "hash": "edde163fcc7c45bf7356ea566e4c6e238398f8ac93d4020687d051720b589e6e",
       "sources": ["petStore.yaml"]
     },
     "src/gen8": {
-      "hash": "26183adb95257f560d3d1670b610af923dae3b639e580b67d1cda6faa177f03f",
+      "hash": "76e31453d2adf091b51ee4f21ac0b76cffadd37add9a420d98e629c8310bcba2",
       "sources": ["petStore.yaml"]
     },
     "src/gen9": {
-      "hash": "f6fe81ad0c63a114dafe48e3c5bb74b02c7979a89b3503fd64677d9c277d2ce4",
+      "hash": "1f195c95ee6ad0c9cbc11db5bc21d64261ce4801c3befe8f61e6334bdb598d2a",
       "sources": ["petStore.yaml"]
     },
     "src/gen10": {
-      "hash": "d977198db8432530ae2ffc79a397fa808a9b0e989dc7e7c4b89cf03a86f77bad",
+      "hash": "6befe90c3f1db7ae9eaa139767cf3151bd7f3c849cddca3b9a9da6995bde2ac6",
       "sources": ["petStore.yaml"]
     },
     "src/gen11": {
-      "hash": "137df4606aa98726b151eb70e6f2014883728d3dc632dbbd5ab1ce64b0bdac1f",
+      "hash": "3b76744d3c25c4ff5b6c880d9cbc969282fa97e7a3f5aa78101f03d4a197b2b0",
       "sources": ["petStore.yaml"]
     },
     "src/gen12": {
-      "hash": "5d1102c117740da35c20194828cabc48e878ad43aa0c642eb5f917cc441d1118",
+      "hash": "797ee47a0f9dcaacb2162363573199b9ef1bab5a86aab78e0b550f1961c9abfc",
       "sources": ["petStore.yaml"]
     }
   },
