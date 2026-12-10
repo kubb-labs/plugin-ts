@@ -329,6 +329,84 @@ describe('printerTs', () => {
     })
   })
 
+  describe('discriminant on a named enum', () => {
+    const petType = ast.factory.createSchema({
+      type: 'ref',
+      name: 'PetType',
+      ref: '#/components/schemas/PetType',
+      schema: ast.factory.createSchema({ type: 'enum', primitive: 'string', enumValues: ['cat', 'dog', 'pet-bird'] }),
+    })
+    const cat = ast.factory.createSchema({
+      type: 'ref',
+      name: 'Cat',
+      ref: '#/components/schemas/Cat',
+      schema: ast.factory.createSchema({
+        type: 'object',
+        properties: [ast.factory.createProperty({ name: 'petType', required: true, schema: petType })],
+      }),
+    })
+    const narrowed = (...values: Array<string>) =>
+      ast.factory.createSchema({
+        type: 'intersection',
+        members: [
+          cat,
+          ast.factory.createSchema({
+            type: 'object',
+            properties: [
+              ast.factory.createProperty({
+                name: 'petType',
+                required: true,
+                schema: ast.factory.createSchema({ type: 'enum', primitive: 'string', enumValues: values }),
+              }),
+            ],
+          }),
+        ],
+      })
+
+    it.each([
+      ['enum', enumEnum],
+      ['constEnum', constEnumEnum],
+    ])('prints the enum member with enum.type %s', async (_type, enumOptions) => {
+      const enumPrinter = printerTs({ resolver: resolverTs, optionalType: 'questionToken', arrayType: 'array', enum: enumOptions })
+
+      expect(await formatTS(enumPrinter.transform(narrowed('cat')))).toMatchInlineSnapshot(`
+        "Cat & {
+          petType: PetType.cat
+        }"
+      `)
+    })
+
+    it('reads a member that is not an identifier through the enum object', async () => {
+      const enumPrinter = printerTs({ resolver: resolverTs, optionalType: 'questionToken', arrayType: 'array', enum: enumEnum })
+
+      expect(await formatTS(enumPrinter.transform(narrowed('dog', 'pet-bird')))).toMatchInlineSnapshot(`
+        "Cat & {
+          petType: PetType.dog | (typeof PetType)['pet-bird']
+        }"
+      `)
+    })
+
+    it('keeps the literal when the enum lacks the value', async () => {
+      const enumPrinter = printerTs({ resolver: resolverTs, optionalType: 'questionToken', arrayType: 'array', enum: enumEnum })
+
+      expect(await formatTS(enumPrinter.transform(narrowed('fish')))).toMatchInlineSnapshot(`
+        "Cat & {
+          petType: 'fish'
+        }"
+      `)
+    })
+
+    it('keeps the literal when enums print as literals', async () => {
+      const literalPrinter = printerTs({ resolver: resolverTs, optionalType: 'questionToken', arrayType: 'array', enum: literalEnum })
+
+      expect(await formatTS(literalPrinter.transform(narrowed('cat')))).toMatchInlineSnapshot(`
+        "Cat & {
+          petType: 'cat'
+        }"
+      `)
+    })
+  })
+
   describe('array', () => {
     it('arrayType=array renders T[]', async () => {
       const result = printer.transform(

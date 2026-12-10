@@ -174,3 +174,124 @@ export function buildParams({ params, serializedExamples }: BuildParamsOptions):
     ),
   })
 }
+
+/**
+ * A discriminant of a discriminated union member, such as the `{ petType: 'cat' }` in `Cat & { petType: 'cat' }`,
+ * whose property a sibling declares as a referenced enum.
+ */
+export type DiscriminantEnum = {
+  property: ast.PropertyNode
+  /**
+   * The ref to the enum schema, such as `#/components/schemas/PetType`.
+   */
+  enumRef: ast.RefSchemaNode
+  /**
+   * The enum key of each discriminant value, in order.
+   */
+  keys: Array<string>
+}
+
+/**
+ * Finds the enum ref that `propertyName` points to in `schema`, following refs and intersection members.
+ */
+function findEnumPropertyRef({
+  schema,
+  propertyName,
+  enumSchemaNames,
+  seen = new Set(),
+}: {
+  schema: ast.SchemaNode | null | undefined
+  propertyName: string
+  enumSchemaNames?: ReadonlySet<string>
+  seen?: Set<ast.SchemaNode>
+}): { enumRef: ast.RefSchemaNode; enumNode: ast.EnumSchemaNode } | undefined {
+  if (!schema || seen.has(schema)) return undefined
+  seen.add(schema)
+
+  const refNode = ast.schema.narrow(schema, 'ref')
+  if (refNode) return findEnumPropertyRef({ schema: refNode.schema, propertyName, enumSchemaNames, seen })
+
+  const intersectionNode = ast.schema.narrow(schema, 'intersection')
+  if (intersectionNode) {
+    return (intersectionNode.members ?? []).map((member) => findEnumPropertyRef({ schema: member, propertyName, enumSchemaNames, seen })).find(Boolean)
+  }
+
+  const property = ast.schema.narrow(schema, 'object')?.properties.find((prop) => prop.name === propertyName)
+  const enumRef = property && ast.schema.narrow(property.schema, 'ref')
+  const enumNode = ast.schema.narrow(enumRef?.schema ?? undefined, 'enum')
+  const name = enumRef && ast.ref.getName(enumRef)
+  // A `const` the adapter did not register as a named enum prints as a literal, which intersects fine.
+  if (!enumRef || !enumNode || !name || isInlineConstEnum({ ...enumNode, name }, enumSchemaNames)) return undefined
+
+  return { enumRef, enumNode }
+}
+
+/**
+ * Finds the discriminant in `member`, one member of an intersection, when a sibling declares the discriminant's property
+ * as a referenced enum that TypeScript prints as an `enum`. A string literal intersected with such an enum is `never`,
+ * so the discriminant has to name the enum members instead.
+ *
+ * Returns `undefined` when `member` is not a single required property with an unnamed enum, when no sibling declares
+ * that property as a referenced enum, or when the enum lacks one of the discriminant's values.
+ */
+export function findDiscriminantEnum({
+  member,
+  siblings,
+  enumOptions,
+  enumSchemaNames,
+}: {
+  member: ast.SchemaNode
+  siblings: ReadonlyArray<ast.SchemaNode>
+  enumOptions: ResolvedEnumOptions
+  enumSchemaNames?: ReadonlySet<string>
+}): DiscriminantEnum | undefined {
+  if (enumOptions.type !== 'enum' && enumOptions.type !== 'constEnum') return undefined
+
+  const objectNode = ast.schema.narrow(member, 'object')
+  const property = objectNode?.properties.length === 1 ? objectNode.properties[0] : undefined
+  const discriminant = property && ast.schema.narrow(property.schema, 'enum')
+  // The adapter emits the discriminant as an unnamed enum, a named enum is a regular property.
+  if (!property?.required || !discriminant || discriminant.name) return undefined
+
+  const found = siblings
+    .filter((sibling) => sibling !== member)
+    .map((sibling) => findEnumPropertyRef({ schema: sibling, propertyName: property.name, enumSchemaNames }))
+    .find(Boolean)
+  if (!found) return undefined
+
+  const namedValues = found.enumNode.namedEnumValues?.map((value) => ({ key: value.name, value: value.value }))
+  const entries = namedValues ?? found.enumNode.enumValues?.map((value) => ({ key: value, value })) ?? []
+  const keys = ast.schema.getLiterals(discriminant).map((value) => {
+    const key = entries.find((entry) => entry.value === value)?.key
+    return typeof key === 'string' || typeof key === 'number' ? text.unquote(key.toString()) : undefined
+  })
+  if (!keys.length || !keys.every((key): key is string => key !== undefined)) return undefined
+
+  return { property, enumRef: found.enumRef, keys }
+}
+
+/**
+ * Collects the enum refs that discriminants in `node` print as enum members, so the file imports those enums.
+ */
+export function collectDiscriminantEnumRefs({
+  node,
+  enumOptions,
+  enumSchemaNames,
+}: {
+  node: ast.SchemaNode
+  enumOptions: ResolvedEnumOptions
+  enumSchemaNames?: ReadonlySet<string>
+}): Array<ast.RefSchemaNode> {
+  if (enumOptions.type !== 'enum' && enumOptions.type !== 'constEnum') return []
+
+  return ast.node
+    .collect<Array<ast.RefSchemaNode>>(node, {
+      schema(child) {
+        const members = ast.schema.narrow(child, 'intersection')?.members ?? []
+        const refs = members.map((member) => findDiscriminantEnum({ member, siblings: members, enumOptions, enumSchemaNames })?.enumRef).filter((ref) => !!ref)
+
+        return refs.length ? refs : undefined
+      },
+    })
+    .flat()
+}

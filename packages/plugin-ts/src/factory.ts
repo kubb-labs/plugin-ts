@@ -233,6 +233,50 @@ function applyEnumKeyCasing(key: string, keyCasing: 'screamingSnakeCase' | 'snak
   return key
 }
 
+/**
+ * Returns the member name a TypeScript `enum` declaration gives `key`. A numeric key gets the enum name as a prefix,
+ * because an enum member name cannot start with a digit.
+ *
+ * @example
+ * ```ts
+ * enumMemberName({ key: 'cat', typeName: 'PetType' }) // 'cat'
+ * enumMemberName({ key: 1, typeName: 'Level' }) // 'Level_1'
+ * ```
+ */
+export function enumMemberName({
+  key,
+  typeName,
+  keyCasing = 'none',
+}: {
+  key: string | number
+  typeName: string
+  keyCasing?: CreateEnumDeclarationOptions['enumKeyCasing']
+}): string {
+  const memberName = isNumber(Number.parseInt(key.toString(), 10)) ? `${typeName}_${key}` : key.toString()
+
+  return applyEnumKeyCasing(memberName, keyCasing)
+}
+
+/**
+ * Creates a reference to one member of a TypeScript `enum`, such as `PetType.cat`. A member name that is not a valid
+ * identifier is read through the enum object instead: `(typeof PetType)['pet-cat']`.
+ */
+export function createEnumMemberTypeNode({ typeName, memberName }: { typeName: string; memberName: string }): TsNode {
+  if (isValidIdentifier(memberName)) {
+    return {
+      type: 'TSTypeReference',
+      typeName: { type: 'TSQualifiedName', left: identifier(typeName), right: identifier(memberName) },
+      typeArguments: null,
+    }
+  }
+
+  return {
+    type: 'TSIndexedAccessType',
+    objectType: { type: 'TSParenthesizedType', typeAnnotation: { type: 'TSTypeQuery', exprName: identifier(typeName), typeArguments: null } },
+    indexType: createLiteralType(memberName),
+  }
+}
+
 export type CreateEnumDeclarationOptions = {
   /**
    * Choose to use `enum`, `asConst`, `constEnum`, or `literal` for enums.
@@ -297,11 +341,10 @@ export function createEnumDeclaration({
   if (type === 'enum' || type === 'constEnum') {
     const members = enums
       .map(([key, value, description]) => {
+        if (key === undefined || key === null) return undefined
         const initializer = valueToExpression(value, Number.parseInt(value.toString(), 10) === value)
-        const memberName = isNumber(Number.parseInt(key.toString(), 10)) ? `${typeName}_${key}` : key?.toString()
-        if (memberName === undefined) return undefined
 
-        const id = propertyName(applyEnumKeyCasing(memberName, enumKeyCasing))
+        const id = propertyName(enumMemberName({ key, typeName, keyCasing: enumKeyCasing }))
         return appendJSDocToNode({ node: { type: 'TSEnumMember', id, initializer }, comments: [description] })
       })
       .filter(isNonNullable)

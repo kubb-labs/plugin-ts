@@ -4,7 +4,7 @@ import { getEnumNames } from '@internals/shared'
 import { createPrinter, Diagnostics, type PrinterFactory } from '@kubb/kit'
 import * as factory from '../factory.ts'
 import type { PluginTs, ResolvedEnumOptions, ResolverTs } from '../types.ts'
-import { buildPropertyJSDocComments, enumTypeName, isInlineConstEnum } from '../utils.ts'
+import { buildPropertyJSDocComments, enumTypeName, findDiscriminantEnum, isInlineConstEnum } from '../utils.ts'
 
 const { isNonNullable } = factory
 
@@ -117,6 +117,44 @@ export type PrinterTsOptions = {
    * Custom handler map for node type overrides.
    */
   nodes?: PrinterTsNodes
+}
+
+/**
+ * Prints the discriminant member of a discriminated union intersection, such as `Cat & { petType: 'cat' }`, with enum
+ * members (`{ petType: PetType.cat }`) when a sibling declares that property as a TypeScript `enum`. A string literal
+ * intersected with an enum is `never`, an enum member is not.
+ *
+ * Returns `null` when {@link findDiscriminantEnum} finds no such discriminant.
+ */
+function printDiscriminantAsEnumMember({
+  member,
+  siblings,
+  options,
+}: {
+  member: ast.SchemaNode
+  siblings: ReadonlyArray<ast.SchemaNode>
+  options: PrinterTsOptions
+}): factory.TsNode | null {
+  const found = findDiscriminantEnum({ member, siblings, enumOptions: options.enum, enumSchemaNames: options.enumSchemaNames })
+  const refName = found && ast.ref.getName(found.enumRef)
+  if (!found || !refName) return null
+
+  const typeName = enumTypeName({ resolver: options.resolver, name: refName, enumOptions: options.enum, isEnum: true })
+  const type = factory.createUnionDeclaration({
+    nodes: found.keys.map((key) =>
+      factory.createEnumMemberTypeNode({ typeName, memberName: factory.enumMemberName({ key, typeName, keyCasing: options.enum.keyCasing }) }),
+    ),
+  })
+  if (!type) return null
+
+  return factory.createTypeLiteralNode([
+    factory.createPropertySignature({
+      questionToken: false,
+      name: found.property.name,
+      type,
+      readOnly: ast.ref.mergeSchema(found.property.schema)?.readOnly,
+    }),
+  ])
 }
 
 /**
@@ -325,7 +363,10 @@ export const printerTs = createPrinter<PrinterTsFactory>((options) => {
         return factory.createUnionDeclaration({ nodes: factory.buildMemberNodes(members, (member) => printNullable(member, this.transform)) })
       },
       intersection(node) {
-        return factory.createIntersectionDeclaration({ nodes: factory.buildMemberNodes(node.members, this.transform) })
+        const members = node.members ?? []
+        const print = (member: ast.SchemaNode) => printDiscriminantAsEnumMember({ member, siblings: members, options: this.options }) ?? this.transform(member)
+
+        return factory.createIntersectionDeclaration({ nodes: factory.buildMemberNodes(members, print) })
       },
       array(node) {
         const itemNodes = (node.items ?? []).map((item) => printNullable(item, this.transform)).filter(isNonNullable)
