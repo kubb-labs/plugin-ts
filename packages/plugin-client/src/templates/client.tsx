@@ -31,7 +31,7 @@ export function createClientTemplates<TFactory extends ContractClientFactory>({ 
             baseURL={ctx.options.baseURL}
             servers={ctx.meta.servers}
             auth={ctx.meta.auth}
-            runtime={ctx.options.importPath === undefined}
+            importPath={ctx.options.importPath}
           />
         )
       },

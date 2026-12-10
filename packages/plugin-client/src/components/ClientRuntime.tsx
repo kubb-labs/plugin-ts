@@ -36,7 +36,7 @@ export function ClientRuntime({
   baseURL,
   servers,
   auth,
-  runtime = true,
+  importPath,
 }: {
   nodes: Array<ast.OperationNode>
   root: string
@@ -44,11 +44,11 @@ export function ClientRuntime({
   baseURL?: string
   servers?: Array<ast.InputServer>
   auth?: Array<ast.AuthScheme>
-  /** `false` writes only `spec.ts`, with the `servers` and `securitySchemes` of this spec, because the runtime comes from `importPath`. */
-  runtime?: boolean
+  /** With `importPath` the runtime comes from that module, so only `spec.ts` is written, with the `servers` and `securitySchemes` of this spec. */
+  importPath?: string
 }): KubbReactNode {
   if (!templates) return null
-  if (!runtime) {
+  if (importPath !== undefined) {
     const specFooter = [buildServersExport(servers), buildSecuritySchemes(auth)].filter(Boolean).join('\n')
     return specFooter ? <File baseName="spec.ts" path={path.resolve(root, 'spec.ts')} footer={specFooter} /> : null
   }

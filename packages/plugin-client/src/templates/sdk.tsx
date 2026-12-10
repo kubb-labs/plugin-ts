@@ -196,7 +196,7 @@ export function createSdkTemplate<TFactory extends ContractClientFactory>({ temp
             baseURL={ctx.options.baseURL}
             servers={ctx.meta.servers}
             auth={ctx.meta.auth}
-            runtime={importPath === undefined}
+            importPath={importPath}
           />
           {files}
         </>
