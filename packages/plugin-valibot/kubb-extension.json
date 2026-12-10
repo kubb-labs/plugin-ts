@@ -22,7 +22,7 @@
     "valibot": "^1.2.0"
   },
   "compatibility": {
-    "kubb": ">=5.19.0",
+    "kubb": ">=5.27.1",
     "node": ">=22.22"
   },
   "options": [
