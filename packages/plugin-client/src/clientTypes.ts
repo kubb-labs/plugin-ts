@@ -73,13 +73,8 @@ export type ClientOptions = PluginOptions<Omit<ClientResolvedOptions, 'throwOnEr
    * runtime environment reads dynamic.
    */
   baseURL?: string
-  /** Module the generated operations import the client from, used verbatim. Kubb still writes the `.kubb/` runtime, which the module re-exports. */
+  /** Module the generated operations import the client from, used verbatim. Kubb then writes no `.kubb/` runtime, so point it at one that another config writes. */
   importPath?: string
-  /**
-   * Whether to write `.kubb/`. With `importPath` it is off, so configs share one client; `servers` and `securitySchemes` go to `spec.ts`.
-   * @default true, or false with `importPath`
-   */
-  runtime?: boolean
   /**
    * Default error behavior for generated operations and their client. Per-call `throwOnError`
    * takes precedence.
@@ -201,7 +196,6 @@ export type ClientResolvedOptions = {
    * Module the generated operations import the client runtime from, used verbatim. Unset, they import the bundled `.kubb/client.ts`.
    */
   importPath?: string
-  runtime: boolean
   throwOnErrorDefault: boolean
   validator: NonNullable<ClientOptions['validator']>
   auth: { mode: AuthMode }

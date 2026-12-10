@@ -30,7 +30,6 @@ const defaultOptions: PluginFetch['resolvedOptions'] = {
   override: [],
   group: null,
   baseURL: undefined,
-  runtime: true,
   throwOnErrorDefault: true,
   validator: false,
   auth: { mode: 'optional' },

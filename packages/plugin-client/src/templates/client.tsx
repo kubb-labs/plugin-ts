@@ -31,7 +31,7 @@ export function createClientTemplates<TFactory extends ContractClientFactory>({ 
             baseURL={ctx.options.baseURL}
             servers={ctx.meta.servers}
             auth={ctx.meta.auth}
-            runtime={ctx.options.runtime}
+            runtime={ctx.options.importPath === undefined}
           />
         )
       },
@@ -41,7 +41,7 @@ export function createClientTemplates<TFactory extends ContractClientFactory>({ 
       render(node, ctx) {
         if (!ast.http.isOperation(node)) return null
 
-        const { returnType, throwOnErrorDefault, importPath, runtime } = ctx.options
+        const { returnType, throwOnErrorDefault, importPath } = ctx.options
         const custom = templates === undefined
 
         const resolvedTypes = resolveOperationTypes()
@@ -54,7 +54,7 @@ export function createClientTemplates<TFactory extends ContractClientFactory>({ 
 
         // A custom client module is emitted verbatim, so `importPath` is used exactly as configured.
         // The default `.kubb/client.ts` is a file path and is made relative to the operation file.
-        const modules = resolveRuntimeModules({ root: ctx.root, file: file.path, importPath, runtime, custom })
+        const modules = resolveRuntimeModules({ root: ctx.root, file: file.path, importPath, custom })
         const stream = getStream(node)?.shape ?? null
 
         const clientValueImports = [

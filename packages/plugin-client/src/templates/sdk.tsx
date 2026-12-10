@@ -68,7 +68,7 @@ export function createSdkTemplate<TFactory extends ContractClientFactory>({ temp
   return defineTemplate<TFactory>({
     kind: ast.node.kinds.operations,
     render({ operations: nodes }, ctx) {
-      const { output, returnType, throwOnErrorDefault, sdk, runtime } = ctx.options
+      const { output, returnType, throwOnErrorDefault, sdk, importPath } = ctx.options
 
       if (!sdk) return null
 
@@ -90,8 +90,7 @@ export function createSdkTemplate<TFactory extends ContractClientFactory>({ temp
 
       const controllers = buildControllers(nodes, ctx, types)
       // `importPath` is written verbatim; the bundled runtime is made relative to each file.
-      const { importPath } = ctx.options
-      const modulesFor = (file: string) => resolveRuntimeModules({ root: ctx.root, file, importPath, runtime, custom: false })
+      const modulesFor = (file: string) => resolveRuntimeModules({ root: ctx.root, file, importPath, custom: false })
 
       const renderClassFile = ({ name: className, file, operations: ops }: Pick<SdkController, 'name' | 'file' | 'operations'>) => {
         const modules = modulesFor(file.path)
@@ -197,7 +196,7 @@ export function createSdkTemplate<TFactory extends ContractClientFactory>({ temp
             baseURL={ctx.options.baseURL}
             servers={ctx.meta.servers}
             auth={ctx.meta.auth}
-            runtime={runtime}
+            runtime={importPath === undefined}
           />
           {files}
         </>

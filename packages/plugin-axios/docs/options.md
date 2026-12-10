@@ -48,7 +48,7 @@ The module the generated operations import the client from, used verbatim. It mu
 | Type     | `string` |
 | Required | `false`  |
 
-Your module must export everything `.kubb/client.ts` exports. Kubb does not write it with `importPath`, so set [`runtime: true`](#runtime) to write it, then start from `export *` and replace only what you need. This one configures the client, narrows `throwOnError` to `true`, and uses its own error type:
+With `importPath`, Kubb writes no `.kubb/` runtime for that config, so point it at one that another config writes, or at a module that re-exports it. Your module must export everything `.kubb/client.ts` exports, so start from `export *` and replace only what you need. This one configures the client, narrows `throwOnError` to `true`, and uses its own error type:
 
 ::code-collapse{name="Custom client module with its own error type"}
 
@@ -83,28 +83,16 @@ export type ResponseErrorConfig<TError = unknown> = MyHttpError<TError>
 - Keep the type parameters of `Options`, and write the narrowed field as `ThrowOnError & true`. A plain `throwOnError?: true` does not compile in the generated functions.
 - `ResponseErrorConfig` and `RequestConfig` reach the query hooks only, and the error interceptor converts only thrown errors.
 
-To write the whole client yourself, with no `.kubb/` runtime, use [`@kubb/plugin-client`](https://kubb.dev/extensions/kubb-labs/plugin-client).
-
-### runtime
-
-Whether Kubb writes the `.kubb/` runtime. With `importPath` it is off, so configs that share one client module do not each write a copy. Set `true` on the one config whose `.kubb/` your module re-exports.
-
-|          |                                      |
-| -------- | ------------------------------------ |
-| Type     | `boolean`                            |
-| Required | `false`                              |
-| Default  | `true`, or `false` with `importPath` |
-
-The `servers` and `securitySchemes` of each spec differ, so they go to `spec.ts` in the output folder, and the operations import `securitySchemes` from there. Set `baseURL`, serializers, and media types in your module, because the `baseURL` option applies only to a written runtime. Your module must export everything the generated files import, and `toHeadersStandardSchema` when you use `validator`. `runtime: false` without `importPath` is an error.
+To share one client across several configs, leave `importPath` off one config so it writes `.kubb/`, and point the others at it. Each spec's `servers` and `securitySchemes` go to `spec.ts` in its output folder, so the operations still import their own `securitySchemes`. The `baseURL` option, serializers, and media types of a config with `importPath` do not apply, because they live in the runtime that the other config writes.
 
 ```typescript [kubb.config.ts]
-const shared = { importPath: '../../api/client' }
-
 export default defineConfig([
-  { input: './specs/pets.yaml', output: { path: './src/gen/pets' }, plugins: [pluginTs(), pluginAxios({ ...shared, runtime: true })] },
-  { input: './specs/store.yaml', output: { path: './src/gen/store' }, plugins: [pluginTs(), pluginAxios(shared)] },
+  { input: './specs/pets.yaml', output: { path: './src/gen/pets' }, plugins: [pluginTs(), pluginAxios()] },
+  { input: './specs/store.yaml', output: { path: './src/gen/store' }, plugins: [pluginTs(), pluginAxios({ importPath: '../../pets/.kubb/client' })] },
 ])
 ```
+
+To write the whole client yourself, with no `.kubb/` runtime, use [`@kubb/plugin-client`](https://kubb.dev/extensions/kubb-labs/plugin-client).
 
 ### throwOnErrorDefault
 

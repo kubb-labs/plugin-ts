@@ -1,7 +1,7 @@
 import { ast } from '@internals/ast'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { addMacro, addTemplate, Diagnostics, injectFile, Resolver, setResolver, useConfig } from '@kubb/kit'
+import { addMacro, addTemplate, injectFile, Resolver, setResolver, useConfig } from '@kubb/kit'
 import { pluginTsName } from '@kubb/plugin-ts'
 import { pluginValibotName, pluginZodName, resolveValidatorLibrary } from './builders/validatorLibrary.ts'
 import { createClientTemplates } from './templates/client.tsx'
@@ -24,7 +24,6 @@ export function resolveClientOptions(options: ClientOptions): ClientResolvedOpti
     override = [],
     baseURL,
     importPath,
-    runtime = importPath === undefined,
     throwOnErrorDefault = true,
     validator = false,
     auth,
@@ -42,7 +41,6 @@ export function resolveClientOptions(options: ClientOptions): ClientResolvedOpti
     group: group ?? null,
     baseURL,
     importPath,
-    runtime,
     throwOnErrorDefault,
     validator,
     auth: { mode: auth?.mode ?? 'optional' },
@@ -70,18 +68,8 @@ export function setupClient({ resolved, macros = [], client }: SetupClientOption
     addTemplate(template)
   }
 
-  if (!resolved.runtime) {
-    if (resolved.importPath === undefined) {
-      throw new Diagnostics.Error({
-        code: Diagnostics.code.invalidPluginOptions,
-        severity: 'error',
-        message: 'The `runtime: false` option needs `importPath`.',
-        help: 'Point `importPath` at the module that provides the client runtime, or remove `runtime: false` to let Kubb write `.kubb/`.',
-        location: { kind: 'config' },
-      })
-    }
-    return
-  }
+  // With `importPath` the runtime comes from the module it points at, so only the template writes `spec.ts`.
+  if (resolved.importPath !== undefined) return
 
   const root = path.resolve(config.root, config.output.path)
   const files = [
