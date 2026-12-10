@@ -119,6 +119,23 @@ export type PrinterTsOptions = {
   nodes?: PrinterTsNodes
 }
 
+// A user's `object` or `enum` handler prints the member itself, so the discriminant is only found without one.
+function findPrintableDiscriminant({
+  member,
+  siblings,
+  options,
+}: {
+  member: ast.SchemaNode
+  siblings: ReadonlyArray<ast.SchemaNode>
+  options: PrinterTsOptions
+}) {
+  if (options.nodes?.object || options.nodes?.enum) return undefined
+  const found = findDiscriminantEnum({ member, siblings, enumOptions: options.enum, enumSchemaNames: options.enumSchemaNames })
+  const refName = found && ast.ref.getName(found.enumRef)
+
+  return found && refName ? { ...found, refName } : undefined
+}
+
 /**
  * Prints the discriminant member of a discriminated union intersection, such as `Cat & { petType: 'cat' }`, with enum
  * members (`{ petType: PetType.cat }`) when a sibling declares that property as a TypeScript `enum`. A string literal
@@ -135,13 +152,10 @@ function printDiscriminantAsEnumMember({
   siblings: ReadonlyArray<ast.SchemaNode>
   options: PrinterTsOptions
 }): factory.TsNode | null {
-  // A user's `object` or `enum` handler prints the member itself.
-  if (options.nodes?.object || options.nodes?.enum) return null
-  const found = findDiscriminantEnum({ member, siblings, enumOptions: options.enum, enumSchemaNames: options.enumSchemaNames })
-  const refName = found && ast.ref.getName(found.enumRef)
-  if (!found || !refName) return null
+  const found = findPrintableDiscriminant({ member, siblings, options })
+  if (!found) return null
 
-  const typeName = enumTypeName({ resolver: options.resolver, name: refName, enumOptions: options.enum, isEnum: true })
+  const typeName = enumTypeName({ resolver: options.resolver, name: found.refName, enumOptions: options.enum, isEnum: true })
   const type = factory.createUnionDeclaration({
     nodes: found.keys.map((key) =>
       factory.createEnumMemberTypeNode({ typeName, memberName: factory.enumMemberName({ key, typeName, keyCasing: options.enum.keyCasing }) }),
