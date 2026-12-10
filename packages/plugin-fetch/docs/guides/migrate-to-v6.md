@@ -128,7 +128,7 @@ A key can be a pattern, such as `text/*`. See [Built-in media types](https://kub
 + let result: StreamResult<StreamPetsResponses, true, ServerSentEvent<PetEvent>>
 ```
 
-An operation whose only success type is JSON Lines returns a `StreamResult` with one parsed item per line, not a string. For stream responses with headers, see [Stream result types](https://kubb.dev/extensions/kubb-labs/plugin-fetch/guides/server-sent-events#stream-result-types).
+An operation whose only success type is JSON Lines returns a `StreamResult` with one parsed item per line, not a string. A stream response that declares headers now returns `StreamResultWithHeaders` (`UnwrappedStreamResultWithHeaders` with `returnType: 'data'`) instead of a plain `StreamResult`. See [Stream result types](https://kubb.dev/extensions/kubb-labs/plugin-fetch/guides/server-sent-events#stream-result-types).
 
 ## Behavior changes
 

@@ -144,4 +144,4 @@ client.setConfig({
 
 ### TRACE operations
 
-Kubb generates a call for a `trace` operation, but Ky rejects the `TRACE` method. Use `@kubb/plugin-axios` or a [custom transport](https://kubb.dev/extensions/kubb-labs/plugin-ky/guides/transport) for it.
+Kubb generates a call for a `trace` operation, but Ky sends through `fetch`, which rejects the `TRACE` method. Use `@kubb/plugin-axios` or a [custom transport](https://kubb.dev/extensions/kubb-labs/plugin-ky/guides/transport) for it.

@@ -1,6 +1,6 @@
 # MSW
 
-The MSW plugin generates a typed MSW request handler for each operation in your OpenAPI spec. Each handler returns the data you pass or Faker mock data.
+The MSW plugin generates a typed MSW request handler for each operation in your OpenAPI spec. Each handler returns the data you pass, the spec's response example, or Faker mock data.
 
 ## Setup
 

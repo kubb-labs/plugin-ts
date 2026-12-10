@@ -60,11 +60,12 @@ client.stream = async <TResponses, ThrowOnError extends boolean = true, TEvent =
 
 Your module needs these on top of the [contract](https://kubb.dev/extensions/kubb-labs/plugin-client/guides/write-your-client#check-the-contract):
 
-| Export                          | Kind         | Needed when                                                                                                                                                                                                                                             |
-| ------------------------------- | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `client.stream`, `StreamResult` | method, type | The spec has Server-Sent Events or JSON Lines operations.                                                                                                                                                                                               |
-| `StreamResultWithHeaders`       | type         | A stream declares response headers. It replaces `StreamResult`, and `UnwrappedStreamResultWithHeaders` replaces `UnwrappedStreamResult` with `returnType: 'data'`. A stream that types only the payload also imports `SuccessOf` and `ServerSentEvent`. |
-| `SuccessOf`, `TypedEvent`       | type         | A stream names each event (both) or streams JSON Lines (`SuccessOf`).                                                                                                                                                                                   |
+| Export                          | Kind         | Needed when                                                                                        |
+| ------------------------------- | ------------ | -------------------------------------------------------------------------------------------------- |
+| `client.stream`, `StreamResult` | method, type | The spec has Server-Sent Events or JSON Lines operations.                                          |
+| `SuccessOf`, `TypedEvent`       | type         | A stream names each event (`SuccessOf` and `TypedEvent`) or streams JSON Lines (`SuccessOf` only). |
+
+A custom client module gets no typed response headers, so a stream that declares headers imports the same result types as one that does not.
 
 ## Type each item
 

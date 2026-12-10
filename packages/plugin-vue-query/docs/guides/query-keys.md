@@ -4,7 +4,7 @@ See the query key each generated Vue Query composable uses, invalidate or read t
 
 ## The default query key
 
-For `invalidateQueries`, `getQueryData`, or `setQueryData`, take the key from the `<operation>QueryKey` helper in each composable file. It builds `[{ url, params }, query, body]`:
+For `invalidateQueries`, `getQueryData`, or `setQueryData`, take the key from the `<operation>QueryKey` helper in each composable file. The helper builds `[{ url, params }, query, body]`:
 
 ::code-group
 

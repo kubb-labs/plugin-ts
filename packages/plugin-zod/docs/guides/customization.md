@@ -112,7 +112,7 @@ pluginFetch({ validator: { request: 'zod', params: 'zod', response: 'zod' } })
 
 The formats `time`, `date`, and `date-time` use the `time`, `date`, and `datetime` handlers.
 
-Type the handlers as `PrinterZodNodes`, because the inline `printer.nodes` type also covers Zod Mini, which has no `direction`.
+Type the handlers as `PrinterZodNodes` so `this.options` gets the standard Zod printer options. The inline `printer.nodes` type is a union that also covers the Zod Mini handlers.
 
 ### Check the generated schemas
 
@@ -154,7 +154,7 @@ pluginZod({
     nodes: {
       bigint() {
         this.import(ast.factory.createImport({
-          name: ['myCodec'],
+          names: [{ name: 'myCodec' }],
           path: 'my-codec/zod',
         }))
         return 'myCodec.uint64()'

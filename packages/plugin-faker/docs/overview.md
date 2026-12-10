@@ -56,7 +56,7 @@ export function createPet<TData extends Partial<Pet> = object>(data?: TData) {
   return {
     ...defaultFakeData,
     ...(data || {}),
-  } as unknown as Omit<typeof defaultFakeData, keyof NoInfer<TData>> & NoInfer<TData>
+  } as Omit<typeof defaultFakeData, keyof NoInfer<TData>> & NoInfer<TData>
 }
 ```
 

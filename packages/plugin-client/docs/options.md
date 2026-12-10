@@ -107,7 +107,7 @@ Passes the response and error schemas of `@kubb/plugin-valibot`.
 :::
 
 :::field{name="{ request?, params?, response? }"}
-Opts in per slot, with one library, `'zod'` or `'valibot'`, for every slot. `request` passes the body schema, `params` the path, query, header, and cookie schemas, and `response` the response and error schemas. `params` also imports `toHeadersStandardSchema` from your module.
+Opts in per slot, with one library, `'zod'` or `'valibot'`, for every slot. `request` passes the body schema, `params` the path, query, header, and cookie schemas, and `response` the response and error schemas. With `params`, an operation that has header parameters also imports `toHeadersStandardSchema` from your module.
 :::
 
 ::

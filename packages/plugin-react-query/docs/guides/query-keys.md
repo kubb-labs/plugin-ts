@@ -4,7 +4,7 @@ See the query key each generated React Query hook uses, invalidate or read the c
 
 ## The default query key
 
-For `invalidateQueries`, `getQueryData`, or `setQueryData`, take the key from the `<operation>QueryKey` helper in each hook file. It builds `[{ url, params }, query, body]`:
+For `invalidateQueries`, `getQueryData`, or `setQueryData`, take the key from the `<operation>QueryKey` helper in each hook file. The helper builds `[{ url, params }, query, body]`:
 
 ::code-group
 

@@ -8,14 +8,14 @@ Build the client module that every generated function imports through `importPat
 
 Export the names the generated files import:
 
-| Export                                                   | Needed when                                      |
-| -------------------------------------------------------- | ------------------------------------------------ |
-| `client` function, `Options` type                        | Always.                                          |
-| `RequestResult` type                                     | `returnType` is `'plain'` (default) or `'full'`. |
-| `withUnwrap`, `resolveThrowOnError`, `Unwrappable`       | `returnType: 'full'`.                            |
-| `unwrapResult`, `resolveThrowOnError`, `UnwrappedResult` | `returnType: 'data'`.                            |
-| `toHeadersStandardSchema` function                       | `validator: { params: 'zod' }`.                  |
-| `RequestConfig`, `ResponseErrorConfig` types             | A query plugin calls the generated functions.    |
+| Export                                                   | Needed when                                                       |
+| -------------------------------------------------------- | ----------------------------------------------------------------- |
+| `client` function, `Options` type                        | Always.                                                           |
+| `RequestResult` type                                     | `returnType` is `'plain'` (default) or `'full'`.                  |
+| `withUnwrap`, `resolveThrowOnError`, `Unwrappable`       | `returnType: 'full'`.                                             |
+| `unwrapResult`, `resolveThrowOnError`, `UnwrappedResult` | `returnType: 'data'`.                                             |
+| `toHeadersStandardSchema` function                       | `validator.params` is set and an operation has header parameters. |
+| `RequestConfig`, `ResponseErrorConfig` types             | A query plugin calls the generated functions.                     |
 
 A generated function calls `client<TResponses, ThrowOnError>(config)`, which must return `Promise<RequestResult<TResponses, ThrowOnError>>`.
 
@@ -52,7 +52,10 @@ export function getPetById<ThrowOnError extends boolean = true>(
   return apiClient<GetPetByIdResponses, ThrowOnError>({
     method: 'GET',
     url: '/pet/{petId}',
-    security: [{ type: 'apiKey', name: 'api_key', in: 'header' }, { type: 'oauth2' }],
+    security: [
+      { type: 'apiKey', name: 'api_key', in: 'header' },
+      { type: 'oauth2', scopes: ['write:pets', 'read:pets'], flows: { implicit: { authorizationUrl: 'https://petstore3.swagger.io/oauth/authorize' } } },
+    ],
     ...config,
     throwOnError: config.throwOnError ?? true,
   })
@@ -179,7 +182,10 @@ Reuse the fetch, axios, and ky request pipeline and write only the transport:
 The plugin sends no credentials. Each call passes the operation's security requirements as `security`, and your client decides what to send:
 
 ```typescript
-security: [{ type: 'apiKey', name: 'api_key', in: 'header' }, { type: 'oauth2' }]
+security: [
+  { type: 'apiKey', name: 'api_key', in: 'header' },
+  { type: 'oauth2', scopes: ['write:pets', 'read:pets'], flows: { implicit: { authorizationUrl: 'https://petstore3.swagger.io/oauth/authorize' } } },
+]
 ```
 
 | Shape                                        | Meaning                                                                                             |

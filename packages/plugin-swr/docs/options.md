@@ -110,7 +110,7 @@ HTTP methods treated as queries. A method in neither this list nor `mutation.met
 
 #### query.importPath
 
-Module of the default `useSWR` import: `import useSWR from '<importPath>'`. A relative path resolves from the generated file.
+Module of the default `useSWR` import: `import useSWR from '<importPath>'`. Kubb writes the path as given, so a relative path resolves from the generated file.
 
 |          |          |
 | -------- | -------- |
@@ -172,7 +172,7 @@ HTTP methods treated as mutations. A method also in `query.methods` stays a quer
 
 #### mutation.importPath
 
-Module of the default `useSWRMutation` import: `import useSWRMutation from '<importPath>'`. A relative path resolves from the generated file.
+Module of the default `useSWRMutation` import: `import useSWRMutation from '<importPath>'`. Kubb writes the path as given, so a relative path resolves from the generated file.
 
 |          |                  |
 | -------- | ---------------- |
@@ -182,7 +182,7 @@ Module of the default `useSWRMutation` import: `import useSWRMutation from '<imp
 
 ### mutationKey
 
-Builds each mutation's SWR key, for matching keys in SWR's global `mutate`. It works like [`queryKey`](#querykey) with `variant: 'mutation'`. The default key is `[{ url }]`.
+Builds each mutation's SWR key, for matching keys in SWR's global `mutate`. The builder works like [`queryKey`](#querykey) with `variant: 'mutation'`. The default key is `[{ url }]`.
 
 |          |                                                        |
 | -------- | ------------------------------------------------------ |

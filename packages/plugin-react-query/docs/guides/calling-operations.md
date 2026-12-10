@@ -55,7 +55,7 @@ mutate({ path: { petId: 1 } })
 
 :::tabs-item{label="Infinite"}
 
-Only operations that declare `infinite.queryParam` get an infinite hook. [Infinite queries](https://kubb.dev/extensions/kubb-labs/plugin-react-query/guides/infinite-queries) covers `nextParam` and `initialPageParam`.
+Only operations with a query parameter named by `infinite.queryParam` get an infinite hook. [Infinite queries](https://kubb.dev/extensions/kubb-labs/plugin-react-query/guides/infinite-queries) covers `nextParam` and `initialPageParam`.
 
 ```typescript [kubb.config.ts]
 pluginReactQuery({

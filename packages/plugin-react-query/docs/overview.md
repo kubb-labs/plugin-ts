@@ -8,7 +8,7 @@ The React Query plugin generates TanStack Query `queryOptions` and `mutationOpti
 ## Setup
 
 - Add `@kubb/plugin-ts`, or `pluginZod({ inferred: 'codec' })` with `zod` v4 in the app.
-- Add one client plugin: `@kubb/plugin-fetch`, `@kubb/plugin-axios`, `@kubb/plugin-ky`, or `@kubb/plugin-client`. Leave `sdk` unset on it.
+- Add one client plugin: `@kubb/plugin-fetch`, `@kubb/plugin-axios`, `@kubb/plugin-ky`, or `@kubb/plugin-client`. Leave `sdk` unset on it, so it keeps the standalone functions the hooks call.
 - Install `@tanstack/react-query` 5.82 or a later v5 release in the app.
 - Set the base URL, auth, and `validator` on the client plugin. With `@kubb/plugin-client`, the base URL lives in your client module.
 
