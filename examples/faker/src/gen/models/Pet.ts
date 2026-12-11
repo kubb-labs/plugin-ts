@@ -32,7 +32,6 @@ export type Pet = (
     })
 ) & {
   /**
-   * @description
    * Format: `int64`
    * @example 10
    */

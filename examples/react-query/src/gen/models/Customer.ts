@@ -7,7 +7,6 @@ import type { Address } from './Address'
 
 export type Customer = {
   /**
-   * @description
    * Format: `int64`
    * @example 100000
    */

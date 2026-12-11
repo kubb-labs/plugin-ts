@@ -8,7 +8,6 @@ export type PetEvent = {
   type: PetEventTypeEnumKey
   pet: Pet
   /**
-   * @description
    * Format: `date-time`
    */
   timestamp?: string

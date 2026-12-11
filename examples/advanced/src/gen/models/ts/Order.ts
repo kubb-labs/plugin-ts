@@ -5,13 +5,11 @@ import type { OrderStatusEnumKey } from './OrderStatusEnum'
 
 export type Order = {
   /**
-   * @description
    * Format: `int64`
    * @example 10
    */
   id?: number
   /**
-   * @description
    * Format: `int64`
    * @example 198772
    */
@@ -25,7 +23,6 @@ export type Order = {
     type: string
   }
   /**
-   * @description
    * Format: `int32`
    * @example 7
    */
@@ -37,7 +34,6 @@ export type Order = {
    */
   type?: string
   /**
-   * @description
    * Format: `date-time`
    */
   shipDate?: string

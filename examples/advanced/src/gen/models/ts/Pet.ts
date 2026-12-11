@@ -4,7 +4,6 @@ import type { TagTag } from './tag/Tag'
 
 export type Pet = {
   /**
-   * @description
    * Format: `int64`
    * @example 10
    */
@@ -19,7 +18,6 @@ export type Pet = {
    */
   name: string
   /**
-   * @description
    * Format: `uri`
    * @maxLength 255
    */

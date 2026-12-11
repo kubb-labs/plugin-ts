@@ -9,7 +9,6 @@ import type { TagTag } from './tag/Tag'
 
 export type Pet = {
   /**
-   * @description
    * Format: `int64`
    * @example 10
    */
