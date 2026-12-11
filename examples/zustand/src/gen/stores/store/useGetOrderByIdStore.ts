@@ -21,22 +21,32 @@ export type GetOrderByIdStore = {
 
 /**
  * Zustand store for `GET /store/order/{orderId}`.
- * `run` calls the client, keeps the last result in `data` and the last failure in `error`.
+ * `run` calls the client and keeps the result in `data` or the failure in `error`.
+ * Only the latest call writes the state, and `reset` drops calls still in flight. Each caller still gets its own result.
  */
-export const useGetOrderByIdStore = create<GetOrderByIdStore>()((set) => ({
-  data: undefined,
-  error: undefined,
-  status: 'idle',
-  run: async (...args) => {
-    set({ status: 'loading', error: undefined })
-    try {
-      const data = await getOrderById(...args).unwrap()
-      set({ data, status: 'success' })
-      return data
-    } catch (error) {
-      set({ error, status: 'error' })
-      return undefined
-    }
-  },
-  reset: () => set({ data: undefined, error: undefined, status: 'idle' }),
-}))
+export const useGetOrderByIdStore = create<GetOrderByIdStore>()((set) => {
+  // Counts calls, so a call that finished after a newer one or after `reset` leaves the state alone.
+  let latest = 0
+
+  return {
+    data: undefined,
+    error: undefined,
+    status: 'idle',
+    run: async (...args) => {
+      const id = ++latest
+      set({ status: 'loading', error: undefined })
+      try {
+        const data = await getOrderById(...args).unwrap()
+        if (id === latest) set({ data, status: 'success' })
+        return data
+      } catch (error) {
+        if (id === latest) set({ error, status: 'error' })
+        return undefined
+      }
+    },
+    reset: () => {
+      latest++
+      set({ data: undefined, error: undefined, status: 'idle' })
+    },
+  }
+})

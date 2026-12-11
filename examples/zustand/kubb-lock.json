@@ -220,92 +220,92 @@
       "output": "2b2d7b49dea9ab34ef2b3402b450da5c06d0719c8d898d3e766a5f7959554160"
     },
     "src/gen/stores/pet/useAddPetStore.ts": {
-      "source": "11a9f700203d8fed011595d39331dce6a5ddbd0f8d10bc7907fb3a2e9443af15",
-      "output": "8db0154d441b53a24e901c91449d08f51583d91a28c23f485cac89711929af1c"
+      "source": "0b3010eaf0fd5a2ff77034da6f088c21e4f1de8427b669dc14de0f3cc6c35b07",
+      "output": "39bd132585391ef64826ebf26e212ccfd29bae18a9a44e7674aea39f2ad32d2d"
     },
     "src/gen/stores/pet/useDeletePetStore.ts": {
-      "source": "fe09b2c140e1f2861b8d2e243922055dab4cb701dc1cafec73795be1e2b40981",
-      "output": "12b6459a433f17ea8d28c1c3279b264317728faa4024620414f5f15d46a59cac"
+      "source": "c2df6a699619860c84c6c965559fd62b507af0af2d4842e45cb0a2e0838dd6d5",
+      "output": "86553131b64086f65c6a7f7e40d316c2853b4adbc23a132b8878fc8a5ae3a3fe"
     },
     "src/gen/stores/pet/useFindPetsByStatusStore.ts": {
-      "source": "194ce78c29679ff0c3719d9dfee8c6bcb391400b215e4179c4d138ba0a1041c5",
-      "output": "194714bf546eb9198761998f3d37a90db88ce29a45104f5c251a3add5d3cbfc3"
+      "source": "9d0cd4974a1941373874db4ea0f13ffc5d58e56cfb825ea9660bf826f4b5f0a0",
+      "output": "566e37d940e49f7681a415e8a9cf6c3402a3cddf0518022ec8cf466b65dd5f85"
     },
     "src/gen/stores/pet/useFindPetsByTagsStore.ts": {
-      "source": "e14dd8e29d6371ca827a1b14908321c8c11746f4b2914ae32e76828dbf7a55b0",
-      "output": "2ca3e01bf3ce376fc148a6423701e76e8c4a3f8e7b738966b260b1994ec1d0bc"
+      "source": "523cc598f143fe112ef5102c2133f990a50952e4e13c89299d8fa691f6219024",
+      "output": "10f50d519384a0a61fa5b7f75e0a0f7ab0d8be79860112e3bf0e6b8cedc21c64"
     },
     "src/gen/stores/pet/useGetPetByIdStore.ts": {
-      "source": "67b994c44c62e1f2debc8f1c5b118039d4a01aa5421589c14df3743a31a675b1",
-      "output": "6a1300afe5c7499435392a81e89717a599cf4fbb4e98d5f5680169029093e344"
+      "source": "8654f401df836f380c24cf38b258892fa5bd431a061e508a072cddfe4bb07cf8",
+      "output": "df17a5f14fda3fd3a1fe18447fb487833dbabbf385b4feddfd215f4f33bc4841"
     },
     "src/gen/stores/pet/useUpdatePetStore.ts": {
-      "source": "1bda60dfdb49fd81e63fd48264eeaeffebc2dea797c6fde84ba589337f7e9f00",
-      "output": "c5d0d8f165a327fd9a29abdb70a37effce8b265df5149fcdae0ea579792f2722"
+      "source": "a763e5f77f078e56a11aac5243cbb6d3d0798a00ed0d967a838b7bee1fff8f20",
+      "output": "3c1552177e878081a16f14cd3e18477dc9b3a87e800d8f76cc26fbf474c5933c"
     },
     "src/gen/stores/pet/useUpdatePetWithFormStore.ts": {
-      "source": "8550a349e5c64b477e678f9c255b1be7550b6055335259f46b1de55ccdc6c6fb",
-      "output": "8dfd96ed33120680eaf0101baba912fee79b9d173afe36b8063441ebbe0827fa"
+      "source": "0dc0fc8962b928b9f7fde6ec8beddd50094baa2ba98fb8f72290a11cdb714f49",
+      "output": "613211a7e0fa4d266cd01fe51a39cf966f394d409ca0051f3e6e6d24b90a37e0"
     },
     "src/gen/stores/pet/useUploadFileStore.ts": {
-      "source": "53482c5b98e1ca4b19436b08efaf1156bc3c30d25546c2350086f27d54677d1c",
-      "output": "3d491b7102f21ea7001fd1097c157258e6b7884a23b313d41a0154061b7831e4"
+      "source": "666aa04860a2234e8fb6d99edd5dd6acc4f9f4d3061c48773af034666b2d62f5",
+      "output": "a5eb292af40653a3715bf2dfb846970a7e59979bdb6dc3415d45209b63232029"
     },
     "src/gen/stores/store/index.ts": {
       "source": "4dac2e1ce9761e2463d5bbddf53308b61135d8685c3a95156adb9479c238d6b0",
       "output": "ac9c3f70f96c3e4683ba216327b7ac16a41a7dc9d4159778453e1d2ff9d6f97f"
     },
     "src/gen/stores/store/useDeleteOrderStore.ts": {
-      "source": "8ba43af20667aec02cfb2c56173408976a1ad3a153e9b5b554ea748d1b06e2ae",
-      "output": "b88b2649169400790c815ecb0b02aa15a12d17f1a46e0d46c4dc18c2f252e49d"
+      "source": "44c3472e05a2fccf50faf1a4377d1a8930853fa7950bf7f6b78e9be3e825fa56",
+      "output": "e18a013d7c0ffac109932fa680383dd11e8fb450b6893534bbdcb2adc1be89c4"
     },
     "src/gen/stores/store/useGetInventoryStore.ts": {
-      "source": "6243ded9940876ab7e96b2a2dd60a96233a9ab5859d91ddad318f19b385abffe",
-      "output": "efdc32d8053642554a58c57f797f2b247efa1852998fb44c8e97eff2b37e0558"
+      "source": "a5db8b71f76f5e3fa591396080c2cba656d7b8f66ed718f5339cd3fbcd46a0c3",
+      "output": "a9523533bcb4158c0c4f24af6c5cf1fa5a5455b8ed4717b4dad5fc2d7b8bf067"
     },
     "src/gen/stores/store/useGetOrderByIdStore.ts": {
-      "source": "4341ea0a5ca2047cb7fc43077cfe99cf9e3a80bf260b27b3ed966247b8610304",
-      "output": "3aea2838ecdfc3f60e5e2dcf2da82de63cad6d88ac6a6ad3439a7ee8e8abf3f1"
+      "source": "431a7afc43c83e8ce17cd83a4cfdeed9a8c458277fd4730b9d5bd5b9f026b0d3",
+      "output": "3a2899b18e27422673708788eacc2649417d77a55dc7fccf2c18870854e495a5"
     },
     "src/gen/stores/store/usePlaceOrderPatchStore.ts": {
-      "source": "62f35e2997337394ed13485594036eb6ae1f4e4e57a7d67de662e365d88e6a09",
-      "output": "a2726ebd5a4faf39e003fa0b3bc59f8c31fe9d96ed6b9b48241f667ad9d0025e"
+      "source": "c4652a296b9025dfa39c37eb8062eaf28a5c3b36ba17beb4615ece92e16ef558",
+      "output": "aae68dde8d48c88bab481c42e9c65df132372c6798ff6e1d74e2dc2a25a001a3"
     },
     "src/gen/stores/store/usePlaceOrderStore.ts": {
-      "source": "ee910c41ca9bc7db4afb8f86e3f381f6851b12e5cd595d1bcb4f449dd1ffb627",
-      "output": "273366aa258faa9d394ab798364dee6b10a7f78c377f1cce87237e66c1c569b2"
+      "source": "4c064032bc83804fa405b9ba59e12c6cdec078a7e8e9e3b986db1ec6a88cbf47",
+      "output": "8dd8242e67b8e5cb05bf4fee152cebffc4938a9cb8834ccf3960eb4933c7482f"
     },
     "src/gen/stores/user/index.ts": {
       "source": "8ddecea592f7b9a598827752d70008bf13de81659245f7f794e3ed8a6b1a5cb5",
       "output": "39f89981934ccd41f3ab2210f09b4262d1a7c55f9ac8d95a5ef9d74005d505ec"
     },
     "src/gen/stores/user/useCreateUserStore.ts": {
-      "source": "9298ac809cb66d72b3494d4c787cda36dc91b4dae2c1a83e2139fa2a6e670bf0",
-      "output": "92f10b39df78bb6e64ed8dd1b1ea81775bab7765ff4a392c232494d97da36355"
+      "source": "1d175788466d0ecf294ec8c1a418837e04857840903b6bfc3bbca026f27bc891",
+      "output": "12257eee8f9a5d5d15419a18f2f334b5794bbea67139f78d8c23e0278acd72c7"
     },
     "src/gen/stores/user/useCreateUsersWithListInputStore.ts": {
-      "source": "f9914ae24794b66ff185b88abb78143b6252825316a8060530389053d6d0898b",
-      "output": "981f0d98b477a8c9190fb70762ee18a91b12c2bae5d38386501b63e765c01631"
+      "source": "dd1e8327c65caf1128eae192534afc266923b8610cdea79fa67496f6e55fd31e",
+      "output": "ec59cc8b6e03a826dfd6a3883401e7fb6ba2883c67e6fd718ac64c37ee22c5a0"
     },
     "src/gen/stores/user/useDeleteUserStore.ts": {
-      "source": "45762703a22bfda13af59cd6569b8c7060b6785d86aa61709ff822f1b78c85f3",
-      "output": "7b0a831f89cf1feea79bb7d9c5fb5c1b3f50dd2c2ccb518aaf8db65586774c9f"
+      "source": "62017cfdc6749c87bc44fd81a4654c1918566d4140380e799e879cf51c2d2c13",
+      "output": "678445335a0bb62ffb8263f69a9d98ba45cdc6854ee5071ef9ed286f64a95c91"
     },
     "src/gen/stores/user/useGetUserByNameStore.ts": {
-      "source": "4b5c3b5f88ba4c51017ad34369bdcbc373a509866d53bd4f83985a3ace09a252",
-      "output": "72305a45b875d843fbd44b1fa963704e5143ed83430325067ca86dd2ff2e1bce"
+      "source": "bb7597dd52708b621c85a291692938a91b8890eaa9d4970b62d4342ce84829df",
+      "output": "269919c1674d9d61db6621f4e67e29da78a7712f99b90a342d577e23f7271e66"
     },
     "src/gen/stores/user/useLoginUserStore.ts": {
-      "source": "3b98ffdc440989d33c7ad28652c8a37a2230eb505a49022baa848369eb2ff8d7",
-      "output": "3f8b296d31b34ad830648fda4a66912ac6733f76242fff82e43df8547b1bb8a1"
+      "source": "96180772d7cbe18d2aaa8bc9353ab5d3fa1572beb35081e28a541754dced7b5a",
+      "output": "d2455cca6d0b0c7628dbe46ad3708e985548d6638410350c8c49dbf7450dc4f6"
     },
     "src/gen/stores/user/useLogoutUserStore.ts": {
-      "source": "6eba764238f9fc7b1cc419d47c6977ff1ef785283ec7e7beeaf44b306e1d11e5",
-      "output": "07b9563ef38d1164966376d79a4a5fbe2e65e4a3ffe1551e2c4a63254d97e268"
+      "source": "48368f61405534ebe3cb8a64ce795cde676639c1399fc81e0e48a1b2419fe38a",
+      "output": "7270fa72cf235c1836e560ef963572514c525a266939b599dc81987883dfede7"
     },
     "src/gen/stores/user/useUpdateUserStore.ts": {
-      "source": "3c4eb2652254f1b441dcb6d0c1137dbfe42c6f0fc075d2e2a9eb9fda76e7515f",
-      "output": "4ec62c2e2ae2cfcedccde19042ce52c52d66ebf70c27b0bdd8a92a041a4d07e3"
+      "source": "38debeec7280553592cd62ab72aad51b9d53005b6b0a9f58106d69294c1243c9",
+      "output": "a0f2d6eb8fba13b06800a694bd4ca65884a25e4b2084a2f6ee2f9963c5b04c7f"
     }
   }
 }
