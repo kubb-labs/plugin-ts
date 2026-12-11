@@ -188,6 +188,11 @@ function isEmpty(response: Response, method: string): boolean {
   return [204, 205, 304].includes(response.status) || method === 'HEAD' || !response.body || response.headers.get('Content-Length') === '0'
 }
 
+// Leaves out the keys set to `undefined`, so a child inherits them from its base instead of hiding them for good.
+function withoutUndefined<T extends object>(config: T): T {
+  return Object.fromEntries(Object.entries(config).filter(([, value]) => value !== undefined)) as T
+}
+
 function mergeConfig<T extends { headers?: HeadersInit | Headers; mediaTypes?: MediaTypes; serializer?: Serializers }>(config: T, next: T): T {
   return {
     ...config,
@@ -420,7 +425,9 @@ class Client<TRequest = NativeRequest, TResponse = NativeResponse> {
   }
 
   setConfig(next: ClientConfig<TRequest, TResponse>): ClientConfig<TRequest, TResponse> {
-    this.#config = mergeConfig(this.#config, next)
+    const config = mergeConfig(this.#config, next)
+    this.#config = this.#base ? withoutUndefined(config) : config
+
     return this.getConfig()
   }
 
@@ -441,8 +448,8 @@ class Client<TRequest = NativeRequest, TResponse = NativeResponse> {
   }
 
   extend(next: ClientConfig<TRequest, TResponse> = {}): ClientInstance<TRequest, TResponse> {
-    // A key set to `undefined` would hide the base's value for good, so the child leaves it out and inherits it.
-    const overrides = Object.fromEntries(Object.entries(next).filter(([, value]) => value !== undefined)) as ClientConfig<TRequest, TResponse>
+    // `mergeConfig` copies `headers`, `mediaTypes`, and `serializer`, so later changes to the caller's objects do not reach the child.
+    const overrides = withoutUndefined(mergeConfig({}, next))
 
     return toClientInstance(
       new Client({ defaultTransport: this.#defaultTransport, base: { interceptors: this.#run, getConfig: () => this.getConfig() }, ...overrides }),

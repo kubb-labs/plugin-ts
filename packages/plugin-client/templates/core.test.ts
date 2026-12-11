@@ -1190,6 +1190,24 @@ describe('createClientCore', () => {
     expect(child.getConfig()).toMatchObject({ baseURL: 'https://api.test', headers: { 'X-Child': '1' } })
   })
 
+  test('setConfig on a child with a key set to undefined inherits that key again', () => {
+    const { client } = createClient()
+    const child = client.extend({ baseURL: 'https://child.test' })
+    child.setConfig({ baseURL: undefined })
+    client.setConfig({ baseURL: 'https://api.test' })
+
+    expect(child.getConfig().baseURL).toBe('https://api.test')
+  })
+
+  test('extend copies the headers it gets, so later changes to that object do not reach the child', () => {
+    const { client } = createClient()
+    const headers = { 'X-Tenant': 'a' }
+    const child = client.extend({ headers })
+    headers['X-Tenant'] = 'b'
+
+    expect(child.getConfig().headers).toStrictEqual({ 'X-Tenant': 'a' })
+  })
+
   test('createClient on a child copies the merged config', () => {
     const { client } = createClient()
     client.setConfig({ baseURL: 'https://api.test' })
