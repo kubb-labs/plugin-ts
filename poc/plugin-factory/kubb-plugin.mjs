@@ -90,7 +90,8 @@ function load(file) {
   for (const [key, value, ...parents] of paths) {
     if (typeof value !== 'string' || parents.some((parent) => typeof parent !== 'string')) continue
     try {
-      inside(repoRoot, path.join(...parents, value))
+      // Resolve each level against the one before, as `verify` does, so an absolute path is not read as a child.
+      ;[...parents, value].reduce((base, part) => inside(base, part), repoRoot)
     } catch {
       errors.push(`\`${key}\` leaves the repository: ${value}`)
     }
