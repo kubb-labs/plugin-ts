@@ -6,13 +6,5 @@
 import * as z from 'zod/mini'
 import { SUVSchema } from './SUVSchema'
 import { sedanSchema } from './sedanSchema'
-import { typeEnumSchema } from './typeEnumSchema'
 
-export const carSchema = z.discriminatedUnion('type', [
-  z.extend(sedanSchema, {
-    type: typeEnumSchema,
-  }),
-  z.extend(SUVSchema, {
-    type: typeEnumSchema,
-  }),
-])
+export const carSchema = z.discriminatedUnion('type', [sedanSchema, SUVSchema])

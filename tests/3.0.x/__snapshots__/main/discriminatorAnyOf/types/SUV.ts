@@ -3,11 +3,11 @@
 * Do not edit manually.
 */
 
-import type { TypeEnumKey } from './TypeEnum'
+import type { SUVTypeEnumKey } from './SUVTypeEnum'
 import type { Vehicle } from './Vehicle'
 
 export type SUV = Vehicle & {
-  type?: TypeEnumKey;
+  type?: SUVTypeEnumKey;
   /**
    * @description Can handle offroad terrain
    */
