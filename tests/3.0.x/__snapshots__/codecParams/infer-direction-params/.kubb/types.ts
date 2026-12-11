@@ -579,11 +579,10 @@ export type ClientInstance<TRequest = NativeRequest, TResponse = NativeResponse>
    */
   createClient: (config?: ClientConfig<TRequest, TResponse>) => ClientInstance<TRequest, TResponse>
   /**
-   * A child client that runs this client's interceptors before its own. It reads this client's current config on each
-   * request and merges its own `config` over it, so a later `setConfig` on this client reaches the child.
-   * The child's `setConfig` changes only the child. A key set to `undefined`, here or in the child's `setConfig`, is left
-   * out, so the child inherits it. The child's `getConfig` returns a new merged object on each call, so change the child
-   * with `setConfig`, not through that object. Use `createClient` for a copy that does not follow this client.
+   * A child client that runs this client's interceptors before its own. On each request it merges its own `config` over
+   * this client's current config, so a later `setConfig` here reaches the child. The child's `setConfig` changes only the
+   * child, and a key set to `undefined` falls back to this client. The child's `getConfig` returns a new object on each
+   * call, so change the child through `setConfig`. Use `createClient` for a copy that does not follow this client.
    */
   extend: (config?: ClientConfig<TRequest, TResponse>) => ClientInstance<TRequest, TResponse>
 }
