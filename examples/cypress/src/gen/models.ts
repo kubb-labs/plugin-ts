@@ -21,25 +21,21 @@ export type OrderHttpStatusEnumKey = (typeof orderHttpStatusEnum)[keyof typeof o
 
 export type Order = {
   /**
-   * @description
    * Format: `int64`
    * @example 10
    */
   id?: bigint
   /**
-   * @description
    * Format: `int64`
    * @example 198772
    */
   petId?: bigint
   /**
-   * @description
    * Format: `int32`
    * @example 7
    */
   quantity?: number
   /**
-   * @description
    * Format: `date-time`
    */
   shipDate?: string
@@ -58,7 +54,6 @@ export type Order = {
 
 export type Category = {
   /**
-   * @description
    * Format: `int64`
    * @example 1
    */
@@ -71,7 +66,6 @@ export type Category = {
 
 export type Tag = {
   /**
-   * @description
    * Format: `int64`
    */
   id?: bigint
@@ -88,7 +82,6 @@ export type PetStatusEnumKey = (typeof petStatusEnum)[keyof typeof petStatusEnum
 
 export type Pet = {
   /**
-   * @description
    * Format: `int64`
    * @example 10
    */
@@ -116,7 +109,6 @@ export type AddPetRequestStatusEnumKey = (typeof addPetRequestStatusEnum)[keyof 
 
 export type AddPetRequest = {
   /**
-   * @description
    * Format: `int64`
    * @example 10
    */
@@ -136,7 +128,6 @@ export type AddPetRequest = {
 
 export type ApiResponse = {
   /**
-   * @description
    * Format: `int32`
    */
   code?: number
@@ -146,7 +137,6 @@ export type ApiResponse = {
 
 export type PetNotFound = {
   /**
-   * @description
    * Format: `int32`
    */
   code?: number
@@ -245,7 +235,6 @@ export type AddPetStatus200 = AddPetStatus200Json | AddPetStatus200Xml
 
 export type AddPetStatus405 = {
   /**
-   * @description
    * Format: `int32`
    */
   code?: number

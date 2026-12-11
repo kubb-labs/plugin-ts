@@ -44,13 +44,11 @@ export type DeletePetStatus200Enum = 'TYPE1' | 'TYPE2' | 'TYPE3'
 
 export type Order = {
   /**
-   * @description
    * Format: `int64`
    * @example 10
    */
   id?: bigint | undefined
   /**
-   * @description
    * Format: `int64`
    * @example 198772
    */
@@ -66,13 +64,11 @@ export type Order = {
       }
     | undefined
   /**
-   * @description
    * Format: `int32`
    * @example 7
    */
   quantity?: number | undefined
   /**
-   * @description
    * Format: `date-time`
    */
   shipDate?: string | undefined
@@ -107,7 +103,6 @@ export type Address = {
 
 export type Customer = {
   /**
-   * @description
    * Format: `int64`
    * @example 100000
    */
@@ -140,7 +135,6 @@ export type UnhappyCustomer = Customer & {
 
 export type Category = {
   /**
-   * @description
    * Format: `int64`
    * @example 1
    */
@@ -153,7 +147,6 @@ export type Category = {
 
 export type Tag = {
   /**
-   * @description
    * Format: `int64`
    */
   id?: bigint | undefined
@@ -185,7 +178,6 @@ export type Pet = (
     })
 ) & {
   /**
-   * @description
    * Format: `int64`
    * @example 10
    */
@@ -212,7 +204,6 @@ export type FullAddress = Address & {
 
 export type AddPetRequest = {
   /**
-   * @description
    * Format: `int64`
    * @example 10
    */
@@ -232,7 +223,6 @@ export type AddPetRequest = {
 
 export type ApiResponse = {
   /**
-   * @description
    * Format: `int32`
    */
   code?: number | undefined
@@ -258,7 +248,6 @@ export type PaymentError = {
 
 export type PetNotFound = {
   /**
-   * @description
    * Format: `int32`
    */
   code?: number | undefined
@@ -360,7 +349,6 @@ export type AddPetStatus200 = AddPetStatus200Json | AddPetStatus200Xml
 
 export type AddPetStatus405 = {
   /**
-   * @description
    * Format: `int32`
    */
   code?: number | undefined
@@ -665,7 +653,6 @@ export type UploadFileQuery = {
 export type UploadFileStatus200 = ApiResponse
 
 /**
- * @description
  * Format: `binary`
  */
 export type UploadFileBody = Blob | undefined

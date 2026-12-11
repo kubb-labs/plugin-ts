@@ -188,6 +188,54 @@ describe('buildPropertyJSDocComments', () => {
     expect(comments).toContain('Format: `uuid`')
   })
 
+  it('emits the format line without an empty @description when there is no description', () => {
+    const schema = ast.factory.createSchema({ type: 'string', format: 'uuid' })
+
+    expect(buildPropertyJSDocComments(schema)).toStrictEqual(['Format: `uuid`'])
+  })
+
+  it('names the referenced schema in @contentSchema', () => {
+    const schema = ast.factory.createSchema({
+      type: 'string',
+      content: { mediaType: 'application/json', schema: ast.factory.createSchema({ type: 'ref', name: 'Cat', ref: '#/components/schemas/Cat' }) },
+    })
+
+    expect(buildPropertyJSDocComments(schema)).toStrictEqual(['@contentSchema Cat'])
+  })
+
+  it('describes an inline @contentSchema by its description or type', () => {
+    const described = ast.factory.createSchema({
+      type: 'string',
+      content: { mediaType: 'application/json', schema: ast.factory.createSchema({ type: 'object', description: 'A cat record' }) },
+    })
+    const plain = ast.factory.createSchema({
+      type: 'string',
+      content: { mediaType: 'application/json', schema: ast.factory.createSchema({ type: 'object' }) },
+    })
+
+    expect(buildPropertyJSDocComments(described)).toContain('@contentSchema A cat record')
+    expect(buildPropertyJSDocComments(plain)).toStrictEqual(['@contentSchema object schema'])
+  })
+
+  it('emits @contentSchema for an encoded JSON string', () => {
+    const schema = ast.factory.createSchema({
+      type: 'string',
+      content: {
+        mediaType: 'application/json',
+        encoding: 'base64',
+        schema: ast.factory.createSchema({ type: 'ref', name: 'Cat', ref: '#/components/schemas/Cat' }),
+      },
+    })
+
+    expect(buildPropertyJSDocComments(schema)).toStrictEqual(['@contentSchema Cat'])
+  })
+
+  it('emits no @contentSchema for a string without a content schema', () => {
+    const schema = ast.factory.createSchema({ type: 'string', content: { mediaType: 'text/plain' } })
+
+    expect(buildPropertyJSDocComments(schema)).toStrictEqual([])
+  })
+
   it('does not emit @description when neither description nor format exist', () => {
     const schema = ast.factory.createSchema({ type: 'string' })
     const comments = buildPropertyJSDocComments(schema)

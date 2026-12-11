@@ -22,6 +22,7 @@ export type Payment = {
   labels?: Array<string>
   /**
    * @description The error of the last failed attempt, as a JSON document
+   * @contentSchema PaymentError
    */
   lastError?: string
   signature?: string

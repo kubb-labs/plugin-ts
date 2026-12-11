@@ -5,13 +5,11 @@
 
 export type Item = {
   /**
-   * @description
    * Format: `int64`
    */
   id: bigint;
   name: string;
   /**
-   * @description
    * Format: `int32`
    */
   count?: number;

@@ -200,20 +200,20 @@
       "output": "d0a383582e1891d7ef87299bb39d3078a43a04b3a9fba9604cd8304b90f5882c"
     },
     "src/gen/models/ts/AddPetRequest.ts": {
-      "source": "88c452f4ca882173a20cf922febd9ec4538429d02144987340678a30a884d4f9",
-      "output": "6f3c8c33ffb669e670e9003f09b31f69f7a2de7be6af73d835418230fc0dea97"
+      "source": "325bdccde7f9106a966df214e564ecf64ba6c7a6979eeac474aa650ec5284aba",
+      "output": "73a1b33a4f611f89aa1f06608921d4147d7f785a5ac82b43fd29876ff253e1ac"
     },
     "src/gen/models/ts/AddPetRequestStatusEnum.ts": {
       "source": "84671134e6f0089a588d5cf62edbe1d4095051a6f9ee76f1b354f11713c479b6",
       "output": "798999236ad2d2119c05639896cf0e053aa02fd444b5a98d46d0939e416dbf2f"
     },
     "src/gen/models/ts/ApiResponse.ts": {
-      "source": "e2496d7f4c20e81090f9219d96b6e2a33150aeab5840f7a1da78e447d6ef387f",
-      "output": "d3e0f95f2888328a2814073e4a55f933ef10c84fdea238adb93d3e15a35000f2"
+      "source": "1fd028ae9dc6610ee342ba551cb914281f8eded7cf3e97b281a48de4103344ca",
+      "output": "2bc41c76058ec6cb04259c04a385c15c81f8b5cd0d263806ddad164c840a4e1f"
     },
     "src/gen/models/ts/Category.ts": {
-      "source": "4df7568700bdf730dedea55cf4f0de1aaa447c736a81b620ef71bc41ee5b52b1",
-      "output": "f278725c6469c22ad08dbac9664c2a375ad1415311d2469357912b4eb021d155"
+      "source": "7b1bdb628381959a31e96116c89e6e6a3b2ae5d647a99cdbe58c3b62081ef904",
+      "output": "773bf4b19ccc6869edf4e8e428112577f3c6fdd35b6776b37de6ab4d44f575f3"
     },
     "src/gen/models/ts/CreatePetsXEXAMPLEEnum.ts": {
       "source": "465f22d341d95fc99cf000faf941edeeba8c039f44caf7e4d4132e3048c9415e",
@@ -224,8 +224,8 @@
       "output": "2fb420944f1801e791e36e19ff073ae6905762776b555b68f4cf77b00d231f64"
     },
     "src/gen/models/ts/Order.ts": {
-      "source": "74b627dc5857b099c870f684ef81414180081a5cf2efcaf2d6a53cf2f7e5ee41",
-      "output": "6e3ea4e09f0cc0fdf4e3cd4fb0eb18effce2ce70b5b240be247888968cdb78c3"
+      "source": "497570b96eb430cc3d1d0e71e89fddd0a098c5944d576ed0199765ce8aeacd62",
+      "output": "06c0a4366ad2123506910864b97d98489c2ca5219b59bcdfe06f5535b2d13a00"
     },
     "src/gen/models/ts/OrderHttpStatusEnum.ts": {
       "source": "3127e66a9347925301f4b7dd3fef2a65ef3f7ce16a592e16572daefd279af18f",
@@ -240,12 +240,12 @@
       "output": "d49af17e202d2f67c1185b9ffa6256d06b1d2caeac0dd3adf5580e871955654c"
     },
     "src/gen/models/ts/Pet.ts": {
-      "source": "547664708bcf930e9c8e75290231885f51a767cf1cfaf2b95669093f743cc923",
-      "output": "8287940530bccb11c81fb3fe883ddaf2611612df70b47802dfd9b32606cb479c"
+      "source": "c40d595151cff927d5fcad89a32a019ab778143e4c70c276e6a260b4a6b61c62",
+      "output": "07bbfcf26b542066230b0277ee3e4bae313cbba4ece3c38a68ac90109ac37f90"
     },
     "src/gen/models/ts/PetNotFound.ts": {
-      "source": "23eca21c9e337279edbc59d1b793286f6047585b06d64f88624549a1b168819a",
-      "output": "097a857572d7287069034e9cf364385f69b76d21cc9098b098dbe6548f833066"
+      "source": "6da311d23c53f6f5a921cc8fdbadb53f23d73aae12f7357de021f77e08d563d1",
+      "output": "9bb61cdb833ee936075e103b54646555cffd3b1381d1423d8c51639fc78addca"
     },
     "src/gen/models/ts/PetStatusEnum.ts": {
       "source": "4d50755e79db6b1867a9fcf7d2018c3317a08eadcaef7c5463b6175feb9e82a7",
@@ -256,8 +256,8 @@
       "output": "309b2b879981f450e7d18e03ef5835e0233c724aa7237151bcf4366976a4a5ed"
     },
     "src/gen/models/ts/tag/Tag.ts": {
-      "source": "740b29ad46b494106fd984b2f2744b987a4730581802d795c221aa526dcd5988",
-      "output": "af8ff99a230cf8fd38a712bebb10d5a3110490d85448b3387b8d8a40b6f229a3"
+      "source": "cb17be7028b387b850f57f9c609019dfc987cbd56832253277171390bc9a2540",
+      "output": "98be32c12bcf3d957804b5cc8968666d08c3c9e999b4832967ee7dd5bb08f638"
     },
     "src/gen/models/ts/tag/index.ts": {
       "source": "4c8d963f1c4acb11f6867bc53a73a03513fa66db8c4d740a19c5d4e25b5afda4",

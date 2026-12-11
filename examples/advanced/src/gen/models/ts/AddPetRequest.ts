@@ -4,7 +4,6 @@ import type { TagTag } from './tag/Tag'
 
 export type AddPetRequest = {
   /**
-   * @description
    * Format: `int64`
    * @example 10
    */

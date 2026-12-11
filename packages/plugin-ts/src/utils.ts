@@ -73,11 +73,33 @@ function formatExample(value: unknown): string {
   return rendered.replaceAll('*/', '*\\/')
 }
 
+function describeContentSchema(schema: ast.SchemaNode): string {
+  if (schema.type === 'ref') return jsDocEscape(ast.ref.getName(schema) ?? 'unknown')
+
+  return jsDocEscape(schema.description ?? `${schema.type} schema`)
+}
+
+function getFormatComments({ meta, hasDescription }: { meta: ast.SchemaNode | undefined; hasDescription: boolean }): Array<string> {
+  if (!meta || !('format' in meta) || !meta.format) return []
+
+  const format = `Format: \`${meta.format}\``
+
+  return hasDescription ? [' ', format] : [format]
+}
+
+function getContentSchemaComment(meta: ast.SchemaNode | undefined): string | null {
+  const content = meta?.type === 'string' ? meta.content : undefined
+  if (!content?.schema || !content.mediaType || !ast.mediaType.isJson(content.mediaType)) return null
+
+  return `@contentSchema ${describeContentSchema(content.schema)}`
+}
+
 /**
  * Collects JSDoc annotation strings for a schema node.
  *
- * Only uses official JSDoc tags from https://jsdoc.app/: `@description`, `@deprecated`, `@minimum`, `@maximum`, `@minLength`,
- * `@maxLength`, `@pattern`, `@default`, `@example` and `@see`. No `@type`: it would repeat the TypeScript type next to it.
+ * Uses the JSDoc tags from https://jsdoc.app/: `@description`, `@deprecated`, `@minimum`, `@maximum`, `@minLength`,
+ * `@maxLength`, `@pattern`, `@default`, `@example` and `@see`. `@contentSchema` is a non-standard tag that names the schema
+ * a string holds. No `@type`: it would repeat the TypeScript type next to it.
  */
 export function buildPropertyJSDocComments(schema: ast.SchemaNode): Array<string | undefined> {
   const meta = ast.ref.mergeSchema(schema)
@@ -89,20 +111,13 @@ export function buildPropertyJSDocComments(schema: ast.SchemaNode): Array<string
 
   const hasDescription = meta && 'description' in meta && meta.description
 
-  const formatComment =
-    meta && 'format' in meta && meta.format
-      ? hasDescription
-        ? // Empty line between description and format
-          [' ', `Format: \`${meta.format}\``]
-        : ['@description', `Format: \`${meta.format}\``]
-      : []
-
   // OAS 3.1 carries schema examples as an `examples` array, one `@example` line each.
   const exampleValues = meta?.examples ?? []
 
   const comments = [
     hasDescription ? `@description ${jsDocEscape(meta.description)}` : null,
-    ...formatComment,
+    ...getFormatComments({ meta, hasDescription: !!hasDescription }),
+    getContentSchemaComment(meta),
     meta && 'deprecated' in meta && meta.deprecated ? '@deprecated' : null,
     // minItems/maxItems on arrays should not be emitted as @minLength/@maxLength
     !isArray && !isObject && meta && 'min' in meta && meta.min !== undefined ? `@${isNumeric ? 'minimum' : 'minLength'} ${meta.min}` : null,

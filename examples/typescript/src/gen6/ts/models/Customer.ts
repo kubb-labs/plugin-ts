@@ -8,7 +8,6 @@ import type { CustomerParamsStatusEnumKey } from './CustomerParamsStatusEnum'
 
 export type Customer = {
   /**
-   * @description
    * Format: `int64`
    * @example 100000
    */

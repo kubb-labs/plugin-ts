@@ -8,7 +8,6 @@
  */
 export type TagTag = {
   /**
-   * @description
    * Format: `int64`
    * @deprecated
    * @default 1

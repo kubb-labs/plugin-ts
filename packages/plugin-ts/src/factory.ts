@@ -528,12 +528,30 @@ export function buildPropertyType(
   return wrapNullableOptional(baseType, !!meta.nullable, addsUndefined && !!(optional || meta.nullish || meta.optional))
 }
 
+const PREFIX_PATTERN = /^\^([\w-]+)(?:\.\*)?$/
+
+function getPrefixKeyType(patterns: Array<string>): TsNode | null {
+  const prefixes = new Set<string>()
+
+  for (const pattern of patterns) {
+    const prefix = PREFIX_PATTERN.exec(pattern)?.[1]
+    if (prefix === undefined) return null
+
+    prefixes.add(prefix)
+  }
+
+  if (prefixes.size === 0) return null
+
+  return createUnionDeclaration({ nodes: [...prefixes].map((prefix) => createUrlTemplateType(`${prefix}{key}`)) })
+}
+
 /**
  * Creates a TypeScript index signature for `additionalProperties` and `patternProperties` on an
  * object schema node. TypeScript allows only one string index signature and its value must be
  * assignable from every named property, so both keywords collapse into a single signature: the
  * union of all value types (deduplicated), or `unknown` when the object also has fixed properties.
- * The key regex of `patternProperties` cannot be expressed by an index signature and is dropped.
+ * When `additionalProperties` is `false`, a pattern that is a literal prefix, such as `^x-` or `^x-.*`, types the key as
+ * `` `x-${string}` ``. Without it, other keys stay valid, so the key stays `string`, as it does for any other regex.
  */
 export function buildIndexSignatures(
   node: { additionalProperties?: ast.SchemaNode | boolean; patternProperties?: Record<string, ast.SchemaNode> },
@@ -559,10 +577,12 @@ export function buildIndexSignatures(
   const distinct = [...new Map(valueTypes.map((type) => [print(type), type])).values()]
   const valueType = propertyCount > 0 ? keywordTypeNodes.unknown : createUnionDeclaration({ nodes: distinct })
 
+  const keyType = (node.additionalProperties === false ? getPrefixKeyType(Object.keys(node.patternProperties ?? {})) : null) ?? keywordTypeNodes.string
+
   return [
     {
       type: 'TSIndexSignature',
-      parameters: [{ type: 'Identifier', name: 'key', typeAnnotation: { type: 'TSTypeAnnotation', typeAnnotation: keywordTypeNodes.string } }],
+      parameters: [{ type: 'Identifier', name: 'key', typeAnnotation: { type: 'TSTypeAnnotation', typeAnnotation: keyType } }],
       typeAnnotation: { type: 'TSTypeAnnotation', typeAnnotation: valueType },
       readonly: false,
       static: false,
