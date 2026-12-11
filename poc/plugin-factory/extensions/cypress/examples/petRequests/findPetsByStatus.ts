@@ -1,0 +1,15 @@
+import type { FindPetsByStatusOptions, FindPetsByStatusResponse } from '../../models'
+
+export function findPetsByStatus(
+  { query }: FindPetsByStatusOptions = {},
+  options: Partial<Cypress.RequestOptions> = {},
+): Cypress.Chainable<FindPetsByStatusResponse> {
+  return cy
+    .request<FindPetsByStatusResponse>({
+      method: 'GET',
+      url: `http://localhost:3000/pet/findByStatus`,
+      qs: query,
+      ...options,
+    })
+    .then((res) => res.body) as Cypress.Chainable<FindPetsByStatusResponse>
+}

@@ -1,0 +1,11 @@
+import type { GetInventoryResponse } from '../../models'
+
+export function getInventory(options: Partial<Cypress.RequestOptions> = {}): Cypress.Chainable<GetInventoryResponse> {
+  return cy
+    .request<GetInventoryResponse>({
+      method: 'GET',
+      url: `http://localhost:3000/store/inventory`,
+      ...options,
+    })
+    .then((res) => res.body) as Cypress.Chainable<GetInventoryResponse>
+}

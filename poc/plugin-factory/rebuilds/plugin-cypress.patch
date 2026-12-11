@@ -1,0 +1,941 @@
+diff --git a/packages/plugin-cypress/src/components/Request.tsx b/packages/plugin-cypress/src/components/Request.tsx
+index a29cdd4..436835f 100644
+--- a/packages/plugin-cypress/src/components/Request.tsx
++++ b/packages/plugin-cypress/src/components/Request.tsx
+@@ -1,118 +1,156 @@
+ import { ast } from '@internals/ast'
+-import { buildRequestParamsSignature } from '@internals/shared'
+-import { templatePathEscape } from '@internals/utils'
+-
+-import { text, Url } from '@kubb/kit'
+-import type { ResolverTs } from '@kubb/plugin-ts'
+-import { Function } from '@kubb/renderer-jsx'
++import { Code } from '@kubb/renderer-jsx'
+ import type { KubbReactNode } from '@kubb/renderer-jsx'
+ 
+ export type RequestProps = {
+   /**
+-   * Name of the function
++   * The helper name, such as `getPetById`.
+    */
+   name: string
+   /**
+-   * AST operation node
++   * The grouped first parameter, such as `{ path }: GetPetByIdOptions`, or `null` when the operation has no input.
+    */
+-  node: ast.HttpOperationNode
++  paramsSignature: string | null
++  /**
++   * The request groups the first parameter destructures.
++   */
++  groups: ReadonlyArray<'path' | 'query' | 'body' | 'headers' | 'cookies'>
+   /**
+-   * TypeScript resolver for resolving param/data/response type names
++   * The `plugin-ts` type of the response body.
+    */
+-  resolver: ResolverTs
+-  baseURL: string | null | undefined
++  responseName: string
++  baseURL: string | undefined
++  node: ast.HttpOperationNode
+ }
+ 
+-export function Request({ baseURL = '', name, resolver, node }: RequestProps): KubbReactNode {
+-  const { signature, groups } = buildRequestParamsSignature(node, resolver, { isConfigurable: false })
+-  const paramsSignature = [signature, 'options: Partial<Cypress.RequestOptions> = {}'].filter(Boolean).join(', ')
++const identifier = /^[A-Za-z_$][\w$]*$/
+ 
+-  const responseType = resolver.response.response(node)
+-  const returnType = `Cypress.Chainable<${responseType}>`
++/** Escapes the characters a template literal would read as syntax. */
++function escapeTemplate(text: string): string {
++  return text.replace(/[\\`$]/g, '\\$&')
++}
+ 
+-  // Bracket-access the path object with the raw OpenAPI param names, matching the generated `path` type's keys.
+-  // A placeholder the spec declares no path parameter for has no key on `path`, so it stays in the URL as written.
+-  const pathNames = new Set(node.parameters.filter((parameter) => parameter.in === 'path').map((parameter) => parameter.name))
+-  const urlPath = templatePathEscape(node.path)
++/**
++ * The URL as a template literal. A `{placeholder}` with a declared path param reads `path.<name>`; one the spec does not
++ * declare stays in the URL as written.
++ */
++function buildUrl(node: ast.HttpOperationNode, baseURL: string | undefined): string {
++  const pathParams = new Set(ast.http.groupParameters(node).path.map((param) => param.name))
++  const url = node.path
+     .split(/(\{[^}]+\})/)
+-    .map((part, index) => (index % 2 === 1 && pathNames.has(part.slice(1, -1)) ? Url.toGroupedTemplateString(part).slice(1, -1) : part))
++    .map((part, index) => {
++      if (index % 2 === 0) return escapeTemplate(part)
++      const name = part.slice(1, -1)
++      if (!pathParams.has(name)) return escapeTemplate(part)
++      return `\${path${identifier.test(name) ? `.${name}` : `[${JSON.stringify(name)}]`}}`
++    })
+     .join('')
+-  const urlTemplate = `\`${baseURL ?? ''}${urlPath}\``
+-
+-  // `cy.request` has no cookie option, so the cookie group goes out as a `Cookie` header. An array joins with commas, a Date
+-  // is ISO 8601, and an object is JSON.
+-  const cookieText =
+-    "value instanceof Date ? value.toISOString() : Array.isArray(value) ? value.join(',') : typeof value === 'object' ? JSON.stringify(value) : String(value)"
+-  // The OpenAPI 3.2 `cookie` style sends a value as it is, and throws on one it cannot send, like the generated clients do.
+-  // With `explode` (its default) an array sends one cookie per item and an object one cookie per key, otherwise both join with commas.
+-  const rawParameters = node.parameters.filter((parameter) => parameter.in === 'cookie' && parameter.style === 'cookie')
+-  // Only an array or object needs the join and explode code. A value with one primitive type goes out as one cookie.
+-  const isComposite = (parameter: ast.ParameterNode) =>
+-    !['string', 'number', 'integer', 'bigint', 'boolean'].includes(ast.ref.getSchema(parameter.schema).primitive ?? '')
+-  const isExploded = (parameter: ast.ParameterNode) => parameter.explode !== false && isComposite(parameter)
+-  const explodedCookies = rawParameters.filter(isExploded).map((parameter) => text.quote(parameter.name))
+-  const joinedCookies = rawParameters.filter((parameter) => !isExploded(parameter)).map((parameter) => text.quote(parameter.name))
+-  // A `form` cookie explodes only when the spec sets `explode: true`, like the generated clients, and its items stay percent-encoded.
+-  const explodedFormCookies = node.parameters
+-    .filter((parameter) => parameter.in === 'cookie' && parameter.style !== 'cookie' && parameter.explode === true && isComposite(parameter))
+-    .map((parameter) => text.quote(parameter.name))
+-  const compositeLines = rawParameters.some(isComposite)
+-    ? `  if (Array.isArray(value)) return value.filter((item) => item != null).map(rawCookie).join(',')
+-  if (typeof value === 'object' && value !== null && !(value instanceof Date)) return Object.entries(value).filter(([, item]) => item != null).flat().map(rawCookie).join(',')\n`
+-    : ''
+-  const explodeCookieLine =
+-    explodedCookies.length || explodedFormCookies.length
+-      ? `const explodeCookie = (name: string, value: unknown, encode: (item: unknown) => string): Array<string> => {
+-  if (Array.isArray(value)) return value.filter((item) => item != null).map((item) => \`\${name}=\${encode(item)}\`)
+-  if (typeof value === 'object' && value !== null && !(value instanceof Date)) return Object.entries(value).filter(([, item]) => item != null).map(([key, item]) => \`\${encode(key)}=\${encode(item)}\`)
+-  return [\`\${name}=\${encode(value)}\`]
+-}\n`
+-      : ''
+-  const formCookieLine = explodedFormCookies.length
+-    ? 'const formCookie = (item: unknown): string => encodeURIComponent(item instanceof Date ? item.toISOString() : String(item))\n'
+-    : ''
+-  // Keep the cookie-octet pattern in step with `rawCookieValue` in plugin-client's `templates/serializers.ts`.
+-  const rawCookieLine = rawParameters.length
+-    ? `const rawCookie = (value: unknown): string => {
+-${compositeLines}  const text = value instanceof Date ? value.toISOString() : String(value)
+-  if (!/^[\\x21\\x23-\\x2B\\x2D-\\x3A\\x3C-\\x5B\\x5D-\\x7E]*$/.test(text)) throw new TypeError('A cookie has characters the cookie style cannot send, escape it first.')
+-  return text
+-}\n`
+-    : ''
+-  const encodeCookie = joinedCookies.length
+-    ? `([${joinedCookies.join(', ')}].includes(name) ? rawCookie(value) : encodeURIComponent(${cookieText}))`
+-    : `encodeURIComponent(${cookieText})`
+-  const explodeRaw = explodedCookies.length ? `[${explodedCookies.join(', ')}].includes(name) ? explodeCookie(name, value, rawCookie) : ` : ''
+-  const explodeForm = explodedFormCookies.length ? `[${explodedFormCookies.join(', ')}].includes(name) ? explodeCookie(name, value, formCookie) : ` : ''
+-  const toCookies =
+-    explodeRaw || explodeForm
+-      ? `.flatMap(([name, value]) => (${explodeRaw}${explodeForm}[\`\${name}=\${${encodeCookie}}\`]))`
+-      : `.map(([name, value]) => \`\${name}=\${${encodeCookie}}\`)`
+-  // Built first and sent only when non-empty, so a call without cookies keeps the cookies Cypress attaches itself.
+-  const cookieLine = `${rawCookieLine}${explodeCookieLine}${formCookieLine}const cookie = (Object.entries(cookies ?? {}) as Array<[string, unknown]>).filter(([, value]) => value != null)${toCookies}.join('; ')\n`
+-
+-  // Cypress types a body as a string or an object, so a body that is one number or has no schema type is cast.
+-  const requestSchema = ast.http.requestBody.getSchema(node)
+-  const bodySchema = requestSchema && ast.ref.getSchema(requestSchema)
+-  const castBody = bodySchema && (['number', 'integer'].includes(bodySchema.primitive ?? '') || ['unknown', 'any'].includes(bodySchema.type))
++
++  return `\`${escapeTemplate(baseURL ?? '')}${url}\``
++}
++
++/**
++ * Whether the body needs a cast: `Cypress.RequestBody` takes a string or an object, not a number or an untyped value.
++ */
++function needsBodyCast(node: ast.HttpOperationNode): boolean {
++  const schema = ast.http.requestBody.getSchema(node)
++  if (!schema) return false
++  const target = ast.ref.getSchema(schema)
++  return ast.schema.is(schema, 'untyped', { follow: ['ref'] }) || target.type === 'number' || target.type === 'integer' || target.type === 'bigint'
++}
++
++const explodeCookieCode = `const explodeCookie = (name: string, value: unknown, encode: (item: unknown) => string): Array<string> => {
++    if (Array.isArray(value)) return value.filter((item) => item != null).map((item) => \`\${name}=\${encode(item)}\`)
++    if (typeof value === 'object' && value !== null && !(value instanceof Date))
++      return Object.entries(value)
++        .filter(([, item]) => item != null)
++        .map(([key, item]) => \`\${encode(key)}=\${encode(item)}\`)
++    return [\`\${name}=\${encode(value)}\`]
++  }`
++
++const formCookieCode = `const formCookie = (item: unknown): string => encodeURIComponent(item instanceof Date ? item.toISOString() : String(item))`
++
++// RFC 6265 cookie-octets: the only characters the OpenAPI 3.2 `cookie` style sends without percent-encoding.
++const rawCookieCode = String.raw`const rawCookie = (item: unknown): string => {
++    const text = item instanceof Date ? item.toISOString() : String(item)
++    if (!/^[\x21\x23-\x2B\x2D-\x3A\x3C-\x5B\x5D-\x7E]*$/.test(text)) throw new TypeError('A cookie value has characters the cookie style cannot send, escape it first.')
++    return text
++  }`
++
++/**
++ * The statements that join the `cookies` group into one `Cookie` header value. A `form` cookie with `explode: true` and
++ * every `cookie` style cookie (OpenAPI 3.2, exploded by default) send one cookie per item; the `cookie` style skips
++ * percent-encoding and throws on a value it cannot send.
++ */
++function buildCookie(node: ast.HttpOperationNode): string {
++  const params = ast.http.groupParameters(node).cookie
++  const isRaw = (param: ast.ParameterNode) => param.style === 'cookie'
++  const isExploded = (param: ast.ParameterNode) => param.explode ?? isRaw(param)
++  const names = (filter: (param: ast.ParameterNode) => boolean) =>
++    `[${params
++      .filter(filter)
++      .map((param) => `'${param.name.replace(/[\\']/g, '\\$&')}'`)
++      .join(', ')}]`
++
++  const formExploded = params.some((param) => !isRaw(param) && isExploded(param))
++  const rawExploded = params.some((param) => isRaw(param) && isExploded(param))
++  const rawFlat = params.some((param) => isRaw(param) && !isExploded(param))
++
++  const branches = [
++    formExploded ? `${names((param) => !isRaw(param) && isExploded(param))}.includes(name) ? explodeCookie(name, value, formCookie)` : null,
++    rawExploded ? `${names((param) => isRaw(param) && isExploded(param))}.includes(name) ? explodeCookie(name, value, rawCookie)` : null,
++    rawFlat
++      ? `${names((param) => isRaw(param) && !isExploded(param))}.includes(name) ? [\`\${name}=\${Array.isArray(value) ? value.filter((item) => item != null).map(rawCookie).join(',') : rawCookie(value)}\`]`
++      : null,
++  ].filter(Boolean)
++  const fallback =
++    "[`${name}=${encodeURIComponent(value instanceof Date ? value.toISOString() : Array.isArray(value) ? value.join(',') : typeof value === 'object' ? JSON.stringify(value) : String(value))}`]"
++
++  const helpers = [
++    formExploded || rawExploded ? explodeCookieCode : null,
++    formExploded ? formCookieCode : null,
++    rawExploded || rawFlat ? rawCookieCode : null,
++  ].filter(Boolean)
++
++  return [
++    ...helpers,
++    `const cookie = (Object.entries(cookies ?? {}) as Array<[string, unknown]>)
++    .filter(([, value]) => value != null)
++    .flatMap(([name, value]) => ${[...branches, fallback].join(' : ')})
++    .join('; ')`,
++  ].join('\n  ')
++}
++
++/**
++ * One typed `cy.request()` helper. The last parameter is always `options`, spread last, so a test can override anything.
++ */
++export function Request({ name, paramsSignature, groups, responseName, baseURL, node }: RequestProps): KubbReactNode {
++  const hasCookies = groups.includes('cookies')
++  const hasHeaders = groups.includes('headers')
++  const params = [paramsSignature, 'options: Partial<Cypress.RequestOptions> = {}'].filter(Boolean).join(', ')
++
++  const headers = hasCookies ? `headers: { ${hasHeaders ? '...headers, ' : ''}...(cookie ? { Cookie: cookie } : {}) },` : hasHeaders ? 'headers,' : null
+ 
+   const requestOptions = [
+-    `method: ${text.quote(node.method)}`,
+-    `url: ${urlTemplate}`,
+-    groups.query && 'qs: query',
+-    groups.cookies ? `headers: { ${groups.headers ? '...headers, ' : ''}...(cookie ? { Cookie: cookie } : {}) }` : groups.headers && 'headers',
+-    groups.body && (castBody ? 'body: body as unknown as Cypress.RequestBody' : 'body'),
+-    '...options',
++    `method: '${node.method.toUpperCase()}',`,
++    `url: ${buildUrl(node, baseURL)},`,
++    groups.includes('query') ? 'qs: query,' : null,
++    headers,
++    groups.includes('body') ? (needsBodyCast(node) ? 'body: body as Cypress.RequestBody,' : 'body,') : null,
++    '...options,',
+   ].filter(Boolean)
+ 
+-  // Cypress's catch-all `then` overload types a union body as `Chainable<Response | Pet> | Chainable<Response | string>`, so cast to the declared return type.
+-  const requestCall = `${groups.cookies ? cookieLine : ''}return cy.request<${responseType}>({
+-  ${requestOptions.join(',\n  ')}
+-}).then((res) => res.body) as ${returnType}`
++  const statements = [hasCookies ? buildCookie(node) : null].filter(Boolean)
+ 
+   return (
+-    <Function name={name} export params={paramsSignature} returnType={returnType}>
+-      {requestCall}
+-    </Function>
++    <Code name={name} export>
++      {`export function ${name}(${params}): Cypress.Chainable<${responseName}> {
++  ${statements.map((statement) => `${statement}\n  `).join('')}return cy
++    .request<${responseName}>({
++      ${requestOptions.join('\n      ')}
++    })
++    .then((res) => res.body) as Cypress.Chainable<${responseName}>
++}`}
++    </Code>
+   )
+ }
+diff --git a/packages/plugin-cypress/src/index.ts b/packages/plugin-cypress/src/index.ts
+index 68b13e9..e910f09 100644
+--- a/packages/plugin-cypress/src/index.ts
++++ b/packages/plugin-cypress/src/index.ts
+@@ -1,5 +1,3 @@
+-export { Request } from './components/Request.tsx'
+-export { cypressOperation } from './templates/cypress.tsx'
+ export { default, pluginCypress, pluginCypressName } from './plugin.ts'
+ export { resolverCypress } from './resolvers/resolverCypress.ts'
+-export type { PluginCypress, ResolverCypress } from './types.ts'
++export type { PluginCypress, PluginCypressOptions, ResolverCypress } from './types.ts'
+diff --git a/packages/plugin-cypress/src/plugin.ts b/packages/plugin-cypress/src/plugin.ts
+index b51466b..90426bc 100644
+--- a/packages/plugin-cypress/src/plugin.ts
++++ b/packages/plugin-cypress/src/plugin.ts
+@@ -1,21 +1,19 @@
+-import { addMacro, addTemplate, defineExtension, Resolver, setResolver } from '@kubb/kit'
++import { addTemplate, defineExtension, Resolver, setResolver } from '@kubb/kit'
++import { pluginTsName } from '@kubb/plugin-ts'
+ import { compatibility } from '../kubb-extension.json'
+ import { version } from '../package.json'
+-import { pluginTsName } from '@kubb/plugin-ts'
+-import { cypressOperation } from './templates/cypress.tsx'
+ import { resolverCypress } from './resolvers/resolverCypress.ts'
++import { cypressOperation } from './templates/cypress.tsx'
+ import type { PluginCypress, ResolverCypress } from './types.ts'
+ 
+ /**
+- * Canonical plugin name for `@kubb/plugin-cypress`. Used for driver lookups and
+- * cross-plugin dependency references.
++ * Canonical plugin name for `@kubb/plugin-cypress`. Used for driver lookups and cross-plugin dependency references.
+  */
+ export const pluginCypressName = 'plugin-cypress' satisfies PluginCypress['name']
+ 
+ /**
+- * Generates one typed `cy.request()` wrapper per OpenAPI operation. Each helper
+- * has typed path params, body, query, and a typed response, so failing API
+- * calls in Cypress show up at compile time instead of inside the test runner.
++ * Generates one typed `cy.request()` helper per OpenAPI operation. Each helper takes the operation's
++ * `plugin-ts` options and returns `Cypress.Chainable` of the typed response body.
+  *
+  * @example
+  * ```ts
+@@ -26,12 +24,7 @@ export const pluginCypressName = 'plugin-cypress' satisfies PluginCypress['name'
+  * export default defineConfig({
+  *   input: './petStore.yaml',
+  *   output: { path: './src/gen' },
+- *   plugins: [
+- *     pluginTs(),
+- *     pluginCypress({
+- *       output: { path: './cypress' },
+- *     }),
+- *   ],
++ *   plugins: [pluginTs(), pluginCypress({ output: { path: './cypress' }, baseURL: 'http://localhost:3000' })],
+  * })
+  * ```
+  */
+@@ -40,30 +33,20 @@ export const pluginCypress = defineExtension<PluginCypress>({
+   meta: { name: pluginCypressName, version, compatibility },
+   dependencies: { [pluginTsName]: {} },
+   setup(options) {
+-    const {
+-      output = { path: 'cypress', barrel: { type: 'named' } },
+-      group,
+-      exclude = [],
+-      include,
+-      override = [],
+-      baseURL,
+-      resolver: userResolver,
+-      macros: userMacros,
+-    } = options
++    const { output = { path: 'cypress', barrel: { type: 'named' } }, group, exclude = [], include, override = [], baseURL, resolver: userResolver } = options
+ 
+     const resolver = userResolver ? Resolver.merge<ResolverCypress>(resolverCypress, ...[userResolver].flat()) : resolverCypress
+ 
+     setResolver(resolver)
+-    addMacro(...(userMacros ?? []))
+     addTemplate(cypressOperation)
+ 
+     return {
+       output,
++      baseURL,
++      group: group ?? null,
+       exclude,
+       include,
+       override,
+-      group: group ?? null,
+-      baseURL,
+     }
+   },
+ })
+diff --git a/packages/plugin-cypress/src/resolvers/resolverCypress.ts b/packages/plugin-cypress/src/resolvers/resolverCypress.ts
+index bfd6d88..7756e3b 100644
+--- a/packages/plugin-cypress/src/resolvers/resolverCypress.ts
++++ b/packages/plugin-cypress/src/resolvers/resolverCypress.ts
+@@ -1,20 +1,22 @@
+ import { resolveOperationName } from '@internals/shared'
+-import { createResolver } from '@kubb/kit'
++import { createResolver, operationKey } from '@kubb/kit'
+ import type { PluginCypress } from '../types.ts'
+ 
+ /**
+- * Default resolver used by `@kubb/plugin-cypress`. Decides the names and file
+- * paths for every generated `cy.request()` wrapper. Functions and files use
+- * camelCase, matching the convention from `@kubb/plugin-axios` and `@kubb/plugin-fetch`.
++ * Default resolver for `@kubb/plugin-cypress`. Helpers are named in camelCase after the `operationId`, like `@kubb/plugin-fetch`.
+  *
+- * @example Resolve a helper name
++ * @example
+  * ```ts
+- * import { resolverCypress } from '@kubb/plugin-cypress'
+- *
+- * resolverCypress.name('list pets') // 'listPets'
++ * resolverCypress.request.name(node) // 'getPetById'
+  * ```
+  */
+ export const resolverCypress = createResolver<PluginCypress>({
+   pluginName: 'plugin-cypress',
+   name: resolveOperationName,
++  request: {
++    name(node) {
++      const name = this.name(node.operationId)
++      return this.resolveName({ key: operationKey(node, 'request', 'name'), name })
++    },
++  },
+ })
+diff --git a/packages/plugin-cypress/src/templates/__snapshots__/addPet/addPet.ts b/packages/plugin-cypress/src/templates/__snapshots__/addPet/addPet.ts
+new file mode 100644
+index 0000000..43c9ee5
+--- /dev/null
++++ b/packages/plugin-cypress/src/templates/__snapshots__/addPet/addPet.ts
+@@ -0,0 +1,18 @@
++/**
++ * Generated by Kubb (https://kubb.dev/).
++ * Do not edit manually.
++ * Source: text content
++ */
++
++import type { AddPetOptions, AddPetResponse } from '../../models'
++
++export function addPet({ body }: Pick<AddPetOptions, 'body'>, options: Partial<Cypress.RequestOptions> = {}): Cypress.Chainable<AddPetResponse> {
++  return cy
++    .request<AddPetResponse>({
++      method: 'POST',
++      url: `http://localhost:3000/pet`,
++      body,
++      ...options,
++    })
++    .then((res) => res.body) as Cypress.Chainable<AddPetResponse>
++}
+diff --git a/packages/plugin-cypress/src/templates/__snapshots__/cookieStyle/getRawSession.ts b/packages/plugin-cypress/src/templates/__snapshots__/cookieStyle/getRawSession.ts
+new file mode 100644
+index 0000000..30d5949
+--- /dev/null
++++ b/packages/plugin-cypress/src/templates/__snapshots__/cookieStyle/getRawSession.ts
+@@ -0,0 +1,53 @@
++/**
++ * Generated by Kubb (https://kubb.dev/).
++ * Do not edit manually.
++ * Source: text content
++ */
++
++import type { GetRawSessionOptions, GetRawSessionResponse } from '../../models'
++
++export function getRawSession({ cookies }: GetRawSessionOptions = {}, options: Partial<Cypress.RequestOptions> = {}): Cypress.Chainable<GetRawSessionResponse> {
++  const explodeCookie = (name: string, value: unknown, encode: (item: unknown) => string): Array<string> => {
++    if (Array.isArray(value)) return value.filter((item) => item != null).map((item) => `${name}=${encode(item)}`)
++    if (typeof value === 'object' && value !== null && !(value instanceof Date))
++      return Object.entries(value)
++        .filter(([, item]) => item != null)
++        .map(([key, item]) => `${encode(key)}=${encode(item)}`)
++    return [`${name}=${encode(value)}`]
++  }
++  const rawCookie = (item: unknown): string => {
++    const text = item instanceof Date ? item.toISOString() : String(item)
++    if (!/^[\x21\x23-\x2B\x2D-\x3A\x3C-\x5B\x5D-\x7E]*$/.test(text))
++      throw new TypeError('A cookie value has characters the cookie style cannot send, escape it first.')
++    return text
++  }
++  const cookie = (Object.entries(cookies ?? {}) as Array<[string, unknown]>)
++    .filter(([, value]) => value != null)
++    .flatMap(([name, value]) =>
++      ['token'].includes(name)
++        ? explodeCookie(name, value, rawCookie)
++        : ['tags'].includes(name)
++          ? [
++              `${name}=${
++                Array.isArray(value)
++                  ? value
++                      .filter((item) => item != null)
++                      .map(rawCookie)
++                      .join(',')
++                  : rawCookie(value)
++              }`,
++            ]
++          : [
++              `${name}=${encodeURIComponent(value instanceof Date ? value.toISOString() : Array.isArray(value) ? value.join(',') : typeof value === 'object' ? JSON.stringify(value) : String(value))}`,
++            ],
++    )
++    .join('; ')
++  return cy
++    .request<GetRawSessionResponse>({
++      method: 'GET',
++      url: `/session/raw`,
++      headers: { ...(cookie ? { Cookie: cookie } : {}) },
++      ...options,
++    })
++    .then((res) => res.body) as Cypress.Chainable<GetRawSessionResponse>
++}
+diff --git a/packages/plugin-cypress/src/templates/__snapshots__/findPetsByStatus/findPetsByStatus.ts b/packages/plugin-cypress/src/templates/__snapshots__/findPetsByStatus/findPetsByStatus.ts
+new file mode 100644
+index 0000000..05bc037
+--- /dev/null
++++ b/packages/plugin-cypress/src/templates/__snapshots__/findPetsByStatus/findPetsByStatus.ts
+@@ -0,0 +1,21 @@
++/**
++ * Generated by Kubb (https://kubb.dev/).
++ * Do not edit manually.
++ * Source: text content
++ */
++
++import type { FindPetsByStatusOptions, FindPetsByStatusResponse } from '../../models'
++
++export function findPetsByStatus(
++  { query }: FindPetsByStatusOptions = {},
++  options: Partial<Cypress.RequestOptions> = {},
++): Cypress.Chainable<FindPetsByStatusResponse> {
++  return cy
++    .request<FindPetsByStatusResponse>({
++      method: 'GET',
++      url: `http://localhost:3000/pet/findByStatus`,
++      qs: query,
++      ...options,
++    })
++    .then((res) => res.body) as Cypress.Chainable<FindPetsByStatusResponse>
++}
+diff --git a/packages/plugin-cypress/src/templates/__snapshots__/getCertificate/getCertificate.ts b/packages/plugin-cypress/src/templates/__snapshots__/getCertificate/getCertificate.ts
+index 2cc1fc0..01b5315 100644
+--- a/packages/plugin-cypress/src/templates/__snapshots__/getCertificate/getCertificate.ts
++++ b/packages/plugin-cypress/src/templates/__snapshots__/getCertificate/getCertificate.ts
+@@ -4,13 +4,13 @@
+  * Source: text content
+  */
+ 
+-import type { GetCertificateOptions, GetCertificateResponse } from './GetCertificate'
++import type { GetCertificateOptions, GetCertificateResponse } from '../../models'
+ 
+ export function getCertificate({ path }: GetCertificateOptions, options: Partial<Cypress.RequestOptions> = {}): Cypress.Chainable<GetCertificateResponse> {
+   return cy
+     .request<GetCertificateResponse>({
+       method: 'GET',
+-      url: `/orgs/${path.cert_id}/certificates/{certificate_id}`,
++      url: `http://localhost:3000/orgs/${path.cert_id}/certificates/{certificate_id}`,
+       ...options,
+     })
+     .then((res) => res.body) as Cypress.Chainable<GetCertificateResponse>
+diff --git a/packages/plugin-cypress/src/templates/__snapshots__/getInventory/getInventory.ts b/packages/plugin-cypress/src/templates/__snapshots__/getInventory/getInventory.ts
+new file mode 100644
+index 0000000..13f4288
+--- /dev/null
++++ b/packages/plugin-cypress/src/templates/__snapshots__/getInventory/getInventory.ts
+@@ -0,0 +1,17 @@
++/**
++ * Generated by Kubb (https://kubb.dev/).
++ * Do not edit manually.
++ * Source: text content
++ */
++
++import type { GetInventoryResponse } from '../../models'
++
++export function getInventory(options: Partial<Cypress.RequestOptions> = {}): Cypress.Chainable<GetInventoryResponse> {
++  return cy
++    .request<GetInventoryResponse>({
++      method: 'GET',
++      url: `http://localhost:3000/store/inventory`,
++      ...options,
++    })
++    .then((res) => res.body) as Cypress.Chainable<GetInventoryResponse>
++}
+diff --git a/packages/plugin-cypress/src/templates/__snapshots__/getPetById/getPetById.ts b/packages/plugin-cypress/src/templates/__snapshots__/getPetById/getPetById.ts
+new file mode 100644
+index 0000000..d7cc086
+--- /dev/null
++++ b/packages/plugin-cypress/src/templates/__snapshots__/getPetById/getPetById.ts
+@@ -0,0 +1,17 @@
++/**
++ * Generated by Kubb (https://kubb.dev/).
++ * Do not edit manually.
++ * Source: text content
++ */
++
++import type { GetPetByIdOptions, GetPetByIdResponse } from '../../models'
++
++export function getPetById({ path }: GetPetByIdOptions, options: Partial<Cypress.RequestOptions> = {}): Cypress.Chainable<GetPetByIdResponse> {
++  return cy
++    .request<GetPetByIdResponse>({
++      method: 'GET',
++      url: `http://localhost:3000/pet/${path.petId}`,
++      ...options,
++    })
++    .then((res) => res.body) as Cypress.Chainable<GetPetByIdResponse>
++}
+diff --git a/packages/plugin-cypress/src/templates/__snapshots__/getPetByIdWithoutBaseURL/getPetById.ts b/packages/plugin-cypress/src/templates/__snapshots__/getPetByIdWithoutBaseURL/getPetById.ts
+new file mode 100644
+index 0000000..63ad875
+--- /dev/null
++++ b/packages/plugin-cypress/src/templates/__snapshots__/getPetByIdWithoutBaseURL/getPetById.ts
+@@ -0,0 +1,17 @@
++/**
++ * Generated by Kubb (https://kubb.dev/).
++ * Do not edit manually.
++ * Source: text content
++ */
++
++import type { GetPetByIdOptions, GetPetByIdResponse } from '../../models'
++
++export function getPetById({ path }: GetPetByIdOptions, options: Partial<Cypress.RequestOptions> = {}): Cypress.Chainable<GetPetByIdResponse> {
++  return cy
++    .request<GetPetByIdResponse>({
++      method: 'GET',
++      url: `/pet/${path.petId}`,
++      ...options,
++    })
++    .then((res) => res.body) as Cypress.Chainable<GetPetByIdResponse>
++}
+diff --git a/packages/plugin-cypress/src/templates/__snapshots__/getSession/getSession.ts b/packages/plugin-cypress/src/templates/__snapshots__/getSession/getSession.ts
+new file mode 100644
+index 0000000..b380979
+--- /dev/null
++++ b/packages/plugin-cypress/src/templates/__snapshots__/getSession/getSession.ts
+@@ -0,0 +1,37 @@
++/**
++ * Generated by Kubb (https://kubb.dev/).
++ * Do not edit manually.
++ * Source: text content
++ */
++
++import type { GetSessionOptions, GetSessionResponse } from '../../models'
++
++export function getSession({ cookies }: GetSessionOptions = {}, options: Partial<Cypress.RequestOptions> = {}): Cypress.Chainable<GetSessionResponse> {
++  const explodeCookie = (name: string, value: unknown, encode: (item: unknown) => string): Array<string> => {
++    if (Array.isArray(value)) return value.filter((item) => item != null).map((item) => `${name}=${encode(item)}`)
++    if (typeof value === 'object' && value !== null && !(value instanceof Date))
++      return Object.entries(value)
++        .filter(([, item]) => item != null)
++        .map(([key, item]) => `${encode(key)}=${encode(item)}`)
++    return [`${name}=${encode(value)}`]
++  }
++  const formCookie = (item: unknown): string => encodeURIComponent(item instanceof Date ? item.toISOString() : String(item))
++  const cookie = (Object.entries(cookies ?? {}) as Array<[string, unknown]>)
++    .filter(([, value]) => value != null)
++    .flatMap(([name, value]) =>
++      ['ids'].includes(name)
++        ? explodeCookie(name, value, formCookie)
++        : [
++            `${name}=${encodeURIComponent(value instanceof Date ? value.toISOString() : Array.isArray(value) ? value.join(',') : typeof value === 'object' ? JSON.stringify(value) : String(value))}`,
++          ],
++    )
++    .join('; ')
++  return cy
++    .request<GetSessionResponse>({
++      method: 'GET',
++      url: `http://localhost:3000/session`,
++      headers: { ...(cookie ? { Cookie: cookie } : {}) },
++      ...options,
++    })
++    .then((res) => res.body) as Cypress.Chainable<GetSessionResponse>
++}
+diff --git a/packages/plugin-cypress/src/templates/__snapshots__/numberBodyCast/setLimit.ts b/packages/plugin-cypress/src/templates/__snapshots__/numberBodyCast/setLimit.ts
+new file mode 100644
+index 0000000..8e986af
+--- /dev/null
++++ b/packages/plugin-cypress/src/templates/__snapshots__/numberBodyCast/setLimit.ts
+@@ -0,0 +1,18 @@
++/**
++ * Generated by Kubb (https://kubb.dev/).
++ * Do not edit manually.
++ * Source: text content
++ */
++
++import type { SetLimitOptions, SetLimitResponse } from '../../models'
++
++export function setLimit({ body }: SetLimitOptions, options: Partial<Cypress.RequestOptions> = {}): Cypress.Chainable<SetLimitResponse> {
++  return cy
++    .request<SetLimitResponse>({
++      method: 'PUT',
++      url: `/limit`,
++      body: body as Cypress.RequestBody,
++      ...options,
++    })
++    .then((res) => res.body) as Cypress.Chainable<SetLimitResponse>
++}
+diff --git a/packages/plugin-cypress/src/templates/cypress.test.tsx b/packages/plugin-cypress/src/templates/cypress.test.tsx
+new file mode 100644
+index 0000000..e604390
+--- /dev/null
++++ b/packages/plugin-cypress/src/templates/cypress.test.tsx
+@@ -0,0 +1,173 @@
++import { ast } from '@internals/ast'
++import type { PluginTs } from '@kubb/plugin-ts'
++import { resolverTs } from '@kubb/plugin-ts'
++import { describe, test } from 'vitest'
++import { createMockedAdapter, createMockedPlugin, createMockedPluginDriver, matchFiles, renderTemplate, testConfig } from '#mocks'
++import { resolverCypress } from '../resolvers/resolverCypress.ts'
++import type { PluginCypress } from '../types.ts'
++import { cypressOperation } from './cypress.tsx'
++
++// The layout of `examples/cypress`: one `models.ts` from plugin-ts, and helpers grouped per tag, so the golden files
++// match the examples in `poc/plugin-factory/extensions/cypress/examples`.
++const defaultOptions: PluginCypress['resolvedOptions'] = {
++  output: { path: 'cypress', mode: 'directory' },
++  baseURL: 'http://localhost:3000',
++  group: { type: 'tag', name: ({ group }) => `${group}Requests` },
++  exclude: [],
++  include: undefined,
++  override: [],
++}
++
++const mockedTsPlugin = createMockedPlugin<PluginTs>({
++  name: 'plugin-ts',
++  options: { output: { path: 'models.ts', mode: 'file' }, group: null } as PluginTs['resolvedOptions'],
++  resolver: resolverTs,
++})
++
++const okResponse = (schema: ast.SchemaNode) => ast.factory.createResponse({ statusCode: '200', description: 'OK', schema })
++const objectSchema = () => ast.factory.createSchema({ type: 'object', properties: [] })
++const stringSchema = () => ast.factory.createSchema({ type: 'string' })
++
++const getPetByIdNode = ast.factory.createOperation({
++  operationId: 'getPetById',
++  method: 'GET',
++  path: '/pet/{petId}',
++  tags: ['pet'],
++  parameters: [ast.factory.createParameter({ name: 'petId', in: 'path', schema: ast.factory.createSchema({ type: 'integer' }), required: true })],
++  responses: [okResponse(objectSchema())],
++})
++
++const addPetNode = ast.factory.createOperation({
++  operationId: 'addPet',
++  method: 'POST',
++  path: '/pet',
++  tags: ['pet'],
++  requestBody: {
++    required: true,
++    content: ['application/json', 'application/xml', 'application/x-www-form-urlencoded'].map((contentType) =>
++      ast.factory.createContent({ contentType, schema: objectSchema() }),
++    ),
++  },
++  responses: [okResponse(objectSchema())],
++})
++
++const setLimitNode = ast.factory.createOperation({
++  operationId: 'setLimit',
++  tags: ['store'],
++  method: 'PUT',
++  path: '/limit',
++  requestBody: {
++    required: true,
++    content: [ast.factory.createContent({ contentType: 'application/json', schema: ast.factory.createSchema({ type: 'number' }) })],
++  },
++  responses: [okResponse(objectSchema())],
++})
++
++const getInventoryNode = ast.factory.createOperation({
++  operationId: 'getInventory',
++  tags: ['store'],
++  method: 'GET',
++  path: '/store/inventory',
++  responses: [okResponse(objectSchema())],
++})
++
++const findPetsByStatusNode = ast.factory.createOperation({
++  operationId: 'findPetsByStatus',
++  tags: ['pet'],
++  method: 'GET',
++  path: '/pet/findByStatus',
++  parameters: [ast.factory.createParameter({ name: 'status', in: 'query', schema: stringSchema() })],
++  responses: [okResponse(objectSchema())],
++})
++
++const getSessionNode = ast.factory.createOperation({
++  operationId: 'getSession',
++  tags: ['session'],
++  method: 'GET',
++  path: '/session',
++  parameters: [
++    ast.factory.createParameter({ name: 'session_id', in: 'cookie', schema: stringSchema(), required: true }),
++    ast.factory.createParameter({
++      name: 'ids',
++      in: 'cookie',
++      explode: true,
++      schema: ast.factory.createSchema({ type: 'array', items: [ast.factory.createSchema({ type: 'integer' })] }),
++    }),
++  ],
++  responses: [okResponse(objectSchema())],
++})
++
++const getRawSessionNode = ast.factory.createOperation({
++  operationId: 'getRawSession',
++  tags: ['session'],
++  method: 'GET',
++  path: '/session/raw',
++  parameters: [
++    ast.factory.createParameter({ name: 'token', in: 'cookie', style: 'cookie', schema: stringSchema() }),
++    ast.factory.createParameter({
++      name: 'tags',
++      in: 'cookie',
++      style: 'cookie',
++      explode: false,
++      schema: ast.factory.createSchema({ type: 'array', items: [stringSchema()] }),
++    }),
++  ],
++  responses: [okResponse(objectSchema())],
++})
++
++const getCertificateNode = ast.factory.createOperation({
++  operationId: 'getCertificate',
++  tags: ['org'],
++  method: 'GET',
++  path: '/orgs/{cert_id}/certificates/{certificate_id}',
++  parameters: [ast.factory.createParameter({ name: 'cert_id', in: 'path', schema: stringSchema(), required: true })],
++  responses: [okResponse(stringSchema())],
++})
++
++type RenderProps = {
++  name: string
++  node: ast.OperationNode
++  options: Partial<PluginCypress['resolvedOptions']>
++}
++
++async function renderOperation(props: RenderProps) {
++  const options: PluginCypress['resolvedOptions'] = { ...defaultOptions, ...props.options }
++  const plugin = createMockedPlugin<PluginCypress>({ name: 'plugin-cypress', options, resolver: resolverCypress })
++  const driver = createMockedPluginDriver({ name: props.name })
++  driver.getPlugin = ((pluginName: string) => (pluginName === 'plugin-ts' ? mockedTsPlugin : undefined)) as typeof driver.getPlugin
++  driver.getResolver = ((pluginName: string) => (pluginName === 'plugin-ts' ? mockedTsPlugin.resolver : undefined)) as typeof driver.getResolver
++
++  await renderTemplate(cypressOperation, props.node, {
++    config: testConfig,
++    adapter: createMockedAdapter(),
++    driver,
++    plugin,
++    options,
++    resolver: resolverCypress,
++  })
++
++  return driver.fileManager.files
++}
++
++describe('cypressOperation', () => {
++  const testData: Array<RenderProps> = [
++    // 5.0.0: one typed cy.request() helper per operation, with baseURL prepended when set.
++    { name: 'getPetById', node: getPetByIdNode, options: {} },
++    { name: 'getPetByIdWithoutBaseURL', node: getPetByIdNode, options: { baseURL: undefined } },
++    { name: 'addPet', node: addPetNode, options: {} },
++    { name: 'getInventory', node: getInventoryNode, options: {} },
++    { name: 'findPetsByStatus', node: findPetsByStatusNode, options: {} },
++    { name: 'numberBodyCast', node: setLimitNode, options: { baseURL: undefined } },
++    // 5.3.0: cookie params as one Cookie header, one cookie per item for an exploded form cookie.
++    { name: 'getSession', node: getSessionNode, options: {} },
++    { name: 'cookieStyle', node: getRawSessionNode, options: { baseURL: undefined } },
++    // 5.5.1: a placeholder the spec does not declare stays in the URL as written.
++    { name: 'getCertificate', node: getCertificateNode, options: {} },
++  ]
++
++  test.each(testData)('$name', async (props) => {
++    const files = await renderOperation(props)
++
++    await matchFiles(files, props.name)
++  })
++})
+diff --git a/packages/plugin-cypress/src/templates/cypress.tsx b/packages/plugin-cypress/src/templates/cypress.tsx
+index 86938ee..bd81d9e 100644
+--- a/packages/plugin-cypress/src/templates/cypress.tsx
++++ b/packages/plugin-cypress/src/templates/cypress.tsx
+@@ -1,41 +1,36 @@
+ import { ast } from '@internals/ast'
+-import { resolveOperationTypeNames } from '@internals/shared'
+-import { code, defineTemplate, operationKey } from '@kubb/kit'
++import { buildRequestParamsSignature } from '@internals/shared'
++import { code, defineTemplate } from '@kubb/kit'
+ import { pluginTsName } from '@kubb/plugin-ts'
+ import { File } from '@kubb/renderer-jsx'
+ import { Request } from '../components/Request.tsx'
+ import type { PluginCypress } from '../types.ts'
+ 
+ /**
+- * Built-in template for `@kubb/plugin-cypress`. Emits one typed
+- * `cy.request()` wrapper per OpenAPI operation, ready to call inside Cypress
+- * test specs and custom commands.
++ * Emits one `cy.request()` helper per operation. The shape comes from
++ * `poc/plugin-factory/extensions/cypress/examples`: the examples are the source of truth.
+  */
+ export const cypressOperation = defineTemplate<PluginCypress>({
+   kind: ast.node.kinds.operation,
+   render(node, ctx) {
+     if (!ast.http.isOperation(node)) return null
+-    const { baseURL } = ctx.options
+ 
+-    const types = ctx.from(pluginTsName)
+-    const tsResolver = ctx.getResolver(pluginTsName)
+-    const { imports } = code.join([
+-      types.resolver.response.options(node),
+-      ...resolveOperationTypeNames(node, tsResolver, { includeParams: false }).map((typeName) => types.ref(node, typeName)),
+-    ])
+-    const name = ctx.resolver.name(node.operationId)
++    const name = ctx.resolver.request.name(node)
++    const file = ctx.file(node, { name })
+ 
+-    const meta = {
+-      name: ctx.resolver.resolveName({ key: operationKey(node), name }),
+-      file: ctx.file(node),
+-    } as const
++    const tsResolver = ctx.getResolver(pluginTsName)
++    const types = ctx.from(pluginTsName).resolver
++    const { signature, names } = buildRequestParamsSignature(node, tsResolver, { isConfigurable: false })
++    const response = types.response.response(node)
++    const options = names.length > 0 ? types.response.options(node) : null
++    const { imports } = code.join([options, response].filter((ref) => ref !== null))
+ 
+     return (
+-      <File {...meta.file}>
++      <File {...file}>
+         {imports.map((imp) => (
+-          <File.Import key={imp.path} names={ast.imports.asType(imp)} root={meta.file.path} path={imp.path} />
++          <File.Import key={imp.path} names={ast.imports.asType(imp)} root={file.path} path={imp.path} />
+         ))}
+-        <Request name={meta.name} node={node} resolver={tsResolver} baseURL={baseURL} />
++        <Request name={name} paramsSignature={signature || null} groups={names} responseName={response.name} baseURL={ctx.options.baseURL} node={node} />
+       </File>
+     )
+   },
+diff --git a/packages/plugin-cypress/src/types.ts b/packages/plugin-cypress/src/types.ts
+index 909cf9a..2109569 100644
+--- a/packages/plugin-cypress/src/types.ts
++++ b/packages/plugin-cypress/src/types.ts
+@@ -3,34 +3,39 @@ import type { PluginOptions, ResolvedPluginOptions } from '@internals/shared/typ
+ import type { PluginType, Resolver, ResolverInput } from '@kubb/kit'
+ 
+ /**
+- * Resolver for Cypress that provides naming methods for test functions.
++ * Resolver for `@kubb/plugin-cypress`. Adds the name of the generated request helper.
+  */
+-export type ResolverCypress = Resolver
++export type ResolverCypress = Resolver & {
++  request: {
++    /**
++     * The request helper name.
++     *
++     * @example `resolver.request.name(node) // → 'getPetById'`
++     */
++    name(node: ast.OperationNode): string
++  }
++}
+ 
+ /**
+- * Where the generated Cypress helpers are written and how they are exported, plus the optional
+- * `group` strategy. The `group` option organizes `output.mode: 'directory'` output into per-tag or per-path subdirectories.
++ * Where the generated Cypress helpers are written, plus the shared `group`, `exclude`, `include` and `override` options.
+  *
+  * @default { path: 'cypress', barrel: { type: 'named' } }
+  */
+ export type PluginCypressOptions = PluginOptions<PluginCypressResolvedOptions> & {
+   /**
+-   * Base URL prepended to every request URL. When omitted, requests use the operation path
+-   * only, so Cypress resolves it against its own `baseUrl`. The adapter's server URL is not used.
++   * Base URL prepended to every request URL. Without it, Cypress resolves the operation path against its own `baseUrl`.
++   *
++   * @note Leave off the trailing slash. Operation paths already start with `/`.
+    */
+   baseURL?: string
+   /**
+    * Override how helper names and file paths are built.
+    */
+   resolver?: ResolverInput<ResolverCypress>
+-  /**
+-   * Macros applied to each operation node before printing.
+-   */
+-  macros?: Array<ast.Macro>
+ }
+ 
+ export type PluginCypressResolvedOptions = ResolvedPluginOptions<PluginCypressResolvedOptions> & {
+-  baseURL: PluginCypressOptions['baseURL'] | undefined
++  baseURL: string | undefined
+ }
+ 
+ export type PluginCypress = PluginType<'plugin-cypress', PluginCypressOptions, PluginCypressResolvedOptions, ResolverCypress>

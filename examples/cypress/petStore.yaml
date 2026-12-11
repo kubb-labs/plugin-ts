@@ -454,6 +454,56 @@ paths:
           description: Invalid ID supplied
         '404':
           description: Order not found
+  /session:
+    get:
+      tags:
+        - session
+      summary: Read the current session
+      description: Reads the session from its cookies.
+      operationId: getSession
+      parameters:
+        - name: session_id
+          in: cookie
+          required: true
+          schema:
+            type: string
+        - name: ids
+          in: cookie
+          explode: true
+          schema:
+            type: array
+            items:
+              type: integer
+      responses:
+        '200':
+          description: The session
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  user:
+                    type: string
+  /orgs/{cert_id}/certificates/{certificate_id}:
+    get:
+      tags:
+        - org
+      summary: Read a certificate
+      description: Declares only cert_id, so certificate_id stays in the URL as written.
+      operationId: getCertificate
+      parameters:
+        - name: cert_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: The certificate
+          content:
+            text/plain:
+              schema:
+                type: string
 components:
   schemas:
     Order:

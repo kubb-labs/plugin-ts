@@ -784,3 +784,51 @@ export type DeleteOrderResponses = {
  * @description Union of all possible responses
  */
 export type DeleteOrderResponse = DeleteOrderStatus400 | DeleteOrderStatus404
+
+export type GetSessionCookies = {
+  session_id: string
+  ids?: Array<number>
+}
+
+export type GetSessionStatus200 = {
+  user?: string
+}
+
+export type GetSessionOptions = {
+  body?: never
+  path?: never
+  query?: never
+  headers?: never
+  cookies?: GetSessionCookies
+}
+
+export type GetSessionResponses = {
+  '200': GetSessionStatus200
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type GetSessionResponse = GetSessionStatus200
+
+export type GetCertificatePath = {
+  cert_id: string
+}
+
+export type GetCertificateStatus200 = string
+
+export type GetCertificateOptions = {
+  body?: never
+  path: GetCertificatePath
+  query?: never
+  headers?: never
+}
+
+export type GetCertificateResponses = {
+  '200': GetCertificateStatus200
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type GetCertificateResponse = GetCertificateStatus200

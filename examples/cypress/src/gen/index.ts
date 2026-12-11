@@ -43,6 +43,11 @@ export type {
   FindPetsByTagsStatus200Json,
   FindPetsByTagsStatus200Xml,
   FindPetsByTagsStatus400,
+  GetCertificateOptions,
+  GetCertificatePath,
+  GetCertificateResponse,
+  GetCertificateResponses,
+  GetCertificateStatus200,
   GetInventoryOptions,
   GetInventoryResponse,
   GetInventoryResponses,
@@ -65,6 +70,11 @@ export type {
   GetPetByIdStatus200Xml,
   GetPetByIdStatus400,
   GetPetByIdStatus404,
+  GetSessionCookies,
+  GetSessionOptions,
+  GetSessionResponse,
+  GetSessionResponses,
+  GetSessionStatus200,
   OptionsFindPetsByStatusOptions,
   OptionsFindPetsByStatusResponse,
   OptionsFindPetsByStatusResponses,
@@ -121,6 +131,7 @@ export type {
   UploadFileResponses,
   UploadFileStatus200,
 } from './models'
+export { getCertificate } from './cypress/orgRequests/getCertificate'
 export { addPet } from './cypress/petRequests/addPet'
 export { deletePet } from './cypress/petRequests/deletePet'
 export { findPetsByStatus } from './cypress/petRequests/findPetsByStatus'
@@ -130,6 +141,7 @@ export { optionsFindPetsByStatus } from './cypress/petRequests/optionsFindPetsBy
 export { updatePet } from './cypress/petRequests/updatePet'
 export { updatePetWithForm } from './cypress/petRequests/updatePetWithForm'
 export { uploadFile } from './cypress/petRequests/uploadFile'
+export { getSession } from './cypress/sessionRequests/getSession'
 export { deleteOrder } from './cypress/storeRequests/deleteOrder'
 export { getInventory } from './cypress/storeRequests/getInventory'
 export { getOrderById } from './cypress/storeRequests/getOrderById'
