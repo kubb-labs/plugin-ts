@@ -1171,6 +1171,17 @@ describe('createClientCore', () => {
     expect(calls.map((call) => call.url)).toStrictEqual(['https://first.test/pet', 'https://second.test/pet'])
   })
 
+  test('keeps a child header when the parent sets the same header with other casing', async () => {
+    const { client, calls } = createClient()
+    client.setConfig({ headers: { Authorization: 'Bearer parent' } })
+    const child = client.extend({ headers: { Authorization: 'Bearer child' } })
+    client.setConfig({ headers: new Headers({ authorization: 'Bearer parent-2' }) })
+
+    await child({ method: 'GET', url: '/pet' })
+    expect(calls[0]?.headers).toStrictEqual({ Authorization: 'Bearer child' })
+    expect(client.getConfig().headers).toStrictEqual({ authorization: 'Bearer parent-2' })
+  })
+
   test('extend leaves out an override set to undefined, so the child inherits it', () => {
     const { client } = createClient()
     const child = client.extend({ baseURL: undefined, headers: { 'X-Child': '1' } })

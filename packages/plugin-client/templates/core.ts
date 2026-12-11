@@ -193,7 +193,8 @@ function mergeConfig<T extends { headers?: HeadersInit | Headers; mediaTypes?: M
   return {
     ...config,
     ...next,
-    headers: { ...serializeHeaders(config.headers), ...serializeHeaders(next.headers) },
+    // Case-insensitive, so a later `authorization` does not sit beside an earlier `Authorization`.
+    headers: serializeHeaders(collectHeadersCaseInsensitive(config.headers, next.headers) as HeadersInit),
     mediaTypes: { ...config.mediaTypes, ...next.mediaTypes },
     serializer: { ...config.serializer, ...next.serializer },
   }
@@ -444,7 +445,9 @@ class Client<TRequest = NativeRequest, TResponse = NativeResponse> {
     // A key set to `undefined` would hide the base's value for good, so the child leaves it out and inherits it.
     const overrides = Object.fromEntries(Object.entries(next).filter(([, value]) => value !== undefined)) as ClientConfig<TRequest, TResponse>
 
-    return createClientCore({ defaultTransport: this.#defaultTransport, base: { interceptors: this.#run, getConfig: () => this.getConfig() }, ...overrides })
+    return toClientInstance(
+      new Client({ defaultTransport: this.#defaultTransport, base: { interceptors: this.#run, getConfig: () => this.getConfig() }, ...overrides }),
+    )
   }
 
   async #call<T>(requestConfig: RequestConfig<unknown, TRequest, TResponse>, work: () => Promise<T>): Promise<T> {
@@ -675,9 +678,12 @@ class Client<TRequest = NativeRequest, TResponse = NativeResponse> {
  * Creates a client that sends through `defaultTransport`.
  */
 export function createClientCore<TRequest = NativeRequest, TResponse = NativeResponse>(
-  options: ClientCoreOptions<TRequest, TResponse>,
+  options: { defaultTransport: Transport<TRequest, TResponse> } & ClientConfig<TRequest, TResponse>,
 ): ClientInstance<TRequest, TResponse> {
-  const instance = new Client(options)
+  return toClientInstance(new Client(options))
+}
+
+function toClientInstance<TRequest, TResponse>(instance: Client<TRequest, TResponse>): ClientInstance<TRequest, TResponse> {
   // Generated operations call the client as a function, which a class instance cannot be.
   const client = (<TResponses, ThrowOnError extends boolean, THeaders>(requestConfig: RequestConfig<unknown, TRequest, TResponse>) =>
     instance.request<TResponses, ThrowOnError, THeaders>(requestConfig)) as ClientInstance<TRequest, TResponse>
