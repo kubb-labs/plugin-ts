@@ -1,0 +1,311 @@
+{
+  "lockfileVersion": 1,
+  "inputs": {
+    "src/gen": {
+      "hash": "63a61f87db220cb0e8241a6ca07024e3593c2d7a519ac6a0dc2b18e54cd6edb0",
+      "sources": ["petStore.yaml"]
+    }
+  },
+  "files": {
+    "src/gen/.kubb/auth.ts": {
+      "source": "5a9f613ef5bbef0606396a92a0b95daf125e7f5330a01d3652c9cb2b5dd8a1c9",
+      "output": "5c6028d46a485a3879bfb45bb16a3b9ff98b2a7f59e3fa1917542562a0425b34"
+    },
+    "src/gen/.kubb/client.ts": {
+      "source": "3e8d46a101662383b93ac31b33bf943d614f6d777bdb5a1521b6c50c947e15e6",
+      "output": "8d2909bdb00d540ad5a14d386380e2498d27140ae26d468909109c7bb36fdb3a"
+    },
+    "src/gen/.kubb/config.ts": {
+      "source": "e3ce26b6b4213b81c3d90473467ab014cb2a527a37128a616bd3b8cb7755617d",
+      "output": "b10b821febd6e5edd73001d43954844020586c1178aff3fbb4324f19fad04b9a"
+    },
+    "src/gen/.kubb/core.ts": {
+      "source": "e33c9661cda9c73cde7747fcce78c7181dd248db7211dfb9129b6b0152e99017",
+      "output": "a51983a6a922e41f26fd82e4e341748812fb93a1ad4ee091f21811d1e47fc934"
+    },
+    "src/gen/.kubb/mediaTypes.ts": {
+      "source": "ed4fdd9e186fd29aec0cc3593907b3078ee272ab2e2359fa541353df5b200fb8",
+      "output": "9f8a79be36149d25306b1826e4d63a286120cd01738df97c9de6a7126e45be1c"
+    },
+    "src/gen/.kubb/mediaTypes/formData.ts": {
+      "source": "8ee15bf131d3906392b10aa5563c5de1809ab580025859845dc688927b9badb1",
+      "output": "28ae00f43282c06dc7c645126aa119f8ce4aa3862873ccf7f290a3c48a5ba7b5"
+    },
+    "src/gen/.kubb/mediaTypes/urlencoded.ts": {
+      "source": "2981bf261cc96f8150c33b523734c8cadba7af8aac071194ff9f4a5679cf3f73",
+      "output": "2914d4e81e730fc9d43b2e4618eb13e673c955a174e555c5ac3306648e78f7c6"
+    },
+    "src/gen/.kubb/retry.ts": {
+      "source": "be0328b82225593af47ba7bced5f6689b346cdbd3201187c830df6749fafeee0",
+      "output": "d254e8dd621ac53233cb1c41fa0c1b17cc7276e8756437a4d313cc123ba0f2b4"
+    },
+    "src/gen/.kubb/serializers.ts": {
+      "source": "cadd8471b1434c93978ae30987f3115be4d78b7d33a031cea9a71305b0baf2dd",
+      "output": "5efa7d998d67f19662c72c12fdeff527231133f0cbebdea8050df3de7f1c245e"
+    },
+    "src/gen/.kubb/serializers/headers.ts": {
+      "source": "96f94b8825ff8192a632bfe4e994f41eca5999bfc0e2ad6db2cd43b6dab71d23",
+      "output": "8ce0bbe27a9b69f4e7afa165537b71294663f18aff70aad202a6665551596c92"
+    },
+    "src/gen/.kubb/serializers/path.ts": {
+      "source": "a4b22f7235c3d86fe456a1c22b9c1bb498a550ee365c7485e4ee5edb950b0a86",
+      "output": "ce589bf98bc43a94632bea3f2f43e8db650ffcda2e6e2fa33d6a1415d677a020"
+    },
+    "src/gen/.kubb/serializers/queryStyles.ts": {
+      "source": "bc3dc6a3bfaa0fd76acc5cb6c0c83a58ab21ad4ffd9232829b55732d3d13514b",
+      "output": "f3156aebf53f3f835ea89e88a1f6c4d36e7d97cb7de5b25d144a3958e642f2a5"
+    },
+    "src/gen/.kubb/standardSchema.ts": {
+      "source": "54dc00c98eff1279aae087236d94e8389737176a3b655d0548ca58f90b20ddda",
+      "output": "ad30140d6ca9f564ef43d83ab2a03b797e3b1b173c403b62bd31a0b180123f95"
+    },
+    "src/gen/.kubb/types.ts": {
+      "source": "327041caaea90170027f100bd7ab000566175ce3a2dd80592beea507807c500d",
+      "output": "4706b48f38a2472b43f6b43d3b1277f1be063dc831e5c0e25b87a264050042cf"
+    },
+    "src/gen/clients/index.ts": {
+      "source": "b40c8423c0f54c868a2c75cabade1806e6fa3bf63ecee6d9ce7ac5beb0031a3a",
+      "output": "8112c667a9e39b3c36624932406d7dd2b4789f3eccc43b00f65cab42b2878655"
+    },
+    "src/gen/clients/pet/addPet.ts": {
+      "source": "b952b622e3ca3358d20ccd8639c8332dfe57e14e5846d55e8943e825a004b851",
+      "output": "d324e4e99a1ff8ba7f48bf880e5361d5aef313071e765e01863ca3702335ef57"
+    },
+    "src/gen/clients/pet/deletePet.ts": {
+      "source": "342197e94db4334446511c75a819f5dc2629803459547c1d4225d36c5f82a454",
+      "output": "00c819466d4926b1f1137b0b5713e04ab2ccd67076d08c1bc22139e856246423"
+    },
+    "src/gen/clients/pet/findPetsByStatus.ts": {
+      "source": "837a01cd0ad635d18e13aacdd86928b7a824d9f8bf4fb900c7fd3a657c32667e",
+      "output": "ca617f0e66c156439a82ed42b2fd7e43837815ad91d299c8565fa7277051ca3b"
+    },
+    "src/gen/clients/pet/findPetsByTags.ts": {
+      "source": "f62e3e9ad326da108b46e539c5b1754ec92f31ff6fdeb45a13d993faac2f516c",
+      "output": "ac3cfa9e32543e62f0fbd6c3afb43e018d16d512a1cff81377252eb6585e40ae"
+    },
+    "src/gen/clients/pet/getPetById.ts": {
+      "source": "793eb14f2be14e91496577ce8f17d603408ec8d5a203fbd17853a2400c3e0a04",
+      "output": "2d1f925e1f5e79acb2ded1f20b112b13193b4b5ed5cbfda78f7f187eadf410d8"
+    },
+    "src/gen/clients/pet/index.ts": {
+      "source": "ef6673883a00ab071522eb66686cd417c4b2ce2cb444843c75f3f252b224cfb1",
+      "output": "35e5c355d1d5d4200a62d5e39c98310c4a3fe7a84f99ec17efcfded0926cab47"
+    },
+    "src/gen/clients/pet/updatePet.ts": {
+      "source": "7c8d4bde67ca5ff9d22bc4f8c2e340618da78c09b6a250f924e3ea2f3f5c4587",
+      "output": "19db02415859d53cc442d67b475329fefdc43fc983d71a9e5a19ee6df4339357"
+    },
+    "src/gen/clients/pet/updatePetWithForm.ts": {
+      "source": "d5fb0051632e7c31e9389000b72fdbe76048e168cea0f137b65a8d357e575397",
+      "output": "835266262d669f0d7570d1f331ec95225fc421c38589563164d7bf246cfa8e22"
+    },
+    "src/gen/clients/pet/uploadFile.ts": {
+      "source": "5e9238f982dfe333ee0fe65269d76036111b1328700b5e5fe97f9df6fb6ec5bf",
+      "output": "c84577e29317f7d2b352f0cd86c6d194726158b9a808547d031b2967007d309e"
+    },
+    "src/gen/clients/store/deleteOrder.ts": {
+      "source": "6d9e8544110816b4b71e219013bcd846caa3ba19b6bd9dd6e970b79710f9a76d",
+      "output": "1d8427e7e6436b46edc285a17b62d4f3bc6f4993e1a6711633b5af2c6b8c7c0a"
+    },
+    "src/gen/clients/store/getInventory.ts": {
+      "source": "a5b07c35dcb27ab58670a8587f4c2256434ac5b482c9d2359b1cb533a4d509d1",
+      "output": "09acced8e5bdb58792be93fd4783298c168da1207ccdf5f5d5d9e91b7e915f47"
+    },
+    "src/gen/clients/store/getOrderById.ts": {
+      "source": "c5fa32603aea070237f5002ab0bce2322697219b485881fc2916e7192c032a59",
+      "output": "b7494130911241959f8ad214601ad6a4fa7634fa0a83b8ba04d60bb14c686184"
+    },
+    "src/gen/clients/store/index.ts": {
+      "source": "b61f0f30f50e7b4894c3221b3723228bd0b582918715704b93b9b5bf8cc4ab6a",
+      "output": "df449b999eede8f07c8050fe0795ec3a8d2d15a7a4eaeda3e86e01161c5d9afa"
+    },
+    "src/gen/clients/store/placeOrder.ts": {
+      "source": "4ae76a1b157d36ffef78df3e7e9fa8497a29e6abb722cb2b3743a37d4043d4c8",
+      "output": "2a7335ead68028f6ef79bfe620c9b2bc55b4e3ac269a61d08d53bfcb97c07b76"
+    },
+    "src/gen/clients/store/placeOrderPatch.ts": {
+      "source": "927dab83b15c2455e81047810246dfd57cb2a789f70258cfdb4cf33f76f8757f",
+      "output": "0e383ad2ae60fa7bc9995370e037527587e076f05d482e9618741fd2f9aba353"
+    },
+    "src/gen/clients/user/createUser.ts": {
+      "source": "9756b2f6dbf8064d66df616743742a3d36495ed0864a9fae5c20f35fe709678d",
+      "output": "401bcd858a0047563e49ec6e578bbb311f682680f25d66cfa56a237544166638"
+    },
+    "src/gen/clients/user/createUsersWithListInput.ts": {
+      "source": "cec60cb51b95201596cce50f10725cf35d39bf0f29f0c64fcaa1938a86f5f081",
+      "output": "9b0d6387753e0499e02968c976941378a8469a0f52e6603ba4c88e4eb0e8b5fe"
+    },
+    "src/gen/clients/user/deleteUser.ts": {
+      "source": "82765a55abd0e4c22ef30c99530a77edfb50e220225a0fd4bd8c5009c3e6c879",
+      "output": "796afe478230355fb62e991a009370621edf907ee8167ea82ca96548509e21ac"
+    },
+    "src/gen/clients/user/getUserByName.ts": {
+      "source": "e98d76346d5b473d4ebeea27968a718840ea1420f5ccef1cee664b9e8a8b0265",
+      "output": "c03cd71d00428e7b4ff22ca959a5f72a7ad205f27a2467a2f3f1b606bce0d970"
+    },
+    "src/gen/clients/user/index.ts": {
+      "source": "35f1eae14d7a36a19391a35e7b958f0962b9457a772810405c46a32e69818cbf",
+      "output": "6a8829eeb81b0457515068d53ba4869d86d617be0567aa097bf3ef4b42e1dad2"
+    },
+    "src/gen/clients/user/loginUser.ts": {
+      "source": "1d2b7d06f7e3819df736222a225239fa3e40679df4d8d3b27ad6dfcac8102e87",
+      "output": "79fac9964892e4de9dfcf893b52e5cdd8a75ab689ab0f5cb56af33477bedf912"
+    },
+    "src/gen/clients/user/logoutUser.ts": {
+      "source": "c650d1b3514e5df4646912d0a21b73d50abfcdb78776b0765ab95880c5d99a74",
+      "output": "625c96e30b75e51efab5732b264a7d5ee58450a66df7411cd650a2048ce5bbea"
+    },
+    "src/gen/clients/user/updateUser.ts": {
+      "source": "8775bbbefc311214995c18e9efe2f7b5e1a8f1ca809cd22957c6ab1330d8efff",
+      "output": "a782fef97c8d0909ad1039114db5c998dcac0e2abfcf324b21c8f9042535fae0"
+    },
+    "src/gen/index.ts": {
+      "source": "56d6436266c6fd0e9e9ef63576b748349d5dcccff19852d86ab0444e7bbdf108",
+      "output": "dee8c76e35beb097527d195d6753911c367433b2792382ac89b7597b198286a3"
+    },
+    "src/gen/models/AddPetRequest.ts": {
+      "source": "d7ce6f903defcd2014dcf5000eb7f15037d6000e9b157ad6cad87c5251559d8a",
+      "output": "141184c3377ac849bb56caae704aba4faecdd8816e0d28a200782550bf6530bf"
+    },
+    "src/gen/models/Address.ts": {
+      "source": "86216e19f0bd51e6ecc7ee67766d154468b73149737863b089c28e6d99432737",
+      "output": "35ac612d462bffed9a0c6493cb0d62ff770ff8672d457f1e1ea118af958cbab2"
+    },
+    "src/gen/models/ApiResponse.ts": {
+      "source": "1fd028ae9dc6610ee342ba551cb914281f8eded7cf3e97b281a48de4103344ca",
+      "output": "31f5020c2cb2e05d7727e9ca46a070f8731956a14c329522f20f67f07cae53ed"
+    },
+    "src/gen/models/Category.ts": {
+      "source": "84c2cf01fb7684aa98dc6354c15cc9d7768d0098612e5b50a1442421a06fdd8f",
+      "output": "b37dc7336b5a4196520b4307815ae7e5e705ef5c16274334d5d8444776c26361"
+    },
+    "src/gen/models/Customer.ts": {
+      "source": "0dad2fed0ed4e60b985e0f1b4a688a9abfaa45719f7a98db45ad9dc11c7fa31b",
+      "output": "7b525fdb87bfe536227274e60bf2aedc423f568426d1b627091a39f491530eb7"
+    },
+    "src/gen/models/Order.ts": {
+      "source": "56f574fd2c2dec2cbe79b1ada16dbf9bccd4f07005aef4d07b7deb206c43ad56",
+      "output": "77e648cb2ee4285ba94d3198fb62b296821706223ded176643eacb09ded34f4e"
+    },
+    "src/gen/models/Pet.ts": {
+      "source": "e097517e4b99ba533fdf4892e99bf4cd7ea309115adbdd66db037c5c00a1a3a8",
+      "output": "945699e230891fb7c984599e53dc16597f22b39c9cc9ba7c878c7fae26ba991a"
+    },
+    "src/gen/models/PetNotFound.ts": {
+      "source": "6da311d23c53f6f5a921cc8fdbadb53f23d73aae12f7357de021f77e08d563d1",
+      "output": "fbf67e2cda780d3078ce37d1b038aa4890c78a106b30f910a2ee2aa437c7327f"
+    },
+    "src/gen/models/Tag.ts": {
+      "source": "82c7fcfb1b0025ed1eee34fa5d51f8d65c3f97a292d75a0c157c8cc66d5d4fa0",
+      "output": "f39976d1f0f7ab3a35d1aa123f93c569f72f46f4dacf0eb119cfe6701c97864c"
+    },
+    "src/gen/models/User.ts": {
+      "source": "b677769b5abff1a73c0df48f4376b67cda66731dad9a8f01898c01a5d6adb651",
+      "output": "38227bb4007eca7640dc6050f6b0f38eb9027b336d01d598017df778ddd50373"
+    },
+    "src/gen/models/UserArray.ts": {
+      "source": "bc88dada40e1ac2ebb4813e6795b031aff0b8534684e360a0d19b6b02abf7674",
+      "output": "01858e08b952b7a93559e80be5f7d85e6c6fc046f51aef44577bab80ed7421d1"
+    },
+    "src/gen/models/index.ts": {
+      "source": "78b62ea35c35999bffc13212211115296aea3a6c5b294faaf9eec6f9a11cb7a4",
+      "output": "e325a9d76d5786583fe4442a969e72a7b077998600d02644633414196bf8d859"
+    },
+    "src/gen/stores/index.ts": {
+      "source": "5f64d6d3657a38da173b1281fbc8a0ffba8c87a09ef8625d7a5fb595943b5290",
+      "output": "20bc0bccbc5c3c102836a76f37e1e4eb4feb77f7444ad80d7b0069c3379efc77"
+    },
+    "src/gen/stores/pet/index.ts": {
+      "source": "e291230d41ae848ee411bc932507f8207efd708038be3ecaf101c99ab49c66fd",
+      "output": "2b2d7b49dea9ab34ef2b3402b450da5c06d0719c8d898d3e766a5f7959554160"
+    },
+    "src/gen/stores/pet/useAddPetStore.ts": {
+      "source": "11a9f700203d8fed011595d39331dce6a5ddbd0f8d10bc7907fb3a2e9443af15",
+      "output": "8db0154d441b53a24e901c91449d08f51583d91a28c23f485cac89711929af1c"
+    },
+    "src/gen/stores/pet/useDeletePetStore.ts": {
+      "source": "fe09b2c140e1f2861b8d2e243922055dab4cb701dc1cafec73795be1e2b40981",
+      "output": "12b6459a433f17ea8d28c1c3279b264317728faa4024620414f5f15d46a59cac"
+    },
+    "src/gen/stores/pet/useFindPetsByStatusStore.ts": {
+      "source": "194ce78c29679ff0c3719d9dfee8c6bcb391400b215e4179c4d138ba0a1041c5",
+      "output": "194714bf546eb9198761998f3d37a90db88ce29a45104f5c251a3add5d3cbfc3"
+    },
+    "src/gen/stores/pet/useFindPetsByTagsStore.ts": {
+      "source": "e14dd8e29d6371ca827a1b14908321c8c11746f4b2914ae32e76828dbf7a55b0",
+      "output": "2ca3e01bf3ce376fc148a6423701e76e8c4a3f8e7b738966b260b1994ec1d0bc"
+    },
+    "src/gen/stores/pet/useGetPetByIdStore.ts": {
+      "source": "67b994c44c62e1f2debc8f1c5b118039d4a01aa5421589c14df3743a31a675b1",
+      "output": "6a1300afe5c7499435392a81e89717a599cf4fbb4e98d5f5680169029093e344"
+    },
+    "src/gen/stores/pet/useUpdatePetStore.ts": {
+      "source": "1bda60dfdb49fd81e63fd48264eeaeffebc2dea797c6fde84ba589337f7e9f00",
+      "output": "c5d0d8f165a327fd9a29abdb70a37effce8b265df5149fcdae0ea579792f2722"
+    },
+    "src/gen/stores/pet/useUpdatePetWithFormStore.ts": {
+      "source": "8550a349e5c64b477e678f9c255b1be7550b6055335259f46b1de55ccdc6c6fb",
+      "output": "8dfd96ed33120680eaf0101baba912fee79b9d173afe36b8063441ebbe0827fa"
+    },
+    "src/gen/stores/pet/useUploadFileStore.ts": {
+      "source": "53482c5b98e1ca4b19436b08efaf1156bc3c30d25546c2350086f27d54677d1c",
+      "output": "3d491b7102f21ea7001fd1097c157258e6b7884a23b313d41a0154061b7831e4"
+    },
+    "src/gen/stores/store/index.ts": {
+      "source": "4dac2e1ce9761e2463d5bbddf53308b61135d8685c3a95156adb9479c238d6b0",
+      "output": "ac9c3f70f96c3e4683ba216327b7ac16a41a7dc9d4159778453e1d2ff9d6f97f"
+    },
+    "src/gen/stores/store/useDeleteOrderStore.ts": {
+      "source": "8ba43af20667aec02cfb2c56173408976a1ad3a153e9b5b554ea748d1b06e2ae",
+      "output": "b88b2649169400790c815ecb0b02aa15a12d17f1a46e0d46c4dc18c2f252e49d"
+    },
+    "src/gen/stores/store/useGetInventoryStore.ts": {
+      "source": "6243ded9940876ab7e96b2a2dd60a96233a9ab5859d91ddad318f19b385abffe",
+      "output": "efdc32d8053642554a58c57f797f2b247efa1852998fb44c8e97eff2b37e0558"
+    },
+    "src/gen/stores/store/useGetOrderByIdStore.ts": {
+      "source": "4341ea0a5ca2047cb7fc43077cfe99cf9e3a80bf260b27b3ed966247b8610304",
+      "output": "3aea2838ecdfc3f60e5e2dcf2da82de63cad6d88ac6a6ad3439a7ee8e8abf3f1"
+    },
+    "src/gen/stores/store/usePlaceOrderPatchStore.ts": {
+      "source": "62f35e2997337394ed13485594036eb6ae1f4e4e57a7d67de662e365d88e6a09",
+      "output": "a2726ebd5a4faf39e003fa0b3bc59f8c31fe9d96ed6b9b48241f667ad9d0025e"
+    },
+    "src/gen/stores/store/usePlaceOrderStore.ts": {
+      "source": "ee910c41ca9bc7db4afb8f86e3f381f6851b12e5cd595d1bcb4f449dd1ffb627",
+      "output": "273366aa258faa9d394ab798364dee6b10a7f78c377f1cce87237e66c1c569b2"
+    },
+    "src/gen/stores/user/index.ts": {
+      "source": "8ddecea592f7b9a598827752d70008bf13de81659245f7f794e3ed8a6b1a5cb5",
+      "output": "39f89981934ccd41f3ab2210f09b4262d1a7c55f9ac8d95a5ef9d74005d505ec"
+    },
+    "src/gen/stores/user/useCreateUserStore.ts": {
+      "source": "9298ac809cb66d72b3494d4c787cda36dc91b4dae2c1a83e2139fa2a6e670bf0",
+      "output": "92f10b39df78bb6e64ed8dd1b1ea81775bab7765ff4a392c232494d97da36355"
+    },
+    "src/gen/stores/user/useCreateUsersWithListInputStore.ts": {
+      "source": "f9914ae24794b66ff185b88abb78143b6252825316a8060530389053d6d0898b",
+      "output": "981f0d98b477a8c9190fb70762ee18a91b12c2bae5d38386501b63e765c01631"
+    },
+    "src/gen/stores/user/useDeleteUserStore.ts": {
+      "source": "45762703a22bfda13af59cd6569b8c7060b6785d86aa61709ff822f1b78c85f3",
+      "output": "7b0a831f89cf1feea79bb7d9c5fb5c1b3f50dd2c2ccb518aaf8db65586774c9f"
+    },
+    "src/gen/stores/user/useGetUserByNameStore.ts": {
+      "source": "4b5c3b5f88ba4c51017ad34369bdcbc373a509866d53bd4f83985a3ace09a252",
+      "output": "72305a45b875d843fbd44b1fa963704e5143ed83430325067ca86dd2ff2e1bce"
+    },
+    "src/gen/stores/user/useLoginUserStore.ts": {
+      "source": "3b98ffdc440989d33c7ad28652c8a37a2230eb505a49022baa848369eb2ff8d7",
+      "output": "3f8b296d31b34ad830648fda4a66912ac6733f76242fff82e43df8547b1bb8a1"
+    },
+    "src/gen/stores/user/useLogoutUserStore.ts": {
+      "source": "6eba764238f9fc7b1cc419d47c6977ff1ef785283ec7e7beeaf44b306e1d11e5",
+      "output": "07b9563ef38d1164966376d79a4a5fbe2e65e4a3ffe1551e2c4a63254d97e268"
+    },
+    "src/gen/stores/user/useUpdateUserStore.ts": {
+      "source": "3c4eb2652254f1b441dcb6d0c1137dbfe42c6f0fc075d2e2a9eb9fda76e7515f",
+      "output": "4ec62c2e2ae2cfcedccde19042ce52c52d66ebf70c27b0bdd8a92a041a4d07e3"
+    }
+  }
+}

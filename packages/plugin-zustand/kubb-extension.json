@@ -1,0 +1,24 @@
+{
+  "$schema": "https://kubb.dev/schemas/kubb-extension.json",
+  "kind": "plugin",
+  "name": "plugin-zustand",
+  "export": "pluginZustand",
+  "displayName": "Zustand (PoC)",
+  "description": "Generates one zustand store per operation that calls the generated client.",
+  "category": "framework",
+  "tags": ["zustand", "react", "state", "codegen", "openapi"],
+  "maintainers": [
+    {
+      "name": "Stijn Van Hulle",
+      "github": "stijnvanhulle"
+    }
+  ],
+  "runtimeDependencies": {
+    "zustand": "^5.0.0"
+  },
+  "compatibility": {
+    "kubb": ">=5.27.1",
+    "node": ">=22.22"
+  },
+  "role": "consumer"
+}

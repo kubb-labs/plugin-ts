@@ -1,0 +1,37 @@
+{
+  "name": "zustand-pet-store",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Zustand PetStore example (plugin factory proof of concept)",
+  "license": "MIT",
+  "author": "stijnvanhulle",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kubb-labs/plugins.git",
+    "directory": "examples/zustand"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "scripts": {
+    "generate": "KUBB_DISABLE_TELEMETRY=1 kubb generate --config kubb.config.ts",
+    "typecheck": "tsc"
+  },
+  "dependencies": {
+    "@kubb/adapter-oas": "catalog:",
+    "@kubb/plugin-fetch": "workspace:*",
+    "@kubb/plugin-ts": "workspace:*",
+    "@kubb/plugin-zustand": "workspace:*",
+    "kubb": "catalog:",
+    "react": "^19.3.1",
+    "zustand": "^5.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "catalog:",
+    "typescript": "catalog:"
+  },
+  "engines": {
+    "node": ">=22.22",
+    "pnpm": ">=11.0.0"
+  },
+  "packageManager": "pnpm@12.21.0"
+}
