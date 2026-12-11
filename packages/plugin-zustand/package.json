@@ -47,8 +47,7 @@
   "devDependencies": {
     "@internals/ast": "workspace:*",
     "@internals/client": "workspace:*",
-    "@internals/shared": "workspace:*",
-    "@kubb/plugin-client": "workspace:*"
+    "@internals/shared": "workspace:*"
   },
   "peerDependencies": {
     "zustand": "^5.0.0"

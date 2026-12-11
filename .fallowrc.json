@@ -9,7 +9,8 @@
   // Published packages: other repositories import their exports and class members.
   "publicPackages": ["@kubb/*"],
   // Generated output: the example projects and the snapshot fixtures.
-  "ignorePatterns": ["**/__snapshots__/**", "examples/**"],
+  // poc/ holds hand-written fixtures that import generated clients, read as text by its verify script.
+  "ignorePatterns": ["**/__snapshots__/**", "examples/**", "poc/**"],
   // The Kubb CLI loads these by path.
   "entry": ["tests/e2e/kubb*.config.js"],
   "ignoreExports": [
