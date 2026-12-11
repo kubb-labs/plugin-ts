@@ -8,25 +8,21 @@ import type { OrderStatusEnumKey } from './OrderStatusEnum'
 
 export type Order = {
   /**
-   * @description
    * Format: `int64`
    * @example 10
    */
   id?: bigint
   /**
-   * @description
    * Format: `int64`
    * @example 198772
    */
   petId?: bigint
   /**
-   * @description
    * Format: `int32`
    * @example 7
    */
   quantity?: number
   /**
-   * @description
    * Format: `date-time`
    */
   shipDate?: string
