@@ -11,6 +11,8 @@
   // Generated output: the example projects and the snapshot fixtures.
   // poc/ holds hand-written fixtures that import generated clients, read as text by its verify script.
   "ignorePatterns": ["**/__snapshots__/**", "examples/**", "poc/**"],
+  // Only poc/plugin-factory/kubb-plugin.mjs uses it, and poc/ is ignored above.
+  "ignoreDependencies": ["yaml"],
   // The Kubb CLI loads these by path.
   "entry": ["tests/e2e/kubb*.config.js"],
   "ignoreExports": [

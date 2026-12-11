@@ -295,6 +295,9 @@ importers:
       vitest:
         specifier: 'catalog:'
         version: 5.1.2(@types/node@22.20.7)(@vitest/coverage-v8@5.1.2)(msw@3.0.9(@types/node@22.20.7)(supports-color@8.1.1)(typescript@7.0.2)(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1)))(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
+      yaml:
+        specifier: ^2.9.1
+        version: 2.9.1
 
   examples/advanced:
     dependencies:
