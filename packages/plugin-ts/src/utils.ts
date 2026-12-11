@@ -84,7 +84,6 @@ function getFormatComments({ meta, hasDescription }: { meta: ast.SchemaNode | un
 
   const format = `Format: \`${meta.format}\``
 
-  // Empty line between description and format
   return hasDescription ? [' ', format] : [format]
 }
 
