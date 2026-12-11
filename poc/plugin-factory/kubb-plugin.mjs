@@ -145,6 +145,9 @@ function verify(file, factory) {
   for (const key of ['package', 'project']) {
     if (!existsSync(inside(repoRoot, factory[key]))) throw new Error(`\`factory.${key}\` not found: ${factory[key]}. Build it first.`)
   }
+  // `load` checks the manifest for drift only once it exists, so a build is not verified until it has one.
+  if (!existsSync(path.join(inside(repoRoot, factory.package), 'kubb-extension.json')))
+    throw new Error(`${factory.package}/kubb-extension.json not found. Write it with \`node kubb-plugin.mjs manifest\` first.`)
   const project = inside(repoRoot, factory.project)
   const output = inside(project, factory.output)
   const run = (args) => execFileSync('pnpm', args, { cwd: project, stdio: 'pipe', env: { ...process.env, KUBB_DISABLE_TELEMETRY: '1' } })
