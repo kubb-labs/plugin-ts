@@ -798,7 +798,7 @@ describe('printerTs', () => {
 }`)
     })
 
-    it.each(['^x-[a-z]+$', '^(x|y)-', 'x-', '^x-.+', '^x\\.'])('patternProperties %s keeps a string key', async (pattern) => {
+    it.each(['^x-[a-z]+$', '^(x|y)-', 'x-', '^x-.+', '^x-.*$', '^x\\.'])('patternProperties %s keeps a string key', async (pattern) => {
       const result = printer.transform(
         ast.factory.createSchema({
           type: 'object',
@@ -809,6 +809,36 @@ describe('printerTs', () => {
 
       expect(await formatTS(result)).toBe(`{
   [key: string]: string
+}`)
+    })
+
+    it('patternProperties with additionalProperties false prints a template literal key', async () => {
+      const result = printer.transform(
+        ast.factory.createSchema({
+          type: 'object',
+          properties: [],
+          additionalProperties: false,
+          patternProperties: { '^x-': ast.factory.createSchema({ type: 'string' }) },
+        }),
+      )
+
+      expect(await formatTS(result)).toBe(`{
+  [key: \`x-\${string}\`]: string
+}`)
+    })
+
+    it('patternProperties with additionalProperties true keeps a string key', async () => {
+      const result = printer.transform(
+        ast.factory.createSchema({
+          type: 'object',
+          properties: [],
+          additionalProperties: true,
+          patternProperties: { '^x-': ast.factory.createSchema({ type: 'string' }) },
+        }),
+      )
+
+      expect(await formatTS(result)).toBe(`{
+  [key: string]: unknown | string
 }`)
     })
 

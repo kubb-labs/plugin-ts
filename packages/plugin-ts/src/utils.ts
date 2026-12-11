@@ -74,7 +74,7 @@ function formatExample(value: unknown): string {
 }
 
 function describeContentSchema(schema: ast.SchemaNode): string {
-  if (schema.type === 'ref') return ast.ref.getName(schema) ?? 'unknown'
+  if (schema.type === 'ref') return jsDocEscape(ast.ref.getName(schema) ?? 'unknown')
 
   return jsDocEscape(schema.description ?? `${schema.type} schema`)
 }
@@ -82,8 +82,9 @@ function describeContentSchema(schema: ast.SchemaNode): string {
 /**
  * Collects JSDoc annotation strings for a schema node.
  *
- * Only uses official JSDoc tags from https://jsdoc.app/: `@description`, `@deprecated`, `@minimum`, `@maximum`, `@minLength`,
- * `@maxLength`, `@pattern`, `@default`, `@example` and `@see`, plus `@contentSchema` for a string that holds a JSON document. No `@type`: it would repeat the TypeScript type next to it.
+ * Uses the JSDoc tags from https://jsdoc.app/: `@description`, `@deprecated`, `@minimum`, `@maximum`, `@minLength`,
+ * `@maxLength`, `@pattern`, `@default`, `@example` and `@see`. `@contentSchema` is a non-standard tag that names the schema
+ * a string holds. No `@type`: it would repeat the TypeScript type next to it.
  */
 export function buildPropertyJSDocComments(schema: ast.SchemaNode): Array<string | undefined> {
   const meta = ast.ref.mergeSchema(schema)

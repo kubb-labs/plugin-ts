@@ -2,4 +2,4 @@
 '@kubb/plugin-ts': patch
 ---
 
-Print a `patternProperties` prefix such as `^x-` as the template literal key `` [key: `x-${string}`] ``, add `@contentSchema` to the JSDoc of a string that holds JSON, and drop the empty `@description` tag above the format line.
+Print template literal keys for prefix `patternProperties`, such as `` [key: `x-${string}`] ``. Several prefixes become a union. Add a `@contentSchema` JSDoc line to a string that holds JSON. Remove the empty `@description` above `Format:`.
