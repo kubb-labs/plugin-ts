@@ -6,13 +6,13 @@ Set the base URL, auth, headers, interceptors, and retries on the generated Ky c
 
 Generated functions send through the shared `client` from `.kubb/client.ts`, unless a call passes its own:
 
-| Scope               | How                         | Effect                                                                                  |
-| ------------------- | --------------------------- | --------------------------------------------------------------------------------------- |
-| Every call          | `client.setConfig({ ... })` | Merges into the shared config. `headers`, `mediaTypes`, and `serializer` merge per key. |
-| A separate client   | `createClient({ ... })`     | Copies the shared config, without its interceptors.                                     |
-| A standalone client | `createKy({ ... })`         | Starts from `.kubb/config.ts` only, and sends through Ky.                               |
-| A child client      | `client.extend({ ... })`    | Copies the shared config and runs the parent's interceptors first.                      |
-| One call            | The same key on the call    | Wins over the client.                                                                   |
+| Scope               | How                         | Effect                                                                                                                                                      |
+| ------------------- | --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Every call          | `client.setConfig({ ... })` | Merges into the shared config. `headers`, `mediaTypes`, and `serializer` merge per key. Header names match case-insensitively, and the later spelling wins. |
+| A separate client   | `createClient({ ... })`     | Copies the shared config, without its interceptors.                                                                                                         |
+| A standalone client | `createKy({ ... })`         | Starts from `.kubb/config.ts` only, and sends through Ky.                                                                                                   |
+| A child client      | `client.extend({ ... })`    | Follows the shared config and runs the parent's interceptors first.                                                                                         |
+| One call            | The same key on the call    | Wins over the client.                                                                                                                                       |
 
 The client takes `baseURL`, `headers`, `auth`, `credentials`, `options`, `transport`, `serializer`, `mediaTypes`, `validate`, `onValidationError`, and `retry`. `headers` is a record, an array of pairs, or a `Headers` instance:
 
@@ -21,6 +21,18 @@ client.setConfig({ baseURL: import.meta.env.VITE_API_URL, headers: { 'X-Client':
 
 const tenant = createClient({ baseURL: 'https://tenant.example.com', auth: () => tenantToken })
 await getPetById({ path: { petId: 1 }, client: tenant })
+```
+
+A child client keeps only its own settings and reads the rest from the parent on each call. A child made at module load still gets the base URL and auth that the app sets later. Its own `setConfig` changes only the child:
+
+```typescript
+export const uploads = client.extend({ validate: { response: false } })
+
+// Later, at app startup or after login
+client.setConfig({ baseURL: 'https://api.example.com', auth: () => getAccessToken() })
+
+uploads.getConfig().baseURL // 'https://api.example.com'
+uploads.setConfig({ headers: { 'X-Upload': '1' } }) // client keeps its own headers
 ```
 
 ## Set the base URL
