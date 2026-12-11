@@ -62,13 +62,11 @@ export enum DeletePetStatus200Enum {
 
 export interface Order {
   /**
-   * @description
    * Format: `int64`
    * @example 10
    */
   id?: bigint
   /**
-   * @description
    * Format: `int64`
    * @example 198772
    */
@@ -82,13 +80,11 @@ export interface Order {
     type: string
   }
   /**
-   * @description
    * Format: `int32`
    * @example 7
    */
   quantity?: number
   /**
-   * @description
    * Format: `date-time`
    */
   shipDate?: string
@@ -123,7 +119,6 @@ export interface Address {
 
 export interface Customer {
   /**
-   * @description
    * Format: `int64`
    * @example 100000
    */
@@ -154,7 +149,6 @@ export type UnhappyCustomer = Customer & {
 
 export interface Category {
   /**
-   * @description
    * Format: `int64`
    * @example 1
    */
@@ -167,7 +161,6 @@ export interface Category {
 
 export interface Tag {
   /**
-   * @description
    * Format: `int64`
    */
   id?: bigint
@@ -199,7 +192,6 @@ export type Pet = (
     })
 ) & {
   /**
-   * @description
    * Format: `int64`
    * @example 10
    */
@@ -226,7 +218,6 @@ export type FullAddress = Address & {
 
 export interface AddPetRequest {
   /**
-   * @description
    * Format: `int64`
    * @example 10
    */
@@ -246,7 +237,6 @@ export interface AddPetRequest {
 
 export interface ApiResponse {
   /**
-   * @description
    * Format: `int32`
    */
   code?: number
@@ -272,7 +262,6 @@ export interface PaymentError {
 
 export interface PetNotFound {
   /**
-   * @description
    * Format: `int32`
    */
   code?: number
@@ -371,7 +360,6 @@ export type AddPetStatus200 = AddPetStatus200Json | AddPetStatus200Xml
 
 export interface AddPetStatus405 {
   /**
-   * @description
    * Format: `int32`
    */
   code?: number
@@ -673,7 +661,6 @@ export interface UploadFileQuery {
 export type UploadFileStatus200 = ApiResponse
 
 /**
- * @description
  * Format: `binary`
  */
 export type UploadFileBody = Blob | undefined

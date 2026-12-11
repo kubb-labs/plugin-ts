@@ -616,8 +616,8 @@
       "output": "0c50100615044adbf935721faa40ad912eb4e04c1f439d2e0d425a4e628fa5bf"
     },
     "src/gen/models/ts/AddPetRequest.ts": {
-      "source": "413ed488141742e5c669286811436f2a80de2bf910dc2a26639f53b5e03d773c",
-      "output": "91edd4bf2fcaf9b4976fd9ebb59f862e6843055c37c01678aa821b0af67a30a3"
+      "source": "4739250f90fab61a4e282796b38c9ff0326e42f0904defebd855656da7c009ae",
+      "output": "e94aed295430dde9505c80fdfec08969bff89e2e85a34e80b7d9f2c3d22b0d65"
     },
     "src/gen/models/ts/AddPetRequestStatusEnum.ts": {
       "source": "79ca35d86f406a4d53c13a6abc1550604eba6f98739952e5b1438b0e60f08cb5",
@@ -632,16 +632,16 @@
       "output": "6cc89a08c87e8a162ab041485ca12ca875efae31c0c50a9a97f8fd6ae8925d8f"
     },
     "src/gen/models/ts/ApiResponse.ts": {
-      "source": "a1063e7866962b481b4bbd4c731cf39255d9d0d40b993bc334f9f8a84394862b",
-      "output": "4c54ea75da2bc6e6b50d2bfc753585dc536527d8c33d2291e64d0465299c4fa1"
+      "source": "d4bca3892eb5d5a8837505180ffa134a1c7e9b707c87e7c7e29fd92d1dcc542b",
+      "output": "2c0cff47d0b3c69e0b3ad9cf2644360beef78dac9c69e012b26aacd72583e1b1"
     },
     "src/gen/models/ts/Cat.ts": {
       "source": "c915275b22b01cc9693213e7a43a40243ad7035c6f3f38591f873be4cc1e3ab3",
       "output": "6dda5a440583b5fd2c5eb1dd3af26910e6af203bcba48d0811c939f92a2f8043"
     },
     "src/gen/models/ts/Category.ts": {
-      "source": "55b6a0f3d2ac49deb51590e545486fee49f50cac0fb4b16643bf16e7eeebe41f",
-      "output": "a8f60a8b02eb82e56189e62da691d109c19180cb8c2b5883aa68ef5ba20980c6"
+      "source": "575306ac759932e9ea0057ba5ac529e8b53c5bed6b1bdf70bef108a7bf4c2f58",
+      "output": "aa29e377771985ee884e31ddd5fc191147e855768f504de79f1aaf83027e908a"
     },
     "src/gen/models/ts/CreatePetsXEXAMPLEEnum.ts": {
       "source": "1853007300898433422e56821dcba92ee9d7f69e1c2ddf7749e55a02f609896f",
@@ -660,8 +660,8 @@
       "output": "7040d508bb4e7e1ae2e646bc7c5e4a6bcc328b044493b91ad046d02d096361ec"
     },
     "src/gen/models/ts/Order.ts": {
-      "source": "59425ca9ce09feff19d166022eed5c76d74421377549097bd5a859135db5cbc8",
-      "output": "bc360eae4bb57e14d35a9649171e04a8f4aefb79502ec5c35152703621115213"
+      "source": "8fb68a9815eb2ae93c81f5d5d3e00ce60037e9309ebd491409aebe726b9ac3d3",
+      "output": "baec1d2142fd4ab85144f7359cb34119dc182ba6c10b7787983de53ca23c542b"
     },
     "src/gen/models/ts/OrderEvent.ts": {
       "source": "d7d13fa7f7b2dfd52dbca0109d3f08e787f4df27585b39749843970022ea0758",
@@ -700,8 +700,8 @@
       "output": "59c877756dd3bb2ade243908e7853f534272d68a10863aa4312ff62340eef65a"
     },
     "src/gen/models/ts/Payment.ts": {
-      "source": "76ee28c609bb15e2621c4a58336e0a764e3d7108d359c6548b813f19044f328b",
-      "output": "b825369d5bc1aa376901f8b63ba4b0dddf8de7c23e68423e5407c3a7fe44ce77"
+      "source": "f72409ed4732bc83307f2b0cc53bd62d626b9134e73d0c3335837635c9ec0f91",
+      "output": "0989bbe07016ae66e15647d9ee29d45b5b7ac96a8aae06f6d0de152074345501"
     },
     "src/gen/models/ts/PaymentError.ts": {
       "source": "a6f3d5dd7c08b8068052f19dd27a6dc6851520ef465b43c93537af884d08f685",
@@ -712,20 +712,20 @@
       "output": "90484890d7ab17544f0f06fb11836aa01a5cd2e21809062802c02e341cacb0df"
     },
     "src/gen/models/ts/Pet.ts": {
-      "source": "b9c33d766630e92a8b027b7fed931a6ba47a9191139a28e0cbbe67e8091b725e",
-      "output": "06121a2311db3a0d4dd7933740dd35a296aa8bf5c4d41a035f848cd062387603"
+      "source": "393082fc8b9aefd62e41328bce907f8c01d90863a4965b9e99b1f2f2d4ff7807",
+      "output": "14e8544f046e59f017ea63922331238fac0c0284036911b9457864df5a279d10"
     },
     "src/gen/models/ts/PetEvent.ts": {
-      "source": "34f631285b280865acc72284206411f82cc78c06ef8eec504af68bca169a5c29",
-      "output": "c12939a1d18a04326c87a1a2c6c681fc6ceea60abb574620cdfebb2ab1d108da"
+      "source": "d0462a521e00765c8879768654fdff3875785c47ccd0fbc9364457a51dd94105",
+      "output": "9a5fee9f944fd82bf8e2e90f2800d7a1d257c2c6c8bc6f25e1250ef8dc393d45"
     },
     "src/gen/models/ts/PetEventTypeEnum.ts": {
       "source": "683a26b45f918df05735c9dc284cf0f5febfb9adfa31f35534c7d1ac6e9eaf5f",
       "output": "cdb608b0f924ac7f5cfc8e74d3088a7aeac70682d54242af240dfeb9a75d87ea"
     },
     "src/gen/models/ts/PetNotFound.ts": {
-      "source": "a94eb16833f6ff3354c4e3cac9b3ac20eba6899833ce908f21bfcd15b28e5b5d",
-      "output": "36eb283cbe1f9362a8924dfc3f32e8a014ce48869eb3d59d886986e52ac0468c"
+      "source": "edf679cf37909161e96d3cedf69ff862d68f0492d52103c53d9e45183a798d57",
+      "output": "a11458552a0974d9c2e9e31369bc64dc468e6f2757f39940788f95c630b7504b"
     },
     "src/gen/models/ts/PetStatusEnum.ts": {
       "source": "c316878032533e3c81e4a87e3e1f7ea4ea80e56166e3a561f0b292445b0bcd79",
@@ -744,8 +744,8 @@
       "output": "900d5643d43220e2b836baa31012d886b3effc7ea3890557476b17785557bea4"
     },
     "src/gen/models/ts/tag/Tag.ts": {
-      "source": "a9e86586dbf3596d7f156808482748f7841eaa70c129fdded65f7c29df05dcf0",
-      "output": "c7006996f3c50e466afbc8939285c69dc03705d71ff6a95304eb71c4b1afd3e7"
+      "source": "6c58016ce5cd23be2d24b436640ccdc1194d1746458a7dadc0257d878cb1c3e9",
+      "output": "db66d8ade8a22c227f4966e22fd6069f1e90a6768f5c9e6ea83d2147258c295d"
     },
     "src/gen/models/ts/tag/index.ts": {
       "source": "4c8d963f1c4acb11f6867bc53a73a03513fa66db8c4d740a19c5d4e25b5afda4",

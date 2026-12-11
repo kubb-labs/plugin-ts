@@ -13,35 +13,29 @@ export type OrderStatusEnumKey = (typeof orderStatusEnum)[keyof typeof orderStat
 
 export type Order = {
   /**
-   * @description
    * Format: `int64`
    * @example 10
    */
   id?: bigint
   /**
-   * @description
    * Format: `int64`
    * @example 198772
    */
   petId?: bigint
   /**
-   * @description
    * Format: `int32`
    * @example 7
    */
   quantity?: number
   /**
-   * @description
    * Format: `date-time`
    */
   shipDateTime?: string
   /**
-   * @description
    * Format: `date`
    */
   shipDate?: string
   /**
-   * @description
    * Format: `time`
    */
   shipTime?: string

@@ -1,6 +1,5 @@
 export type ApiResponse = {
   /**
-   * @description
    * Format: `int32`
    */
   code?: number

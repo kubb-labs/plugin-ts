@@ -5,7 +5,6 @@
 
 export type User = {
   /**
-   * @description
    * Format: `int64`
    * @example 10
    */

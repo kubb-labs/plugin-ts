@@ -5,7 +5,6 @@
 
 export type Category = {
   /**
-   * @description
    * Format: `int64`
    * @example 1
    */
