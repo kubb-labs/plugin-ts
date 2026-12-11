@@ -73,11 +73,17 @@ function formatExample(value: unknown): string {
   return rendered.replaceAll('*/', '*\\/')
 }
 
+function describeContentSchema(schema: ast.SchemaNode): string {
+  if (schema.type === 'ref') return ast.ref.getName(schema) ?? 'unknown'
+
+  return jsDocEscape(schema.description ?? `${schema.type} schema`)
+}
+
 /**
  * Collects JSDoc annotation strings for a schema node.
  *
  * Only uses official JSDoc tags from https://jsdoc.app/: `@description`, `@deprecated`, `@minimum`, `@maximum`, `@minLength`,
- * `@maxLength`, `@pattern`, `@default`, `@example` and `@see`. No `@type`: it would repeat the TypeScript type next to it.
+ * `@maxLength`, `@pattern`, `@default`, `@example` and `@see`, plus `@contentSchema` for a string that holds a JSON document. No `@type`: it would repeat the TypeScript type next to it.
  */
 export function buildPropertyJSDocComments(schema: ast.SchemaNode): Array<string | undefined> {
   const meta = ast.ref.mergeSchema(schema)
@@ -94,15 +100,18 @@ export function buildPropertyJSDocComments(schema: ast.SchemaNode): Array<string
       ? hasDescription
         ? // Empty line between description and format
           [' ', `Format: \`${meta.format}\``]
-        : ['@description', `Format: \`${meta.format}\``]
+        : [`Format: \`${meta.format}\``]
       : []
 
   // OAS 3.1 carries schema examples as an `examples` array, one `@example` line each.
   const exampleValues = meta?.examples ?? []
 
+  const contentSchema = meta?.type === 'string' ? ast.schema.getEmbeddedJson(meta) : undefined
+
   const comments = [
     hasDescription ? `@description ${jsDocEscape(meta.description)}` : null,
     ...formatComment,
+    contentSchema ? `@contentSchema ${describeContentSchema(contentSchema)}` : null,
     meta && 'deprecated' in meta && meta.deprecated ? '@deprecated' : null,
     // minItems/maxItems on arrays should not be emitted as @minLength/@maxLength
     !isArray && !isObject && meta && 'min' in meta && meta.min !== undefined ? `@${isNumeric ? 'minimum' : 'minLength'} ${meta.min}` : null,

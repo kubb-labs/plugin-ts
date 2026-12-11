@@ -20,6 +20,8 @@ No other plugins or packages are needed.
 > [!TIP]
 > The OpenAPI adapter types `int64` as `bigint`, but JSON holds numbers. For most JSON APIs, set [`integerType: 'number'`](https://kubb.dev/extensions/kubb-labs/adapter-oas/options#integertype) on `adapterOas`.
 
+`int64` and `uint64` print as `bigint` by default. Kubb does not convert the values at runtime, so your JSON parser must turn those values into `bigint`. Or set `integerType: 'number'` on the adapter to print them as `number`.
+
 ## Example
 
 For a `Pet` schema with a `status` enum, this config writes `src/gen/types/Pet.ts`:
