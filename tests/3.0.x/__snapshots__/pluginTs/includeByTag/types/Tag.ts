@@ -5,7 +5,6 @@
 
 export type Tag = {
   /**
-   * @description
    * Format: `int64`
    */
   id?: bigint;

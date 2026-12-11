@@ -7,7 +7,6 @@ import type { Item } from './Item'
 
 export type GetItemPath = {
   /**
-   * @description
    * Format: `int64`
    */
   id: bigint;
