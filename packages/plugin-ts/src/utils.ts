@@ -79,6 +79,22 @@ function describeContentSchema(schema: ast.SchemaNode): string {
   return jsDocEscape(schema.description ?? `${schema.type} schema`)
 }
 
+function getFormatComments({ meta, hasDescription }: { meta: ast.SchemaNode | undefined; hasDescription: boolean }): Array<string> {
+  if (!meta || !('format' in meta) || !meta.format) return []
+
+  const format = `Format: \`${meta.format}\``
+
+  // Empty line between description and format
+  return hasDescription ? [' ', format] : [format]
+}
+
+function getContentSchemaComment(meta: ast.SchemaNode | undefined): string | null {
+  const content = meta?.type === 'string' ? meta.content : undefined
+  if (!content?.schema || !content.mediaType || !ast.mediaType.isJson(content.mediaType)) return null
+
+  return `@contentSchema ${describeContentSchema(content.schema)}`
+}
+
 /**
  * Collects JSDoc annotation strings for a schema node.
  *
@@ -96,24 +112,13 @@ export function buildPropertyJSDocComments(schema: ast.SchemaNode): Array<string
 
   const hasDescription = meta && 'description' in meta && meta.description
 
-  const formatComment =
-    meta && 'format' in meta && meta.format
-      ? hasDescription
-        ? // Empty line between description and format
-          [' ', `Format: \`${meta.format}\``]
-        : [`Format: \`${meta.format}\``]
-      : []
-
   // OAS 3.1 carries schema examples as an `examples` array, one `@example` line each.
   const exampleValues = meta?.examples ?? []
 
-  const content = meta?.type === 'string' ? meta.content : undefined
-  const contentSchema = content?.schema && content.mediaType && ast.mediaType.isJson(content.mediaType) ? content.schema : undefined
-
   const comments = [
     hasDescription ? `@description ${jsDocEscape(meta.description)}` : null,
-    ...formatComment,
-    contentSchema ? `@contentSchema ${describeContentSchema(contentSchema)}` : null,
+    ...getFormatComments({ meta, hasDescription: !!hasDescription }),
+    getContentSchemaComment(meta),
     meta && 'deprecated' in meta && meta.deprecated ? '@deprecated' : null,
     // minItems/maxItems on arrays should not be emitted as @minLength/@maxLength
     !isArray && !isObject && meta && 'min' in meta && meta.min !== undefined ? `@${isNumeric ? 'minimum' : 'minLength'} ${meta.min}` : null,
