@@ -16,13 +16,13 @@ export const storeOperation = defineTemplate<PluginZustand>({
     const contractOp = resolveClientOperation({ node, pluginName: ctx.options.client.pluginName })
     if (!contractOp) return null
 
-    // `.unwrap()` exists only on the client's full result.
-    if (contractOp.returnType === 'data') {
+    // `.unwrap()` exists only on the client's full result: not on 'data', and not on 'plain'.
+    if (contractOp.returnType !== 'full') {
       throw new Diagnostics.Error({
         code: Diagnostics.code.invalidPluginOptions,
         severity: 'error',
-        message: `plugin-zustand needs the client's full result for ${node.operationId}, but the client plugin has \`returnType: 'data'\`.`,
-        help: "Remove `returnType: 'data'` from the client plugin.",
+        message: `plugin-zustand needs the client's full result for ${node.operationId}, but the client plugin has \`returnType: '${contractOp.returnType}'\`.`,
+        help: "Set the client plugin's `returnType` to 'full', or remove it to use the default.",
         location: { kind: 'config' },
         plugin: ctx.resolver.pluginName,
       })
