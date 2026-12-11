@@ -5,4 +5,4 @@
 
 import * as z from 'zod'
 
-export const typeEnumSchema = z.enum(['Sedan'])
+export const SUVTypeEnumSchema = z.enum(['SUV'])

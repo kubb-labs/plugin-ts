@@ -4,11 +4,11 @@
 */
 
 import * as z from 'zod'
-import { typeEnumSchema } from './typeEnumSchema'
+import { electricCarTypeEnumSchema } from './electricCarTypeEnumSchema'
 import { vehicleSchema } from './vehicleSchema'
 
 export const electricCarSchema = vehicleSchema.extend({
-  type: typeEnumSchema,
+  type: electricCarTypeEnumSchema,
   /**
    * Battery capacity in kWh
    */

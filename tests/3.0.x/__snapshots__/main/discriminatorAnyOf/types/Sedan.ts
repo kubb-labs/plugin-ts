@@ -3,11 +3,11 @@
 * Do not edit manually.
 */
 
-import type { TypeEnumKey } from './TypeEnum'
+import type { SedanTypeEnumKey } from './SedanTypeEnum'
 import type { Vehicle } from './Vehicle'
 
 export type Sedan = Vehicle & {
-  type?: TypeEnumKey;
+  type?: SedanTypeEnumKey;
   /**
    * @description Number of seats
    */

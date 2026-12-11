@@ -4,11 +4,11 @@
 */
 
 import * as z from 'zod'
-import { typeEnumSchema } from './typeEnumSchema'
+import { sedanTypeEnumSchema } from './sedanTypeEnumSchema'
 import { vehicleSchema } from './vehicleSchema'
 
 export const sedanSchema = vehicleSchema.extend({
-  type: typeEnumSchema,
+  type: sedanTypeEnumSchema,
   /**
    * Number of seats
    */
