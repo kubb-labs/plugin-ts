@@ -4,6 +4,9 @@ import { Diagnostics, defineTemplate } from '@kubb/kit'
 import { Code, File } from '@kubb/renderer-jsx'
 import type { PluginZustand } from '../types.ts'
 
+/** Names the generated store declares, so a client function must not use them. */
+const STORE_LOCALS = new Set(['create', 'set', 'args', 'data', 'error'])
+
 /**
  * Emits one zustand store per operation. The shape comes from
  * `poc/plugin-factory/extensions/zustand/examples/stores`: the examples are the source of truth.
@@ -23,6 +26,18 @@ export const storeOperation = defineTemplate<PluginZustand>({
         severity: 'error',
         message: `plugin-zustand needs the client's full result for ${node.operationId}, but the client plugin has \`returnType: '${contractOp.returnType}'\`.`,
         help: "Set the client plugin's `returnType` to 'full', or remove it to use the default.",
+        location: { kind: 'config' },
+        plugin: ctx.resolver.pluginName,
+      })
+    }
+
+    // The store's own names. A client function with one of these names would be shadowed inside `run`.
+    if (STORE_LOCALS.has(contractOp.name)) {
+      throw new Diagnostics.Error({
+        code: Diagnostics.code.invalidPluginOptions,
+        severity: 'error',
+        message: `plugin-zustand cannot call the client function \`${contractOp.name}\` for ${node.operationId}: the store uses that name itself.`,
+        help: "Rename the client function with the client plugin's resolver, or change the operationId.",
         location: { kind: 'config' },
         plugin: ctx.resolver.pluginName,
       })

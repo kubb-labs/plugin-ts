@@ -9,7 +9,7 @@
 // - typecheck: the example project typechecks
 import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
-import { existsSync, readdirSync, readFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readdirSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { writeFileSync } from 'node:fs'
@@ -66,7 +66,8 @@ function load(file) {
   need('factory.checks', Array.isArray(factory.checks) && factory.checks.every((check) => knownChecks.includes(check)))
   need('factory.examples', Array.isArray(factory.examples) && factory.examples.length >= 2)
 
-  for (const [i, example] of (factory.examples ?? []).entries()) {
+  const examples = Array.isArray(factory.examples) ? factory.examples : []
+  for (const [i, example] of examples.entries()) {
     for (const key of ['operation', 'shape', 'file', 'generated']) {
       if (typeof example?.[key] !== 'string') errors.push(`factory.examples[${i}].${key} is missing`)
     }
@@ -76,25 +77,30 @@ function load(file) {
       errors.push(`factory.examples[${i}].file: ${error.message}`)
     }
   }
-  const shapes = new Set((factory.examples ?? []).map((example) => example?.shape))
+  const shapes = new Set(examples.map((example) => example?.shape))
   if (shapes.size < 2) errors.push('factory.examples need at least two different shapes')
 
-  for (const key of ['package', 'project']) {
+  // Every path stays inside the repository. The folders may not exist yet: Build creates them, and `verify` needs them.
+  const paths = [
+    ['factory.package', factory.package],
+    ['factory.project', factory.project],
+    ['factory.output', factory.output, factory.project],
+    ...examples.map((example, i) => [`factory.examples[${i}].generated`, example?.generated, factory.project, factory.output]),
+  ]
+  for (const [key, value, ...parents] of paths) {
+    if (typeof value !== 'string' || parents.some((parent) => typeof parent !== 'string')) continue
     try {
-      if (typeof factory[key] === 'string' && !existsSync(inside(repoRoot, factory[key]))) errors.push(`\`factory.${key}\` not found: ${factory[key]}`)
-    } catch (error) {
-      errors.push(`\`factory.${key}\`: ${error.message}`)
+      inside(repoRoot, path.join(...parents, value))
+    } catch {
+      errors.push(`\`${key}\` leaves the repository: ${value}`)
     }
   }
 
-  // kubb-extension.json is written from the frontmatter, so it must not drift.
-  if (typeof factory.package === 'string' && !errors.length) {
-    const json = path.join(inside(repoRoot, factory.package), 'kubb-extension.json')
-    const current = existsSync(json) ? JSON.parse(readFileSync(json, 'utf8')) : null
-    // Compare parsed JSON, so formatting the file does not count as drift.
-    if (JSON.stringify(JSON.parse(manifestJson(manifest))) !== JSON.stringify(current))
-      errors.push(`${path.relative(repoRoot, json)} differs from the frontmatter: run \`manifest\``)
-  }
+  // kubb-extension.json is written from the frontmatter, so once it exists it must not drift.
+  const json = typeof factory.package === 'string' && !errors.length ? path.join(inside(repoRoot, factory.package), 'kubb-extension.json') : null
+  // Compare parsed JSON, so formatting the file does not count as drift.
+  if (json && existsSync(json) && JSON.stringify(JSON.parse(manifestJson(manifest))) !== JSON.stringify(JSON.parse(readFileSync(json, 'utf8'))))
+    errors.push(`${path.relative(repoRoot, json)} differs from the frontmatter: run \`manifest\``)
 
   return { manifest, factory, skill, errors }
 }
@@ -135,6 +141,9 @@ function normalize(source) {
 
 function verify(file, factory) {
   const dir = path.dirname(file)
+  for (const key of ['package', 'project']) {
+    if (!existsSync(inside(repoRoot, factory[key]))) throw new Error(`\`factory.${key}\` not found: ${factory[key]}. Build it first.`)
+  }
   const project = inside(repoRoot, factory.project)
   const output = inside(project, factory.output)
   const run = (args) => execFileSync('pnpm', args, { cwd: project, stdio: 'pipe', env: { ...process.env, KUBB_DISABLE_TELEMETRY: '1' } })
@@ -182,15 +191,33 @@ if (!['validate', 'manifest', 'verify'].includes(command) || !target) {
 }
 
 const file = path.resolve(target)
-let { manifest, factory, skill, errors } = load(file)
+let manifest = null
+let factory = null
+let skill = null
+let errors = []
+let results = []
+try {
+  ;({ manifest, factory, skill, errors } = load(file))
 
-// `manifest` may fix drift, so it only stops on the other problems.
-if (command === 'manifest') {
-  errors = errors.filter((error) => !error.includes('differs from the frontmatter'))
-  if (!errors.length) writeFileSync(path.join(inside(repoRoot, factory.package), 'kubb-extension.json'), manifestJson(manifest))
+  // `manifest` may fix drift, so it only stops on the other problems.
+  if (command === 'manifest') {
+    errors = errors.filter((error) => !error.includes('differs from the frontmatter'))
+    if (!errors.length) {
+      mkdirSync(inside(repoRoot, factory.package), { recursive: true })
+      writeFileSync(path.join(inside(repoRoot, factory.package), 'kubb-extension.json'), manifestJson(manifest))
+    }
+  }
+
+  results = errors.length || command !== 'verify' ? [] : verify(file, factory)
+} catch (error) {
+  // A failed command, such as `pnpm generate`, still answers in the same shape.
+  errors.push(error.message)
+  const output = [error.stdout, error.stderr]
+    .map((stream) => stream?.toString().trim())
+    .filter(Boolean)
+    .join('\n')
+  if (output) results.push({ check: 'command', ok: false, detail: error.message.split('\n')[0], output })
 }
-
-const results = errors.length || command !== 'verify' ? [] : verify(file, factory)
 const ok = errors.length === 0 && results.every((result) => result.ok)
 
 if (json) {
