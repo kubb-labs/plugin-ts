@@ -107,7 +107,8 @@ export function buildPropertyJSDocComments(schema: ast.SchemaNode): Array<string
   // OAS 3.1 carries schema examples as an `examples` array, one `@example` line each.
   const exampleValues = meta?.examples ?? []
 
-  const contentSchema = meta?.type === 'string' ? ast.schema.getEmbeddedJson(meta) : undefined
+  const content = meta?.type === 'string' ? meta.content : undefined
+  const contentSchema = content?.schema && content.mediaType && ast.mediaType.isJson(content.mediaType) ? content.schema : undefined
 
   const comments = [
     hasDescription ? `@description ${jsDocEscape(meta.description)}` : null,

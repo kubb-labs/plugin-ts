@@ -758,6 +758,7 @@ describe('printerTs', () => {
         ast.factory.createSchema({
           type: 'object',
           properties: [],
+          additionalProperties: false,
           patternProperties: { '^S_': ast.factory.createSchema({ type: 'string' }) },
         }),
       )
@@ -772,6 +773,7 @@ describe('printerTs', () => {
         ast.factory.createSchema({
           type: 'object',
           properties: [],
+          additionalProperties: false,
           patternProperties: { [pattern]: ast.factory.createSchema({ type: 'string' }) },
         }),
       )
@@ -786,6 +788,7 @@ describe('printerTs', () => {
         ast.factory.createSchema({
           type: 'object',
           properties: [],
+          additionalProperties: false,
           patternProperties: {
             '^x-': ast.factory.createSchema({ type: 'string' }),
             '^y_': ast.factory.createSchema({ type: 'number' }),
@@ -804,6 +807,20 @@ describe('printerTs', () => {
           type: 'object',
           properties: [],
           patternProperties: { [pattern]: ast.factory.createSchema({ type: 'string' }) },
+        }),
+      )
+
+      expect(await formatTS(result)).toBe(`{
+  [key: string]: string
+}`)
+    })
+
+    it('patternProperties without additionalProperties keeps a string key so other keys stay valid', async () => {
+      const result = printer.transform(
+        ast.factory.createSchema({
+          type: 'object',
+          properties: [],
+          patternProperties: { '^x-': ast.factory.createSchema({ type: 'string' }) },
         }),
       )
 
@@ -862,6 +879,7 @@ describe('printerTs', () => {
         ast.factory.createSchema({
           type: 'object',
           properties: [],
+          additionalProperties: false,
           patternProperties: { '^S_': ast.factory.createSchema({ type: 'string', nullable: true }) },
         }),
       )
@@ -876,6 +894,7 @@ describe('printerTs', () => {
         ast.factory.createSchema({
           type: 'object',
           properties: [],
+          additionalProperties: false,
           patternProperties: {
             '^S_': ast.factory.createSchema({ type: 'string' }),
             '^I_': ast.factory.createSchema({ type: 'number' }),
@@ -893,6 +912,7 @@ describe('printerTs', () => {
         ast.factory.createSchema({
           type: 'object',
           properties: [],
+          additionalProperties: false,
           patternProperties: {
             '^S_': ast.factory.createSchema({ type: 'string' }),
             '^T_': ast.factory.createSchema({ type: 'string' }),
@@ -925,6 +945,7 @@ describe('printerTs', () => {
         ast.factory.createSchema({
           type: 'object',
           properties: [ast.factory.createProperty({ name: 'id', required: true, schema: ast.factory.createSchema({ type: 'number' }) })],
+          additionalProperties: false,
           patternProperties: { '^S_': ast.factory.createSchema({ type: 'string' }) },
         }),
       )

@@ -550,8 +550,8 @@ function getPrefixKeyType(patterns: Array<string>): TsNode | null {
  * object schema node. TypeScript allows only one string index signature and its value must be
  * assignable from every named property, so both keywords collapse into a single signature: the
  * union of all value types (deduplicated), or `unknown` when the object also has fixed properties.
- * A pattern that is a literal prefix, such as `^x-` or `^x-.*`, types the key as `` `x-${string}` ``.
- * Any other regex cannot be expressed by an index signature, so the key stays `string`.
+ * When `additionalProperties` is `false`, a pattern that is a literal prefix, such as `^x-` or `^x-.*`, types the key as
+ * `` `x-${string}` ``. Without it, other keys stay valid, so the key stays `string`, as it does for any other regex.
  */
 export function buildIndexSignatures(
   node: { additionalProperties?: ast.SchemaNode | boolean; patternProperties?: Record<string, ast.SchemaNode> },
@@ -577,7 +577,7 @@ export function buildIndexSignatures(
   const distinct = [...new Map(valueTypes.map((type) => [print(type), type])).values()]
   const valueType = propertyCount > 0 ? keywordTypeNodes.unknown : createUnionDeclaration({ nodes: distinct })
 
-  const keyType = (node.additionalProperties ? null : getPrefixKeyType(Object.keys(node.patternProperties ?? {}))) ?? keywordTypeNodes.string
+  const keyType = (node.additionalProperties === false ? getPrefixKeyType(Object.keys(node.patternProperties ?? {})) : null) ?? keywordTypeNodes.string
 
   return [
     {

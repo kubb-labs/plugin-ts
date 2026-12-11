@@ -217,6 +217,19 @@ describe('buildPropertyJSDocComments', () => {
     expect(buildPropertyJSDocComments(plain)).toStrictEqual(['@contentSchema object schema'])
   })
 
+  it('emits @contentSchema for an encoded JSON string', () => {
+    const schema = ast.factory.createSchema({
+      type: 'string',
+      content: {
+        mediaType: 'application/json',
+        encoding: 'base64',
+        schema: ast.factory.createSchema({ type: 'ref', name: 'Cat', ref: '#/components/schemas/Cat' }),
+      },
+    })
+
+    expect(buildPropertyJSDocComments(schema)).toStrictEqual(['@contentSchema Cat'])
+  })
+
   it('emits no @contentSchema for a string without a content schema', () => {
     const schema = ast.factory.createSchema({ type: 'string', content: { mediaType: 'text/plain' } })
 
