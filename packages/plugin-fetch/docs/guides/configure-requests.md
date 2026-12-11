@@ -32,6 +32,7 @@ export const uploads = client.extend({ validate: { response: false } })
 client.setConfig({ baseURL: 'https://api.example.com', auth: () => getAccessToken() })
 
 uploads.getConfig().baseURL // 'https://api.example.com'
+uploads.setConfig({ headers: { 'X-Upload': '1' } }) // client keeps its own headers
 ```
 
 ## Set the base URL

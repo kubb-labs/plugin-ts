@@ -1157,15 +1157,9 @@ describe('createClientCore', () => {
     expect(bulk.getConfig().validate).toStrictEqual({ response: false })
   })
 
-  test('a setConfig on the parent during a request does not change that request', async () => {
-    const urls: Array<string> = []
-    const client = createClientCore<string, string>({
-      defaultTransport: async (request) => {
-        urls.push(request.url)
-        return new Response(null, { status: 204 })
-      },
-      baseURL: 'https://first.test',
-    })
+  test('keeps the config a request started with when the parent changes during it', async () => {
+    const { client, calls } = createClient()
+    client.setConfig({ baseURL: 'https://first.test' })
     const child = client.extend()
     child.interceptors.request.use((request) => {
       client.setConfig({ baseURL: 'https://second.test' })
@@ -1174,7 +1168,24 @@ describe('createClientCore', () => {
 
     await child({ method: 'GET', url: '/pet' })
     await child({ method: 'GET', url: '/pet' })
-    expect(urls).toStrictEqual(['https://first.test/pet', 'https://second.test/pet'])
+    expect(calls.map((call) => call.url)).toStrictEqual(['https://first.test/pet', 'https://second.test/pet'])
+  })
+
+  test('extend leaves out an override set to undefined, so the child inherits it', () => {
+    const { client } = createClient()
+    const child = client.extend({ baseURL: undefined, headers: { 'X-Child': '1' } })
+    client.setConfig({ baseURL: 'https://api.test' })
+
+    expect(child.getConfig()).toMatchObject({ baseURL: 'https://api.test', headers: { 'X-Child': '1' } })
+  })
+
+  test('createClient on a child copies the merged config', () => {
+    const { client } = createClient()
+    client.setConfig({ baseURL: 'https://api.test' })
+    const copy = client.extend({ headers: { 'X-Child': '1' } }).createClient()
+    client.setConfig({ baseURL: 'https://v2.test' })
+
+    expect(copy.getConfig()).toMatchObject({ baseURL: 'https://api.test', headers: { 'X-Child': '1' } })
   })
 
   test('createClient copies the config once', () => {
@@ -1914,6 +1925,16 @@ describe('createLazyClient', () => {
     await client({ method: 'GET', url: '/pet' })
     expect(calls[1]?.url).toBe('https://api.test/pet?traced')
     expect(create).toHaveBeenCalledOnce()
+  })
+
+  test('a child made before first use follows later setConfig calls', async () => {
+    const { transport, calls } = fakeTransport()
+    const client = createLazyClient((config: ClientConfig<string, string>) => createClientCore<string, string>({ defaultTransport: transport, ...config }))
+    const child = client.extend({ headers: { 'X-Child': '1' } })
+    client.setConfig({ baseURL: 'https://api.test' })
+
+    await child({ method: 'GET', url: '/pet' })
+    expect(calls[0]).toMatchObject({ url: 'https://api.test/pet', headers: { 'X-Child': '1' } })
   })
 })
 

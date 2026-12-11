@@ -317,7 +317,7 @@ async function* readItems({
 }
 
 /**
- * Runs the interceptors of a client and of its parents. `extend` passes it to the child as `parent`.
+ * Runs the interceptors of a client and of its bases. `extend` passes it to the child as `base.interceptors`.
  */
 export type InterceptorRuns<TRequest, TResponse> = {
   request: (value: ResolvedRequest, context?: RequestConfig<unknown, TRequest, TResponse>) => Promise<ResolvedRequest>
@@ -328,13 +328,23 @@ export type InterceptorRuns<TRequest, TResponse> = {
   error: (value: Error, context?: RequestConfig<unknown, TRequest, TResponse>) => Promise<Error>
 }
 
-export type ClientCoreOptions<TRequest, TResponse> = {
-  defaultTransport: Transport<TRequest, TResponse>
-  parent?: InterceptorRuns<TRequest, TResponse>
+/**
+ * What a child takes from the client it extends, its base. `extend` passes it.
+ */
+type ClientBase<TRequest, TResponse> = {
   /**
-   * Returns the parent's current config. `extend` passes it, so the child follows later `setConfig` calls on the parent.
+   * The base's interceptors, which run before the child's own.
    */
-  parentConfig?: () => ClientConfig<TRequest, TResponse>
+  interceptors: InterceptorRuns<TRequest, TResponse>
+  /**
+   * Returns the base's current config, so the child follows later `setConfig` calls on the base.
+   */
+  getConfig: () => ClientConfig<TRequest, TResponse>
+}
+
+type ClientCoreOptions<TRequest, TResponse> = {
+  defaultTransport: Transport<TRequest, TResponse>
+  base?: ClientBase<TRequest, TResponse>
 } & ClientConfig<TRequest, TResponse>
 
 // The state and request logic of one client. `createClientCore` wraps it in the callable that operations use.
@@ -344,23 +354,21 @@ class Client<TRequest = NativeRequest, TResponse = NativeResponse> {
     response: createInterceptorStack(),
     error: createInterceptorStack(),
   }
-  // With a parent, only this client's own overrides.
+  // With a base, this holds only this client's own overrides.
   #config: ClientConfig<TRequest, TResponse>
-  readonly #parentConfig: (() => ClientConfig<TRequest, TResponse>) | undefined
   readonly #defaultTransport: Transport<TRequest, TResponse>
-  readonly #parent: InterceptorRuns<TRequest, TResponse> | undefined
-  // A parent's interceptors run before this client's own.
+  readonly #base: ClientBase<TRequest, TResponse> | undefined
+  // A base's interceptors run before this client's own.
   readonly #run: InterceptorRuns<TRequest, TResponse> = {
-    request: async (value, context) => this.interceptors.request.run(this.#parent ? await this.#parent.request(value, context) : value, context),
-    response: async (value, context) => this.interceptors.response.run(this.#parent ? await this.#parent.response(value, context) : value, context),
-    error: async (value, context) => this.interceptors.error.run(this.#parent ? await this.#parent.error(value, context) : value, context),
+    request: async (value, context) => this.interceptors.request.run(this.#base ? await this.#base.interceptors.request(value, context) : value, context),
+    response: async (value, context) => this.interceptors.response.run(this.#base ? await this.#base.interceptors.response(value, context) : value, context),
+    error: async (value, context) => this.interceptors.error.run(this.#base ? await this.#base.interceptors.error(value, context) : value, context),
   }
 
   constructor(options: ClientCoreOptions<TRequest, TResponse>) {
-    const { defaultTransport, parent, parentConfig, ...config } = options
+    const { defaultTransport, base, ...config } = options
     this.#defaultTransport = defaultTransport
-    this.#parent = parent
-    this.#parentConfig = parentConfig
+    this.#base = base
     this.#config = config
   }
 
@@ -393,10 +401,10 @@ class Client<TRequest = NativeRequest, TResponse = NativeResponse> {
   }
 
   getConfig(): ClientConfig<TRequest, TResponse> {
-    return this.#parentConfig ? mergeConfig(this.#parentConfig(), this.#config) : this.#config
+    return this.#base ? mergeConfig(this.#base.getConfig(), this.#config) : this.#config
   }
 
-  // Changes only this client's own config, never the parent's.
+  // Changes only this client's own config, never the base's.
   setConfig(next: ClientConfig<TRequest, TResponse>): ClientConfig<TRequest, TResponse> {
     this.#config = mergeConfig(this.#config, next)
     return this.getConfig()
@@ -419,7 +427,9 @@ class Client<TRequest = NativeRequest, TResponse = NativeResponse> {
   }
 
   extend(next: ClientConfig<TRequest, TResponse> = {}): ClientInstance<TRequest, TResponse> {
-    return createClientCore({ defaultTransport: this.#defaultTransport, parent: this.#run, parentConfig: () => this.getConfig(), ...next })
+    // A key set to `undefined` would hide the base's value for good, so the child leaves it out and inherits it.
+    const overrides = Object.fromEntries(Object.entries(next).filter(([, value]) => value !== undefined)) as ClientConfig<TRequest, TResponse>
+    return createClientCore({ defaultTransport: this.#defaultTransport, base: { interceptors: this.#run, getConfig: () => this.getConfig() }, ...overrides })
   }
 
   async #call<T>(requestConfig: RequestConfig<unknown, TRequest, TResponse>, work: () => Promise<T>): Promise<T> {
