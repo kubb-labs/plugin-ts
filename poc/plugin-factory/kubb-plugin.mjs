@@ -1,9 +1,9 @@
-// Reads a `kind: kubb-plugin` skill (PLUGIN.md) and runs its checks.
+// Reads an EXTENSION.md file and runs its checks. The frontmatter is a Kubb extension manifest
+// (the keys of kubb-extension.json) plus a `factory` block with the examples and checks.
 //
-//   node kubb-plugin.mjs validate <PLUGIN.md> [--json]
-//   node kubb-plugin.mjs verify <PLUGIN.md> [--json]
-//
-// `validate` checks the frontmatter. `verify` runs the checks it lists:
+//   node kubb-plugin.mjs validate <EXTENSION.md> [--json]   check the frontmatter, name the skill for its kind
+//   node kubb-plugin.mjs manifest <EXTENSION.md> [--json]   write the package's kubb-extension.json
+//   node kubb-plugin.mjs verify <EXTENSION.md> [--json]     run the checks in `factory.checks`:
 // - deterministic: Kubb generates the same output twice
 // - examples: each example matches its generated file
 // - typecheck: the example project typechecks
@@ -12,10 +12,25 @@ import { createHash } from 'node:crypto'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { writeFileSync } from 'node:fs'
+import { isExtensionManifest, manifestProblems } from '@kubb/kit'
 import { parse } from 'yaml'
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const knownChecks = ['deterministic', 'examples', 'typecheck']
+const skillsDir = path.join(repoRoot, 'poc/plugin-factory/skills')
+
+/** The skill an agent loads for an extension kind: `plugin` → skills/kubb-plugin/SKILL.md. */
+function skillFor(kind) {
+  const file = path.join(skillsDir, `kubb-${kind}`, 'SKILL.md')
+  return existsSync(file) ? path.relative(repoRoot, file) : null
+}
+
+/** Splits the frontmatter into the extension manifest and the factory block. */
+function split(frontmatter) {
+  const { factory, ...manifest } = frontmatter
+  return { manifest, factory: factory ?? {} }
+}
 
 /** Resolves `relative` against `base` and refuses a path that leaves the repository. */
 function inside(base, relative) {
@@ -24,51 +39,69 @@ function inside(base, relative) {
   return resolved
 }
 
-/** Reads PLUGIN.md and returns its frontmatter and the list of problems found in it. */
+/** Reads EXTENSION.md and returns its manifest, factory block, skill and the problems found. */
 function load(file) {
   const source = readFileSync(file, 'utf8')
   const match = source.match(/^---\n([\s\S]*?)\n---\n/)
-  if (!match) return { skill: null, errors: ['no frontmatter between --- lines'] }
+  if (!match) return { manifest: null, factory: null, skill: null, errors: ['no frontmatter between --- lines'] }
 
-  const skill = parse(match[1]) ?? {}
+  const { manifest, factory } = split(parse(match[1]) ?? {})
   const errors = []
   const dir = path.dirname(file)
   const need = (key, ok) => {
     if (!ok) errors.push(`\`${key}\` is missing or invalid`)
   }
 
-  need('kind', skill.kind === 'kubb-plugin')
-  need('spec', skill.spec === 1)
-  need('name', typeof skill.name === 'string' && /^plugin-[a-z0-9-]+$/.test(skill.name))
-  need('description', typeof skill.description === 'string' && skill.description.length > 0)
-  need('package', typeof skill.package === 'string')
-  need('project', typeof skill.project === 'string')
-  need('output', typeof skill.output === 'string')
-  need('checks', Array.isArray(skill.checks) && skill.checks.every((check) => knownChecks.includes(check)))
-  need('examples', Array.isArray(skill.examples) && skill.examples.length >= 2)
+  // The manifest half: Kubb's own checks, the same ones `kubb add` and the registry run.
+  if (isExtensionManifest(manifest)) errors.push(...manifestProblems(manifest))
+  else errors.push('the frontmatter is not a valid extension manifest (see kubb-extension.json)')
+  const skill = manifest.kind ? skillFor(manifest.kind) : null
+  if (manifest.kind && !skill) errors.push(`no skill for kind \`${manifest.kind}\` in poc/plugin-factory/skills/kubb-${manifest.kind}`)
 
-  for (const [i, example] of (skill.examples ?? []).entries()) {
+  // The factory half.
+  need('factory.spec', factory.spec === 1)
+  need('factory.package', typeof factory.package === 'string')
+  need('factory.project', typeof factory.project === 'string')
+  need('factory.output', typeof factory.output === 'string')
+  need('factory.checks', Array.isArray(factory.checks) && factory.checks.every((check) => knownChecks.includes(check)))
+  need('factory.examples', Array.isArray(factory.examples) && factory.examples.length >= 2)
+
+  for (const [i, example] of (factory.examples ?? []).entries()) {
     for (const key of ['operation', 'shape', 'file', 'generated']) {
-      if (typeof example?.[key] !== 'string') errors.push(`examples[${i}].${key} is missing`)
+      if (typeof example?.[key] !== 'string') errors.push(`factory.examples[${i}].${key} is missing`)
     }
     try {
-      if (typeof example?.file === 'string' && !existsSync(inside(dir, example.file))) errors.push(`examples[${i}].file not found: ${example.file}`)
+      if (typeof example?.file === 'string' && !existsSync(inside(dir, example.file))) errors.push(`factory.examples[${i}].file not found: ${example.file}`)
     } catch (error) {
-      errors.push(`examples[${i}].file: ${error.message}`)
+      errors.push(`factory.examples[${i}].file: ${error.message}`)
     }
   }
-  const shapes = new Set((skill.examples ?? []).map((example) => example?.shape))
-  if (shapes.size < 2) errors.push('examples need at least two different shapes')
+  const shapes = new Set((factory.examples ?? []).map((example) => example?.shape))
+  if (shapes.size < 2) errors.push('factory.examples need at least two different shapes')
 
   for (const key of ['package', 'project']) {
     try {
-      if (typeof skill[key] === 'string' && !existsSync(inside(repoRoot, skill[key]))) errors.push(`\`${key}\` not found: ${skill[key]}`)
+      if (typeof factory[key] === 'string' && !existsSync(inside(repoRoot, factory[key]))) errors.push(`\`factory.${key}\` not found: ${factory[key]}`)
     } catch (error) {
-      errors.push(`\`${key}\`: ${error.message}`)
+      errors.push(`\`factory.${key}\`: ${error.message}`)
     }
   }
 
-  return { skill, errors }
+  // kubb-extension.json is written from the frontmatter, so it must not drift.
+  if (typeof factory.package === 'string' && !errors.length) {
+    const json = path.join(inside(repoRoot, factory.package), 'kubb-extension.json')
+    const current = existsSync(json) ? JSON.parse(readFileSync(json, 'utf8')) : null
+    // Compare parsed JSON, so formatting the file does not count as drift.
+    if (JSON.stringify(JSON.parse(manifestJson(manifest))) !== JSON.stringify(current))
+      errors.push(`${path.relative(repoRoot, json)} differs from the frontmatter: run \`manifest\``)
+  }
+
+  return { manifest, factory, skill, errors }
+}
+
+/** kubb-extension.json for a manifest, with the schema first. */
+function manifestJson(manifest) {
+  return JSON.stringify({ $schema: 'https://kubb.dev/schemas/kubb-extension.json', ...manifest }, null, 2) + '\n'
 }
 
 function listFiles(dir) {
@@ -100,23 +133,23 @@ function normalize(source) {
     .trim()
 }
 
-function verify(file, skill) {
+function verify(file, factory) {
   const dir = path.dirname(file)
-  const project = inside(repoRoot, skill.project)
-  const output = inside(project, skill.output)
+  const project = inside(repoRoot, factory.project)
+  const output = inside(project, factory.output)
   const run = (args) => execFileSync('pnpm', args, { cwd: project, stdio: 'pipe', env: { ...process.env, KUBB_DISABLE_TELEMETRY: '1' } })
   const results = []
 
   run(['generate'])
-  if (skill.checks.includes('deterministic')) {
+  if (factory.checks.includes('deterministic')) {
     const first = hashDir(output)
     run(['generate'])
     const second = hashDir(output)
     results.push({ check: 'deterministic', ok: first === second, detail: first.slice(0, 12) })
   }
 
-  if (skill.checks.includes('examples')) {
-    for (const example of skill.examples) {
+  if (factory.checks.includes('examples')) {
+    for (const example of factory.examples) {
       const generated = inside(output, example.generated)
       const expected = normalize(readFileSync(inside(dir, example.file), 'utf8'))
       const actual = existsSync(generated) ? normalize(readFileSync(generated, 'utf8')) : null
@@ -129,12 +162,12 @@ function verify(file, skill) {
     }
   }
 
-  if (skill.checks.includes('typecheck')) {
+  if (factory.checks.includes('typecheck')) {
     try {
       run(['typecheck'])
-      results.push({ check: 'typecheck', ok: true, detail: skill.project })
+      results.push({ check: 'typecheck', ok: true, detail: factory.project })
     } catch (error) {
-      results.push({ check: 'typecheck', ok: false, detail: skill.project, output: error.stdout?.toString() })
+      results.push({ check: 'typecheck', ok: false, detail: factory.project, output: error.stdout?.toString() })
     }
   }
 
@@ -143,21 +176,29 @@ function verify(file, skill) {
 
 const [command, target, ...flags] = process.argv.slice(2)
 const json = flags.includes('--json')
-if (!['validate', 'verify'].includes(command) || !target) {
-  console.error('usage: node kubb-plugin.mjs <validate|verify> <PLUGIN.md> [--json]')
+if (!['validate', 'manifest', 'verify'].includes(command) || !target) {
+  console.error('usage: node kubb-plugin.mjs <validate|manifest|verify> <EXTENSION.md> [--json]')
   process.exit(2)
 }
 
 const file = path.resolve(target)
-const { skill, errors } = load(file)
-const results = errors.length || command === 'validate' ? [] : verify(file, skill)
+let { manifest, factory, skill, errors } = load(file)
+
+// `manifest` may fix drift, so it only stops on the other problems.
+if (command === 'manifest') {
+  errors = errors.filter((error) => !error.includes('differs from the frontmatter'))
+  if (!errors.length) writeFileSync(path.join(inside(repoRoot, factory.package), 'kubb-extension.json'), manifestJson(manifest))
+}
+
+const results = errors.length || command !== 'verify' ? [] : verify(file, factory)
 const ok = errors.length === 0 && results.every((result) => result.ok)
 
 if (json) {
-  console.log(JSON.stringify({ ok, name: skill?.name ?? null, errors, results }, null, 2))
+  console.log(JSON.stringify({ ok, kind: manifest?.kind ?? null, name: manifest?.name ?? null, skill, errors, results }, null, 2))
 } else {
   for (const error of errors) console.log(`FAIL frontmatter: ${error}`)
-  if (!errors.length) console.log(`PASS frontmatter: ${skill.name}`)
+  if (!errors.length) console.log(`PASS frontmatter: ${manifest.kind} ${manifest.name}, skill ${skill}`)
+  if (command === 'manifest' && !errors.length) console.log(`wrote ${factory.package}/kubb-extension.json`)
   for (const result of results) {
     console.log(`${result.ok ? 'PASS' : 'FAIL'} ${result.check}: ${result.detail}`)
     if (result.expected !== undefined) console.log(`--- expected\n${result.expected}\n--- actual\n${result.actual ?? '(not generated)'}`)

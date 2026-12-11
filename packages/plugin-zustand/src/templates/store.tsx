@@ -6,7 +6,7 @@ import type { PluginZustand } from '../types.ts'
 
 /**
  * Emits one zustand store per operation. The shape comes from
- * `poc/plugin-factory/plugins/zustand/examples/stores`: the examples are the source of truth.
+ * `poc/plugin-factory/extensions/zustand/examples/stores`: the examples are the source of truth.
  */
 export const storeOperation = defineTemplate<PluginZustand>({
   kind: ast.node.kinds.operation,

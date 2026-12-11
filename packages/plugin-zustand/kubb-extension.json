@@ -13,6 +13,8 @@
       "github": "stijnvanhulle"
     }
   ],
+  "optionalDependencies": ["plugin-ts"],
+  "requires": ["types"],
   "runtimeDependencies": {
     "zustand": "^5.0.0"
   },
