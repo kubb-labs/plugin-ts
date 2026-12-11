@@ -575,11 +575,13 @@ export type ClientInstance<TRequest = NativeRequest, TResponse = NativeResponse>
   getUrl: (config: UrlConfig) => string
   interceptors: Interceptors<TRequest, TResponse>
   /**
-   * A client with this config and no interceptors.
+   * A client with a copy of this config and no interceptors. Later `setConfig` calls on this client do not reach it.
    */
   createClient: (config?: ClientConfig<TRequest, TResponse>) => ClientInstance<TRequest, TResponse>
   /**
-   * A client with this config that runs this client's interceptors before its own.
+   * A child client that runs this client's interceptors before its own. It reads this client's current config on each
+   * request and merges its own `config` over it, so a later `setConfig` on this client reaches the child.
+   * The child's `setConfig` changes only the child. Use `createClient` for a copy that does not follow this client.
    */
   extend: (config?: ClientConfig<TRequest, TResponse>) => ClientInstance<TRequest, TResponse>
 }

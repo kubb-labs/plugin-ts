@@ -1091,7 +1091,7 @@ describe('createClientCore', () => {
     expect(calls[0]?.headers['X-Parent']).toBeUndefined()
   })
 
-  test('extend keeps the config and runs the parent interceptors before its own, including ones added later', async () => {
+  test('extend uses the parent config and runs the parent interceptors before its own, including ones added later', async () => {
     const { client, calls } = createClient()
     client.setConfig({ baseURL: 'https://api.test', headers: { 'X-Client': 'parent' } })
     const order: Array<string> = []
@@ -1108,6 +1108,82 @@ describe('createClientCore', () => {
     order.length = 0
     await client({ method: 'GET', url: '/pet' })
     expect(order).toStrictEqual(['parent', 'parent response'])
+  })
+
+  test('extend follows later setConfig calls on the parent', async () => {
+    const { client, calls } = createClient()
+    const child = client.extend({ validate: { response: false } })
+    client.setConfig({ baseURL: 'https://api.test', headers: { Authorization: 'Bearer token' } })
+
+    expect(child.getConfig()).toMatchObject({ baseURL: 'https://api.test', validate: { response: false } })
+    await child({ method: 'GET', url: '/pet' })
+    expect(calls[0]).toMatchObject({ url: 'https://api.test/pet', headers: { Authorization: 'Bearer token' } })
+    expect(child.getUrl({ url: '/pet' })).toBe('https://api.test/pet')
+  })
+
+  test('extend merges the child overrides over the parent config, and the child wins', () => {
+    const { client } = createClient()
+    const child = client.extend({ headers: { 'Accept-Language': 'nl' }, throwOnError: false })
+    client.setConfig({ baseURL: 'https://api.test', headers: { 'Accept-Language': 'en', 'X-App': 'web' }, throwOnError: true })
+
+    expect(child.getConfig()).toMatchObject({
+      baseURL: 'https://api.test',
+      headers: { 'Accept-Language': 'nl', 'X-App': 'web' },
+      throwOnError: false,
+    })
+  })
+
+  test('setConfig on a child changes neither the parent nor a sibling', () => {
+    const { client } = createClient()
+    client.setConfig({ baseURL: 'https://api.test' })
+    const first = client.extend()
+    const second = client.extend()
+
+    expect(first.setConfig({ baseURL: 'https://first.test' }).baseURL).toBe('https://first.test')
+    expect(first.getConfig().baseURL).toBe('https://first.test')
+    expect(second.getConfig().baseURL).toBe('https://api.test')
+    expect(client.getConfig().baseURL).toBe('https://api.test')
+  })
+
+  test('extend follows changes at every level of a chain', async () => {
+    const { client, calls } = createClient()
+    const uploads = client.extend({ validate: { response: false } })
+    const bulk = uploads.extend({ headers: { 'X-Bulk': '1' } })
+    client.setConfig({ baseURL: 'https://api.test' })
+    uploads.setConfig({ headers: { 'X-Upload': '1' } })
+
+    await bulk({ method: 'GET', url: '/files' })
+    expect(calls[0]).toMatchObject({ url: 'https://api.test/files', headers: { 'X-Upload': '1', 'X-Bulk': '1' } })
+    expect(bulk.getConfig().validate).toStrictEqual({ response: false })
+  })
+
+  test('a setConfig on the parent during a request does not change that request', async () => {
+    const urls: Array<string> = []
+    const client = createClientCore<string, string>({
+      defaultTransport: async (request) => {
+        urls.push(request.url)
+        return new Response(null, { status: 204 })
+      },
+      baseURL: 'https://first.test',
+    })
+    const child = client.extend()
+    child.interceptors.request.use((request) => {
+      client.setConfig({ baseURL: 'https://second.test' })
+      return request
+    })
+
+    await child({ method: 'GET', url: '/pet' })
+    await child({ method: 'GET', url: '/pet' })
+    expect(urls).toStrictEqual(['https://first.test/pet', 'https://second.test/pet'])
+  })
+
+  test('createClient copies the config once', () => {
+    const { client } = createClient()
+    client.setConfig({ baseURL: 'https://v1.test' })
+    const copy = client.createClient()
+    client.setConfig({ baseURL: 'https://v2.test' })
+
+    expect(copy.getConfig().baseURL).toBe('https://v1.test')
   })
 })
 

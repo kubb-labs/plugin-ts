@@ -2,7 +2,7 @@
   "lockfileVersion": 1,
   "inputs": {
     "src/gen": {
-      "hash": "05a672ff6f1f9da83bbab9e41cbb3cbb475b297b1bbe1bedc5b70fad41eeeae3",
+      "hash": "aa5bbe3e6f111062d31b108cefaebf14a236204c435ae0d7a311f8a84f073f40",
       "sources": ["petStore.yaml"]
     }
   },
@@ -20,8 +20,8 @@
       "output": "b10b821febd6e5edd73001d43954844020586c1178aff3fbb4324f19fad04b9a"
     },
     "src/gen/.kubb/core.ts": {
-      "source": "baa877bf0d3ffb2e7646b7ce14cf82dd7c7d0b4a14d763a02da4de51c3f66b2f",
-      "output": "4fcdac2bd09c37ad69bb75e6d717cdedc4462f806f6b7a3d190348f5c318de12"
+      "source": "f290f10f85c692f03a7593ddbab9e3c67056977f3cb37edc7045bb73fde6c471",
+      "output": "310f74914de3bec9ea39113703842c0596be26592299923649631b6221e88ca4"
     },
     "src/gen/.kubb/mediaTypes.ts": {
       "source": "ed4fdd9e186fd29aec0cc3593907b3078ee272ab2e2359fa541353df5b200fb8",
@@ -60,8 +60,8 @@
       "output": "ad30140d6ca9f564ef43d83ab2a03b797e3b1b173c403b62bd31a0b180123f95"
     },
     "src/gen/.kubb/types.ts": {
-      "source": "891dfeeb58f7be2e71ba890e2fade7cb229a883f655dbede0025312bdd881ba9",
-      "output": "d9307fe692e55bedc7961c48638c99e27f97e72e74e7e40519d0d4cec261c17d"
+      "source": "2eca80227e61205bdc51927481a149a51549c416b8f98ce7424dce5c4610ff4c",
+      "output": "61ba5aef62ff7ed2602da70f63858b2701e0f39feb7f30406c6e4d2e697e619d"
     },
     "src/gen/clients/index.ts": {
       "source": "b40c8423c0f54c868a2c75cabade1806e6fa3bf63ecee6d9ce7ac5beb0031a3a",
