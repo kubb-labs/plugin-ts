@@ -2,11 +2,11 @@
   "lockfileVersion": 1,
   "inputs": {
     "src/gen": {
-      "hash": "f9e76d731486ea8e89857b49bd3033ac398766d455ef24e06cf1b79c50d71b8c",
+      "hash": "f41eef29fe900d50eea225af6b98c773c4bc30e6256088772284a30d9e28300b",
       "sources": ["petStore.yaml"]
     },
     "src/gen-v4": {
-      "hash": "0cd611f77633db799f5b093ac1ac844bb175aa052268dc57849d0bbf279d8644",
+      "hash": "60121595c45e734d30ae083f336771236fa14bb75060cf9bf4dae530dc83b144",
       "sources": ["petStore.yaml"]
     }
   },
@@ -31,6 +31,10 @@
       "source": "d592226aa313bb7855499d6906ea09c26bcea9cdb60bec9dce758e25861dc589",
       "output": "def833f7e7f210354b1f73f43c88f8e6d889a7a8fece53f3dea058e67141c868"
     },
+    "src/gen-v4/cypress/getCertificate.ts": {
+      "source": "0a5ab0a9f41e25074896ea1663fe7b9fd9626d0fcba417649efc3c30fce278a1",
+      "output": "0c7b03313d1cd3c216e7e456b9aad4c918511803224bb8643e852f7bbff69b27"
+    },
     "src/gen-v4/cypress/getInventory.ts": {
       "source": "bfe0f5dd78f33f32453285e4469147d88ad10ccd8d7102117692c1124971e91d",
       "output": "566b64dd50cbcb3bf3bab9210a2e4d2aaed9495aecc8b611a88255ed42cb1412"
@@ -42,6 +46,10 @@
     "src/gen-v4/cypress/getPetById.ts": {
       "source": "c192170667a0f6a20d1e245ab305cd00983757370e73f76aa9647eb35a0bcc74",
       "output": "f28d3cfe158897a7a99099ecc1f4f3b2fd99fe5f313ca9b06b7854cba76fb4d1"
+    },
+    "src/gen-v4/cypress/getSession.ts": {
+      "source": "0b724028a2157801d6c8cc709678f555ed1920e2d911d4301f1512ced3b84755",
+      "output": "0b732eae0acfbc167056fbab06bb1ec9dd8cca79c3e0dcfbb10becf081f7d0aa"
     },
     "src/gen-v4/cypress/optionsFindPetsByStatus.ts": {
       "source": "0fc6e76bab3a1a2e1e55f8607b550b6d81af2ad5623a652627a3bed65aa949c9",
@@ -68,12 +76,20 @@
       "output": "f825214249a4d2d141af19c1923c5fc506973453c861caa05d41dcfe8207adb1"
     },
     "src/gen-v4/models.ts": {
-      "source": "081425c78f3f92397cd5edd2c7f8a3c92824aa734bfc6ef7b859eec35df7e92e",
-      "output": "35ca93eaec102fd44c575ea77c534e0bd15b3183121f227c986b2e4a42a9340e"
+      "source": "cea208d256833dddf1ee46ee5bf53110d2348fcd2c0d684c3a86695086d07d4c",
+      "output": "5fe472adfa5aec47e8991381007081d3f11c9629bc1f3d4030661fc9d4acedb8"
     },
     "src/gen/cypress/index.ts": {
-      "source": "c5bb87ce153d78506313e5de53b014f121e60a5d1b3712a01426288b7f103bb5",
-      "output": "ba3726403129574d8aa9d923601bd8c44a1e3ba8987ca1981ca377d2eef2d401"
+      "source": "a3145c8094e573e8ea330c369e4b40730e0c471ef7a7cbdfca12ac2f3733797e",
+      "output": "147d3142a4c53fa2e8d4fdb9045c97398d525a07324a0ec2936588534077f719"
+    },
+    "src/gen/cypress/orgRequests/getCertificate.ts": {
+      "source": "517f0d9b6f31ef7ed5b0bc28fa1ad961d7df3f2e637648547d9ff8fd2a3cb7e8",
+      "output": "3dd0726d5a971cf2ede0187bf983c0cd5a40ecad6b5792a1116084dc21821974"
+    },
+    "src/gen/cypress/orgRequests/index.ts": {
+      "source": "07d557fd9ccae7024ad86c5402bf918386a9ba5e9c6d83e3303dc8d2fae3592d",
+      "output": "73f430278711397470cfeb14787291dced98ccfcca75fd074ac8954ca102ceb8"
     },
     "src/gen/cypress/petRequests/addPet.ts": {
       "source": "d95d2b622bd279d9816547b6b94739c118278b3788b8255e92f9b548e894a492",
@@ -115,6 +131,14 @@
       "source": "6bd911631fca0acb7763a30fe7220f1161d6a4d44357204ba88ab8039fda548e",
       "output": "e9f3f19f91300d56f8cd48133181587bd57904f2e4590375e544167310780c79"
     },
+    "src/gen/cypress/sessionRequests/getSession.ts": {
+      "source": "9346f38ddb0da52d0fb33952f982a5f245d5aa09c8bdea1589317bdadba3d55c",
+      "output": "e85327ab2e0cfd706a40ca476b4061149616aedf67504285887d9aaf5a623d94"
+    },
+    "src/gen/cypress/sessionRequests/index.ts": {
+      "source": "5942fbd64d7d33680f9e0008aaca5384fd2d9acb855907d67f9b5b8f98bc1b1f",
+      "output": "c9c9702bc2680dc613bfa39db83dbdedd98d75555dbfeeec96602e168d9b206a"
+    },
     "src/gen/cypress/storeRequests/deleteOrder.ts": {
       "source": "bdf61006505257b3e4ed37e09f70683177ab49cbe81a418072ad48086f98cc58",
       "output": "6639ee58f9865b71aa9d38848b6f2057cab0821bbe9ed405526b6f6512381be6"
@@ -140,12 +164,12 @@
       "output": "26ea8b8be43d48dfa5c9bd2d7b507791bfc994859221c8168294780d8043b40c"
     },
     "src/gen/index.ts": {
-      "source": "9e7523ff2d348fa9013b3c0cb43ca8167da5d901a6015ba950ce7c5f80d331b6",
-      "output": "bd29cd90822aab390b9b1bec23cb27ca0529f5574880edc6c71db531c65699f4"
+      "source": "69d16628821ca27774c310ae110e46be98fd9dbc18793995da97b4351e5bf1c0",
+      "output": "560dad3cfc000e66be39a77c6ad487a28aa1325056d2da56015a0f2b0eb882c4"
     },
     "src/gen/models.ts": {
-      "source": "081425c78f3f92397cd5edd2c7f8a3c92824aa734bfc6ef7b859eec35df7e92e",
-      "output": "35ca93eaec102fd44c575ea77c534e0bd15b3183121f227c986b2e4a42a9340e"
+      "source": "cea208d256833dddf1ee46ee5bf53110d2348fcd2c0d684c3a86695086d07d4c",
+      "output": "5fe472adfa5aec47e8991381007081d3f11c9629bc1f3d4030661fc9d4acedb8"
     }
   }
 }

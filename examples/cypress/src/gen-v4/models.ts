@@ -91,8 +91,8 @@ export type Pet = {
    */
   name: string
   category?: Category
-  photoUrls: Array<string>
-  tags?: Array<Tag>
+  photoUrls: string[]
+  tags?: Tag[]
   /**
    * @description pet status in the store
    */
@@ -118,8 +118,8 @@ export type AddPetRequest = {
    */
   name: string
   category?: Category
-  photoUrls: Array<string>
-  tags?: Array<Tag>
+  photoUrls: string[]
+  tags?: Tag[]
   /**
    * @description pet status in the store
    */
@@ -311,7 +311,7 @@ export type AddPetResponses = {
  */
 export type AddPetResponse = AddPetStatus200
 
-export type OptionsFindPetsByStatusStatus200 = Array<Pet>
+export type OptionsFindPetsByStatusStatus200 = Pet[]
 
 export type OptionsFindPetsByStatusOptions = {
   body?: never
@@ -345,7 +345,7 @@ export type FindPetsByStatusQuery = {
   status?: FindPetsByStatusStatusEnumKey
 }
 
-export type FindPetsByStatusStatus200Json = Array<Pet>
+export type FindPetsByStatusStatus200Json = Pet[]
 
 export type FindPetsByStatusStatus200Xml = string
 
@@ -382,7 +382,7 @@ export type FindPetsByTagsQuery = {
   /**
    * @description Tags to filter by
    */
-  tags?: Array<string>
+  tags?: string[]
   /**
    * @description to request with required page number or pagination
    */
@@ -393,7 +393,7 @@ export type FindPetsByTagsQuery = {
   pageSize?: string
 }
 
-export type FindPetsByTagsStatus200Json = Array<Pet>
+export type FindPetsByTagsStatus200Json = Pet[]
 
 export type FindPetsByTagsStatus200Xml = string
 
@@ -784,3 +784,51 @@ export type DeleteOrderResponses = {
  * @description Union of all possible responses
  */
 export type DeleteOrderResponse = DeleteOrderStatus400 | DeleteOrderStatus404
+
+export type GetSessionCookies = {
+  session_id: string
+  ids?: number[]
+}
+
+export type GetSessionStatus200 = {
+  user?: string
+}
+
+export type GetSessionOptions = {
+  body?: never
+  path?: never
+  query?: never
+  headers?: never
+  cookies?: GetSessionCookies
+}
+
+export type GetSessionResponses = {
+  '200': GetSessionStatus200
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type GetSessionResponse = GetSessionStatus200
+
+export type GetCertificatePath = {
+  cert_id: string
+}
+
+export type GetCertificateStatus200 = string
+
+export type GetCertificateOptions = {
+  body?: never
+  path: GetCertificatePath
+  query?: never
+  headers?: never
+}
+
+export type GetCertificateResponses = {
+  '200': GetCertificateStatus200
+}
+
+/**
+ * @description Union of all possible responses
+ */
+export type GetCertificateResponse = GetCertificateStatus200
