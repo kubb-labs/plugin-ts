@@ -1,5 +1,21 @@
 # @kubb/plugin-client
 
+## 6.9.0
+
+### Minor Changes
+
+- [#1734](https://github.com/kubb-labs/plugins/pull/1734) [`fde2b48`](https://github.com/kubb-labs/plugins/commit/fde2b485eef3ab9d094dfa08d18831ca535765c4) Thanks [@stijnvanhulle](https://github.com/stijnvanhulle)! - `extend()` now follows the parent's config. The child keeps only its own overrides and merges them over the parent's current config on each request, so a `baseURL` or `auth` set on the parent later reaches the child. The child's `setConfig()` changes only the child, and a key set to `undefined` falls back to the parent. Use `createClient()` for a copy that does not follow the parent.
+  
+  `setConfig()` now matches header names case-insensitively, and the later spelling wins. Regenerate to get the new `.kubb/core.ts`.
+  
+  ```ts
+  export const uploads = client.extend({ validate: { response: false } })
+  
+  client.setConfig({ baseURL: 'https://api.example.com', auth: () => getAccessToken() })
+  
+  uploads.getConfig().baseURL // 'https://api.example.com'
+  ```
+
 ## 6.8.1
 
 ### Patch Changes
