@@ -162,6 +162,9 @@ function verify(file, factory) {
   }
 
   if (factory.checks.includes('examples')) {
+    // The repository commits example output formatted with its own oxfmt config, so the generated files are formatted
+    // the same way before they are compared. Formatting is deterministic, so this keeps the check repeatable.
+    execFileSync('pnpm', ['exec', 'oxfmt', path.relative(repoRoot, output)], { cwd: repoRoot, stdio: 'pipe' })
     for (const example of factory.examples) {
       const generated = inside(output, example.generated)
       const expected = normalize(readFileSync(inside(dir, example.file), 'utf8'))
