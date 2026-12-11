@@ -349,16 +349,10 @@ export type InterceptorRuns<TRequest, TResponse> = {
 }
 
 /**
- * What a child takes from the client it extends, its base. `extend` passes it.
+ * What a child takes from the client it extends. The child reads `getConfig` on each request, so it follows the base.
  */
 type ClientBase<TRequest, TResponse> = {
-  /**
-   * The base's interceptors, which run before the child's own.
-   */
   interceptors: InterceptorRuns<TRequest, TResponse>
-  /**
-   * Returns the base's current config, so the child follows later `setConfig` calls on the base.
-   */
   getConfig: () => ClientConfig<TRequest, TResponse>
 }
 
@@ -424,7 +418,6 @@ class Client<TRequest = NativeRequest, TResponse = NativeResponse> {
     return this.#base ? mergeConfig(this.#base.getConfig(), this.#config) : this.#config
   }
 
-  // Changes only this client's own config, never the base's.
   setConfig(next: ClientConfig<TRequest, TResponse>): ClientConfig<TRequest, TResponse> {
     this.#config = mergeConfig(this.#config, next)
     return this.getConfig()
@@ -449,6 +442,7 @@ class Client<TRequest = NativeRequest, TResponse = NativeResponse> {
   extend(next: ClientConfig<TRequest, TResponse> = {}): ClientInstance<TRequest, TResponse> {
     // A key set to `undefined` would hide the base's value for good, so the child leaves it out and inherits it.
     const overrides = Object.fromEntries(Object.entries(next).filter(([, value]) => value !== undefined)) as ClientConfig<TRequest, TResponse>
+
     return createClientCore({ defaultTransport: this.#defaultTransport, base: { interceptors: this.#run, getConfig: () => this.getConfig() }, ...overrides })
   }
 
